@@ -8,6 +8,7 @@
 // Kunci & pembahasan hanya di server.
 
 import type { ExamDef, Question } from "./questions";
+import { SKB_BATCH2_EXAMS } from "./questions-skb-batch2";
 
 type Raw = [string, string[], number, string];
 
@@ -663,4 +664,6 @@ export const SKB_EXAMS: Record<string, ExamDef> = {
     durationMin: 90,
     questions: [...mk(KHUSUS, DOSEN_KHUSUS), ...mk(UMUM, DOSEN_UMUM)],
   },
+  // Batch 2 — Kehutanan lanjutan (questions-skb-batch2.ts)
+  ...SKB_BATCH2_EXAMS,
 };

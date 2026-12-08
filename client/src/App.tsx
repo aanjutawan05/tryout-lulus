@@ -2498,7 +2498,7 @@ function ResultView(props: {
           <div className="mt-4 space-y-4">
             {review.map((r) => {
               const isCorrect = r.userAnswer === r.correctAnswer;
-              const maxPerQuestion = isCpns ? 5 : 1;
+              const maxPerQuestion = isCpns || isSkb ? 5 : 1;
               const gained =
                 r.userAnswer === null
                   ? 0
@@ -3764,6 +3764,51 @@ const SKB_JOBS: {
     metode: "Materi pokok B/5457/2024 no. 393: pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, peraturan, yustisi, dan perlindungan hutan.",
     freeSlug: "skb-polhut-gratis",
     fullSlug: "skb-polhut",
+  },
+  {
+    pageId: "skb-polhut-pemula",
+    bidang: "Kehutanan",
+    jabatan: "Polisi Kehutanan Pemula",
+    formasi: "Bagian dari 60.000 formasi Polisi Kehutanan (SLTA 21.000 · D-III 18.000 · S-1 21.000)",
+    metode: "Materi pokok B/5457/2024 no. 394: UU 20/2023 ASN, UU 41/1999 Kehutanan, UU 5/1990 Konservasi, UU 18/2013, Permenhut P.75/Menhut-II/2014, PP 23/2021, Perkapolri 9/2021.",
+    freeSlug: "skb-polhut-pemula-gratis",
+    fullSlug: "skb-polhut-pemula",
+  },
+  {
+    pageId: "skb-polhut-terampil",
+    bidang: "Kehutanan",
+    jabatan: "Polisi Kehutanan Terampil",
+    formasi: "Bagian dari 60.000 formasi Polisi Kehutanan (SLTA 21.000 · D-III 18.000 · S-1 21.000)",
+    metode: "Materi pokok B/5457/2024 no. 395: wawasan kehutanan, operasi fungsional pengamanan hutan dan peredaran hasil hutan, kesamaptaan, penanganan kebakaran hutan, penjagaan, patroli, keterampilan teknis.",
+    freeSlug: "skb-polhut-terampil-gratis",
+    fullSlug: "skb-polhut-terampil",
+  },
+  {
+    pageId: "skb-manggala-agni",
+    bidang: "Kehutanan",
+    jabatan: "Manggala Agni Terampil",
+    formasi: "5.465 formasi Manggala Agni",
+    metode: "Materi pokok B/5457/2024 no. 144: regulasi dan wawasan pengendalian kebakaran hutan dan lahan, pendampingan pencegahan, deteksi dini, groundcheck hotspot, pemadaman darat dan udara, evakuasi, inventarisasi bekas karhutla.",
+    freeSlug: "skb-manggala-agni-gratis",
+    fullSlug: "skb-manggala-agni",
+  },
+  {
+    pageId: "skb-peh",
+    bidang: "Kehutanan",
+    jabatan: "Pengendali Ekosistem Hutan (PEH) Ahli Pertama",
+    formasi: "1.136 formasi Pengendali Ekosistem Hutan",
+    metode: "Materi pokok B/5457/2024 no. 316: konservasi sumber daya hutan dan ekosistem, tata hutan dan rencana pengelolaan, perlindungan lingkungan hidup, pengendalian perubahan iklim, kawasan suaka dan pelestarian alam.",
+    freeSlug: "skb-peh-gratis",
+    fullSlug: "skb-peh",
+  },
+  {
+    pageId: "skb-penyuluh-kehutanan",
+    bidang: "Kehutanan",
+    jabatan: "Penyuluh Kehutanan Ahli Pertama",
+    formasi: "1.147 formasi Penyuluh Kehutanan",
+    metode: "Materi pokok B/5457/2024 no. 362: perencanaan penyuluhan, penyebarluasan informasi, pendampingan pemberdayaan sasaran, pengembangan sistem penyuluhan, pemantauan evaluasi dan pelaporan.",
+    freeSlug: "skb-penyuluh-kehutanan-gratis",
+    fullSlug: "skb-penyuluh-kehutanan",
   },
   {
     pageId: "skb-perawat",

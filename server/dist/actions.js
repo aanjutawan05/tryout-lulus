@@ -6765,7 +6765,7 @@ function cpnsExtraRaws(paket) {
   return { twk: twkExtra(paket), tiu: tiuExtra(paket), tkp: tkpExtra(paket) };
 }
 
-// src/questions-skb.ts
+// src/questions-skb-batch2.ts
 function shuffled(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
@@ -6792,6 +6792,696 @@ var mk = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
 });
 var UMUM = "Kemampuan Umum";
 var KHUSUS = "Kemampuan Khusus";
+var PEMULA_UMUM = [
+  ["Undang-undang yang mengatur Aparatur Sipil Negara saat ini adalah \u2026", ["UU No. 20 Tahun 2023", "UU No. 41 Tahun 1999", "UU No. 5 Tahun 1990", "UU No. 18 Tahun 2013", "PP No. 23 Tahun 2021"], 0, "UU 20/2023 adalah UU ASN yang berlaku saat ini."],
+  ["Menurut UU ASN, ASN terdiri atas \u2026", ["PNS dan PPPK", "PNS dan TNI", "PPPK dan honorer", "PNS dan Polri", "Pejabat negara dan PNS"], 0, "ASN terdiri atas Pegawai Negeri Sipil dan Pegawai Pemerintah dengan Perjanjian Kerja."],
+  ["Nilai dasar ASN yang dikenal sebagai BerAKHLAK, huruf B berarti \u2026", ["Berorientasi Pelayanan", "Berdisiplin", "Berintegritas", "Bekerja Keras", "Berwawasan"], 0, "BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif."],
+  ["Sikap ASN yang menolak gratifikasi dari pelanggar hutan mencerminkan nilai \u2026", ["Akuntabel dan integritas", "Adaptif", "Kolaboratif", "Harmonis", "Kompeten"], 0, "Menolak gratifikasi adalah wujud akuntabilitas dan integritas ASN."],
+  ["Undang-undang pokok tentang kehutanan adalah \u2026", ["UU No. 41 Tahun 1999", "UU No. 20 Tahun 2023", "UU No. 18 Tahun 2013", "UU No. 5 Tahun 1990", "UU No. 32 Tahun 2009"], 0, "UU 41/1999 adalah UU Kehutanan."],
+  ["Berdasarkan fungsi pokoknya, hutan dibedakan menjadi \u2026", ["Hutan konservasi, hutan lindung, dan hutan produksi", "Hutan hujan, hutan gambut, dan hutan bakau", "Hutan negara, hutan adat, dan hutan rakyat", "Hutan primer, hutan sekunder, dan hutan tanaman", "Hutan daratan, hutan pantai, dan hutan pegunungan"], 0, "Fungsi pokok hutan: konservasi, lindung, produksi."],
+  ["Hutan yang fungsi pokoknya melindungi sistem penyangga kehidupan, mengatur tata air, dan mencegah erosi adalah \u2026", ["Hutan lindung", "Hutan produksi", "Hutan konservasi", "Hutan tanaman industri", "Hutan rakyat"], 0, "Hutan lindung berfungsi sebagai sistem penyangga kehidupan."],
+  ["Hutan yang fungsi pokoknya memproduksi hasil hutan adalah \u2026", ["Hutan produksi", "Hutan lindung", "Cagar alam", "Taman nasional", "Hutan suaka alam"], 0, "Hutan produksi berfungsi memproduksi hasil hutan."],
+  ["Kawasan hutan dengan ciri khas tertentu yang berfungsi sebagai kawasan pengawetan keanekaragaman hayati disebut \u2026", ["Hutan konservasi", "Hutan produksi", "Hutan lindung", "Hutan tanaman", "Hutan kemasyarakatan"], 0, "Hutan konservasi mengawetkan keanekaragaman hayati."],
+  ["Undang-undang tentang Konservasi Sumber Daya Alam Hayati dan Ekosistemnya adalah \u2026", ["UU No. 5 Tahun 1990", "UU No. 41 Tahun 1999", "UU No. 18 Tahun 2013", "UU No. 20 Tahun 2023", "PP No. 23 Tahun 2021"], 0, "UU 5/1990 mengatur konservasi sumber daya alam hayati dan ekosistemnya."],
+  ["Cagar alam dan suaka margasatwa termasuk kawasan \u2026", ["Suaka alam", "Pelestarian alam", "Hutan produksi", "Hutan lindung", "Taman buru"], 0, "Cagar alam dan suaka margasatwa adalah kawasan suaka alam."],
+  ["Taman nasional, taman hutan raya, dan taman wisata alam termasuk kawasan \u2026", ["Pelestarian alam", "Suaka alam", "Hutan produksi tetap", "Hutan lindung", "Areal penggunaan lain"], 0, "Ketiganya adalah kawasan pelestarian alam."],
+  ["Satwa yang dilindungi undang-undang tidak boleh \u2026", ["Diburu, ditangkap, diperdagangkan tanpa izin", "Diamati dari jauh", "Difoto untuk penelitian berizin", "Dilepasliarkan oleh petugas", "Dipantau populasinya"], 0, "Perburuan dan perdagangan satwa dilindungi tanpa izin dilarang."],
+  ["Contoh satwa dilindungi di Indonesia adalah \u2026", ["Orangutan", "Ayam kampung", "Kambing", "Ikan lele budidaya", "Sapi"], 0, "Orangutan adalah satwa dilindungi."],
+  ["Tumbuhan dan satwa liar yang dilindungi dikelompokkan menjadi tumbuhan/satwa yang dilindungi dan \u2026", ["Tidak dilindungi", "Setengah dilindungi", "Dilindungi bersyarat", "Dilindungi daerah", "Dilindungi musiman"], 0, "UU 5/1990 membedakan yang dilindungi dan tidak dilindungi."],
+  ["Hutan negara adalah hutan yang berada pada tanah yang \u2026", ["Tidak dibebani hak atas tanah", "Milik pribadi warga", "Milik perusahaan", "Sudah bersertifikat hak milik", "Dikuasai adat secara penuh"], 0, "Hutan negara berada pada tanah yang tidak dibebani hak atas tanah."],
+  ["Hutan hak adalah hutan yang berada pada tanah yang dibebani \u2026", ["Hak atas tanah", "Izin usaha", "Hak guna bangunan negara", "Kawasan konservasi", "Tanah negara bebas"], 0, "Hutan hak berada pada tanah yang dibebani hak atas tanah."],
+  ["Hasil hutan bukan kayu contohnya adalah \u2026", ["Rotan dan madu", "Kayu jati gelondongan", "Kayu meranti", "Pulp kayu", "Arang kayu"], 0, "Rotan dan madu adalah hasil hutan bukan kayu."],
+  ["Jasa lingkungan hutan contohnya adalah \u2026", ["Wisata alam dan penyerapan karbon", "Penebangan kayu", "Penambangan batu bara", "Pembukaan lahan sawit", "Penggalian pasir"], 0, "Wisata alam dan karbon adalah jasa lingkungan hutan."],
+  ["Daerah aliran sungai (DAS) yang hutannya rusak berisiko mengalami \u2026", ["Banjir dan erosi", "Air tanah bertambah", "Tanah makin subur", "Debit sungai stabil", "Sedimentasi berkurang"], 0, "Hutan rusak meningkatkan banjir, erosi, dan sedimentasi."],
+  ["Fotosintesis pada tumbuhan hutan menghasilkan \u2026", ["Oksigen", "Karbon dioksida", "Metana", "Asap", "Debu"], 0, "Fotosintesis menyerap CO2 dan menghasilkan oksigen."],
+  ["Gas rumah kaca yang diserap hutan adalah \u2026", ["Karbon dioksida", "Oksigen", "Nitrogen", "Hidrogen", "Helium"], 0, "Hutan menyerap karbon dioksida dari atmosfer."],
+  ["Deforestasi berarti \u2026", ["Hilangnya tutupan hutan secara permanen", "Penanaman kembali hutan", "Penurunan kualitas hutan saja", "Pertumbuhan pohon muda", "Pemangkasan cabang pohon"], 0, "Deforestasi adalah kehilangan tutupan hutan permanen."],
+  ["Degradasi hutan berarti \u2026", ["Penurunan kualitas hutan", "Hutan berubah jadi kota", "Penanaman bibit baru", "Hutan bertambah luas", "Pohon berbunga"], 0, "Degradasi adalah penurunan kualitas/kondisi hutan."],
+  ["Rehabilitasi hutan dan lahan bertujuan untuk \u2026", ["Memulihkan fungsi hutan dan lahan yang rusak", "Membuka lahan tambang", "Mengubah hutan jadi permukiman", "Menebang pohon tua", "Mengeringkan rawa"], 0, "Rehabilitasi memulihkan fungsi hutan/lahan rusak."],
+  ["Bibit yang baik untuk penanaman umumnya memiliki ciri \u2026", ["Sehat, batang lurus, akar kuat", "Daun layu dan berpenyakit", "Akar terpotong habis", "Batang bengkok parah", "Berjamur"], 0, "Bibit sehat dengan akar kuat berpeluang hidup tinggi."],
+  ["Alat untuk mengukur diameter batang pohon adalah \u2026", ["Pita diameter (phi band)", "Kompas", "Altimeter", "Termometer", "Anemometer"], 0, "Diameter batang diukur dengan pita diameter."],
+  ["Alat untuk menentukan arah mata angin saat patroli adalah \u2026", ["Kompas", "Haga meter", "Clinometer", "GPS saja tanpa baterai", "Barometer"], 0, "Kompas menunjukkan arah mata angin."],
+  ["GPS pada kegiatan patroli berguna untuk \u2026", ["Menentukan posisi dan koordinat lokasi", "Mengukur diameter pohon", "Memadamkan api", "Menghitung umur pohon", "Menimbang kayu"], 0, "GPS menentukan posisi/koordinat."],
+  ["Peta yang menunjukkan batas kawasan hutan disebut peta \u2026", ["Kawasan hutan", "Cuaca", "Jaringan jalan kota", "Bathimetri laut", "Geologi tambang"], 0, "Peta kawasan hutan menunjukkan batas dan fungsi kawasan."],
+  ["Skala peta 1:50.000 berarti 1 cm di peta sama dengan \u2026 di lapangan", ["500 meter", "50 meter", "5 meter", "5 kilometer", "50 kilometer"], 0, "1 cm \xD7 50.000 = 50.000 cm = 500 m."],
+  ["Tanda batas kawasan hutan berfungsi untuk \u2026", ["Memberi kepastian batas kawasan di lapangan", "Menandai pohon yang boleh ditebang warga", "Menghias kawasan", "Menunjukkan lokasi tambang", "Menandai tanah pribadi"], 0, "Tanda batas memberi kepastian hukum batas kawasan."],
+  ["Perambahan hutan adalah \u2026", ["Pendudukan kawasan hutan tanpa hak", "Penanaman pohon di lahan kritis", "Patroli rutin petugas", "Penelitian satwa berizin", "Wisata alam berizin"], 0, "Perambahan adalah pendudukan kawasan hutan tanpa hak."],
+  ["Pembalakan liar (illegal logging) adalah \u2026", ["Penebangan pohon tanpa izin yang sah", "Penebangan sesuai izin dan rencana", "Penanaman kembali areal tebangan", "Pengangkutan kayu berdokumen lengkap", "Pemangkasan pohon kota"], 0, "Illegal logging adalah penebangan tanpa izin sah."],
+  ["Dokumen sah angkutan hasil hutan kayu dikenal sebagai \u2026", ["SKSHH", "STNK", "SIM", "KTP", "Sertifikat tanah"], 0, "SKSHH adalah Surat Keterangan Sahnya Hasil Hutan."],
+  ["Muatan kayu tanpa dokumen sah saat pemeriksaan patroli harus \u2026", ["Diamankan dan diproses sesuai ketentuan", "Dibiarkan lewat", "Dijual petugas", "Dibakar di tempat tanpa berita acara", "Diberikan ke warga"], 0, "Kayu tanpa dokumen diamankan dan diproses hukum."],
+  ["Segitiga api terdiri atas \u2026", ["Bahan bakar, oksigen, sumber panas", "Air, angin, tanah", "Asap, bara, abu", "Panas, hujan, kabut", "Kayu, batu, pasir"], 0, "Segitiga api: bahan bakar, oksigen, sumber panas."],
+  ["Kebakaran yang membakar serasah dan tumbuhan bawah disebut kebakaran \u2026", ["Permukaan", "Tajuk", "Bawah tanah", "Gambut dalam", "Pohon berdiri"], 0, "Kebakaran permukaan membakar serasah/tumbuhan bawah."],
+  ["Titik panas (hotspot) dari satelit menunjukkan \u2026", ["Indikasi adanya api yang perlu dicek lapangan", "Pasti kebakaran besar", "Lokasi tambang", "Batas kawasan hutan", "Posisi satwa liar"], 0, "Hotspot adalah indikasi yang wajib diverifikasi lapangan."],
+  ["Pengecekan lapangan terhadap informasi hotspot disebut \u2026", ["Groundcheck", "Patroli udara", "Inventarisasi tegakan", "Penjarangan", "Penyuluhan"], 0, "Groundcheck adalah verifikasi lapangan hotspot."],
+  ["Lahan gambut yang kering sangat rentan terhadap \u2026", ["Kebakaran bawah tanah", "Banjir rob", "Longsor batu", "Gempa", "Tsunami"], 0, "Gambut kering mudah terbakar di bawah permukaan."],
+  ["Menjaga gambut tetap basah bertujuan \u2026", ["Mencegah kebakaran gambut", "Mempercepat pembukaan lahan", "Mengeringkan lahan", "Menambah asap", "Membunuh ikan"], 0, "Gambut basah sulit terbakar."],
+  ["APD dasar petugas saat pemadaman kebakaran hutan antara lain \u2026", ["Helm, masker, sarung tangan, sepatu boot", "Sandal dan kaos", "Jas hujan saja", "Topi kain dan celana pendek", "Tanpa pelindung"], 0, "APD melindungi petugas dari panas, asap, dan benda tajam."],
+  ["Sikap pertama petugas menemukan jerat satwa di kawasan konservasi adalah \u2026", ["Melepas/mengamankan jerat dan melaporkan temuan", "Membiarkannya", "Memasang jerat tambahan", "Menjual satwa yang terjerat", "Mengabaikan laporan"], 0, "Jerat diamankan dan temuan dilaporkan."],
+  ["Masyarakat sekitar hutan yang menemukan pembalakan liar sebaiknya \u2026", ["Melaporkan kepada petugas berwenang", "Ikut menebang", "Membeli kayu curian", "Diam saja demi imbalan", "Membakar sisa tebangan"], 0, "Laporan masyarakat membantu penegakan hukum."],
+  ["Satu hektare sama dengan \u2026", ["10.000 m\xB2", "1.000 m\xB2", "100 m\xB2", "100.000 m\xB2", "500 m\xB2"], 0, "1 ha = 10.000 m\xB2."],
+  ["Luas areal 250 m \xD7 400 m adalah \u2026", ["10 hektare", "1 hektare", "100 hektare", "25 hektare", "4 hektare"], 0, "250\xD7400=100.000 m\xB2=10 ha."],
+  ["Jika patroli menempuh 12 km dalam 3 jam, kecepatan rata-ratanya \u2026", ["4 km/jam", "3 km/jam", "6 km/jam", "36 km/jam", "2 km/jam"], 0, "12\xF73=4 km/jam."],
+  ["Dokumen laporan kegiatan patroli yang benar harus memuat \u2026", ["Waktu, lokasi, temuan, dan tindakan petugas", "Cerita pribadi petugas", "Harga kayu di pasar", "Jadwal libur petugas", "Daftar belanja pos"], 0, "Laporan patroli memuat fakta temuan dan tindakan."],
+  ["Perilaku petugas yang menjaga integritas adalah \u2026", ["Menolak suap dari pelanggar", "Membocorkan jadwal operasi", "Meminta uang damai", "Memalsukan laporan", "Menjual barang sitaan"], 0, "Integritas berarti menolak suap dan jujur dalam tugas."]
+];
+var PEMULA_KHUSUS = [
+  ["UU No. 18 Tahun 2013 mengatur tentang \u2026", ["Pencegahan dan Pemberantasan Perusakan Hutan", "Aparatur Sipil Negara", "Konservasi Sumber Daya Alam Hayati", "Penyelenggaraan Kehutanan", "Kepolisian Khusus"], 0, "UU 18/2013 adalah UU Pencegahan dan Pemberantasan Perusakan Hutan (P3H)."],
+  ["Perusakan hutan menurut UU 18/2013 mencakup perbuatan \u2026", ["Pembalakan liar dan penggunaan kawasan hutan tanpa izin", "Penanaman pohon berizin", "Patroli pengamanan hutan", "Penelitian berizin", "Wisata alam berizin"], 0, "Perusakan hutan meliputi pembalakan liar dan penggunaan kawasan tanpa izin."],
+  ["Korporasi yang melakukan perusakan hutan menurut UU 18/2013 dapat \u2026", ["Dimintai pertanggungjawaban pidana", "Bebas dari hukum", "Hanya ditegur lisan", "Diberi izin baru", "Dipuji pemerintah"], 0, "UU P3H mengenal pertanggungjawaban pidana korporasi."],
+  ["Menampung, membeli, atau menjual kayu hasil pembalakan liar adalah perbuatan \u2026", ["Dilarang dan dapat dipidana", "Dianjurkan", "Bebas bila murah", "Hanya salah bila ketahuan warga", "Diizinkan untuk usaha kecil"], 0, "Menampung/memperdagangkan kayu ilegal dilarang UU P3H."],
+  ["Memalsukan dokumen angkutan hasil hutan merupakan \u2026", ["Tindak pidana kehutanan", "Kesalahan administrasi ringan saja", "Perbuatan terpuji", "Hak pengangkut", "Kewajiban petugas"], 0, "Pemalsuan dokumen hasil hutan adalah tindak pidana."],
+  ["Alat berat yang digunakan untuk perusakan hutan dapat \u2026", ["Disita sebagai barang bukti", "Dikembalikan tanpa proses", "Dijual petugas", "Diberikan ke pelanggar", "Disembunyikan"], 0, "Alat yang digunakan dalam tindak pidana dapat disita."],
+  ["Permenhut No. P.75/Menhut-II/2014 mengatur tentang \u2026", ["Polisi Kehutanan", "Penyuluh Kehutanan", "Manggala Agni", "Pengendali Ekosistem Hutan", "Perhutanan Sosial"], 0, "P.75/Menhut-II/2014 mengatur Polisi Kehutanan."],
+  ["Polisi Kehutanan adalah PNS yang diberi wewenang \u2026", ["Kepolisian khusus di bidang kehutanan", "Mengadili perkara", "Membuat undang-undang", "Mengeluarkan sertifikat tanah", "Menetapkan pajak"], 0, "Polhut memiliki wewenang kepolisian khusus kehutanan."],
+  ["Tugas pokok Polisi Kehutanan adalah \u2026", ["Perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan", "Menjual hasil hutan", "Membuka lahan pertanian", "Mengelola tambang", "Membangun jalan tol"], 0, "Tugas Polhut adalah perlindungan dan pengamanan hutan."],
+  ["Kegiatan patroli Polhut bertujuan utama \u2026", ["Mencegah dan mendeteksi dini gangguan hutan", "Mencari kayu untuk dijual", "Mengusir semua warga desa", "Menutup akses penelitian berizin", "Menghitung harga pasar"], 0, "Patroli mencegah dan mendeteksi dini gangguan."],
+  ["Saat patroli menemukan penebangan tanpa izin sedang berlangsung, petugas harus \u2026", ["Menghentikan kegiatan, mengamankan pelaku dan barang bukti sesuai kewenangan, lalu melaporkan", "Ikut membantu menebang", "Meminta bagian kayu", "Pergi tanpa laporan", "Menunggu seminggu"], 0, "Penindakan awal dan pelaporan adalah kewajiban petugas."],
+  ["Berita acara dibuat untuk \u2026", ["Mencatat secara resmi kejadian dan tindakan petugas", "Menghibur atasan", "Mengganti laporan keuangan", "Menjual barang bukti", "Mengumumkan libur"], 0, "Berita acara adalah catatan resmi kejadian/tindakan."],
+  ["Barang bukti tindak pidana kehutanan harus \u2026", ["Diamankan dan dicatat agar tidak hilang/rusak", "Dibagikan ke warga", "Dijual untuk kas pos", "Dibuang ke sungai", "Disimpan di rumah pribadi tanpa catatan"], 0, "Barang bukti wajib diamankan dan didokumentasikan."],
+  ["Penyidikan tindak pidana kehutanan dilakukan oleh \u2026", ["PPNS Kehutanan dan/atau Polri", "Kepala desa", "Pengusaha kayu", "Wartawan", "Kelompok tani"], 0, "Penyidikan oleh PPNS Kehutanan dan/atau Polri."],
+  ["PPNS adalah singkatan dari \u2026", ["Penyidik Pegawai Negeri Sipil", "Petugas Pengaman Negara Sipil", "Penyuluh Pertanian Negeri Sipil", "Pengawas Pemerintahan Nasional Sipil", "Petugas Penjaga Nasional Sipil"], 0, "PPNS = Penyidik Pegawai Negeri Sipil."],
+  ["PP No. 23 Tahun 2021 mengatur tentang \u2026", ["Penyelenggaraan Kehutanan", "Aparatur Sipil Negara", "Kepolisian Khusus", "Konservasi satwa", "Pencegahan perusakan hutan"], 0, "PP 23/2021 adalah PP Penyelenggaraan Kehutanan."],
+  ["Perencanaan kehutanan, pengelolaan hutan, dan pengawasan termasuk lingkup \u2026", ["Penyelenggaraan kehutanan", "Penyelenggaraan pemilu", "Penyelenggaraan perbankan", "Penyelenggaraan perhubungan", "Penyelenggaraan kesehatan"], 0, "Itu lingkup penyelenggaraan kehutanan PP 23/2021."],
+  ["Perhutanan sosial adalah sistem pengelolaan hutan yang melibatkan \u2026", ["Masyarakat setempat", "Hanya perusahaan asing", "Hanya tentara", "Hanya wisatawan", "Tidak ada pihak"], 0, "Perhutanan sosial melibatkan masyarakat setempat."],
+  ["Persetujuan berusaha pemanfaatan hutan diberikan kepada pemegang \u2026", ["Izin/persetujuan sesuai ketentuan", "Siapa saja tanpa syarat", "Pembalak liar", "Penampung kayu ilegal", "Perambah"], 0, "Pemanfaatan hutan wajib persetujuan/izin sesuai ketentuan."],
+  ["Penggunaan kawasan hutan untuk kepentingan di luar kehutanan harus melalui \u2026", ["Persetujuan penggunaan kawasan hutan sesuai ketentuan", "Keputusan sepihak warga", "Izin kepala dusun saja", "Tanpa izin bila untuk tambang", "Cukup membayar petugas"], 0, "Penggunaan kawasan hutan wajib persetujuan resmi."],
+  ["Perkapolri No. 9 Tahun 2021 mengatur tentang \u2026", ["Kepolisian Khusus", "Polisi Kehutanan", "Penyelenggaraan Kehutanan", "Konservasi", "ASN"], 0, "Perkapolri 9/2021 mengatur Kepolisian Khusus (Polsus)."],
+  ["Kepolisian Khusus adalah kepolisian yang dibentuk pada \u2026", ["Instansi pemerintah tertentu untuk tugas kepolisian terbatas", "Perusahaan swasta bebas", "Kelompok masyarakat", "Partai politik", "Organisasi kemasyarakatan"], 0, "Polsus dibentuk pada instansi pemerintah untuk tugas terbatas."],
+  ["Wewenang Polsus bersifat \u2026", ["Terbatas pada bidang tugas instansinya", "Tidak terbatas", "Sama dengan hakim", "Mengatur negara", "Menetapkan undang-undang"], 0, "Wewenang kepolisian khusus terbatas bidang instansi."],
+  ["Dalam melaksanakan tugas, Polhut berkoordinasi dengan \u2026", ["Polri dan instansi terkait", "Pembalak liar", "Penampung kayu", "Calo izin", "Tidak perlu koordinasi"], 0, "Koordinasi dengan Polri dan instansi terkait diperlukan."],
+  ["Seragam dan tanda pengenal Polhut berfungsi untuk \u2026", ["Menunjukkan identitas dan kewenangan petugas", "Bergaya di lapangan", "Menakuti warga", "Mengganti surat tugas", "Menjual barang"], 0, "Seragam/tanda pengenal menunjukkan identitas kewenangan."],
+  ["Surat perintah tugas patroli memuat antara lain \u2026", ["Personel, wilayah, dan waktu pelaksanaan", "Harga kayu", "Daftar belanja", "Jadwal konser", "Menu makanan pos"], 0, "Surat tugas memuat personel, wilayah, waktu."],
+  ["Penjagaan pos pengamanan hutan bertujuan \u2026", ["Mengawasi keluar-masuk kawasan dan mencegah gangguan", "Menjual tiket wisata ilegal", "Menampung kayu curian", "Menghalangi petugas lain", "Tempat berjudi"], 0, "Pos jaga mengawasi akses kawasan."],
+  ["Pemeriksaan kendaraan pengangkut hasil hutan meliputi \u2026", ["Dokumen angkutan dan kesesuaian muatan", "Warna kendaraan saja", "Musik di kabin", "Merek ban", "Pakaian sopir"], 0, "Dokumen dan muatan harus sesuai."],
+  ["Muatan kayu melebihi volume pada dokumen patut diduga \u2026", ["Ada kelebihan muatan tanpa dokumen sah", "Pasti legal", "Kesalahan petugas", "Kayu bertambah sendiri", "Tidak perlu diperiksa"], 0, "Kelebihan volume menunjukkan dugaan pelanggaran."],
+  ["Jenis kayu yang dilindungi dan dilarang ditebang tanpa izin khusus contohnya \u2026", ["Kayu cendana dan ramin dari alam", "Kayu sengon tanaman rakyat", "Bambu pekarangan", "Kayu karet tua kebun", "Jati tanaman perhutani berizin"], 0, "Jenis dilindungi memerlukan izin khusus."],
+  ["Membakar hutan untuk membuka lahan adalah perbuatan \u2026", ["Dilarang dan dapat dipidana", "Dianjurkan saat kemarau", "Bebas untuk semua", "Hanya dilarang di kota", "Kewajiban petani"], 0, "Pembakaran hutan dilarang."],
+  ["Sanksi administratif dalam kehutanan dapat berupa \u2026", ["Pencabutan persetujuan/izin", "Hadiah uang", "Kenaikan jabatan", "Penambahan areal", "Pembebasan pajak"], 0, "Sanksi administratif antara lain pencabutan izin."],
+  ["Upaya pemulihan kawasan hutan yang dirusak pelanggar dapat dibebankan melalui \u2026", ["Kewajiban rehabilitasi/pemulihan sesuai putusan dan ketentuan", "Membiarkan rusak", "Menjual kawasan", "Mengubah jadi tambang", "Menutup laporan"], 0, "Pelanggar dapat dibebani pemulihan kawasan."],
+  ["Saksi dalam perkara tindak pidana kehutanan adalah orang yang \u2026", ["Melihat, mendengar, atau mengalami sendiri peristiwa", "Membaca berita saja", "Tidak tahu apa-apa", "Keluarga terdakwa saja", "Petugas yang tidak hadir"], 0, "Saksi mengalami sendiri peristiwa pidana."],
+  ["Tersangka tindak pidana kehutanan berhak atas \u2026", ["Bantuan hukum dan praduga tak bersalah", "Kebebasan mutlak", "Menjual barang bukti", "Menghilangkan saksi", "Mengatur penyidikan"], 0, "Hak tersangka dilindungi hukum acara."],
+  ["Penangkapan tertangkap tangan dilakukan apabila pelaku \u2026", ["Sedang melakukan atau baru saja melakukan tindak pidana", "Sedang tidur di rumah", "Sudah bertahun-tahun bebas", "Hanya dicurigai tetangga", "Menolak memberi suap"], 0, "Tertangkap tangan saat/baru melakukan tindak pidana."],
+  ["Penggeledahan dan penyitaan mengikuti ketentuan \u2026", ["Hukum acara pidana dan kewenangan penyidik", "Keinginan petugas saja", "Perintah pelanggar", "Kesepakatan warga", "Harga barang"], 0, "Upaya paksa mengikuti KUHAP."],
+  ["Alat bukti yang sah antara lain \u2026", ["Keterangan saksi, keterangan ahli, surat, petunjuk, keterangan terdakwa", "Gosip pasar", "Mimpi petugas", "Komentar media sosial tanpa verifikasi", "Ramalan"], 0, "Alat bukti sah menurut KUHAP."],
+  ["Keterangan ahli kehutanan berguna untuk menjelaskan \u2026", ["Jenis kayu, volume, atau kerusakan hutan secara ilmiah", "Harga saham", "Cuaca besok pasti", "Pemenang pemilu", "Rasa makanan"], 0, "Ahli menjelaskan hal teknis kehutanan."],
+  ["Koordinasi Polhut dengan masyarakat peduli hutan bermanfaat untuk \u2026", ["Memperoleh informasi dini gangguan hutan", "Membagi hasil tebangan liar", "Menutup laporan", "Menghindari patroli", "Menjual izin"], 0, "Masyarakat membantu deteksi dini gangguan."],
+  ["Sosialisasi larangan membakar lahan sebaiknya menyampaikan \u2026", ["Bahaya kebakaran dan alternatif pembukaan lahan tanpa bakar", "Cara membakar yang aman di hutan", "Jadwal patroli rahasia", "Harga kayu ilegal", "Cara menghindari petugas"], 0, "Sosialisasi menekankan bahaya dan alternatif tanpa bakar."],
+  ["Keselamatan petugas patroli dijaga dengan cara \u2026", ["Patroli berkelompok dan membawa alat komunikasi", "Patroli sendirian tanpa kabar", "Tidak membawa air minum", "Masuk hutan saat badai tanpa persiapan", "Mengabaikan SOP"], 0, "Patroli berkelompok dan komunikasi menjaga keselamatan."],
+  ["Jika petugas ditawari uang oleh pengangkut kayu ilegal, tindakan benar adalah \u2026", ["Menolak dan tetap memproses sesuai ketentuan", "Menerima diam-diam", "Meminta lebih besar", "Membagi dengan rekan", "Melepas kendaraan"], 0, "Menolak suap adalah integritas petugas."],
+  ["Laporan gangguan hutan yang baik bersifat \u2026", ["Faktual, jelas waktu dan lokasinya", "Dibuat-buat", "Tanpa tanggal", "Berisi opini pribadi saja", "Disembunyikan dari atasan"], 0, "Laporan harus faktual dan jelas."],
+  ["Pemanfaatan kamera jebak (camera trap) di kawasan hutan berguna untuk \u2026", ["Memantau satwa dan aktivitas manusia di kawasan", "Menangkap ikan", "Mengukur hujan", "Menimbang kayu", "Memadamkan api"], 0, "Camera trap memantau satwa dan aktivitas manusia."],
+  ["Penginderaan jauh/citra satelit membantu Polhut untuk \u2026", ["Mendeteksi perubahan tutupan hutan dan hotspot", "Menentukan rasa kayu", "Menghitung uang kas", "Membaca pikiran pelanggar", "Mengganti semua patroli darat"], 0, "Citra satelit mendeteksi perubahan tutupan dan hotspot."],
+  ["Batas kawasan hutan yang tidak jelas di lapangan berisiko menimbulkan \u2026", ["Konflik tenurial dan perambahan", "Hutan makin lestari otomatis", "Satwa bertambah", "Harga kayu turun", "Petugas lebih aman"], 0, "Batas tidak jelas memicu konflik dan perambahan."],
+  ["Pemeliharaan pal/tanda batas dilakukan agar \u2026", ["Batas kawasan tetap jelas dan diakui", "Pal bisa dijual", "Warga bingung", "Kawasan menyempit", "Petugas tidak perlu patroli"], 0, "Pal batas menjaga kejelasan batas kawasan."],
+  ["Operasi pengamanan hutan yang terencana memuat \u2026", ["Tujuan, sasaran, personel, waktu, dan sarana", "Daftar tamu undangan", "Menu konsumsi saja", "Harga tiket wisata", "Jadwal pertandingan"], 0, "Rencana operasi memuat unsur pelaksanaan operasi."],
+  ["Evaluasi kegiatan pengamanan hutan bertujuan \u2026", ["Menilai capaian dan memperbaiki kegiatan berikutnya", "Mencari kesalahan pribadi saja", "Menghapus laporan", "Menambah anggaran tanpa dasar", "Menghentikan patroli selamanya"], 0, "Evaluasi memperbaiki kegiatan berikutnya."]
+];
+var PEMULA_FREE = [
+  ["UU Kehutanan adalah UU No. \u2026", ["41 Tahun 1999", "20 Tahun 2023", "5 Tahun 1990", "18 Tahun 2013", "32 Tahun 2009"], 0, "UU 41/1999 Kehutanan."],
+  ["UU ASN yang berlaku adalah UU No. \u2026", ["20 Tahun 2023", "41 Tahun 1999", "5 Tahun 1990", "18 Tahun 2013", "23 Tahun 2021"], 0, "UU 20/2023 ASN."],
+  ["Hutan lindung berfungsi utama \u2026", ["Melindungi sistem penyangga kehidupan", "Memproduksi kayu sebanyak-banyaknya", "Tempat tambang", "Permukiman", "Perkebunan sawit"], 0, "Hutan lindung penyangga kehidupan."],
+  ["Taman nasional termasuk kawasan \u2026", ["Pelestarian alam", "Suaka alam", "Produksi", "Lindung", "Penggunaan lain"], 0, "Taman nasional kawasan pelestarian alam."],
+  ["Satwa dilindungi tidak boleh \u2026", ["Diburu tanpa izin", "Diamati", "Difoto berizin", "Dipantau", "Dilepasliarkan petugas"], 0, "Perburuan satwa dilindungi dilarang."],
+  ["Dokumen sah angkutan hasil hutan adalah \u2026", ["SKSHH", "STNK", "SIM", "KTP", "NPWP"], 0, "SKSHH dokumen sah hasil hutan."],
+  ["Perambahan hutan adalah \u2026", ["Pendudukan kawasan hutan tanpa hak", "Penanaman pohon", "Patroli", "Penelitian berizin", "Wisata berizin"], 0, "Perambahan tanpa hak dilarang."],
+  ["Segitiga api terdiri atas \u2026", ["Bahan bakar, oksigen, sumber panas", "Air, tanah, angin", "Asap, abu, bara", "Hujan, kabut, embun", "Batu, pasir, kayu"], 0, "Segitiga api tiga unsur."],
+  ["Hotspot satelit harus \u2026", ["Dicek di lapangan (groundcheck)", "Langsung diumumkan kebakaran besar", "Diabaikan", "Dibakar sekatnya", "Ditunggu seminggu"], 0, "Hotspot diverifikasi lapangan."],
+  ["UU 18/2013 mengatur \u2026", ["Pencegahan dan Pemberantasan Perusakan Hutan", "ASN", "Konservasi", "Penyelenggaraan Kehutanan", "Polsus"], 0, "UU P3H."],
+  ["Permenhut P.75/Menhut-II/2014 mengatur \u2026", ["Polisi Kehutanan", "Penyuluh", "Manggala Agni", "PEH", "Perhutanan sosial"], 0, "P.75 tentang Polhut."],
+  ["PP 23/2021 mengatur \u2026", ["Penyelenggaraan Kehutanan", "ASN", "Polsus", "Konservasi satwa", "Perusakan hutan"], 0, "PP Penyelenggaraan Kehutanan."],
+  ["Perkapolri 9/2021 mengatur \u2026", ["Kepolisian Khusus", "Polhut", "Kehutanan", "ASN", "Konservasi"], 0, "Perkapolri tentang Polsus."],
+  ["Tugas pokok Polhut adalah \u2026", ["Perlindungan dan pengamanan hutan", "Menjual kayu", "Membuka tambang", "Mengadili perkara", "Membuat UU"], 0, "Perlindungan dan pengamanan hutan."],
+  ["Penyidikan tindak pidana kehutanan oleh \u2026", ["PPNS Kehutanan dan/atau Polri", "Kepala desa", "Pengusaha", "Wartawan", "Kelompok tani"], 0, "PPNS dan/atau Polri."],
+  ["Kayu tanpa dokumen sah harus \u2026", ["Diamankan dan diproses", "Dibiarkan lewat", "Dijual petugas", "Diberikan warga", "Dibakar tanpa berita acara"], 0, "Diamankan dan diproses hukum."],
+  ["Membakar hutan untuk membuka lahan \u2026", ["Dilarang dan dapat dipidana", "Dianjurkan", "Bebas", "Hanya dilarang di kota", "Kewajiban petani"], 0, "Pembakaran hutan dilarang."],
+  ["Satu hektare sama dengan \u2026", ["10.000 m\xB2", "1.000 m\xB2", "100 m\xB2", "100.000 m\xB2", "500 m\xB2"], 0, "1 ha = 10.000 m\xB2."],
+  ["Alat mengukur diameter pohon adalah \u2026", ["Pita diameter", "Kompas", "Altimeter", "Termometer", "Barometer"], 0, "Pita diameter/phi band."],
+  ["GPS berguna untuk \u2026", ["Menentukan koordinat lokasi", "Mengukur diameter", "Memadamkan api", "Menimbang kayu", "Menghitung umur pohon"], 0, "GPS menentukan posisi."],
+  ["Petugas ditawari suap harus \u2026", ["Menolak dan tetap memproses", "Menerima", "Meminta lebih", "Melepas pelanggar", "Membagi ke rekan"], 0, "Integritas menolak suap."],
+  ["Berita acara berfungsi \u2026", ["Mencatat resmi kejadian dan tindakan", "Mengganti laporan keuangan", "Menjual barang bukti", "Mengumumkan libur", "Menghibur atasan"], 0, "Catatan resmi kejadian."],
+  ["Gambut basah dijaga agar \u2026", ["Tidak mudah terbakar", "Cepat kering", "Mudah dibakar", "Menambah asap", "Ikan mati"], 0, "Gambut basah sulit terbakar."],
+  ["Laporan patroli memuat \u2026", ["Waktu, lokasi, temuan, tindakan", "Cerita pribadi", "Harga pasar", "Jadwal libur", "Daftar belanja"], 0, "Laporan memuat fakta patroli."]
+];
+var TERAMPIL_UMUM = [
+  ["Dalam UU 20/2023, jabatan fungsional termasuk kelompok jabatan \u2026", ["Jabatan ASN yang didasarkan pada keahlian/keterampilan tertentu", "Jabatan politik", "Jabatan kepala daerah", "Jabatan hakim", "Jabatan militer"], 0, "Jabatan fungsional berbasis keahlian/keterampilan."],
+  ["Pengembangan kompetensi ASN menurut UU ASN merupakan \u2026", ["Hak dan kewajiban ASN untuk meningkatkan profesionalisme", "Larangan bagi ASN", "Hanya untuk pejabat tinggi", "Tidak perlu bagi petugas lapangan", "Diganti dengan suap"], 0, "ASN berhak dan wajib mengembangkan kompetensi."],
+  ["Disiplin PNS yang melanggar kewajiban dapat dikenai \u2026", ["Hukuman disiplin sesuai ketentuan", "Hadiah", "Kenaikan pangkat otomatis", "Pembebasan tugas selamanya tanpa proses", "Tidak ada konsekuensi"], 0, "Pelanggaran disiplin dikenai hukuman disiplin."],
+  ["ASN dilarang menjadi anggota/pengurus partai politik untuk menjaga \u2026", ["Netralitas ASN", "Kekuasaan partai", "Harga kayu", "Jadwal patroli", "Anggaran pos"], 0, "Netralitas ASN wajib dijaga."],
+  ["Prinsip pengelolaan hutan lestari menekankan keseimbangan aspek \u2026", ["Ekologi, ekonomi, dan sosial", "Tambang, sawit, dan permukiman", "Penebangan, penjualan, dan ekspor saja", "Politik, militer, dan bisnis", "Wisata, hotel, dan jalan"], 0, "Kelestarian menyeimbangkan ekologi, ekonomi, sosial."],
+  ["Kawasan hutan yang telah ditunjuk dan ditata batas memiliki \u2026", ["Kepastian hukum kawasan", "Status bebas digarap", "Tidak perlu dijaga", "Boleh dijual warga", "Otomatis jadi tanah milik"], 0, "Penunjukan dan tata batas memberi kepastian hukum."],
+  ["Pengukuhan kawasan hutan meliputi penunjukan, penataan batas, pemetaan, dan \u2026", ["Penetapan kawasan hutan", "Penjualan kawasan", "Pembukaan tambang", "Penghapusan batas", "Pembagian ke perusahaan"], 0, "Pengukuhan berakhir pada penetapan kawasan."],
+  ["Perubahan peruntukan kawasan hutan harus memperhatikan \u2026", ["Penelitian terpadu dan ketentuan peraturan", "Keinginan sepihak pengusaha", "Harga pasar kayu", "Jadwal operasi Polhut", "Permintaan calo"], 0, "Perubahan peruntukan melalui kajian dan ketentuan."],
+  ["Hutan adat adalah hutan yang berada dalam wilayah \u2026", ["Masyarakat hukum adat", "Perusahaan tambang", "Kota metropolitan", "Pelabuhan", "Bandara"], 0, "Hutan adat berada di wilayah masyarakat hukum adat."],
+  ["Pengelolaan hutan oleh masyarakat melalui skema perhutanan sosial bertujuan \u2026", ["Kesejahteraan masyarakat dan kelestarian hutan", "Membuka tambang bebas", "Menghilangkan hutan", "Menjual kawasan", "Mengusir masyarakat"], 0, "Perhutanan sosial untuk kesejahteraan dan kelestarian."],
+  ["Kesatuan Pengelolaan Hutan (KPH) adalah unit pengelolaan hutan di tingkat \u2026", ["Tapak/lapangan", "Kementerian saja", "Desa wisata", "Pasar kayu", "Pelabuhan ekspor"], 0, "KPH mengelola hutan di tingkat tapak."],
+  ["Inventarisasi hutan bertujuan memperoleh data \u2026", ["Potensi dan kondisi hutan", "Harga saham", "Jumlah wisatawan kota", "Curah hujan saja", "Daftar pegawai"], 0, "Inventarisasi mendata potensi/kondisi hutan."],
+  ["Tegakan hutan yang baik ditandai antara lain oleh \u2026", ["Pohon sehat dan regenerasi alami berjalan", "Banyak tunggul tebangan liar", "Tanah gundul", "Jerat satwa bertebaran", "Asap kebakaran"], 0, "Tegakan sehat dengan regenerasi alami."],
+  ["Anakan pohon di lantai hutan disebut \u2026", ["Semai/tumbuhan bawah regenerasi", "Tunggul", "Serasah kering saja", "Kayu lapuk", "Batu karang"], 0, "Semai adalah anakan pohon."],
+  ["Jenis pohon pionir umumnya \u2026", ["Cepat tumbuh dan menyukai cahaya penuh", "Tumbuh sangat lambat di gelap", "Tidak butuh air", "Hanya hidup di laut", "Tidak berbiji"], 0, "Pionir cepat tumbuh di tempat terbuka."],
+  ["Mangrove berfungsi penting untuk \u2026", ["Melindungi pantai dari abrasi dan habitat biota", "Menambah abrasi", "Mengeringkan laut", "Tempat tambang pasir bebas", "Menghilangkan ikan"], 0, "Mangrove melindungi pantai dan habitat."],
+  ["Hutan gambut menyimpan karbon dalam jumlah besar pada \u2026", ["Lapisan gambutnya", "Daun saja", "Bunga", "Kulit pohon saja", "Akar udara"], 0, "Karbon tersimpan besar di gambut."],
+  ["Drainase berlebihan pada gambut menyebabkan \u2026", ["Gambut kering, subsiden, dan rawan kebakaran", "Gambut makin basah", "Karbon bertambah", "Ikan bertambah", "Tanah makin tinggi"], 0, "Drainase mengeringkan dan merusak gambut."],
+  ["Keanekaragaman hayati tinggi menunjukkan ekosistem yang \u2026", ["Sehat dan berfungsi baik", "Rusak parah", "Tidak ada kehidupan", "Pasti terbakar", "Tidak perlu dilindungi"], 0, "Biodiversitas tinggi tanda ekosistem sehat."],
+  ["Spesies kunci (keystone) adalah spesies yang \u2026", ["Berpengaruh besar terhadap keseimbangan ekosistem", "Paling banyak dijual", "Tidak penting", "Hanya hidup di kebun binatang", "Selalu berukuran kecil"], 0, "Spesies kunci berpengaruh besar pada ekosistem."],
+  ["Koridor satwa liar berfungsi \u2026", ["Menghubungkan habitat yang terfragmentasi", "Memisahkan satwa selamanya", "Jalan tambang", "Pagar listrik", "Tempat berburu"], 0, "Koridor menghubungkan habitat."],
+  ["Fragmentasi habitat dapat menyebabkan \u2026", ["Populasi satwa terisolasi dan menurun", "Satwa makin bebas", "Hutan bertambah", "Genetik makin beragam otomatis", "Konflik hilang"], 0, "Fragmentasi mengisolasi populasi."],
+  ["Konflik manusia-satwa liar ditangani dengan cara \u2026", ["Mitigasi, penghalauan aman, dan koordinasi petugas", "Membunuh semua satwa", "Membakar hutan", "Menjual satwa dilindungi", "Mengabaikan warga"], 0, "Mitigasi konflik secara aman dan terkoordinasi."],
+  ["UU 5/1990 melarang perdagangan bagian tubuh satwa dilindungi seperti \u2026", ["Gading, kulit, dan tanduk satwa dilindungi tanpa izin", "Sayuran pasar", "Ikan budidaya", "Ayam potong", "Telur ayam kampung"], 0, "Bagian tubuh satwa dilindungi dilarang diperdagangkan tanpa izin."],
+  ["Pelepasliaran satwa hasil sitaan harus mempertimbangkan \u2026", ["Kesehatan satwa dan kesesuaian habitat asal", "Harga jual satwa", "Keinginan pembeli", "Jarak pasar", "Warna kandang"], 0, "Pelepasliaran mempertimbangkan kesehatan dan habitat."],
+  ["PP 23/2021 mengatur persetujuan berusaha pemanfaatan hutan untuk kegiatan \u2026", ["Pemanfaatan kawasan, jasa lingkungan, hasil hutan kayu/bukan kayu", "Penambangan bebas", "Perburuan satwa dilindungi", "Pembakaran lahan", "Perambahan"], 0, "Pemanfaatan hutan melalui persetujuan berusaha."],
+  ["Pemanfaatan jasa lingkungan hutan contohnya \u2026", ["Wisata alam, air, dan karbon", "Penebangan liar", "Tambang terbuka", "Perburuan", "Pembakaran"], 0, "Jasa lingkungan: wisata, air, karbon."],
+  ["Pengawasan penyelenggaraan kehutanan dilakukan untuk memastikan \u2026", ["Kegiatan sesuai ketentuan dan rencana", "Pelanggaran dibiarkan", "Izin dijual", "Laporan dipalsukan", "Petugas tidak bekerja"], 0, "Pengawasan memastikan kepatuhan ketentuan."],
+  ["Sistem informasi kehutanan membantu pengambilan keputusan berbasis \u2026", ["Data dan informasi yang akurat", "Gosip", "Ramalan", "Keinginan calo", "Harga pasar saja"], 0, "Keputusan berbasis data akurat."],
+  ["Peta kerja patroli sebaiknya memuat \u2026", ["Rute, titik rawan, pos, dan batas kawasan", "Daftar belanja", "Jadwal konser", "Harga kayu ilegal", "Menu pos"], 0, "Peta kerja memuat rute dan titik rawan."],
+  ["Koordinat UTM pada GPS menunjukkan posisi dalam satuan \u2026", ["Meter", "Derajat saja", "Kilogram", "Liter", "Detik"], 0, "UTM memakai satuan meter."],
+  ["Arah utara pada peta umumnya ditunjukkan oleh \u2026", ["Tanda panah utara", "Warna biru", "Garis pantai", "Skala batang", "Legenda jalan"], 0, "Panah utara menunjukkan arah utara."],
+  ["Kontur rapat pada peta topografi menunjukkan lereng \u2026", ["Curam", "Landai", "Datar", "Berair", "Berpasir"], 0, "Kontur rapat berarti lereng curam."],
+  ["Volume kayu gelondongan dihitung dari diameter dan \u2026", ["Panjang kayu", "Warna kulit", "Berat sopir", "Merek truk", "Harga pasar"], 0, "Volume dari diameter dan panjang."],
+  ["Diameter 40 cm dan panjang 4 m, volume silinder pendekatan \u03C0\xD70,2\xB2\xD74 \u2248 \u2026", ["0,50 m\xB3", "5,0 m\xB3", "0,05 m\xB3", "2,0 m\xB3", "1,6 m\xB3"], 0, "3,14\xD70,04\xD74\u22480,50 m\xB3."],
+  ["Riap pohon adalah \u2026", ["Pertambahan dimensi pohon dalam periode waktu", "Harga pohon", "Jumlah daun gugur", "Warna kayu", "Umur daun"], 0, "Riap adalah pertambahan dimensi pohon."],
+  ["Penjarangan tegakan bertujuan \u2026", ["Memberi ruang tumbuh bagi pohon terpilih", "Menghabiskan semua pohon", "Membakar tegakan", "Mengusir satwa", "Membuka tambang"], 0, "Penjarangan memberi ruang tumbuh."],
+  ["Pemeliharaan tanaman hutan meliputi penyulaman, penyiangan, dan \u2026", ["Pemupukan serta perlindungan dari gangguan", "Pembakaran tanaman", "Penebangan semua tanaman", "Penggembalaan bebas di tanaman muda", "Pengabaian total"], 0, "Pemeliharaan menjaga pertumbuhan tanaman."],
+  ["Penyulaman adalah \u2026", ["Mengganti tanaman yang mati dengan bibit baru", "Menebang tanaman hidup", "Membakar lahan", "Menjual bibit", "Menghitung harga"], 0, "Penyulaman mengganti tanaman mati."],
+  ["Erosi tanah meningkat apabila \u2026", ["Tutupan vegetasi hilang dan lereng curam", "Hutan rapat", "Ada terasering baik", "Tanaman penutup tanah rapat", "Hujan tidak ada"], 0, "Vegetasi hilang meningkatkan erosi."],
+  ["Sedimentasi sungai akibat erosi dapat menyebabkan \u2026", ["Pendangkalan sungai dan banjir", "Sungai makin dalam", "Air makin jernih otomatis", "Ikan bertambah pasti", "Debit stabil"], 0, "Sedimentasi mendangkalkan sungai."],
+  ["Indikator kualitas air sungai yang baik antara lain \u2026", ["Jernih, tidak berbau menyengat, biota air hidup", "Berbusa deterjen", "Berbau limbah", "Penuh sampah plastik", "Berwarna hitam pekat"], 0, "Air baik jernih dan mendukung biota."],
+  ["Sampah plastik di kawasan hutan harus \u2026", ["Dibawa keluar/dikelola agar tidak mencemari", "Dibakar di hutan", "Dikubur di sungai", "Dibiarkan", "Dibuang ke jurang"], 0, "Sampah dikelola, tidak mencemari kawasan."],
+  ["Api unggun di kawasan hutan saat kemarau \u2026", ["Berisiko memicu kebakaran dan harus dicegah", "Selalu aman", "Dianjurkan besar-besaran", "Tidak perlu diawasi", "Membantu hutan"], 0, "Api terbuka berisiko kebakaran."],
+  ["Tanda-tanda bekas pembalakan liar antara lain \u2026", ["Tunggul segar, jalan sarad baru, sisa tebangan", "Pohon utuh semua", "Semai rapat", "Tidak ada jejak", "Sungai jernih"], 0, "Tunggul segar dan jalan sarad tanda pembalakan."],
+  ["Jalan sarad adalah jalan untuk \u2026", ["Menarik/mengangkut kayu tebangan", "Wisata kota", "Balapan", "Irigasi sawah", "Jalur pesawat"], 0, "Jalan sarad untuk pengeluaran kayu."],
+  ["Chainsaw tanpa izin di kawasan hutan patut diduga untuk \u2026", ["Penebangan ilegal", "Penelitian burung", "Wisata foto", "Penanaman bibit", "Pengukuran hujan"], 0, "Chainsaw ilegal indikasi penebangan liar."],
+  ["Data curah hujan dan hari tanpa hujan membantu menilai \u2026", ["Tingkat bahaya kebakaran hutan", "Harga kayu", "Jumlah pegawai", "Warna seragam", "Jadwal libur"], 0, "Cuaca kering meningkatkan bahaya kebakaran."],
+  ["Indeks bahaya kebakaran tinggi berarti petugas harus \u2026", ["Meningkatkan patroli dan kesiapsiagaan", "Libur semua", "Membakar serasah", "Menutup pos", "Mengabaikan hotspot"], 0, "Bahaya tinggi perlu kesiapsiagaan."],
+  ["Komunikasi radio patroli yang baik menggunakan bahasa \u2026", ["Singkat, jelas, dan sesuai prosedur", "Kode rahasia pribadi", "Berteriak tanpa identitas", "Bahasa kasar", "Tanpa menyebut lokasi"], 0, "Komunikasi singkat dan jelas."]
+];
+var TERAMPIL_KHUSUS = [
+  ["Operasi fungsional pengamanan hutan adalah operasi yang dilaksanakan \u2026", ["Secara rutin oleh Polhut sesuai tugas dan rencana", "Hanya saat ada tamu", "Oleh pembalak", "Tanpa surat tugas", "Di luar kawasan saja"], 0, "Operasi fungsional rutin sesuai rencana tugas."],
+  ["Operasi gabungan pengamanan hutan melibatkan \u2026", ["Polhut, Polri, dan instansi terkait", "Hanya warga tanpa petugas", "Pembalak dan penampung", "Wisatawan", "Calo izin"], 0, "Operasi gabungan lintas instansi."],
+  ["Sebelum operasi, briefing personel bertujuan \u2026", ["Menyamakan pemahaman tugas, sasaran, dan keselamatan", "Membagi hasil sitaan", "Menentukan harga kayu", "Mengumumkan jadwal ke pelanggar", "Memilih menu makan"], 0, "Briefing menyamakan tugas dan keselamatan."],
+  ["Sasaran operasi pengamanan peredaran hasil hutan adalah \u2026", ["Angkutan hasil hutan ilegal", "Kendaraan wisata berizin", "Petugas patroli", "Ambulans", "Mobil pemadam"], 0, "Sasaran angkutan hasil hutan ilegal."],
+  ["Pemeriksaan dokumen SKSHH meliputi kesesuaian jenis, jumlah/volume, asal, tujuan, dan \u2026", ["Masa berlaku dokumen", "Warna truk", "Musik sopir", "Merek ban", "Pakaian penumpang"], 0, "Dokumen diperiksa kesesuaian dan masa berlaku."],
+  ["Dokumen angkutan yang masa berlakunya habis \u2026", ["Tidak sah digunakan untuk pengangkutan", "Tetap sah selamanya", "Bisa diperpanjang sopir sendiri", "Cukup dicoret petugas", "Diganti KTP"], 0, "Dokumen kedaluwarsa tidak sah."],
+  ["Tata usaha hasil hutan bertujuan \u2026", ["Mengawasi peredaran hasil hutan agar legal dan tercatat", "Mempermudah kayu ilegal", "Menghilangkan dokumen", "Menjual izin", "Menutup data"], 0, "Tata usaha mengawasi legalitas peredaran."],
+  ["Penandaan kayu hasil tebangan berizin berfungsi \u2026", ["Menelusuri asal-usul kayu", "Menghias kayu", "Menambah harga ilegal", "Menghilangkan jejak", "Mengganti dokumen"], 0, "Penandaan untuk ketertelusuran kayu."],
+  ["Kesamaptaan petugas Polhut meliputi kesiapan \u2026", ["Fisik, mental, dan keterampilan tugas lapangan", "Berjualan", "Berpidato saja", "Menghitung pajak", "Menulis novel"], 0, "Kesamaptaan fisik, mental, keterampilan."],
+  ["Latihan fisik berkala bagi Polhut bertujuan \u2026", ["Menjaga kebugaran untuk patroli dan penindakan", "Menghindari tugas", "Mencari hadiah", "Menghabiskan anggaran", "Tidak ada tujuan"], 0, "Kebugaran mendukung tugas lapangan."],
+  ["Pertolongan pertama pada petugas yang pingsan karena panas adalah \u2026", ["Pindahkan ke tempat teduh, longgarkan pakaian, beri cairan bila sadar", "Siram bensin", "Biarkan di terik", "Paksa berlari", "Beri kopi panas banyak"], 0, "Tangani heat exhaustion di tempat teduh dan hidrasi."],
+  ["Gigitan ular berbisa di hutan, tindakan awal yang benar adalah \u2026", ["Tenangkan korban, imobilisasi anggota yang digigit, segera evakuasi ke fasilitas kesehatan", "Iris luka dan sedot racun", "Ikat sangat kencang sampai biru", "Beri alkohol", "Biarkan berjalan jauh sendiri"], 0, "Imobilisasi dan evakuasi cepat, jangan iris/sedot."],
+  ["Penjagaan kawasan hutan dilakukan melalui pos jaga dan \u2026", ["Pemeriksaan keluar-masuk orang/kendaraan sesuai ketentuan", "Penjualan tiket ilegal", "Penampungan kayu", "Penutupan akses petugas", "Perjudian"], 0, "Penjagaan mengawasi akses kawasan."],
+  ["Buku register pos jaga mencatat \u2026", ["Kejadian, tamu, kendaraan, dan laporan selama jaga", "Cerita pribadi", "Harga pasar", "Jadwal konser", "Daftar belanja pribadi"], 0, "Register mencatat kejadian selama jaga."],
+  ["Serah terima jaga pos harus disertai \u2026", ["Pemeriksaan inventaris dan penyampaian informasi kejadian", "Pembagian uang pungli", "Penghapusan register", "Penutupan pos", "Pembakaran laporan"], 0, "Serah terima inventaris dan informasi."],
+  ["Patroli preventif bertujuan \u2026", ["Mencegah terjadinya gangguan hutan", "Menindak setelah hutan habis saja", "Mencari kayu jual", "Mengusir peneliti berizin", "Menutup pos"], 0, "Patroli preventif mencegah gangguan."],
+  ["Patroli represif dilakukan untuk \u2026", ["Menindak pelaku gangguan hutan yang ditemukan", "Sosialisasi saja", "Penanaman bibit", "Wisata", "Pengukuran hujan"], 0, "Patroli represif menindak pelaku."],
+  ["Rute patroli sebaiknya \u2026", ["Bervariasi dan mencakup titik rawan agar tidak mudah ditebak pelanggar", "Selalu sama dan diumumkan", "Hanya jalan raya", "Hanya sekitar pos", "Tidak direncanakan"], 0, "Rute bervariasi mencakup titik rawan."],
+  ["Jejak ban truk dan tumpukan kayu di tepi kawasan patut \u2026", ["Didokumentasikan dan ditelusuri asal-usulnya", "Diabaikan", "Dijual", "Dibakar", "Ditutupi"], 0, "Temuan didokumentasikan dan ditelusuri."],
+  ["Foto temuan patroli sebaiknya dilengkapi \u2026", ["Koordinat, waktu, dan keterangan lokasi", "Filter wajah", "Musik", "Harga kayu", "Nama pembeli ilegal"], 0, "Foto dilengkapi koordinat dan waktu."],
+  ["Penanganan kebakaran hutan tahap awal (pemadaman dini) penting karena \u2026", ["Api kecil lebih mudah dikendalikan", "Api besar lebih aman", "Menunggu api membesar hemat air", "Asap membantu petugas", "Tidak perlu APD"], 0, "Pemadaman dini mencegah api membesar."],
+  ["Teknik pemadaman langsung pada api permukaan dilakukan dengan \u2026", ["Memukul/menyemprot api dan membuat sekat di sekitarnya", "Meniup api agar membesar", "Menuang bensin", "Membiarkan angin", "Menambah bahan bakar"], 0, "Pemadaman langsung dan sekat bakar."],
+  ["Sekat bakar dibuat dengan cara \u2026", ["Membersihkan bahan bakar pada jalur tertentu", "Menumpuk serasah kering", "Menuang minyak", "Menanam rumput kering", "Membuka drainase gambut"], 0, "Sekat memutus bahan bakar."],
+  ["Pompa pemadam jinjing (portable) digunakan untuk \u2026", ["Menyemprotkan air ke titik api di lapangan", "Mengukur diameter", "Menimbang kayu", "Memotong pohon", "Menghitung koordinat"], 0, "Pompa jinjing menyemprot air pemadaman."],
+  ["Selang pemadam yang bocor harus \u2026", ["Diperbaiki/diganti agar tekanan air efektif", "Dibiarkan", "Dipakai mengikat kayu", "Dibakar", "Dijual"], 0, "Peralatan rusak diperbaiki."],
+  ["Sumber air pemadaman di lapangan dapat berupa \u2026", ["Sungai, embung, kantong air, dan sumur bor", "Bensin", "Minyak tanah", "Air aki", "Cat"], 0, "Sumber air alami dan buatan."],
+  ["Setelah api padam, mopping up dilakukan untuk \u2026", ["Mendinginkan sisa bara agar tidak menyala lagi", "Membakar ulang", "Menghitung harga kayu", "Menanam sawit", "Menutup laporan tanpa cek"], 0, "Mopping up mencegah penyalaan ulang."],
+  ["Areal bekas kebakaran perlu diinventarisasi untuk mengetahui \u2026", ["Luas dan tingkat kerusakan serta kebutuhan pemulihan", "Harga jual lahan", "Nama pembeli kayu", "Jadwal wisata", "Jumlah pos"], 0, "Inventarisasi bekas kebakaran untuk pemulihan."],
+  ["Keselamatan saat pemadaman mengharuskan petugas memperhatikan \u2026", ["Arah angin, jalur evakuasi, dan komunikasi tim", "Harga kayu terbakar", "Foto untuk media saja", "Berlari mendekati api besar sendirian", "Melepas APD"], 0, "Perhatikan angin, evakuasi, komunikasi."],
+  ["Api tajuk yang bergerak cepat dan angin kencang membuat pemadaman darat \u2026", ["Berbahaya, petugas harus mundur ke zona aman", "Semakin aman didekati", "Tidak perlu APD", "Cukup disiram segelas air", "Dibiarkan mendekati permukiman"], 0, "Keselamatan petugas prioritas."],
+  ["Keterampilan teknis Polhut antara lain membaca peta, menggunakan GPS, dan \u2026", ["Mengoperasikan peralatan komunikasi dan pemadaman", "Menjual izin", "Memalsukan dokumen", "Mengadili perkara", "Menetapkan pajak"], 0, "Keterampilan teknis lapangan Polhut."],
+  ["Penggunaan borgol/alat pengaman terhadap pelaku harus \u2026", ["Sesuai kewenangan dan tidak berlebihan", "Untuk menyiksa", "Tanpa alasan", "Dijual ke pelaku", "Dipakai ke saksi"], 0, "Pengamanan pelaku sesuai kewenangan."],
+  ["Penggeledahan badan pelaku dilakukan dengan memperhatikan \u2026", ["Kesopanan, kewenangan, dan disaksikan sesuai ketentuan", "Kekerasan", "Pengambilan uang pribadi", "Tanpa saksi selalu", "Di depan umum untuk mempermalukan"], 0, "Penggeledahan sesuai ketentuan dan kesopanan."],
+  ["Barang sitaan berupa kayu dititipkan/diamankan di tempat yang \u2026", ["Aman dan tercatat resmi", "Rumah petugas tanpa catatan", "Pasar kayu", "Tepi jalan tanpa penjagaan", "Dibagikan warga"], 0, "Barang sitaan aman dan tercatat."],
+  ["Berita acara penyitaan memuat daftar barang, waktu, tempat, dan \u2026", ["Tanda tangan petugas serta saksi", "Harga jual barang", "Nama pembeli", "Jadwal libur", "Menu pos"], 0, "Berita acara penyitaan lengkap dan ditandatangani."],
+  ["Koordinasi dengan PPNS diperlukan apabila ditemukan \u2026", ["Dugaan tindak pidana kehutanan yang perlu penyidikan", "Wisatawan berizin", "Peneliti berizin", "Petugas patroli rutin", "Hujan turun"], 0, "Dugaan pidana diteruskan ke penyidik."],
+  ["Informasi dari masyarakat tentang pembalakan liar harus \u2026", ["Diverifikasi dan ditindaklanjuti, identitas pelapor dilindungi", "Diumumkan nama pelapor ke pelaku", "Diabaikan", "Diminta bayaran", "Dijual ke media"], 0, "Verifikasi dan lindungi pelapor."],
+  ["Pengamanan hasil hutan di tempat penampungan kayu meliputi pemeriksaan \u2026", ["Dokumen asal-usul dan kesesuaian stok kayu", "Warna cat gudang", "Musik gudang", "Pakaian pekerja saja", "Harga jual eceran saja"], 0, "Periksa dokumen dan stok."],
+  ["Stok kayu jauh melebihi dokumen masuk menunjukkan dugaan \u2026", ["Kayu ilegal masuk penampungan", "Pasti legal", "Kayu beranak", "Kesalahan cuaca", "Tidak perlu audit"], 0, "Kelebihan stok indikasi kayu ilegal."],
+  ["Patroli perairan kawasan konservasi bertujuan mencegah \u2026", ["Penangkapan ikan ilegal dan perburuan satwa air dilindungi", "Wisata berizin", "Penelitian berizin", "Nelayan legal di luar kawasan", "Kapal petugas"], 0, "Patroli perairan mencegah illegal fishing/perburuan."],
+  ["Alat tangkap ikan yang merusak seperti bom dan racun \u2026", ["Dilarang karena merusak ekosistem", "Dianjurkan", "Bebas di konservasi", "Hanya dilarang siang hari", "Kewajiban nelayan"], 0, "Bom/racun ikan dilarang."],
+  ["Menemukan bangkai satwa dilindungi, petugas harus \u2026", ["Mendokumentasikan, mengamankan lokasi, dan melaporkan", "Menjual bagian tubuhnya", "Mengubur tanpa laporan", "Membakar tanpa catatan", "Mengabaikan"], 0, "Dokumentasi dan laporan temuan satwa mati."],
+  ["Dugaan keracunan satwa liar memerlukan pemeriksaan \u2026", ["Dokter hewan/ahli dan laboratorium bila perlu", "Calo", "Pemburu", "Penampung kayu", "Wartawan saja"], 0, "Pemeriksaan ahli untuk sebab kematian."],
+  ["Pengendalian tumbuhan invasif di kawasan konservasi bertujuan \u2026", ["Melindungi spesies asli dari persaingan invasif", "Menghilangkan spesies asli", "Menambah kebakaran", "Membuka tambang", "Mengusir satwa asli"], 0, "Invasif dikendalikan demi spesies asli."],
+  ["Jalur inspeksi batas kawasan dipelihara agar \u2026", ["Patroli dan pemantauan batas mudah dilakukan", "Pembalak mudah masuk", "Satwa terhalang total", "Warga bingung", "Pal batas hilang"], 0, "Jalur inspeksi memudahkan pemantauan batas."],
+  ["Pemasangan papan larangan di kawasan hutan berfungsi \u2026", ["Memberi informasi larangan dan sanksi kepada masyarakat", "Menghias hutan", "Menandai kayu jual", "Mengganti patroli", "Menutup akses petugas"], 0, "Papan larangan memberi informasi hukum."],
+  ["Evaluasi operasi pengamanan menilai antara lain \u2026", ["Capaian sasaran, kendala, dan tindak lanjut", "Jumlah foto pribadi", "Harga kayu sitaan untuk dibagi", "Menu konsumsi", "Jadwal libur"], 0, "Evaluasi capaian dan tindak lanjut."],
+  ["Indikator keberhasilan pengamanan hutan antara lain \u2026", ["Menurunnya gangguan dan luas perambahan", "Bertambahnya pembalakan", "Banyaknya suap", "Hilangnya laporan", "Pos sering kosong"], 0, "Keberhasilan ditandai menurunnya gangguan."],
+  ["Petugas yang menemukan rekannya menerima suap sebaiknya \u2026", ["Melaporkan melalui mekanisme pengawasan/internal", "Ikut menerima", "Diam demi solidaritas salah", "Meminta bagian", "Menghapus bukti"], 0, "Laporkan pelanggaran integritas."],
+  ["Penggunaan senjata api oleh petugas pengamanan hutan harus \u2026", ["Sesuai ketentuan, terlatih, dan hanya dalam keadaan yang dibenarkan", "Bebas ditembakkan", "Untuk berburu satwa", "Dipinjamkan warga", "Tanpa izin dan pelatihan"], 0, "Senjata api sesuai ketentuan ketat."]
+];
+var TERAMPIL_FREE = [
+  ["Jabatan fungsional didasarkan pada \u2026", ["Keahlian/keterampilan tertentu", "Politik", "Kekayaan", "Keturunan", "Popularitas"], 0, "Fungsional berbasis keahlian."],
+  ["Pengelolaan hutan lestari menyeimbangkan aspek \u2026", ["Ekologi, ekonomi, sosial", "Tambang saja", "Sawit saja", "Politik saja", "Wisata saja"], 0, "Tiga aspek kelestarian."],
+  ["KPH adalah unit pengelolaan hutan di tingkat \u2026", ["Tapak", "Pasar", "Pelabuhan", "Kota", "Bandara"], 0, "KPH tingkat tapak."],
+  ["Mangrove melindungi pantai dari \u2026", ["Abrasi", "Hujan", "Angin saja", "Pasang surut total", "Ikan"], 0, "Mangrove anti-abrasi."],
+  ["Drainase gambut berlebihan menyebabkan \u2026", ["Gambut kering dan rawan kebakaran", "Gambut basah", "Karbon naik", "Tanah naik", "Ikan naik"], 0, "Drainase merusak gambut."],
+  ["Koridor satwa berfungsi \u2026", ["Menghubungkan habitat terfragmentasi", "Memisahkan habitat", "Jalan tambang", "Tempat berburu", "Pagar"], 0, "Koridor penghubung habitat."],
+  ["Kontur rapat pada peta berarti lereng \u2026", ["Curam", "Landai", "Datar", "Berair", "Berpasir"], 0, "Kontur rapat = curam."],
+  ["Penyulaman adalah \u2026", ["Mengganti tanaman mati", "Menebang tanaman", "Membakar lahan", "Menjual bibit", "Menghitung harga"], 0, "Penyulaman tanaman mati."],
+  ["Operasi fungsional pengamanan hutan dilaksanakan \u2026", ["Rutin sesuai tugas dan rencana", "Tanpa surat tugas", "Oleh pembalak", "Saat tamu saja", "Di luar kawasan saja"], 0, "Operasi rutin terencana."],
+  ["Pemeriksaan SKSHH meliputi \u2026", ["Jenis, volume, asal, tujuan, masa berlaku", "Warna truk", "Merek ban", "Musik sopir", "Pakaian"], 0, "Periksa kesesuaian dokumen."],
+  ["Kesamaptaan meliputi kesiapan \u2026", ["Fisik, mental, keterampilan", "Berjualan", "Berpidato", "Menghitung pajak", "Menulis novel"], 0, "Kesamaptaan petugas."],
+  ["Gigitan ular berbisa ditangani awal dengan \u2026", ["Imobilisasi dan evakuasi ke faskes", "Iris dan sedot", "Ikat sangat kencang", "Beri alkohol", "Biarkan jalan jauh"], 0, "Imobilisasi dan evakuasi."],
+  ["Register pos jaga mencatat \u2026", ["Kejadian selama jaga", "Cerita pribadi", "Harga pasar", "Jadwal konser", "Belanja pribadi"], 0, "Register kejadian jaga."],
+  ["Rute patroli sebaiknya \u2026", ["Bervariasi mencakup titik rawan", "Selalu sama diumumkan", "Hanya jalan raya", "Hanya sekitar pos", "Tanpa rencana"], 0, "Rute bervariasi anti-tebak."],
+  ["Pemadaman dini penting karena \u2026", ["Api kecil mudah dikendalikan", "Api besar aman", "Hemat menunggu besar", "Asap membantu", "Tanpa APD"], 0, "Api kecil mudah dipadamkan."],
+  ["Mopping up bertujuan \u2026", ["Mendinginkan sisa bara", "Membakar ulang", "Menanam sawit", "Menghitung harga", "Menutup laporan"], 0, "Cegah penyalaan ulang."],
+  ["Barang sitaan diamankan di tempat \u2026", ["Aman dan tercatat resmi", "Rumah petugas", "Pasar kayu", "Tepi jalan", "Dibagi warga"], 0, "Sitaan aman tercatat."],
+  ["Informasi masyarakat tentang pembalakan harus \u2026", ["Diverifikasi, pelapor dilindungi", "Diumumkan ke pelaku", "Diabaikan", "Diminta bayaran", "Dijual"], 0, "Verifikasi dan lindungi pelapor."],
+  ["Bom ikan di kawasan konservasi \u2026", ["Dilarang merusak ekosistem", "Dianjurkan", "Bebas", "Hanya malam dilarang", "Kewajiban"], 0, "Bom ikan dilarang."],
+  ["Indikator keberhasilan pengamanan adalah \u2026", ["Gangguan hutan menurun", "Pembalakan naik", "Suap banyak", "Laporan hilang", "Pos kosong"], 0, "Gangguan menurun."],
+  ["UU 5/1990 mengatur \u2026", ["Konservasi SDA hayati dan ekosistem", "ASN", "Kehutanan", "P3H", "Polsus"], 0, "UU Konservasi."],
+  ["PP 23/2021 mengatur \u2026", ["Penyelenggaraan Kehutanan", "ASN", "Polsus", "Konservasi", "P3H"], 0, "PP Penyelenggaraan Kehutanan."],
+  ["Volume kayu dihitung dari diameter dan \u2026", ["Panjang", "Warna", "Merek truk", "Harga", "Berat sopir"], 0, "Diameter dan panjang."],
+  ["Petugas melihat rekan menerima suap harus \u2026", ["Melaporkan via mekanisme pengawasan", "Ikut menerima", "Diam saja", "Minta bagian", "Hapus bukti"], 0, "Laporkan pelanggaran."]
+];
+var MANGGALA_UMUM = [
+  ["Manggala Agni adalah jabatan fungsional di bidang \u2026", ["Pengendalian kebakaran hutan dan lahan", "Penyuluhan pertanian", "Pengawasan perikanan", "Penjagaan perbatasan laut", "Pengelolaan tambang"], 0, "Manggala Agni bertugas pengendalian karhutla."],
+  ["Karhutla adalah singkatan dari \u2026", ["Kebakaran hutan dan lahan", "Kawasan hutan lindung", "Karya hutan lestari", "Kantor hutan lahan", "Komunitas hutan lahan"], 0, "Karhutla = kebakaran hutan dan lahan."],
+  ["Regulasi pokok kehutanan yang menjadi dasar pengendalian karhutla antara lain \u2026", ["UU 41/1999 tentang Kehutanan", "UU ASN saja", "UU Pemilu", "UU Perbankan", "UU Lalu Lintas"], 0, "UU Kehutanan dasar pengelolaan dan perlindungan hutan."],
+  ["UU 18/2013 berkaitan dengan karhutla karena mengatur \u2026", ["Pencegahan dan pemberantasan perusakan hutan termasuk pembakaran", "Harga kayu", "Jadwal pemilu", "Pajak kendaraan", "Perizinan hotel"], 0, "Pembakaran hutan termasuk perusakan hutan."],
+  ["Membakar lahan untuk membuka kebun di kawasan hutan \u2026", ["Dilarang dan dapat dipidana", "Dianjurkan saat kemarau", "Bebas bila kecil", "Hanya dilarang di kota", "Kewajiban petani"], 0, "Pembakaran hutan/lahan dilarang."],
+  ["Asap karhutla berdampak pada kesehatan berupa \u2026", ["Gangguan pernapasan dan iritasi mata", "Menambah oksigen", "Menyembuhkan asma", "Tidak berdampak", "Menambah nafsu makan"], 0, "Asap mengganggu pernapasan dan mata."],
+  ["Kelompok rentan terhadap asap karhutla adalah \u2026", ["Anak, lansia, ibu hamil, penderita asma", "Atlet saja", "Petugas saja", "Tidak ada", "Wisatawan saja"], 0, "Kelompok rentan perlu perlindungan asap."],
+  ["Indeks Standar Pencemar Udara (ISPU) digunakan untuk \u2026", ["Menginformasikan kualitas udara kepada masyarakat", "Mengukur diameter pohon", "Menghitung volume kayu", "Menentukan batas kawasan", "Mengukur curah hujan"], 0, "ISPU menginformasikan kualitas udara."],
+  ["Segitiga api terdiri atas bahan bakar, oksigen, dan \u2026", ["Sumber panas", "Air", "Tanah", "Asap", "Abu"], 0, "Unsur ketiga sumber panas."],
+  ["Memutus unsur bahan bakar dalam pemadaman dilakukan dengan \u2026", ["Membuat sekat bakar", "Menambah serasah kering", "Menuang bensin", "Membuka drainase gambut", "Meniup api"], 0, "Sekat bakar memutus bahan bakar."],
+  ["Mendinginkan api dengan air bekerja dengan cara \u2026", ["Menurunkan suhu bahan bakar di bawah titik nyala", "Menambah oksigen", "Menambah bahan bakar", "Meniup api membesar", "Mengeringkan gambut"], 0, "Air menurunkan suhu bahan bakar."],
+  ["Kebakaran permukaan membakar \u2026", ["Serasah, rumput, dan tumbuhan bawah", "Tajuk pohon saja", "Gambut dalam saja", "Batu", "Air sungai"], 0, "Kebakaran permukaan di lantai hutan."],
+  ["Kebakaran tajuk menyebar melalui \u2026", ["Pucuk/tajuk pohon, dibantu angin", "Akar di bawah tanah", "Sungai", "Tanah basah", "Batu karang"], 0, "Api tajuk menyebar di tajuk pohon."],
+  ["Kebakaran bawah tanah khas terjadi pada \u2026", ["Lahan gambut", "Padang pasir", "Pantai berbatu", "Danau", "Sawah tergenang"], 0, "Gambut terbakar di bawah permukaan."],
+  ["Gambut terbentuk dari \u2026", ["Sisa tumbuhan yang terakumulasi di lahan basah", "Pasir laut", "Batu vulkanik", "Plastik", "Kapur"], 0, "Gambut dari akumulasi sisa tumbuhan basah."],
+  ["Rewetting gambut adalah \u2026", ["Pembasahan kembali gambut yang kering", "Pengeringan gambut", "Pembakaran gambut", "Penambangan gambut", "Pembuatan drainase dalam"], 0, "Rewetting membasahi kembali gambut."],
+  ["Sekat kanal pada gambut berfungsi \u2026", ["Menahan air agar gambut tetap basah", "Mengeringkan gambut", "Jalan truk", "Menangkap ikan", "Membakar gambut"], 0, "Sekat kanal mempertahankan air gambut."],
+  ["Embung dan kantong air di daerah rawan karhutla berfungsi \u2026", ["Menampung air untuk pemadaman", "Menampung kayu", "Tempat wisata saja", "Mengeringkan lahan", "Menangkap satwa"], 0, "Embung sumber air pemadaman."],
+  ["Hotspot adalah titik panas yang terdeteksi oleh \u2026", ["Satelit penginderaan jauh", "Kompas", "Termometer tanah saja", "Pita diameter", "Barometer"], 0, "Hotspot terdeteksi satelit."],
+  ["Tidak semua hotspot berarti kebakaran karena bisa berasal dari \u2026", ["Atap seng panas, lahan terbuka panas, atau sumber panas lain", "Hujan", "Kabut", "Sungai", "Hutan basah"], 0, "Hotspot perlu groundcheck."],
+  ["Groundcheck hotspot dilakukan untuk \u2026", ["Memastikan ada tidaknya api dan kondisinya di lapangan", "Mengumumkan kebakaran besar", "Menjual data", "Menghindari patroli", "Menghitung harga lahan"], 0, "Groundcheck verifikasi lapangan."],
+  ["Cuaca yang meningkatkan bahaya karhutla adalah \u2026", ["Kemarau panjang, suhu tinggi, kelembapan rendah, angin kencang", "Hujan lebat terus", "Kabut tebal", "Suhu dingin", "Kelembapan sangat tinggi"], 0, "Kering dan berangin meningkatkan bahaya."],
+  ["El Ni\xF1o di Indonesia umumnya berkaitan dengan \u2026", ["Musim kemarau lebih kering dan risiko karhutla naik", "Hujan sepanjang tahun", "Salju", "Gempa", "Tsunami"], 0, "El Ni\xF1o mengeringkan musim kemarau."],
+  ["Bahan bakar halus (fine fuel) contohnya \u2026", ["Serasah daun kering dan rumput kering", "Batang besar basah", "Batu", "Tanah liat basah", "Air"], 0, "Bahan bakar halus mudah menyala."],
+  ["Kelembapan bahan bakar rendah membuat api \u2026", ["Lebih mudah menyala dan menyebar", "Sulit menyala", "Padam sendiri", "Tidak berpengaruh", "Berubah jadi air"], 0, "Bahan bakar kering mudah terbakar."],
+  ["Arah penyebaran api umumnya mengikuti \u2026", ["Arah angin dan kemiringan lereng ke atas", "Arah sungai saja", "Arah mata angin tetap utara", "Keinginan petugas", "Jalan raya saja"], 0, "Angin dan lereng menentukan arah api."],
+  ["Api menyebar lebih cepat di lereng menanjak karena \u2026", ["Panas api memanaskan bahan bakar di atasnya", "Gravitasi hilang", "Oksigen berkurang", "Tanah basah", "Angin berhenti"], 0, "Bahan bakar di atas terpanaskan lebih dulu."],
+  ["Kepala api (head fire) adalah bagian api yang \u2026", ["Menyebar paling cepat searah angin", "Paling lambat", "Sudah padam", "Di bawah tanah", "Tidak berasap"], 0, "Head fire menyebar tercepat."],
+  ["Sayap api (flank) menyebar \u2026", ["Ke samping dari kepala api", "Ke belakang saja", "Ke bawah tanah", "Tidak bergerak", "Ke arah air"], 0, "Flank menyebar ke samping."],
+  ["Ekor api (back fire) menyebar \u2026", ["Berlawanan arah angin dan lebih lambat", "Paling cepat", "Ke tajuk saja", "Tidak ada", "Ke sungai"], 0, "Back fire melawan angin, lambat."],
+  ["Perilaku api dipengaruhi bahan bakar, cuaca, dan \u2026", ["Topografi", "Harga kayu", "Jumlah pegawai", "Warna seragam", "Jadwal libur"], 0, "Segitiga perilaku api: bahan bakar, cuaca, topografi."],
+  ["Sistem peringatan dini karhutla bertujuan \u2026", ["Memberi informasi bahaya lebih awal agar siap siaga", "Menunda tindakan", "Menjual alat", "Menghapus data hotspot", "Menutup pos"], 0, "Peringatan dini untuk kesiapsiagaan."],
+  ["Papan informasi bahaya kebakaran di desa rawan api berguna untuk \u2026", ["Mengingatkan masyarakat tingkat bahaya dan larangan membakar", "Menghias desa", "Menandai lahan jual", "Mengganti patroli", "Menutup jalan"], 0, "Papan informasi mengingatkan bahaya api."],
+  ["Masyarakat peduli api (MPA) adalah \u2026", ["Kelompok masyarakat yang berperan mencegah dan membantu pengendalian karhutla", "Kelompok pembakar lahan", "Penampung kayu", "Calo izin", "Kelompok wisata saja"], 0, "MPA mitra pengendalian karhutla."],
+  ["Pembukaan lahan tanpa bakar dapat dilakukan dengan cara \u2026", ["Mekanis/manual: tebas, tumpuk, komposkan sisa vegetasi", "Membakar saat angin kencang", "Menuang bensin", "Membakar malam hari diam-diam", "Membakar gambut"], 0, "Alternatif tanpa bakar: mekanis dan pengomposan."],
+  ["Sisa vegetasi hasil pembukaan lahan tanpa bakar dapat dimanfaatkan menjadi \u2026", ["Kompos atau mulsa", "Asap", "Bahan bakar api liar", "Sampah sungai", "Bara"], 0, "Sisa vegetasi jadi kompos/mulsa."],
+  ["Patroli pencegahan karhutla ditingkatkan pada \u2026", ["Musim kemarau dan hari tanpa hujan panjang", "Musim hujan lebat", "Saat banjir", "Libur panjang saja", "Malam tahun baru"], 0, "Kemarau rawan karhutla."],
+  ["Peralatan pemadaman darat antara lain pompa jinjing, selang, nozzle, dan \u2026", ["Gepyok/pemukul api serta sekop", "Chainsaw untuk membakar", "Bensin", "Korek api besar", "Dinamit"], 0, "Peralatan tangan pemadaman darat."],
+  ["Gepyok digunakan untuk \u2026", ["Memukul api permukaan agar padam", "Memotong pohon besar", "Mengukur diameter", "Menangkap satwa", "Menggali sumur"], 0, "Gepyok memadamkan api permukaan."],
+  ["APD Manggala Agni antara lain helm, masker, sarung tangan, sepatu boot, dan \u2026", ["Pakaian tahan panas/seragam lapangan", "Sandal jepit", "Celana pendek", "Kaos tanpa lengan", "Tanpa pelindung mata"], 0, "APD melindungi dari panas dan asap."],
+  ["Masker saat pemadaman melindungi dari \u2026", ["Asap dan partikel halus", "Hujan saja", "Suara bising", "Cahaya matahari saja", "Gigitan nyamuk saja"], 0, "Masker menyaring asap."],
+  ["Dehidrasi saat pemadaman dicegah dengan \u2026", ["Minum air cukup dan istirahat berkala", "Tidak minum seharian", "Minum kopi saja", "Bekerja tanpa henti", "Melepas APD di tengah asap"], 0, "Hidrasi dan istirahat mencegah dehidrasi."],
+  ["Komunikasi tim pemadaman harus jelas tentang posisi, arah api, dan \u2026", ["Jalur evakuasi/zona aman", "Harga lahan", "Menu makan saja", "Jadwal libur", "Nama pembeli kayu"], 0, "Komunikasi keselamatan tim."],
+  ["Zona aman (safety zone) adalah area \u2026", ["Yang aman dari jangkauan api untuk berlindung", "Paling dekat api besar", "Penuh bahan bakar kering", "Di tengah gambut terbakar", "Tanpa jalur keluar"], 0, "Safety zone tempat berlindung aman."],
+  ["Jalur evakuasi tim pemadaman harus \u2026", ["Diketahui semua anggota sebelum pemadaman", "Dirahasiakan", "Melewati kepala api", "Tidak perlu", "Ditentukan setelah terjebak"], 0, "Evakuasi direncanakan sebelum operasi."],
+  ["Pemadaman udara dengan helikopter water bombing dilakukan dengan \u2026", ["Menjatuhkan air dari bucket ke titik api", "Menyemprot bensin", "Menjatuhkan kayu", "Membuat hujan buatan selalu", "Mengangkut penumpang"], 0, "Water bombing menjatuhkan air."],
+  ["Dukungan pemadaman udara memerlukan koordinasi darat untuk \u2026", ["Menentukan titik api prioritas dan keamanan area jatuhan air", "Menjual tiket", "Menghitung harga lahan", "Menutup pos", "Menghindari komunikasi"], 0, "Koordinasi darat-udara untuk target dan keamanan."],
+  ["Evakuasi korban karhutla diprioritaskan bagi \u2026", ["Warga terdampak asap/api, terutama kelompok rentan", "Pembakar lahan", "Penampung kayu", "Wisatawan sehat jauh dari api", "Tidak ada"], 0, "Prioritas kelompok rentan terdampak."],
+  ["Inventarisasi areal bekas karhutla mencatat luas terbakar, jenis vegetasi, dan \u2026", ["Tingkat kerusakan serta kebutuhan pemulihan", "Harga jual lahan", "Nama pembeli", "Jadwal wisata", "Jumlah kendaraan"], 0, "Inventarisasi untuk pemulihan areal."],
+  ["Inovasi pengendalian karhutla contohnya \u2026", ["Aplikasi pelaporan hotspot dan patroli berbasis data satelit", "Membakar lebih cepat", "Menghapus data", "Menutup pos", "Menjual alat pemadam"], 0, "Inovasi teknologi deteksi dan pelaporan."]
+];
+var MANGGALA_KHUSUS = [
+  ["Pendampingan pencegahan karhutla kepada masyarakat meliputi \u2026", ["Edukasi larangan membakar dan alternatif pembukaan lahan tanpa bakar", "Mengajari membakar diam-diam", "Menjual korek", "Membagi bensin", "Menutup informasi bahaya"], 0, "Pendampingan edukasi pencegahan."],
+  ["Penyadartahuan pencegahan karhutla dilakukan melalui \u2026", ["Sosialisasi, kampanye, dan penyuluhan ke desa rawan api", "Rumor", "Ancaman tanpa penjelasan", "Menutup akses informasi", "Hanya media sosial petugas"], 0, "Penyadartahuan melalui sosialisasi."],
+  ["Materi sosialisasi pencegahan karhutla yang tepat adalah \u2026", ["Dampak asap, sanksi membakar, dan cara membuka lahan tanpa bakar", "Cara membakar agar tidak ketahuan", "Jadwal patroli rahasia", "Harga lahan terbakar", "Cara membuat asap"], 0, "Materi dampak, sanksi, alternatif."],
+  ["Pemeliharaan sekat bakar dilakukan dengan \u2026", ["Membersihkan kembali jalur dari bahan bakar yang tumbuh/menumpuk", "Menumpuk serasah kering", "Menuang minyak", "Menanam rumput kering", "Membiarkan tertutup semak kering"], 0, "Sekat bakar dibersihkan berkala."],
+  ["Lebar sekat bakar disesuaikan dengan \u2026", ["Tinggi vegetasi dan potensi perilaku api setempat", "Warna tanah", "Harga lahan", "Jumlah pegawai", "Jadwal libur"], 0, "Lebar sekat sesuai vegetasi dan perilaku api."],
+  ["Pemeliharaan sekat kanal gambut bertujuan \u2026", ["Menjaga fungsi menahan air agar gambut basah", "Mengeringkan gambut", "Jalan truk tambang", "Menangkap ikan", "Membakar gambut"], 0, "Sekat kanal menahan air gambut."],
+  ["Embung yang dangkal karena sedimentasi perlu \u2026", ["Dikeruk/dipelihara agar tampungan air cukup", "Dibiarkan kering", "Diisi sampah", "Dibakar", "Ditutup permanen"], 0, "Embung dipelihara kapasitasnya."],
+  ["Kantong air (water pocket) di lahan gambut berfungsi \u2026", ["Menyediakan air pemadaman di lokasi rawan", "Menampung kayu", "Mengeringkan gambut", "Tempat berburu", "Menjual air"], 0, "Kantong air sumber pemadaman."],
+  ["Sistem deteksi dini karhutla memanfaatkan data \u2026", ["Hotspot satelit, cuaca, dan laporan masyarakat", "Harga pasar", "Gosip", "Ramalan bintang", "Jadwal konser"], 0, "Deteksi dini berbasis data satelit dan laporan."],
+  ["Menara pengawas api (fire tower) berguna untuk \u2026", ["Memantau asap/api dari ketinggian", "Menjual tiket", "Menampung kayu", "Mengukur diameter", "Tempat tinggal permanen"], 0, "Menara memantau asap/api."],
+  ["Patroli pencegahan karhutla memeriksa antara lain \u2026", ["Titik rawan bakar, sekat bakar, sumber air, dan aktivitas masyarakat", "Harga kayu pasar saja", "Warna rumah warga", "Jadwal sekolah", "Menu warung"], 0, "Patroli memeriksa titik rawan dan sarana."],
+  ["Saat patroli menemukan warga hendak membakar lahan, petugas harus \u2026", ["Menghentikan, menjelaskan larangan dan alternatifnya, serta melaporkan bila perlu", "Membantu membakar", "Meminta bayaran", "Pergi diam-diam", "Meminjamkan korek"], 0, "Cegah pembakaran dengan edukasi dan penegakan."],
+  ["Groundcheck hotspot yang menemukan api kecil di serasah harus segera \u2026", ["Dilakukan pemadaman dini dan dilaporkan perkembangannya", "Ditinggalkan", "Difoto saja tanpa tindakan", "Ditunggu membesar", "Ditambah bahan bakar"], 0, "Api kecil dipadamkan dini."],
+  ["Laporan groundcheck memuat koordinat, kondisi api, luas perkiraan, vegetasi, dan \u2026", ["Tindakan yang dilakukan serta kebutuhan bantuan", "Harga lahan", "Nama pembeli", "Jadwal libur", "Cerita pribadi"], 0, "Laporan groundcheck lengkap."],
+  ["Pemadaman darat langsung (direct attack) dilakukan pada \u2026", ["Tepi api yang masih dapat didekati dengan aman", "Kepala api besar berangin kencang", "Tengah api tajuk", "Tanpa APD", "Tanpa jalur evakuasi"], 0, "Direct attack pada tepi api aman."],
+  ["Pemadaman tidak langsung (indirect attack) dilakukan dengan \u2026", ["Membuat sekat bakar di depan laju api", "Berdiri di tengah api", "Menuang bensin", "Meniup api", "Menambah serasah"], 0, "Indirect attack dengan sekat di depan api."],
+  ["Backfiring adalah teknik \u2026", ["Membakar bahan bakar di depan api utama dari sekat agar api kehabisan bahan bakar, oleh petugas terlatih", "Membakar hutan sembarangan", "Membakar rumah warga", "Membakar gambut dalam", "Teknik warga tanpa pengawasan"], 0, "Backfiring teknik terkendali petugas terlatih."],
+  ["Urutan prioritas pemadaman umumnya melindungi \u2026", ["Keselamatan manusia, permukiman, lalu kawasan hutan/lahan", "Kayu dagangan dulu", "Lahan kosong dulu", "Kendaraan petugas saja", "Tidak ada prioritas"], 0, "Keselamatan manusia prioritas utama."],
+  ["Pompa jinjing kehilangan tekanan, penyebab umum adalah \u2026", ["Selang bocor, saringan tersumbat, atau sumber air kurang", "Warna pompa", "Nama operator", "Hari libur", "Harga pompa"], 0, "Periksa selang, saringan, sumber air."],
+  ["Nozzle semprotan kabut (fog) berguna untuk \u2026", ["Mendinginkan dan melindungi petugas dari panas radiasi", "Menambah api", "Memotong kayu", "Mengukur angin", "Menangkap satwa"], 0, "Fog nozzle untuk pendinginan/perlindungan."],
+  ["Tekanan air pompa yang terlalu tinggi pada gambut terbakar dapat \u2026", ["Menghamburkan bara bila diarahkan tidak tepat", "Selalu memadamkan seketika", "Membuat gambut basah permanen", "Tidak berpengaruh", "Menambah oksigen saja"], 0, "Semprotan tepat agar bara tidak berhamburan."],
+  ["Pemadaman kebakaran gambut memerlukan \u2026", ["Pembasahan menyeluruh dan penggalian/pembalikan gambut terbakar hingga dingin", "Sekali siram permukaan saja", "Membiarkan membara", "Menutup asap saja", "Menambah drainase"], 0, "Gambut harus dibasahi menyeluruh."],
+  ["Tanda gambut masih membara di bawah permukaan antara lain \u2026", ["Asap tipis keluar dari tanah dan tanah terasa panas", "Tanah dingin basah", "Tidak ada asap sama sekali dan dingin", "Rumput hijau segar", "Air tergenang jernih"], 0, "Asap dan panas tanda bara gambut."],
+  ["Dukungan pemadaman udara paling efektif bila \u2026", ["Dikoordinasikan dengan tim darat yang menindaklanjuti jatuhan air", "Tanpa komunikasi darat", "Air dijatuhkan sembarang", "Tim darat libur", "Angin sangat kencang tanpa perhitungan"], 0, "Kombinasi udara-darat efektif."],
+  ["Area jatuhan air water bombing harus bebas dari \u2026", ["Personel dan warga agar tidak tertimpa air/benda", "Api", "Asap", "Pohon", "Serasah"], 0, "Keselamatan area jatuhan air."],
+  ["Evakuasi korban asap dilakukan ke tempat \u2026", ["Udara bersih dan fasilitas kesehatan bila bergejala", "Tengah asap", "Dekat api", "Gudang kayu", "Lahan terbakar"], 0, "Evakuasi ke udara bersih/faskes."],
+  ["Korban sesak napas akibat asap harus segera \u2026", ["Diberi pertolongan dan dibawa ke fasilitas kesehatan", "Disuruh berlari", "Diberi asap tambahan", "Dibiarkan", "Disuruh bekerja memadamkan"], 0, "Sesak napas perlu pertolongan medis."],
+  ["Posko pengendalian karhutla berfungsi \u2026", ["Pusat koordinasi data, personel, dan logistik pemadaman", "Tempat berjualan", "Gudang kayu ilegal", "Tempat libur", "Penampungan satwa"], 0, "Posko pusat koordinasi."],
+  ["Logistik pemadaman meliputi air minum, makanan, bahan bakar pompa, dan \u2026", ["APD serta peralatan cadangan", "Kayu dagangan", "Tiket wisata", "Pupuk sawit", "Bensin untuk membakar"], 0, "Logistik mendukung operasi pemadaman."],
+  ["Pergantian regu pemadaman (rotasi) bertujuan \u2026", ["Mencegah kelelahan berlebihan dan menjaga keselamatan", "Menghentikan pemadaman", "Membagi hasil sitaan", "Menghindari laporan", "Menambah asap"], 0, "Rotasi mencegah kelelahan."],
+  ["Inventarisasi areal bekas karhutla dilakukan setelah \u2026", ["Api benar-benar padam dan area aman dimasuki", "Api masih besar", "Sebelum kebakaran", "Saat asap pekat tanpa APD", "Tanpa data lokasi"], 0, "Inventarisasi setelah aman."],
+  ["Data luas terbakar diperoleh dengan \u2026", ["Pengukuran GPS/citra satelit dan verifikasi lapangan", "Tebakan", "Harga lahan", "Jumlah petugas", "Warna asap saja"], 0, "Luas dari GPS/satelit dan verifikasi."],
+  ["Pemulihan areal bekas kebakaran meliputi \u2026", ["Rehabilitasi vegetasi dan pembasahan gambut bila perlu", "Pembakaran ulang", "Pembukaan tambang", "Penjualan lahan", "Pengeringan gambut"], 0, "Pemulihan vegetasi dan gambut."],
+  ["Inovasi pengendalian karhutla yang baik harus \u2026", ["Teruji membantu pencegahan/deteksi/pemadaman dan dapat diterapkan", "Sekadar mahal", "Tidak pernah diuji", "Menambah risiko", "Rahasia dari tim"], 0, "Inovasi teruji dan aplikatif."],
+  ["Aplikasi laporan masyarakat tentang titik api membantu \u2026", ["Deteksi dini dan respons lebih cepat", "Menunda respons", "Menghapus data", "Menjual data pribadi", "Menutup posko"], 0, "Laporan cepat mempercepat respons."],
+  ["Analisis cuaca ekstrem kekeringan membantu menentukan \u2026", ["Tingkat kesiapsiagaan dan patroli pencegahan", "Harga kayu", "Jadwal libur", "Warna seragam", "Menu posko"], 0, "Cuaca kering menentukan kesiapsiagaan."],
+  ["Perhitungan kebutuhan air pemadaman mempertimbangkan luas api, intensitas, dan \u2026", ["Jarak sumber air serta kapasitas pompa", "Harga lahan", "Nama desa saja", "Warna selang", "Jadwal sekolah"], 0, "Kebutuhan air dari luas, intensitas, sumber."],
+  ["Pompa mengalirkan 200 liter/menit, dalam 30 menit air yang dialirkan \u2026", ["6.000 liter", "600 liter", "60.000 liter", "230 liter", "3.000 liter"], 0, "200\xD730=6.000 liter."],
+  ["Selang sepanjang 5 roll \xD7 20 meter totalnya \u2026", ["100 meter", "25 meter", "50 meter", "200 meter", "10 meter"], 0, "5\xD720=100 meter."],
+  ["Regu 12 orang dibagi 3 tim sama besar, tiap tim \u2026", ["4 orang", "3 orang", "6 orang", "12 orang", "2 orang"], 0, "12\xF73=4 orang."],
+  ["Keselamatan personel saat pemadaman malam hari memerlukan \u2026", ["Penerangan, komunikasi, dan pengenalan medan", "Berjalan sendiri tanpa senter", "Melepas APD", "Mendekati kepala api", "Tanpa briefing"], 0, "Pemadaman malam perlu penerangan dan komunikasi."],
+  ["Asap pekat yang mengurangi jarak pandang membuat tim harus \u2026", ["Bergerak hati-hati, menjaga kontak tim, dan siap mundur", "Berlari berpencar", "Melepas masker", "Masuk lebih dalam tanpa arah", "Mengabaikan radio"], 0, "Jaga kontak dan siap mundur."],
+  ["Tanda bahaya pohon terbakar yang akan tumbang harus \u2026", ["Dihindari, area sekitar dikosongkan", "Didekati untuk foto", "Dipanjat", "Dijadikan tempat istirahat", "Diabaikan"], 0, "Pohon terbakar rawan tumbang."],
+  ["Pendampingan desa rawan api membentuk \u2026", ["Masyarakat peduli api dan rencana pencegahan desa", "Kelompok pembakar", "Penampung kayu", "Calo lahan", "Pasar asap"], 0, "Bentuk MPA dan rencana pencegahan."],
+  ["Peta rawan karhutla disusun berdasarkan riwayat kebakaran, vegetasi, gambut, dan \u2026", ["Akses serta aktivitas manusia", "Harga rumah", "Jadwal konser", "Warna peta saja", "Nama pejabat"], 0, "Peta rawan dari riwayat dan faktor risiko."],
+  ["Evaluasi musim karhutla menilai efektivitas pencegahan, kecepatan respons, dan \u2026", ["Perbaikan rencana musim berikutnya", "Pembagian lahan terbakar", "Penghapusan data", "Penutupan posko selamanya", "Harga kayu"], 0, "Evaluasi untuk perbaikan."],
+  ["Koordinasi pengendalian karhutla melibatkan pemerintah daerah, TNI/Polri, Manggala Agni, dan \u2026", ["Masyarakat serta dunia usaha setempat", "Pembakar lahan", "Penampung kayu ilegal", "Calo izin", "Tidak ada pihak lain"], 0, "Karhutla ditangani multipihak."],
+  ["Perusahaan pemegang izin wajib memiliki sarana pengendalian karhutla di areal kerjanya untuk \u2026", ["Mencegah dan memadamkan kebakaran di arealnya", "Membakar lahan", "Menjual alat", "Menghindari tanggung jawab", "Menutup akses petugas"], 0, "Pemegang izin wajib sarana karhutla."],
+  ["Apabila kebakaran berasal dari areal perusahaan, perusahaan dapat dimintai \u2026", ["Tanggung jawab pemadaman dan pemulihan sesuai ketentuan", "Hadiah", "Izin membakar lagi", "Pembebasan total", "Penambahan areal"], 0, "Tanggung jawab pemadaman dan pemulihan."],
+  ["Dokumentasi kegiatan pemadaman meliputi foto, koordinat, waktu, personel, dan \u2026", ["Perkembangan luas api serta tindakan", "Cerita pribadi", "Harga lahan", "Jadwal libur", "Menu makan saja"], 0, "Dokumentasi operasi pemadaman."]
+];
+var MANGGALA_FREE = [
+  ["Manggala Agni bertugas di bidang \u2026", ["Pengendalian karhutla", "Perikanan", "Tambang", "Perbatasan laut", "Pertanian saja"], 0, "Pengendalian karhutla."],
+  ["Karhutla adalah \u2026", ["Kebakaran hutan dan lahan", "Kawasan lindung", "Karya lestari", "Kantor lahan", "Komunitas lahan"], 0, "Kebakaran hutan dan lahan."],
+  ["Segitiga api: bahan bakar, oksigen, dan \u2026", ["Sumber panas", "Air", "Tanah", "Asap", "Abu"], 0, "Sumber panas."],
+  ["Kebakaran bawah tanah khas di \u2026", ["Gambut", "Pasir", "Pantai batu", "Danau", "Sawah tergenang"], 0, "Gambut terbakar bawah tanah."],
+  ["Rewetting gambut adalah \u2026", ["Pembasahan kembali gambut", "Pengeringan gambut", "Pembakaran gambut", "Penambangan gambut", "Drainase dalam"], 0, "Pembasahan gambut."],
+  ["Hotspot terdeteksi oleh \u2026", ["Satelit", "Kompas", "Pita diameter", "Barometer", "Termometer saja"], 0, "Hotspot satelit."],
+  ["Groundcheck bertujuan \u2026", ["Memastikan api di lapangan", "Mengumumkan kebakaran besar", "Menjual data", "Menghindari patroli", "Menghitung harga"], 0, "Verifikasi lapangan."],
+  ["Cuaca rawan karhutla adalah \u2026", ["Kemarau, kering, berangin", "Hujan lebat", "Kabut tebal", "Dingin", "Lembap tinggi"], 0, "Kering berangin rawan api."],
+  ["Sekat bakar berfungsi \u2026", ["Memutus bahan bakar", "Menambah serasah", "Menuang bensin", "Mengeringkan gambut", "Meniup api"], 0, "Memutus bahan bakar."],
+  ["Embung berfungsi \u2026", ["Menampung air pemadaman", "Menampung kayu", "Mengeringkan lahan", "Menangkap satwa", "Wisata saja"], 0, "Sumber air pemadaman."],
+  ["MPA adalah \u2026", ["Masyarakat peduli api", "Kelompok pembakar", "Penampung kayu", "Calo izin", "Wisatawan"], 0, "Masyarakat peduli api."],
+  ["Pembukaan lahan tanpa bakar dengan cara \u2026", ["Mekanis dan pengomposan", "Membakar berangin", "Menuang bensin", "Membakar malam diam-diam", "Membakar gambut"], 0, "Alternatif tanpa bakar."],
+  ["Gepyok digunakan untuk \u2026", ["Memukul api permukaan", "Memotong pohon", "Mengukur diameter", "Menangkap satwa", "Menggali sumur"], 0, "Memadamkan api permukaan."],
+  ["Zona aman adalah area \u2026", ["Aman dari jangkauan api", "Dekat api besar", "Penuh bahan bakar", "Tengah gambut terbakar", "Tanpa jalan keluar"], 0, "Tempat berlindung aman."],
+  ["Water bombing adalah \u2026", ["Menjatuhkan air dari helikopter", "Menyemprot bensin", "Menjatuhkan kayu", "Mengangkut penumpang", "Membuat asap"], 0, "Pemadaman udara."],
+  ["Pemadaman dini api kecil harus \u2026", ["Segera dilakukan", "Ditunggu membesar", "Difoto saja", "Ditinggalkan", "Ditambah bahan bakar"], 0, "Api kecil segera padamkan."],
+  ["Direct attack dilakukan pada \u2026", ["Tepi api yang aman didekati", "Kepala api besar", "Tengah tajuk", "Tanpa APD", "Tanpa evakuasi"], 0, "Tepi api aman."],
+  ["Pompa 200 liter/menit selama 30 menit mengalirkan \u2026", ["6.000 liter", "600 liter", "60.000 liter", "230 liter", "3.000 liter"], 0, "200\xD730=6.000."],
+  ["Korban sesak napas asap harus \u2026", ["Dibawa ke fasilitas kesehatan", "Disuruh berlari", "Dibiarkan", "Disuruh memadamkan", "Diberi asap"], 0, "Pertolongan medis."],
+  ["Inventarisasi bekas karhutla mencatat \u2026", ["Luas dan kerusakan", "Harga lahan", "Nama pembeli", "Jadwal wisata", "Jumlah kendaraan"], 0, "Luas dan kerusakan."],
+  ["Asap karhutla menyebabkan \u2026", ["Gangguan pernapasan", "Menambah oksigen", "Menyembuhkan asma", "Tidak berdampak", "Nafsu makan naik"], 0, "Asap ganggu pernapasan."],
+  ["Kepala api menyebar \u2026", ["Paling cepat searah angin", "Paling lambat", "Sudah padam", "Bawah tanah", "Tanpa asap"], 0, "Head fire tercepat."],
+  ["APD pemadaman antara lain \u2026", ["Helm, masker, sarung tangan, boot", "Sandal", "Celana pendek", "Kaos tanpa lengan", "Tanpa pelindung"], 0, "APD pemadaman."],
+  ["Membakar hutan \u2026", ["Dilarang dan dapat dipidana", "Dianjurkan", "Bebas bila kecil", "Hanya dilarang di kota", "Kewajiban petani"], 0, "Pembakaran dilarang."]
+];
+var PEH_UMUM = [
+  ["Pengendali Ekosistem Hutan (PEH) adalah jabatan fungsional yang bertugas \u2026", ["Mengendalikan ekosistem hutan melalui kegiatan teknis kehutanan dan konservasi", "Menjual kayu", "Mengadili perkara hutan", "Mengelola tambang", "Menetapkan pajak"], 0, "PEH melaksanakan pengendalian ekosistem hutan."],
+  ["Ekosistem hutan terdiri atas komponen biotik dan \u2026", ["Abiotik seperti tanah, air, udara, cahaya", "Plastik", "Mesin", "Bangunan", "Kendaraan"], 0, "Ekosistem: biotik dan abiotik."],
+  ["Komponen biotik hutan contohnya \u2026", ["Pohon, satwa, jamur, mikroba", "Batu", "Air", "Cahaya", "Tanah mineral saja"], 0, "Biotik adalah makhluk hidup."],
+  ["Produsen utama dalam ekosistem hutan adalah \u2026", ["Tumbuhan hijau berfotosintesis", "Herbivora", "Karnivora", "Pengurai", "Parasit"], 0, "Tumbuhan produsen utama."],
+  ["Pengurai (dekomposer) berperan \u2026", ["Menguraikan sisa makhluk hidup menjadi unsur hara", "Memakan pohon hidup saja", "Membuat api", "Menangkap satwa", "Mengeringkan tanah"], 0, "Pengurai mengembalikan unsur hara."],
+  ["Rantai makanan hutan yang benar adalah \u2026", ["Daun \u2192 ulat \u2192 burung \u2192 elang", "Elang \u2192 daun \u2192 ulat", "Ulat \u2192 elang \u2192 daun", "Burung \u2192 daun \u2192 ulat", "Daun \u2192 elang \u2192 ulat"], 0, "Energi mengalir produsen ke konsumen."],
+  ["Keanekaragaman hayati meliputi tingkat gen, spesies, dan \u2026", ["Ekosistem", "Harga", "Warna", "Ukuran saja", "Jumlah pegawai"], 0, "Biodiversitas gen, spesies, ekosistem."],
+  ["Spesies endemik adalah spesies yang \u2026", ["Hanya ditemukan alami di wilayah tertentu", "Ada di seluruh dunia", "Hasil budidaya saja", "Sudah punah", "Selalu invasif"], 0, "Endemik terbatas wilayah alaminya."],
+  ["Spesies invasif berbahaya karena \u2026", ["Menggeser spesies asli dan mengganggu ekosistem", "Selalu bermanfaat", "Tidak berkembang biak", "Hanya hidup di kebun", "Menambah biodiversitas asli"], 0, "Invasif mengancam spesies asli."],
+  ["Habitat adalah \u2026", ["Tempat hidup alami suatu organisme", "Makanan satwa saja", "Kandang buatan saja", "Nama ilmiah", "Jumlah populasi"], 0, "Habitat tempat hidup alami."],
+  ["Relung ekologi (niche) menggambarkan \u2026", ["Peran dan kebutuhan hidup spesies dalam ekosistem", "Lubang pohon saja", "Harga satwa", "Warna bulu", "Ukuran kandang"], 0, "Niche adalah peran ekologis spesies."],
+  ["Suksesi ekologi adalah \u2026", ["Perubahan bertahap komunitas menuju kondisi lebih stabil", "Kebakaran hutan", "Penebangan total", "Banjir bandang", "Perburuan satwa"], 0, "Suksesi perubahan komunitas bertahap."],
+  ["Hutan primer adalah hutan yang \u2026", ["Belum mengalami gangguan berarti dan masih alami", "Baru ditanam", "Sudah ditebang habis", "Berupa kebun sawit", "Tanaman monokultur"], 0, "Hutan primer masih alami."],
+  ["Hutan sekunder tumbuh kembali setelah \u2026", ["Gangguan seperti penebangan atau kebakaran", "Tidak pernah ada gangguan", "Ditanam di kota", "Diubah jadi danau", "Dibangun gedung"], 0, "Hutan sekunder tumbuh pascagangguan."],
+  ["Tutupan hutan (forest cover) diukur untuk mengetahui \u2026", ["Luas dan perubahan hutan dari waktu ke waktu", "Harga kayu saja", "Jumlah pegawai", "Warna daun saja", "Jadwal patroli"], 0, "Tutupan hutan memantau perubahan luas."],
+  ["Penginderaan jauh membantu PEH untuk \u2026", ["Memantau tutupan hutan, kebakaran, dan perubahan lahan", "Menangkap satwa langsung", "Menimbang kayu", "Membuat hujan", "Menghitung uang"], 0, "Citra satelit memantau perubahan lahan."],
+  ["Sistem Informasi Geografis (SIG/GIS) digunakan untuk \u2026", ["Mengelola dan menganalisis data spasial kehutanan", "Menjual kayu", "Memadamkan api langsung", "Menangkap pembalak", "Membuat seragam"], 0, "SIG mengelola data spasial."],
+  ["Data spasial kehutanan contohnya peta kawasan, tutupan lahan, dan \u2026", ["Sebaran satwa serta titik hotspot", "Daftar belanja", "Harga saham", "Jadwal konser", "Menu pos"], 0, "Data spasial berbasis lokasi."],
+  ["Inventarisasi flora dan fauna bertujuan \u2026", ["Mengetahui jenis dan kelimpahan spesies di suatu kawasan", "Menjual satwa", "Membuka lahan", "Mengusir satwa", "Menebang pohon"], 0, "Inventarisasi mendata spesies."],
+  ["Plot contoh (sample plot) dalam inventarisasi tegakan digunakan untuk \u2026", ["Mengukur pohon secara mewakili areal yang lebih luas", "Menanam semua pohon", "Menangkap satwa", "Membakar serasah", "Menghitung harga tanah"], 0, "Plot contoh mewakili areal."],
+  ["Diameter setinggi dada (dbh) pohon umumnya diukur pada ketinggian \u2026", ["1,3 meter dari permukaan tanah", "0,1 meter", "5 meter", "10 meter", "Di pucuk pohon"], 0, "Dbh diukur 1,3 m."],
+  ["Luas bidang dasar tegakan berkaitan dengan \u2026", ["Jumlah luas penampang batang pohon per hektare", "Luas daun saja", "Harga kayu", "Jumlah satwa", "Curah hujan"], 0, "Bidang dasar dari penampang batang."],
+  ["Kerapatan populasi satwa dinyatakan sebagai \u2026", ["Jumlah individu per satuan luas", "Berat satwa saja", "Warna satwa", "Umur satwa", "Harga satwa"], 0, "Kerapatan individu per luas."],
+  ["Metode transek garis digunakan untuk survei \u2026", ["Vegetasi dan satwa sepanjang jalur pengamatan", "Harga kayu pasar", "Kualitas air saja", "Curah hujan", "Tanah dalam"], 0, "Transek jalur pengamatan."],
+  ["Kamera jebak membantu memantau satwa yang \u2026", ["Sulit diamati langsung dan aktif malam hari", "Hanya hewan ternak", "Ikan laut dalam", "Burung di sangkar", "Serangga tanah saja"], 0, "Camera trap satwa sulit diamati."],
+  ["Jejak kaki, kotoran, dan bekas cakaran adalah tanda \u2026", ["Keberadaan satwa liar di suatu lokasi", "Harga kayu", "Batas tanah", "Kebakaran pasti", "Tambang"], 0, "Tanda tidak langsung keberadaan satwa."],
+  ["Kualitas air sungai dipengaruhi oleh \u2026", ["Tutupan hutan DAS dan pencemaran", "Warna seragam petugas", "Harga kayu", "Jumlah pos jaga saja", "Jadwal patroli saja"], 0, "Hutan DAS dan pencemaran memengaruhi air."],
+  ["Bioindikator perairan contohnya \u2026", ["Makroinvertebrata bentik yang peka pencemaran", "Plastik", "Batu besar", "Pasir", "Kayu lapuk saja"], 0, "Makroinvertebrata indikator kualitas air."],
+  ["Erosi dan sedimentasi meningkat bila \u2026", ["Hutan DAS rusak dan lahan terbuka luas", "Hutan rapat", "Ada vegetasi penutup", "Terasering baik", "Tidak ada hujan"], 0, "DAS rusak meningkatkan erosi."],
+  ["Rehabilitasi DAS bertujuan \u2026", ["Memulihkan fungsi hidrologis dan ekologis DAS", "Membuka tambang", "Mengeringkan sungai", "Menghilangkan hutan", "Membangun mal"], 0, "Rehabilitasi memulihkan fungsi DAS."],
+  ["Karbon hutan tersimpan pada biomassa pohon, tanah, dan \u2026", ["Serasah serta kayu mati", "Plastik", "Batu karang", "Air laut saja", "Awan"], 0, "Karbon tersimpan di biomassa dan tanah."],
+  ["Deforestasi melepaskan karbon ke atmosfer sehingga \u2026", ["Meningkatkan gas rumah kaca", "Mengurangi pemanasan global", "Menambah oksigen", "Mendinginkan bumi", "Tidak berpengaruh"], 0, "Deforestasi menambah emisi karbon."],
+  ["Adaptasi perubahan iklim di kehutanan contohnya \u2026", ["Menanam jenis tahan kekeringan dan menjaga konektivitas habitat", "Membakar hutan", "Mengeringkan gambut", "Menebang semua pohon", "Mengabaikan cuaca ekstrem"], 0, "Adaptasi menghadapi dampak iklim."],
+  ["Mitigasi perubahan iklim sektor kehutanan contohnya \u2026", ["Mengurangi deforestasi dan menanam kembali hutan", "Membuka lahan bakar", "Drainase gambut", "Penebangan liar", "Perburuan satwa"], 0, "Mitigasi mengurangi emisi."],
+  ["Kawasan suaka alam terdiri atas cagar alam dan \u2026", ["Suaka margasatwa", "Taman nasional", "Taman hutan raya", "Hutan produksi", "Hutan lindung"], 0, "Suaka alam: cagar alam, suaka margasatwa."],
+  ["Kawasan pelestarian alam terdiri atas taman nasional, taman hutan raya, dan \u2026", ["Taman wisata alam", "Cagar alam", "Suaka margasatwa", "Hutan produksi", "Areal penggunaan lain"], 0, "Pelestarian alam tiga bentuk."],
+  ["Zona inti taman nasional berfungsi \u2026", ["Perlindungan mutlak ekosistem dan habitat", "Wisata massal bebas", "Penebangan kayu", "Tambang", "Permukiman"], 0, "Zona inti perlindungan mutlak."],
+  ["Zona pemanfaatan taman nasional dapat digunakan untuk \u2026", ["Wisata alam dan jasa lingkungan terbatas sesuai ketentuan", "Tambang terbuka", "Perburuan satwa dilindungi", "Pembakaran lahan", "Perambahan"], 0, "Zona pemanfaatan wisata terbatas."],
+  ["Daya dukung wisata kawasan konservasi menentukan \u2026", ["Batas jumlah pengunjung agar tidak merusak ekosistem", "Harga tiket semata", "Jumlah hotel bebas", "Warna brosur", "Jadwal konser"], 0, "Daya dukung membatasi pengunjung."],
+  ["Pengelolaan kolaboratif kawasan konservasi melibatkan \u2026", ["Pemerintah, masyarakat, dan mitra terkait", "Hanya pemburu", "Hanya perusahaan tambang", "Calo izin", "Tidak ada pihak"], 0, "Kolaborasi multipihak."],
+  ["Konflik tenurial di kawasan hutan sering dipicu oleh \u2026", ["Ketidakjelasan batas dan klaim lahan yang tumpang tindih", "Hutan terlalu rapat", "Satwa terlalu banyak saja", "Hujan deras", "Harga kayu turun"], 0, "Batas dan klaim tumpang tindih memicu konflik."],
+  ["Penyelesaian konflik kawasan hutan sebaiknya melalui \u2026", ["Dialog, verifikasi data, dan mekanisme hukum yang berlaku", "Kekerasan", "Pembakaran lahan", "Suap", "Pengusiran paksa tanpa proses"], 0, "Dialog dan mekanisme hukum."],
+  ["Data dan informasi konservasi harus \u2026", ["Akurat, mutakhir, dan dapat dipertanggungjawabkan", "Dibuat-buat", "Rahasia dari pengelola", "Tanpa sumber", "Tidak pernah diperbarui"], 0, "Data konservasi akurat dan mutakhir."],
+  ["Monitoring populasi satwa dilindungi bertujuan \u2026", ["Mengetahui tren populasi untuk tindakan pengelolaan", "Menjual satwa", "Menentukan harga pasar", "Mengusir satwa", "Membuka perburuan"], 0, "Monitoring tren populasi."],
+  ["Penurunan populasi satwa dilindungi dapat disebabkan oleh \u2026", ["Perburuan, perdagangan ilegal, dan hilangnya habitat", "Perlindungan ketat", "Habitat bertambah", "Makanan melimpah", "Koridor habitat baik"], 0, "Ancaman populasi satwa."],
+  ["Pengendalian kebakaran hutan oleh PEH meliputi pencegahan, pemadaman, dan \u2026", ["Penanganan pascakebakaran/pemulihan", "Pembakaran ulang", "Penjualan lahan terbakar", "Pengeringan gambut", "Pengabaian data"], 0, "Karhutla: cegah, padamkan, pulihkan."],
+  ["Hotspot di kawasan konservasi harus \u2026", ["Digroundcheck dan ditindaklanjuti", "Diabaikan", "Diumumkan tanpa verifikasi", "Dijual datanya", "Ditunggu membesar"], 0, "Hotspot diverifikasi dan ditindaklanjuti."],
+  ["Jenis pohon asli setempat (native) untuk rehabilitasi dipilih karena \u2026", ["Lebih adaptif dan mendukung satwa lokal", "Selalu paling mahal", "Tidak butuh air", "Mengusir satwa lokal", "Cepat invasif"], 0, "Jenis asli adaptif dan ekologis."],
+  ["Monokultur tanaman hutan berisiko \u2026", ["Serangan hama/penyakit meluas dan biodiversitas rendah", "Biodiversitas tinggi", "Tanah selalu subur", "Satwa melimpah", "Tidak ada risiko"], 0, "Monokultur rentan hama."],
+  ["Agroforestri adalah sistem yang memadukan \u2026", ["Pohon dengan tanaman pertanian/peternakan di lahan yang sama", "Tambang dan hutan", "Sawit dan gedung", "Perikanan laut dan tambang", "Jalan tol dan hutan"], 0, "Agroforestri paduan pohon dan pertanian."]
+];
+var PEH_KHUSUS = [
+  ["Tata hutan adalah kegiatan \u2026", ["Penataan ruang hutan berdasarkan fungsi dan rencana pengelolaan", "Penjualan hutan", "Pembakaran hutan", "Penebangan bebas", "Pembagian lahan ke calo"], 0, "Tata hutan penataan ruang hutan."],
+  ["Rencana pengelolaan hutan jangka panjang memuat antara lain visi, misi, dan \u2026", ["Program kegiatan pengelolaan kawasan", "Harga saham", "Jadwal konser", "Daftar belanja pribadi", "Menu pos"], 0, "Rencana pengelolaan memuat program kawasan."],
+  ["Blok pengelolaan kawasan konservasi dibagi berdasarkan \u2026", ["Fungsi dan kondisi ekosistem serta pemanfaatan yang diperbolehkan", "Harga lahan", "Warna peta saja", "Jumlah pegawai", "Keinginan pengunjung"], 0, "Blok berdasarkan fungsi ekosistem."],
+  ["Inventarisasi potensi kawasan konservasi meliputi flora, fauna, jasa lingkungan, dan \u2026", ["Sosial budaya masyarakat sekitar", "Harga saham", "Jadwal penerbangan", "Menu wisata kuliner saja", "Daftar hotel"], 0, "Potensi kawasan termasuk sosial budaya."],
+  ["Penilaian efektivitas pengelolaan kawasan konservasi bertujuan \u2026", ["Mengetahui capaian dan kelemahan pengelolaan untuk perbaikan", "Menjual kawasan", "Menghapus data", "Menambah perburuan", "Menutup kawasan selamanya"], 0, "Efektivitas pengelolaan untuk perbaikan."],
+  ["Perlindungan dan pengelolaan lingkungan hidup berlandaskan prinsip \u2026", ["Pencegahan pencemaran dan kerusakan lingkungan", "Pencemaran bebas", "Eksploitasi tanpa batas", "Mengabaikan AMDAL", "Membuang limbah ke sungai"], 0, "Prinsip pencegahan kerusakan lingkungan."],
+  ["AMDAL diperlukan untuk kegiatan yang \u2026", ["Berdampak penting terhadap lingkungan hidup", "Tidak berdampak sama sekali", "Hanya kegiatan rumah tangga kecil", "Patroli rutin", "Penanaman pohon"], 0, "AMDAL untuk dampak penting."],
+  ["Dokumen lingkungan membantu memastikan kegiatan usaha \u2026", ["Mengelola dan memantau dampak lingkungannya", "Bebas mencemari", "Tidak perlu izin", "Mengabaikan masyarakat", "Menutup data"], 0, "Pengelolaan dan pemantauan dampak."],
+  ["Pencemaran air oleh limbah harus dicegah dengan \u2026", ["Pengolahan limbah sebelum dibuang sesuai baku mutu", "Membuang langsung ke sungai", "Mencampur ke air minum", "Menutup laporan", "Membakar limbah di hutan"], 0, "Limbah diolah sesuai baku mutu."],
+  ["Sampah di kawasan konservasi dikelola dengan prinsip \u2026", ["Kurangi, gunakan kembali, daur ulang, dan bawa keluar sampah", "Buang ke jurang", "Bakar di hutan", "Kubur di sungai", "Biarkan berserakan"], 0, "Pengelolaan sampah kawasan."],
+  ["Konservasi in-situ adalah pelestarian spesies \u2026", ["Di habitat alaminya", "Di kebun binatang saja", "Di laboratorium saja", "Di pasar satwa", "Di kandang pribadi"], 0, "In-situ di habitat alami."],
+  ["Konservasi ex-situ contohnya \u2026", ["Penangkaran dan kebun raya di luar habitat alami", "Taman nasional", "Cagar alam", "Suaka margasatwa", "Hutan lindung"], 0, "Ex-situ di luar habitat alami."],
+  ["Penangkaran satwa dilindungi harus memiliki \u2026", ["Izin dan memenuhi standar kesejahteraan satwa", "Kandang sempit tanpa izin", "Pembeli ilegal", "Harga tinggi", "Tidak perlu pakan"], 0, "Penangkaran berizin dan sejahtera."],
+  ["Pelepasliaran satwa hasil penangkaran/sitaan memerlukan kajian \u2026", ["Kesehatan, perilaku, genetik, dan habitat pelepasliaran", "Harga jual", "Warna kandang", "Jarak pasar", "Keinginan pembeli"], 0, "Kajian pelepasliaran menyeluruh."],
+  ["Translokasi satwa adalah \u2026", ["Pemindahan satwa dari satu habitat ke habitat lain yang sesuai", "Penjualan satwa", "Perburuan satwa", "Pengandangan permanen", "Pembakaran habitat"], 0, "Translokasi pemindahan habitat."],
+  ["Pengendalian perubahan iklim sektor lahan dan hutan dikenal dengan pendekatan \u2026", ["Pengurangan emisi deforestasi/degradasi dan peningkatan stok karbon", "Pembakaran lahan", "Drainase gambut", "Penebangan liar", "Perburuan"], 0, "Kurangi emisi, tingkatkan karbon."],
+  ["Stok karbon hutan meningkat apabila \u2026", ["Tutupan hutan bertambah dan tegakan tumbuh baik", "Hutan ditebang", "Gambut dikeringkan", "Kebakaran meluas", "Lahan dibuka bakar"], 0, "Hutan tumbuh menambah stok karbon."],
+  ["Pengukuran biomassa pohon dapat dilakukan dengan persamaan \u2026", ["Alometrik berdasarkan diameter dan tinggi", "Harga kayu", "Warna daun", "Jumlah satwa", "Curah hujan saja"], 0, "Alometrik dari diameter/tinggi."],
+  ["Emisi karbon dari kebakaran gambut besar karena \u2026", ["Gambut menyimpan karbon sangat banyak dan terbakar lama", "Gambut tidak berkarbon", "Api gambut dingin", "Asap tanpa karbon", "Gambut selalu basah"], 0, "Karbon gambut sangat besar."],
+  ["Restorasi ekosistem gambut meliputi pembasahan, penanaman kembali, dan \u2026", ["Peningkatan kesejahteraan masyarakat sekitar (3R)", "Pengeringan", "Pembakaran", "Penambangan", "Pembukaan sawit bebas"], 0, "Restorasi gambut 3R."],
+  ["Pengelolaan KSA/KPA harus mengutamakan \u2026", ["Kelestarian ekosistem dan keanekaragaman hayati", "Eksploitasi maksimum", "Wisata tanpa batas", "Tambang", "Permukiman bebas"], 0, "KSA/KPA utamakan kelestarian."],
+  ["Pemanfaatan wisata alam di KPA harus sesuai \u2026", ["Zonasi/blok dan daya dukung kawasan", "Keinginan pengunjung bebas", "Harga tiket tertinggi", "Jumlah hotel", "Jadwal konser"], 0, "Wisata sesuai zonasi dan daya dukung."],
+  ["Penelitian di kawasan konservasi memerlukan \u2026", ["Izin penelitian dan kepatuhan pada ketentuan kawasan", "Tidak perlu izin", "Menangkap satwa bebas", "Menebang pohon contoh bebas", "Membawa pulang spesimen tanpa izin"], 0, "Penelitian berizin."],
+  ["Pengambilan spesimen tumbuhan/satwa untuk penelitian diatur agar \u2026", ["Tidak mengganggu populasi dan ekosistem", "Populasi habis", "Dijual bebas", "Tanpa catatan", "Mengabaikan izin"], 0, "Spesimen diatur ketat."],
+  ["Patroli SMART dalam konservasi digunakan untuk \u2026", ["Mencatat dan menganalisis data patroli pengamanan kawasan", "Menjual tiket", "Menghitung harga kayu", "Membuat seragam", "Menangkap ikan"], 0, "SMART data patroli konservasi."],
+  ["Data patroli yang baik membantu menentukan \u2026", ["Daerah rawan gangguan dan prioritas pengamanan", "Harga lahan", "Jadwal libur", "Menu pos", "Warna peta saja"], 0, "Data patroli untuk prioritas pengamanan."],
+  ["Ancaman utama kawasan konservasi antara lain perambahan, perburuan, kebakaran, dan \u2026", ["Spesies invasif serta pencemaran", "Penelitian berizin", "Wisata terkendali", "Patroli rutin", "Restorasi habitat"], 0, "Ancaman kawasan konservasi."],
+  ["Pengendalian spesies invasif dilakukan dengan \u2026", ["Pencabutan/pembasmian terencana dan pemantauan ulang", "Menanam lebih banyak invasif", "Membakar seluruh kawasan", "Mengabaikan", "Menjual bibit invasif"], 0, "Invasif dibasmi dan dipantau."],
+  ["Pemulihan ekosistem (restorasi) kawasan rusak dilakukan melalui \u2026", ["Penanaman jenis asli, perlindungan alami, dan pemantauan", "Penanaman invasif", "Pembakaran ulang", "Pembukaan tambang", "Pengeringan lahan basah"], 0, "Restorasi jenis asli dan pemantauan."],
+  ["Regenerasi alami dapat didukung dengan \u2026", ["Melindungi areal dari gangguan agar anakan tumbuh", "Membakar anakan", "Menggembala ternak bebas", "Menebang pohon induk semua", "Mengeringkan tanah"], 0, "Lindungi regenerasi alami."],
+  ["Pohon induk dipertahankan dalam pengelolaan hutan untuk \u2026", ["Sumber benih regenerasi alami", "Ditebang pertama", "Dibakar", "Dijual ilegal", "Menghalangi patroli"], 0, "Pohon induk sumber benih."],
+  ["Benih untuk rehabilitasi sebaiknya berasal dari \u2026", ["Pohon induk sehat dan sumber benih terpercaya setempat", "Pohon sakit", "Pasar tanpa asal jelas", "Jenis invasif", "Sisa tebangan liar"], 0, "Benih sehat dan jelas asal."],
+  ["Persemaian bibit memerlukan media tanam, air, naungan, dan \u2026", ["Pemeliharaan serta seleksi bibit siap tanam", "Pembakaran bibit", "Pengabaian total", "Pupuk berlebihan tanpa takaran", "Penjualan semua bibit"], 0, "Persemaian dipelihara dan diseleksi."],
+  ["Bibit siap tanam umumnya memiliki \u2026", ["Batang kokoh, daun sehat, akar kompak dalam polybag", "Daun layu kuning", "Akar busuk", "Batang patah", "Berpenyakit"], 0, "Bibit siap tanam sehat kokoh."],
+  ["Penanaman di lahan kritis sebaiknya dilakukan pada \u2026", ["Awal musim hujan agar bibit cukup air", "Puncak kemarau kering", "Saat banjir besar", "Saat kebakaran", "Tanpa memperhatikan musim"], 0, "Tanam awal musim hujan."],
+  ["Pemeliharaan tanaman rehabilitasi meliputi penyulaman, penyiangan, dan \u2026", ["Perlindungan dari api, ternak, dan hama", "Pembakaran tanaman", "Pengabaian", "Penebangan tanaman muda", "Penggembalaan bebas"], 0, "Pelihara dan lindungi tanaman."],
+  ["Keberhasilan rehabilitasi dinilai dari \u2026", ["Persentase tumbuh dan pertumbuhan tanaman serta fungsi ekologis", "Jumlah bibit dibeli saja", "Harga bibit", "Jumlah foto", "Luas lahan dibuka"], 0, "Nilai tumbuh dan fungsi ekologis."],
+  ["Plot 20 m \xD7 20 m luasnya \u2026", ["0,04 hektare", "0,4 hektare", "4 hektare", "400 hektare", "0,004 hektare"], 0, "400 m\xB2 = 0,04 ha."],
+  ["Jika dalam plot 0,04 ha terdapat 20 pohon, kerapatan tegakan per hektare adalah \u2026", ["500 pohon/ha", "50 pohon/ha", "20 pohon/ha", "800 pohon/ha", "200 pohon/ha"], 0, "20\xF70,04=500 pohon/ha."],
+  ["Populasi satwa teramati 30 individu pada areal 10 km\xB2, kerapatannya \u2026", ["3 individu/km\xB2", "30 individu/km\xB2", "0,3 individu/km\xB2", "300 individu/km\xB2", "13 individu/km\xB2"], 0, "30\xF710=3/km\xB2."],
+  ["Perubahan tutupan hutan dari 1.000 ha menjadi 900 ha berarti kehilangan \u2026", ["100 ha atau 10%", "10 ha atau 1%", "900 ha", "100 ha atau 90%", "Tidak berubah"], 0, "Kehilangan 100 ha = 10%."],
+  ["Data curah hujan, suhu, dan kelembapan dicatat untuk \u2026", ["Analisis iklim mikro dan bahaya kebakaran", "Harga kayu", "Jadwal libur", "Warna seragam", "Menu pos"], 0, "Data cuaca untuk iklim dan karhutla."],
+  ["Stasiun cuaca otomatis membantu \u2026", ["Pemantauan cuaca dan peringatan dini karhutla", "Menjual data pribadi", "Menangkap satwa", "Menebang pohon", "Membuat hujan"], 0, "Stasiun cuaca peringatan dini."],
+  ["Pengelolaan DAS terpadu melibatkan sektor kehutanan, pertanian, air, dan \u2026", ["Masyarakat serta pemerintah daerah", "Hanya tambang", "Calo lahan", "Pemburu", "Penampung kayu"], 0, "DAS terpadu multipihak."],
+  ["Vegetasi riparian di tepi sungai berfungsi \u2026", ["Menahan erosi tebing dan menyaring aliran permukaan", "Menambah erosi", "Mengeringkan sungai", "Menghalangi ikan total", "Tempat buang sampah"], 0, "Riparian penahan erosi tebing."],
+  ["Mata air di kawasan hutan dilindungi dengan \u2026", ["Menjaga tutupan vegetasi di sekitarnya", "Menebang pohon sekitar", "Membeton seluruh area", "Membuang sampah", "Mengeringkan tanah"], 0, "Vegetasi menjaga mata air."],
+  ["Pengelolaan hutan lestari memerlukan keseimbangan pemanfaatan dan \u2026", ["Perlindungan serta pemulihan ekosistem", "Eksploitasi tanpa batas", "Pembakaran", "Perburuan bebas", "Penjualan kawasan"], 0, "Pemanfaatan seimbang perlindungan."],
+  ["Sertifikasi pengelolaan hutan lestari bertujuan \u2026", ["Memastikan pengelolaan memenuhi standar kelestarian", "Menjual kayu ilegal", "Menghapus pengawasan", "Menambah tebangan liar", "Mengabaikan masyarakat"], 0, "Sertifikasi standar kelestarian."],
+  ["Laporan kegiatan PEH harus memuat data lapangan, analisis, dan \u2026", ["Rekomendasi tindak lanjut pengelolaan", "Cerita pribadi", "Harga pasar saja", "Jadwal libur", "Daftar belanja"], 0, "Laporan data, analisis, rekomendasi."],
+  ["Etika profesi PEH menuntut kejujuran data dan \u2026", ["Tidak memanipulasi hasil inventarisasi/monitoring", "Mengubah data demi target", "Menjual data rahasia", "Mengabaikan ancaman kawasan", "Menerima suap"], 0, "Integritas data PEH."]
+];
+var PEH_FREE = [
+  ["PEH bertugas \u2026", ["Mengendalikan ekosistem hutan", "Menjual kayu", "Mengadili perkara", "Mengelola tambang", "Menetapkan pajak"], 0, "Pengendalian ekosistem hutan."],
+  ["Komponen biotik contohnya \u2026", ["Pohon dan satwa", "Batu", "Air", "Cahaya", "Tanah mineral"], 0, "Biotik makhluk hidup."],
+  ["Produsen utama ekosistem hutan adalah \u2026", ["Tumbuhan hijau", "Herbivora", "Karnivora", "Pengurai", "Parasit"], 0, "Tumbuhan produsen."],
+  ["Spesies endemik adalah spesies yang \u2026", ["Hanya ada alami di wilayah tertentu", "Ada di seluruh dunia", "Sudah punah", "Selalu invasif", "Hasil budidaya saja"], 0, "Endemik wilayah terbatas."],
+  ["Habitat adalah \u2026", ["Tempat hidup alami organisme", "Makanan saja", "Kandang saja", "Nama ilmiah", "Jumlah populasi"], 0, "Tempat hidup alami."],
+  ["SIG digunakan untuk \u2026", ["Analisis data spasial", "Menjual kayu", "Memadamkan api", "Menangkap pembalak", "Membuat seragam"], 0, "SIG data spasial."],
+  ["Dbh pohon diukur pada ketinggian \u2026", ["1,3 meter", "0,1 meter", "5 meter", "10 meter", "Pucuk"], 0, "Dbh 1,3 m."],
+  ["Kamera jebak memantau satwa \u2026", ["Sulit diamati langsung", "Ternak saja", "Ikan laut dalam", "Burung sangkar", "Serangga saja"], 0, "Satwa sulit diamati."],
+  ["Deforestasi meningkatkan \u2026", ["Gas rumah kaca", "Oksigen", "Pendinginan bumi", "Hujan pasti", "Biodiversitas"], 0, "Emisi karbon naik."],
+  ["Cagar alam termasuk \u2026", ["Kawasan suaka alam", "Pelestarian alam", "Hutan produksi", "Hutan lindung", "Penggunaan lain"], 0, "Suaka alam."],
+  ["Zona inti taman nasional untuk \u2026", ["Perlindungan mutlak", "Wisata bebas", "Penebangan", "Tambang", "Permukiman"], 0, "Perlindungan mutlak."],
+  ["Agroforestri memadukan pohon dengan \u2026", ["Pertanian/peternakan", "Tambang", "Gedung", "Jalan tol", "Pelabuhan"], 0, "Pohon dan pertanian."],
+  ["Tata hutan adalah \u2026", ["Penataan ruang hutan", "Penjualan hutan", "Pembakaran", "Penebangan bebas", "Pembagian lahan"], 0, "Penataan ruang hutan."],
+  ["AMDAL untuk kegiatan \u2026", ["Berdampak penting lingkungan", "Tanpa dampak", "Rumah tangga kecil", "Patroli", "Penanaman"], 0, "Dampak penting."],
+  ["Konservasi in-situ adalah pelestarian \u2026", ["Di habitat alami", "Di kebun binatang", "Di laboratorium", "Di pasar satwa", "Di kandang pribadi"], 0, "Di habitat alami."],
+  ["Restorasi gambut meliputi pembasahan, penanaman, dan \u2026", ["Kesejahteraan masyarakat", "Pengeringan", "Pembakaran", "Penambangan", "Sawit bebas"], 0, "Restorasi 3R."],
+  ["Plot 20\xD720 m luasnya \u2026", ["0,04 ha", "0,4 ha", "4 ha", "400 ha", "0,004 ha"], 0, "400 m\xB2=0,04 ha."],
+  ["Bibit siap tanam cirinya \u2026", ["Sehat dan kokoh", "Layu kuning", "Akar busuk", "Batang patah", "Berpenyakit"], 0, "Bibit sehat kokoh."],
+  ["Penanaman lahan kritis sebaiknya \u2026", ["Awal musim hujan", "Puncak kemarau", "Saat banjir", "Saat kebakaran", "Tanpa musim"], 0, "Awal musim hujan."],
+  ["Vegetasi riparian berfungsi \u2026", ["Menahan erosi tebing sungai", "Menambah erosi", "Mengeringkan sungai", "Tempat sampah", "Menghalangi ikan total"], 0, "Penahan erosi tebing."],
+  ["Monokultur berisiko \u2026", ["Hama meluas, biodiversitas rendah", "Biodiversitas tinggi", "Tanah selalu subur", "Satwa melimpah", "Tanpa risiko"], 0, "Rentan hama."],
+  ["Monitoring satwa bertujuan mengetahui \u2026", ["Tren populasi", "Harga pasar", "Warna satwa", "Jadwal wisata", "Jumlah pos"], 0, "Tren populasi."],
+  ["Jenis asli rehabilitasi dipilih karena \u2026", ["Adaptif dan mendukung satwa lokal", "Paling mahal", "Tidak butuh air", "Mengusir satwa", "Invasif"], 0, "Adaptif ekologis."],
+  ["Etika PEH menuntut \u2026", ["Kejujuran data", "Manipulasi data", "Jual data", "Terima suap", "Abaikan ancaman"], 0, "Integritas data."]
+];
+var PENYULUH_UMUM = [
+  ["Penyuluh Kehutanan adalah jabatan fungsional yang bertugas \u2026", ["Melakukan penyuluhan kehutanan kepada masyarakat sasaran", "Menjual kayu", "Mengadili perkara hutan", "Mengelola tambang", "Menetapkan pajak"], 0, "Penyuluh melakukan penyuluhan kehutanan."],
+  ["Penyuluhan kehutanan bertujuan \u2026", ["Meningkatkan pengetahuan, keterampilan, dan sikap masyarakat dalam pengelolaan hutan lestari", "Mengusir masyarakat dari hutan", "Menjual lahan hutan", "Membakar lahan", "Menutup informasi"], 0, "Penyuluhan meningkatkan kapasitas masyarakat."],
+  ["Sasaran penyuluhan kehutanan antara lain \u2026", ["Petani hutan, kelompok tani hutan, dan masyarakat sekitar hutan", "Hanya pejabat", "Hanya wisatawan asing", "Pembalak liar saja", "Calo izin"], 0, "Sasaran masyarakat sekitar hutan."],
+  ["Kelompok Tani Hutan (KTH) adalah \u2026", ["Kelompok masyarakat yang mengelola usaha kehutanan/perhutanan sosial", "Kelompok pembalak", "Perusahaan tambang", "Partai politik", "Kelompok wisata kota"], 0, "KTH kelompok pengelola usaha kehutanan."],
+  ["Perhutanan sosial memberi akses kelola hutan kepada \u2026", ["Masyarakat setempat secara legal", "Pembalak liar", "Perusahaan asing bebas", "Calo lahan", "Tidak ada pihak"], 0, "Akses kelola legal masyarakat."],
+  ["Skema perhutanan sosial antara lain hutan kemasyarakatan, hutan desa, dan \u2026", ["Hutan tanaman rakyat serta kemitraan kehutanan", "Tambang rakyat", "Perkebunan sawit bebas", "Permukiman bebas", "Perburuan bebas"], 0, "Skema perhutanan sosial."],
+  ["Hutan desa dikelola oleh \u2026", ["Lembaga desa untuk kesejahteraan masyarakat desa", "Perusahaan tambang", "Calo lahan", "Kelompok pemburu", "Wisatawan"], 0, "Hutan desa dikelola lembaga desa."],
+  ["Prinsip penyuluhan yang baik adalah \u2026", ["Partisipatif, dialogis, dan sesuai kebutuhan sasaran", "Satu arah memaksa", "Menakut-nakuti", "Tanpa mendengar sasaran", "Hanya ceramah panjang"], 0, "Penyuluhan partisipatif dialogis."],
+  ["Komunikasi penyuluhan yang efektif menggunakan bahasa \u2026", ["Sederhana dan dipahami sasaran setempat", "Istilah teknis rumit tanpa penjelasan", "Bahasa asing saja", "Kode rahasia", "Bahasa kasar"], 0, "Bahasa sederhana dipahami sasaran."],
+  ["Media penyuluhan contohnya \u2026", ["Poster, leaflet, video, dan demonstrasi plot", "Surat tilang", "Faktur penjualan kayu ilegal", "Papan harga tambang", "Tiket konser"], 0, "Media penyuluhan beragam."],
+  ["Demonstrasi plot (demplot) berguna untuk \u2026", ["Menunjukkan contoh praktik langsung kepada sasaran", "Menjual lahan", "Membakar contoh lahan", "Mengusir petani", "Menghitung pajak"], 0, "Demplot contoh praktik langsung."],
+  ["Metode penyuluhan perorangan contohnya \u2026", ["Kunjungan rumah/kebun dan konsultasi langsung", "Rapat akbar saja", "Siaran radio saja", "Poster saja", "Pameran saja"], 0, "Metode perorangan kunjungan langsung."],
+  ["Metode penyuluhan kelompok contohnya \u2026", ["Diskusi kelompok dan sekolah lapang", "Kunjungan rumah saja", "Surat pribadi saja", "Telepon saja", "Poster saja"], 0, "Metode kelompok diskusi/sekolah lapang."],
+  ["Metode penyuluhan massal contohnya \u2026", ["Radio, televisi, media sosial, dan kampanye", "Konsultasi pribadi", "Kunjungan kebun", "Diskusi kecil", "Pendampingan individu"], 0, "Metode massal media luas."],
+  ["Sekolah lapang adalah pembelajaran \u2026", ["Praktik langsung di lapangan bersama kelompok sasaran", "Di ruang kelas saja tanpa praktik", "Hanya membaca buku", "Ujian tertulis saja", "Wisata kota"], 0, "Sekolah lapang praktik lapangan."],
+  ["Identifikasi kebutuhan sasaran penyuluhan dilakukan melalui \u2026", ["Survei, diskusi, dan pengamatan kondisi masyarakat", "Tebakan penyuluh saja", "Perintah calo", "Harga pasar saja", "Tanpa data"], 0, "Identifikasi berbasis data sasaran."],
+  ["Programa penyuluhan adalah \u2026", ["Rencana kegiatan penyuluhan berdasarkan kebutuhan sasaran dan potensi wilayah", "Daftar belanja", "Jadwal konser", "Harga kayu", "Menu pos"], 0, "Programa rencana penyuluhan."],
+  ["Rencana kerja penyuluh memuat tujuan, sasaran, materi, metode, waktu, dan \u2026", ["Indikator keberhasilan serta biaya", "Harga lahan", "Nama pembeli kayu", "Jadwal libur saja", "Cerita pribadi"], 0, "Rencana kerja lengkap dengan indikator."],
+  ["Indikator keberhasilan penyuluhan contohnya \u2026", ["Peningkatan pengetahuan dan adopsi praktik lestari oleh sasaran", "Jumlah ceramah saja tanpa perubahan", "Harga kayu naik saja", "Jumlah foto penyuluh", "Luas lahan terbakar"], 0, "Keberhasilan perubahan sasaran."],
+  ["Adopsi inovasi oleh petani melalui tahapan sadar, minat, menilai, mencoba, dan \u2026", ["Menerapkan", "Menolak selamanya", "Membakar", "Menjual", "Melupakan"], 0, "Tahapan adopsi inovasi."],
+  ["Petani inovator (early adopter) berperan \u2026", ["Menjadi contoh awal penerapan inovasi bagi petani lain", "Menghalangi inovasi", "Menjual lahan", "Membakar demplot", "Menutup informasi"], 0, "Inovator contoh bagi petani lain."],
+  ["Kearifan lokal masyarakat sekitar hutan perlu \u2026", ["Dihargai dan dipadukan dengan ilmu kehutanan", "Dihilangkan paksa", "Diabaikan", "Dijual", "Ditertawakan"], 0, "Kearifan lokal dihargai."],
+  ["Materi penyuluhan pencegahan karhutla meliputi \u2026", ["Larangan membakar dan pembukaan lahan tanpa bakar", "Cara membakar diam-diam", "Jadwal patroli rahasia", "Harga lahan terbakar", "Cara membuat asap"], 0, "Materi pencegahan karhutla."],
+  ["Materi penyuluhan agroforestri menjelaskan paduan \u2026", ["Pohon dengan tanaman pertanian yang saling menguntungkan", "Tambang dan hutan", "Sawit dan gedung", "Jalan tol dan hutan", "Perikanan laut dan tambang"], 0, "Agroforestri pohon dan pertanian."],
+  ["Hasil hutan bukan kayu yang dapat dikembangkan masyarakat contohnya \u2026", ["Madu, rotan, bambu, dan tanaman obat", "Kayu ilegal", "Satwa dilindungi", "Batu bara", "Pasir sungai ilegal"], 0, "HHBK untuk usaha masyarakat."],
+  ["Lebah madu hutan bermanfaat juga untuk \u2026", ["Penyerbukan tumbuhan", "Membakar hutan", "Mengusir satwa", "Mengeringkan tanah", "Menambah asap"], 0, "Lebah membantu penyerbukan."],
+  ["Budidaya bambu bermanfaat karena bambu \u2026", ["Cepat tumbuh dan serbaguna untuk bahan dan kerajinan", "Tidak bisa dimanfaatkan", "Merusak tanah selalu", "Hanya untuk dibakar", "Mengusir air"], 0, "Bambu cepat tumbuh serbaguna."],
+  ["Tanaman obat keluarga (toga) di pekarangan bermanfaat untuk \u2026", ["Kesehatan keluarga dan pendapatan tambahan", "Membakar lahan", "Mengusir tetangga", "Menutup akses jalan", "Mengganti semua obat dokter tanpa aturan"], 0, "Toga untuk kesehatan dan pendapatan."],
+  ["Pemasaran hasil hutan masyarakat memerlukan \u2026", ["Kualitas produk, kemasan, dan akses pasar yang jelas", "Produk ilegal", "Harga gelap", "Calo saja", "Tanpa kualitas"], 0, "Pemasaran perlu kualitas dan akses pasar."],
+  ["Koperasi kelompok tani hutan bermanfaat untuk \u2026", ["Memperkuat modal, pemasaran, dan posisi tawar anggota", "Menjual lahan hutan", "Membagi hasil tebangan liar", "Menghindari aturan", "Menutup usaha anggota"], 0, "Koperasi memperkuat anggota."],
+  ["Pembukuan usaha kelompok yang baik mencatat \u2026", ["Pemasukan, pengeluaran, dan stok secara rapi", "Cerita pribadi", "Harga gosip", "Jadwal libur", "Menu makan"], 0, "Pembukuan rapi transparan."],
+  ["Modal usaha kelompok dapat berasal dari iuran anggota, bantuan program, dan \u2026", ["Pinjaman lembaga keuangan sesuai ketentuan", "Penjualan kayu ilegal", "Suap", "Perjudian", "Perambahan"], 0, "Sumber modal legal."],
+  ["Pendampingan pemberdayaan masyarakat bertujuan \u2026", ["Masyarakat mandiri mengelola usaha dan hutan lestari", "Masyarakat tergantung selamanya", "Menjual hutan", "Mengusir masyarakat", "Menutup usaha"], 0, "Pemberdayaan menuju kemandirian."],
+  ["Partisipasi perempuan dalam kelompok tani hutan perlu \u2026", ["Didorong agar setara dalam keputusan dan manfaat", "Dilarang", "Diabaikan", "Hanya untuk konsumsi rapat", "Tidak dicatat"], 0, "Kesetaraan partisipasi perempuan."],
+  ["Pemuda desa dapat berperan dalam kehutanan melalui \u2026", ["Usaha hasil hutan, wisata alam, dan teknologi informasi", "Pembalakan liar", "Perburuan satwa", "Pembakaran lahan", "Perjudian"], 0, "Pemuda berperan positif kehutanan."],
+  ["Wisata alam berbasis masyarakat harus menjaga \u2026", ["Kelestarian alam dan keselamatan pengunjung", "Sampah berserakan", "Perburuan satwa", "Pembakaran lahan", "Harga gelap"], 0, "Wisata lestari dan aman."],
+  ["Pemandu wisata alam lokal perlu memahami \u2026", ["Ekosistem, satwa, dan keselamatan pengunjung", "Cara berburu satwa", "Harga kayu ilegal", "Cara membakar lahan", "Jadwal patroli rahasia"], 0, "Pemandu paham ekosistem dan keselamatan."],
+  ["Konflik masyarakat dengan satwa liar ditangani penyuluh dengan \u2026", ["Edukasi mitigasi dan koordinasi petugas berwenang", "Mengajak membunuh satwa dilindungi", "Membakar habitat", "Menjual satwa", "Mengabaikan warga"], 0, "Mitigasi konflik satwa."],
+  ["Pagar penghalau dan tanaman penghalau dapat mengurangi \u2026", ["Gangguan satwa ke kebun masyarakat", "Hujan", "Harga pasar", "Jumlah anggota kelompok", "Kualitas bibit"], 0, "Penghalau mengurangi gangguan satwa."],
+  ["Penyuluhan rehabilitasi lahan kritis mengajarkan \u2026", ["Penanaman jenis sesuai, pemeliharaan, dan perlindungan tanaman", "Pembakaran lahan", "Penebangan pohon induk", "Penggembalaan bebas tanaman muda", "Pengabaian bibit"], 0, "Rehabilitasi lahan kritis."],
+  ["Bibit berkualitas untuk masyarakat cirinya \u2026", ["Sehat, kokoh, dan jenis sesuai lokasi tanam", "Layu berpenyakit", "Akar busuk", "Jenis invasif", "Tidak jelas asal"], 0, "Bibit sehat sesuai lokasi."],
+  ["Jarak tanam yang tepat bertujuan \u2026", ["Memberi ruang tumbuh dan cahaya cukup bagi tanaman", "Tanaman saling menekan", "Menghemat lahan tanpa peduli tumbuh", "Mengusir satwa", "Menambah kebakaran"], 0, "Jarak tanam ruang tumbuh."],
+  ["Pemupukan tanaman hutan rakyat harus \u2026", ["Sesuai kebutuhan dan dosis anjuran", "Sebanyak-banyaknya tanpa takaran", "Dengan limbah berbahaya", "Tidak pernah", "Saat kebakaran"], 0, "Pemupukan sesuai dosis."],
+  ["Pengendalian hama tanaman terpadu mengutamakan \u2026", ["Cara hayati dan mekanis, pestisida sebagai pilihan terakhir sesuai aturan", "Pestisida berlebihan", "Membakar tanaman", "Mengabaikan hama", "Menjual tanaman sakit"], 0, "PHT hayati dan mekanis dulu."],
+  ["Data potensi desa/wilayah penyuluhan meliputi sumber daya alam, kelompok, dan \u2026", ["Masalah serta peluang usaha masyarakat", "Harga saham", "Jadwal konser", "Menu warung", "Daftar hotel kota"], 0, "Data potensi wilayah penyuluhan."],
+  ["Peta wilayah kerja penyuluhan membantu \u2026", ["Merencanakan kunjungan dan prioritas sasaran", "Menjual lahan", "Menghindari sasaran", "Menutup informasi", "Menghitung pajak"], 0, "Peta kerja prioritas sasaran."],
+  ["Jadwal kunjungan penyuluh sebaiknya \u2026", ["Disepakati dengan kelompok dan dilaksanakan konsisten", "Rahasia dari sasaran", "Selalu berubah tanpa kabar", "Hanya saat ada bantuan", "Tidak perlu"], 0, "Kunjungan terjadwal konsisten."],
+  ["Buku kerja penyuluh mencatat \u2026", ["Kegiatan, materi, peserta, dan tindak lanjut penyuluhan", "Cerita pribadi saja", "Harga pasar gosip", "Jadwal libur", "Daftar belanja"], 0, "Buku kerja catatan penyuluhan."],
+  ["Evaluasi penyuluhan dilakukan untuk \u2026", ["Menilai capaian dan memperbaiki kegiatan berikutnya", "Mencari kesalahan sasaran saja", "Menghapus data", "Menghentikan penyuluhan selamanya", "Menjual laporan"], 0, "Evaluasi perbaikan penyuluhan."],
+  ["Laporan penyuluhan yang baik bersifat \u2026", ["Faktual, jelas, dan disertai data pendukung", "Dibuat-buat", "Tanpa tanggal", "Opini saja", "Disembunyikan"], 0, "Laporan faktual berdata."]
+];
+var PENYULUH_KHUSUS = [
+  ["Perencanaan penyuluhan diawali dengan \u2026", ["Identifikasi potensi wilayah dan kebutuhan sasaran", "Pembuatan laporan akhir", "Penjualan produk", "Pembakaran lahan", "Pembagian bantuan tanpa data"], 0, "Perencanaan dari identifikasi kebutuhan."],
+  ["Analisis masalah sasaran penyuluhan menggunakan data \u2026", ["Kondisi usaha, hutan, dan sosial ekonomi masyarakat", "Gosip", "Harga saham", "Ramalan", "Keinginan calo"], 0, "Analisis berbasis data masyarakat."],
+  ["Tujuan penyuluhan yang baik dirumuskan secara \u2026", ["Spesifik, terukur, dan sesuai kebutuhan sasaran", "Umum tanpa ukuran", "Rahasia", "Mustahil dicapai", "Tanpa sasaran"], 0, "Tujuan spesifik terukur."],
+  ["Materi penyuluhan dipilih berdasarkan \u2026", ["Kebutuhan sasaran dan prioritas masalah", "Kesukaan penyuluh saja", "Harga media", "Jadwal libur", "Perintah calo"], 0, "Materi sesuai kebutuhan sasaran."],
+  ["Metode penyuluhan dipilih mempertimbangkan sasaran, materi, dan \u2026", ["Sarana serta waktu yang tersedia", "Warna seragam", "Harga kayu", "Jadwal konser", "Menu rapat"], 0, "Metode sesuai kondisi."],
+  ["Penyebarluasan informasi kehutanan dapat melalui pertemuan kelompok, media cetak, dan \u2026", ["Media digital/media sosial yang terpercaya", "Rumor", "Pesan berantai tanpa sumber", "Calo informasi", "Papan harga tambang"], 0, "Informasi melalui media terpercaya."],
+  ["Informasi yang disebarluaskan penyuluh harus \u2026", ["Benar, jelas sumbernya, dan tidak menyesatkan", "Dibuat-buat", "Tanpa sumber", "Menakut-nakuti tanpa fakta", "Rahasia"], 0, "Informasi benar bersumber."],
+  ["Hoaks tentang bantuan kehutanan harus diluruskan dengan \u2026", ["Informasi resmi dari instansi berwenang", "Rumor baru", "Diam saja", "Meminta bayaran", "Menyebar ulang"], 0, "Luruskan dengan info resmi."],
+  ["Pendampingan kelompok tani hutan meliputi penguatan kelembagaan, usaha, dan \u2026", ["Pengelolaan hutan lestari", "Pembalakan liar", "Perambahan", "Pembakaran lahan", "Perburuan satwa"], 0, "Pendampingan kelembagaan dan lestari."],
+  ["Penguatan kelembagaan KTH meliputi AD/ART, kepengurusan, dan \u2026", ["Pertemuan rutin serta pembukuan transparan", "Pembagian lahan hutan", "Penjualan izin", "Penghapusan anggota tanpa aturan", "Perjudian"], 0, "Kelembagaan KTH kuat transparan."],
+  ["Rencana usaha KTH memuat produk, pasar, modal, dan \u2026", ["Analisis keuntungan serta risiko", "Harga gosip", "Jadwal libur", "Cerita pribadi", "Menu rapat"], 0, "Rencana usaha lengkap."],
+  ["Analisis usaha sederhana menghitung \u2026", ["Biaya, penerimaan, dan keuntungan", "Warna produk saja", "Jumlah anggota saja", "Harga tanah", "Jadwal wisata"], 0, "Analisis biaya dan keuntungan."],
+  ["Jika biaya usaha Rp4 juta dan penerimaan Rp5,5 juta, keuntungan adalah \u2026", ["Rp1,5 juta", "Rp9,5 juta", "Rp500 ribu", "Rp4 juta", "Rp5,5 juta"], 0, "5,5\u22124=1,5 juta."],
+  ["Produk madu hutan agar bernilai jual tinggi perlu \u2026", ["Kualitas bersih, kemasan baik, dan label jelas", "Dicampur air", "Kemasan kotor", "Tanpa label", "Dijual ilegal"], 0, "Kualitas dan kemasan madu."],
+  ["Sertifikasi produk hasil hutan masyarakat dapat membantu \u2026", ["Kepercayaan pasar dan akses pasar lebih luas", "Menjual produk ilegal", "Menghindari kualitas", "Menutup usaha", "Menambah perburuan"], 0, "Sertifikasi kepercayaan pasar."],
+  ["Pengembangan sistem penyuluhan meliputi kelembagaan, ketenagaan, penyelenggaraan, dan \u2026", ["Sarana prasarana penyuluhan", "Pembalakan", "Tambang", "Perburuan", "Pembakaran"], 0, "Sistem penyuluhan empat unsur."],
+  ["Kelembagaan penyuluhan kehutanan berfungsi \u2026", ["Mengorganisasikan penyelenggaraan penyuluhan", "Menjual kayu", "Mengadili perkara", "Mengelola tambang", "Menetapkan pajak"], 0, "Kelembagaan mengorganisasikan penyuluhan."],
+  ["Penyuluh swadaya adalah \u2026", ["Pelaku utama/usaha yang menjadi penyuluh bagi masyarakatnya", "Pejabat kementerian saja", "Calo izin", "Pembalak", "Wisatawan"], 0, "Penyuluh swadaya dari masyarakat."],
+  ["Penyuluh swasta berasal dari \u2026", ["Dunia usaha/lembaga nonpemerintah yang melakukan penyuluhan", "Kelompok pemburu", "Calo lahan", "Penampung kayu", "Partai politik"], 0, "Penyuluh swasta nonpemerintah."],
+  ["Kompetensi penyuluh meliputi pengetahuan teknis, komunikasi, dan \u2026", ["Fasilitasi pemberdayaan masyarakat", "Menjual izin", "Memalsukan laporan", "Mengadili perkara", "Menetapkan harga pasar"], 0, "Kompetensi teknis dan fasilitasi."],
+  ["Fasilitator penyuluhan berperan \u2026", ["Mempermudah proses belajar dan pengambilan keputusan kelompok", "Memaksa keputusan", "Mengambil alih usaha kelompok", "Menjual produk kelompok untuk diri", "Menutup diskusi"], 0, "Fasilitator mempermudah belajar kelompok."],
+  ["Teknik bertanya dalam diskusi kelompok bertujuan \u2026", ["Menggali pendapat dan pengalaman sasaran", "Mempermalukan peserta", "Menghentikan diskusi", "Menjual produk", "Menguji hafalan saja"], 0, "Bertanya menggali pendapat."],
+  ["Mendengarkan aktif dalam penyuluhan berarti \u2026", ["Memperhatikan, memahami, dan menanggapi dengan tepat", "Memotong pembicaraan", "Mengabaikan sasaran", "Bermain telepon", "Memaksa pendapat"], 0, "Mendengarkan aktif."],
+  ["Bahasa tubuh penyuluh yang baik adalah \u2026", ["Terbuka, ramah, dan menghargai sasaran", "Mengancam", "Meremehkan", "Membelakangi sasaran terus", "Berteriak"], 0, "Bahasa tubuh ramah menghargai."],
+  ["Alat bantu penyuluhan yang baik harus \u2026", ["Jelas, sederhana, dan sesuai materi serta sasaran", "Rumit tanpa penjelasan", "Mahal saja", "Tidak terbaca", "Menyesatkan"], 0, "Alat bantu jelas sederhana."],
+  ["Video penyuluhan pendek efektif bila \u2026", ["Fokus satu pesan utama dan mudah dipahami", "Terlalu panjang tanpa inti", "Tanpa suara dan teks jelas", "Berisi hoaks", "Hanya iklan"], 0, "Video fokus satu pesan."],
+  ["Pemantauan kegiatan penyuluhan dilakukan untuk \u2026", ["Memastikan kegiatan berjalan sesuai rencana", "Menghentikan kegiatan", "Menjual laporan", "Menghapus data", "Menghindari sasaran"], 0, "Pemantauan kesesuaian rencana."],
+  ["Evaluasi hasil penyuluhan menilai perubahan \u2026", ["Pengetahuan, sikap, keterampilan, dan praktik sasaran", "Warna media saja", "Jumlah foto", "Harga kayu saja", "Jadwal libur"], 0, "Evaluasi perubahan sasaran."],
+  ["Kuesioner sebelum dan sesudah penyuluhan digunakan untuk mengukur \u2026", ["Peningkatan pengetahuan peserta", "Harga produk", "Luas hutan saja", "Jumlah pegawai", "Curah hujan"], 0, "Pre-post test pengetahuan."],
+  ["Jika peserta benar 12 dari 20 soal, persentase benarnya \u2026", ["60%", "12%", "20%", "40%", "80%"], 0, "12\xF720=60%."],
+  ["Kelompok beranggotakan 25 orang, yang hadir 20 orang, tingkat kehadiran \u2026", ["80%", "20%", "25%", "50%", "100%"], 0, "20\xF725=80%."],
+  ["Pelaporan penyuluhan disampaikan kepada \u2026", ["Atasan/instansi sesuai ketentuan dan tepat waktu", "Calo", "Pembalak", "Media gosip", "Tidak perlu dilaporkan"], 0, "Laporan ke instansi tepat waktu."],
+  ["Data sasaran penyuluhan harus dijaga \u2026", ["Kerahasiaan dan keakuratannya", "Untuk dijual", "Diumumkan data pribadi bebas", "Diubah-ubah", "Dihapus"], 0, "Data sasaran rahasia akurat."],
+  ["Pendampingan akses permodalan kelompok meliputi \u2026", ["Informasi sumber modal legal dan penyusunan proposal usaha", "Pinjaman ilegal berbunga mencekik", "Penjualan kayu ilegal", "Perjudian", "Suap bank"], 0, "Akses modal legal."],
+  ["Proposal usaha kelompok yang baik memuat latar belakang, rencana kegiatan, anggaran, dan \u2026", ["Indikator hasil yang diharapkan", "Cerita pribadi", "Harga gosip", "Jadwal libur", "Menu rapat"], 0, "Proposal usaha lengkap."],
+  ["Kemitraan usaha hasil hutan harus dituangkan dalam \u2026", ["Perjanjian tertulis yang jelas hak dan kewajibannya", "Janji lisan calo", "Kesepakatan rahasia merugikan kelompok", "Tanpa dokumen", "Pesan singkat tanpa isi"], 0, "Kemitraan perjanjian tertulis."],
+  ["Harga jual produk kelompok sebaiknya ditentukan berdasarkan \u2026", ["Biaya produksi, kualitas, dan harga pasar", "Keinginan pembeli saja", "Harga gosip", "Tanpa perhitungan", "Harga termurah selalu"], 0, "Harga dari biaya dan pasar."],
+  ["Negosiasi pemasaran yang baik bersifat \u2026", ["Saling menguntungkan dan transparan", "Menipu pembeli", "Memaksa", "Rahasia dari anggota", "Menggunakan calo ilegal"], 0, "Negosiasi transparan menguntungkan."],
+  ["Pengelolaan hutan rakyat lestari memerlukan rencana tebang dan \u2026", ["Penanaman kembali setelah penebangan", "Tebang habis tanpa tanam", "Pembakaran lahan", "Perambahan kawasan", "Penjualan lahan"], 0, "Tebang dan tanam kembali."],
+  ["Dokumen asal usul kayu hutan rakyat diperlukan untuk \u2026", ["Membuktikan legalitas kayu yang diperdagangkan", "Menjual kayu ilegal", "Menghindari pajak saja", "Menutup data", "Mengelabui pembeli"], 0, "Legalitas kayu hutan rakyat."],
+  ["Penyuluhan legalitas kayu membantu masyarakat \u2026", ["Memasarkan kayu secara sah dan menghindari sanksi", "Menjual kayu curian", "Memalsukan dokumen", "Menghindari petugas", "Membakar dokumen"], 0, "Legalitas kayu masyarakat."],
+  ["Sistem verifikasi legalitas hasil hutan bertujuan \u2026", ["Memastikan kayu berasal dari sumber legal", "Melegalkan kayu curian", "Menambah tebangan liar", "Menghapus dokumen", "Menutup pasar legal"], 0, "Verifikasi sumber legal kayu."],
+  ["Pendampingan wisata alam masyarakat meliputi pemanduan, keselamatan, dan \u2026", ["Pengelolaan sampah serta konservasi", "Perburuan satwa", "Pembakaran lahan", "Penjualan satwa", "Sampah berserakan"], 0, "Wisata aman dan konservasi."],
+  ["Interpretasi alam dalam wisata adalah \u2026", ["Menjelaskan makna ekosistem kepada pengunjung agar peduli", "Mengarang cerita palsu", "Menjual satwa", "Membakar hutan", "Menutup informasi"], 0, "Interpretasi menumbuhkan kepedulian."],
+  ["Penyuluhan perubahan iklim kepada masyarakat menjelaskan \u2026", ["Peran hutan menyerap karbon dan cara adaptasi setempat", "Hutan penyebab utama tanpa solusi", "Membakar hutan mengurangi iklim", "Mengabaikan cuaca ekstrem", "Menebang semua pohon"], 0, "Iklim dan peran hutan."],
+  ["Adaptasi petani hutan terhadap kekeringan contohnya \u2026", ["Menanam jenis tahan kering dan menghemat air", "Membakar lahan", "Menebang pohon pelindung mata air", "Mengeringkan embung", "Mengabaikan musim"], 0, "Adaptasi kekeringan."],
+  ["Pengembangan sistem informasi penyuluhan digital membantu \u2026", ["Penyebarluasan materi dan pelaporan lebih cepat", "Hoaks menyebar", "Data pribadi bocor", "Penyuluhan berhenti", "Kelompok dibubarkan"], 0, "Digital mempercepat penyuluhan."],
+  ["Grup pesan kelompok tani hutan sebaiknya digunakan untuk \u2026", ["Informasi kegiatan dan diskusi usaha yang bermanfaat", "Hoaks dan judi", "Jual satwa dilindungi", "Fitnah", "Spam"], 0, "Grup untuk informasi bermanfaat."],
+  ["Etika penyuluh menuntut kejujuran, tidak menerima suap, dan \u2026", ["Mengutamakan kepentingan masyarakat sasaran", "Mengambil keuntungan pribadi dari bantuan", "Memalsukan laporan", "Menjual data sasaran", "Memaksa sasaran"], 0, "Etika penyuluh integritas."],
+  ["Bantuan program untuk kelompok harus disalurkan \u2026", ["Sesuai ketentuan, transparan, dan tepat sasaran", "Ke keluarga penyuluh saja", "Tanpa catatan", "Dijual kembali", "Dipotong calo"], 0, "Bantuan transparan tepat sasaran."]
+];
+var PENYULUH_FREE = [
+  ["Penyuluh Kehutanan bertugas \u2026", ["Menyuluh masyarakat sasaran kehutanan", "Menjual kayu", "Mengadili perkara", "Mengelola tambang", "Menetapkan pajak"], 0, "Penyuluhan kehutanan."],
+  ["Sasaran penyuluhan antara lain \u2026", ["Kelompok tani hutan", "Hanya pejabat", "Wisatawan asing saja", "Pembalak saja", "Calo izin"], 0, "Kelompok tani hutan."],
+  ["Perhutanan sosial memberi akses kelola kepada \u2026", ["Masyarakat setempat legal", "Pembalak liar", "Calo lahan", "Perusahaan bebas", "Tidak ada"], 0, "Akses legal masyarakat."],
+  ["Penyuluhan yang baik bersifat \u2026", ["Partisipatif dan dialogis", "Memaksa", "Menakut-nakuti", "Tanpa mendengar", "Ceramah saja"], 0, "Partisipatif dialogis."],
+  ["Demplot berguna untuk \u2026", ["Contoh praktik langsung", "Menjual lahan", "Membakar lahan", "Mengusir petani", "Menghitung pajak"], 0, "Contoh praktik."],
+  ["Sekolah lapang adalah pembelajaran \u2026", ["Praktik langsung di lapangan", "Kelas saja", "Membaca saja", "Ujian saja", "Wisata kota"], 0, "Praktik lapangan."],
+  ["Programa penyuluhan adalah \u2026", ["Rencana kegiatan penyuluhan", "Daftar belanja", "Jadwal konser", "Harga kayu", "Menu pos"], 0, "Rencana penyuluhan."],
+  ["HHBK contohnya \u2026", ["Madu dan rotan", "Kayu ilegal", "Satwa dilindungi", "Batu bara", "Pasir ilegal"], 0, "Hasil hutan bukan kayu."],
+  ["Koperasi KTH bermanfaat untuk \u2026", ["Modal dan pemasaran anggota", "Menjual lahan", "Tebangan liar", "Menghindari aturan", "Menutup usaha"], 0, "Memperkuat anggota."],
+  ["Pemberdayaan bertujuan masyarakat \u2026", ["Mandiri mengelola usaha lestari", "Tergantung selamanya", "Menjual hutan", "Terusir", "Menutup usaha"], 0, "Kemandirian masyarakat."],
+  ["Materi pencegahan karhutla meliputi \u2026", ["Larangan membakar, lahan tanpa bakar", "Membakar diam-diam", "Jadwal patroli rahasia", "Harga lahan terbakar", "Membuat asap"], 0, "Pencegahan karhutla."],
+  ["Bibit berkualitas cirinya \u2026", ["Sehat dan kokoh", "Layu sakit", "Akar busuk", "Invasif", "Asal tidak jelas"], 0, "Bibit sehat kokoh."],
+  ["Evaluasi penyuluhan untuk \u2026", ["Menilai capaian dan perbaikan", "Menyalahkan sasaran", "Menghapus data", "Menghentikan selamanya", "Menjual laporan"], 0, "Capaian dan perbaikan."],
+  ["Perencanaan penyuluhan diawali \u2026", ["Identifikasi kebutuhan sasaran", "Laporan akhir", "Penjualan produk", "Pembakaran", "Bantuan tanpa data"], 0, "Identifikasi kebutuhan."],
+  ["Informasi penyuluh harus \u2026", ["Benar dan jelas sumbernya", "Dibuat-buat", "Tanpa sumber", "Menakut-nakuti", "Rahasia"], 0, "Benar bersumber."],
+  ["Biaya Rp4 juta, penerimaan Rp5,5 juta, untung \u2026", ["Rp1,5 juta", "Rp9,5 juta", "Rp500 ribu", "Rp4 juta", "Rp5,5 juta"], 0, "Selisih 1,5 juta."],
+  ["Penyuluh swadaya berasal dari \u2026", ["Pelaku utama/usaha masyarakat", "Pejabat saja", "Calo izin", "Pembalak", "Wisatawan"], 0, "Dari masyarakat."],
+  ["Fasilitator berperan \u2026", ["Mempermudah belajar kelompok", "Memaksa keputusan", "Mengambil usaha kelompok", "Menjual produk diri", "Menutup diskusi"], 0, "Mempermudah belajar."],
+  ["Benar 12 dari 20 soal berarti \u2026", ["60%", "12%", "20%", "40%", "80%"], 0, "12/20=60%."],
+  ["Kemitraan usaha dituangkan dalam \u2026", ["Perjanjian tertulis jelas", "Janji calo", "Kesepakatan rahasia", "Tanpa dokumen", "Pesan kosong"], 0, "Perjanjian tertulis."],
+  ["Hutan rakyat lestari perlu tebang dan \u2026", ["Tanam kembali", "Tebang habis", "Bakar lahan", "Rambah kawasan", "Jual lahan"], 0, "Tanam kembali."],
+  ["Wisata alam masyarakat menjaga \u2026", ["Kelestarian dan keselamatan", "Sampah berserakan", "Perburuan", "Pembakaran", "Harga gelap"], 0, "Lestari dan aman."],
+  ["Etika penyuluh menuntut \u2026", ["Kejujuran dan anti-suap", "Ambil untung bantuan", "Palsukan laporan", "Jual data", "Paksa sasaran"], 0, "Integritas penyuluh."],
+  ["Bantuan kelompok disalurkan \u2026", ["Transparan tepat sasaran", "Ke keluarga penyuluh", "Tanpa catatan", "Dijual lagi", "Dipotong calo"], 0, "Transparan tepat sasaran."]
+];
+var SKB_BATCH2_EXAMS = {
+  "skb-polhut-pemula-gratis": { track: "skb", durationMin: 25, questions: mk(UMUM, PEMULA_FREE) },
+  "skb-polhut-pemula": { track: "skb", durationMin: 90, questions: [...mk(UMUM, PEMULA_UMUM), ...mk(KHUSUS, PEMULA_KHUSUS)] },
+  "skb-polhut-terampil-gratis": { track: "skb", durationMin: 25, questions: mk(UMUM, TERAMPIL_FREE) },
+  "skb-polhut-terampil": { track: "skb", durationMin: 90, questions: [...mk(UMUM, TERAMPIL_UMUM), ...mk(KHUSUS, TERAMPIL_KHUSUS)] },
+  "skb-manggala-agni-gratis": { track: "skb", durationMin: 25, questions: mk(UMUM, MANGGALA_FREE) },
+  "skb-manggala-agni": { track: "skb", durationMin: 90, questions: [...mk(UMUM, MANGGALA_UMUM), ...mk(KHUSUS, MANGGALA_KHUSUS)] },
+  "skb-peh-gratis": { track: "skb", durationMin: 25, questions: mk(UMUM, PEH_FREE) },
+  "skb-peh": { track: "skb", durationMin: 90, questions: [...mk(UMUM, PEH_UMUM), ...mk(KHUSUS, PEH_KHUSUS)] },
+  "skb-penyuluh-kehutanan-gratis": { track: "skb", durationMin: 25, questions: mk(UMUM, PENYULUH_FREE) },
+  "skb-penyuluh-kehutanan": { track: "skb", durationMin: 90, questions: [...mk(UMUM, PENYULUH_UMUM), ...mk(KHUSUS, PENYULUH_KHUSUS)] }
+};
+
+// src/questions-skb.ts
+function shuffled2(stem, items, answer) {
+  let seed = 0;
+  for (let i = 0;i < stem.length; i++)
+    seed = seed * 31 + stem.charCodeAt(i) >>> 0;
+  const order = items.map((_, i) => i);
+  for (let i = order.length - 1;i > 0; i--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed = seed >>> 0;
+    const j = (seed >>> 8) % (i + 1);
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return {
+    items: order.map((i) => items[i]),
+    answer: order.indexOf(answer)
+  };
+}
+var mk2 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled2(stem, options, answer);
+  return { subtest, stem, options: s.items, answer: s.answer, explanation };
+});
+var UMUM2 = "Kemampuan Umum";
+var KHUSUS2 = "Kemampuan Khusus";
 var POLHUT_UMUM = [
   ["Tiga unsur yang harus ada agar api dapat menyala (segitiga api) adalah \u2026", ["Bahan bakar, oksigen, dan sumber panas", "Air, angin, dan bahan bakar", "Oksigen, karbon dioksida, dan panas", "Bahan bakar, air, dan tanah", "Panas, asap, dan bara"], 0, "Segitiga api terdiri atas bahan bakar, oksigen, dan sumber panas; memutus salah satu unsur akan memadamkan api."],
   ["Kebakaran yang membakar lapisan bahan organik di bawah permukaan tanah gambut disebut kebakaran \u2026", ["Tajuk", "Permukaan", "Bawah tanah", "Serasah", "Pohon berdiri"], 2, "Kebakaran bawah tanah membakar gambut/bahan organik di bawah permukaan dan sulit dipadamkan karena membara lama."],
@@ -7316,47 +8006,48 @@ var SKB_EXAMS = {
   "skb-polhut-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk(UMUM, POLHUT_FREE)
+    questions: mk2(UMUM2, POLHUT_FREE)
   },
   "skb-polhut": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk(UMUM, POLHUT_UMUM), ...mk(KHUSUS, POLHUT_KHUSUS)]
+    questions: [...mk2(UMUM2, POLHUT_UMUM), ...mk2(KHUSUS2, POLHUT_KHUSUS)]
   },
   "skb-perawat-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk(UMUM, PERAWAT_FREE)
+    questions: mk2(UMUM2, PERAWAT_FREE)
   },
   "skb-perawat": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk(UMUM, PERAWAT_UMUM), ...mk(KHUSUS, PERAWAT_KHUSUS)]
+    questions: [...mk2(UMUM2, PERAWAT_UMUM), ...mk2(KHUSUS2, PERAWAT_KHUSUS)]
   },
   "skb-apoteker-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk(UMUM, APOTEKER_FREE)
+    questions: mk2(UMUM2, APOTEKER_FREE)
   },
   "skb-apoteker": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk(UMUM, APOTEKER_UMUM), ...mk(KHUSUS, APOTEKER_KHUSUS)]
+    questions: [...mk2(UMUM2, APOTEKER_UMUM), ...mk2(KHUSUS2, APOTEKER_KHUSUS)]
   },
   "skb-dosen-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk(KHUSUS, DOSEN_FREE)
+    questions: mk2(KHUSUS2, DOSEN_FREE)
   },
   "skb-dosen": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk(KHUSUS, DOSEN_KHUSUS), ...mk(UMUM, DOSEN_UMUM)]
-  }
+    questions: [...mk2(KHUSUS2, DOSEN_KHUSUS), ...mk2(UMUM2, DOSEN_UMUM)]
+  },
+  ...SKB_BATCH2_EXAMS
 };
 
 // src/questions.ts
-function shuffled2(stem, items, answer) {
+function shuffled3(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
     seed = seed * 31 + stem.charCodeAt(i) >>> 0;
@@ -7377,12 +8068,12 @@ function shuffled2(stem, items, answer) {
     order
   };
 }
-var mk2 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled2(stem, options, answer);
+var mk3 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled3(stem, options, answer);
   return { subtest, stem, options: s.items, answer: s.answer, explanation };
 });
 var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled2(stem, options, answer);
+  const s = shuffled3(stem, options, answer);
   return {
     subtest,
     passage,
@@ -7395,7 +8086,7 @@ var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanat
 var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
   const weights = opts.map((o) => o[1]);
   const best = weights.indexOf(Math.max(...weights));
-  const s = shuffled2(stem, opts, best);
+  const s = shuffled3(stem, opts, best);
   return {
     subtest: "TKP",
     stem,
@@ -7405,7 +8096,7 @@ var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
     explanation
   };
 });
-var TWK = mk2("TWK", [
+var TWK = mk3("TWK", [
   [
     "Bunyi sila ketiga Pancasila adalah \u2026",
     ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia", "Ketuhanan Yang Maha Esa"],
@@ -7545,7 +8236,7 @@ var TWK = mk2("TWK", [
     "Indonesia Raya diperdengarkan secara instrumental pada Kongres Pemuda II, 28 Oktober 1928."
   ]
 ]);
-var TIU = mk2("TIU", [
+var TIU = mk3("TIU", [
   [
     "Sinonim kata \u201Cabsah\u201D adalah \u2026",
     ["Batal", "Sah", "Ragu", "Palsu", "Lama"],
@@ -7940,7 +8631,7 @@ var TKP = tkp([
     "Anti-radikalisme dan intoleransi: jangan menyebar hasutan, ingatkan, dan laporkan melalui jalur yang ada."
   ]
 ]);
-var PU = mk2("Penalaran Umum", [
+var PU = mk3("Penalaran Umum", [
   [
     "Pola bilangan: 4, 9, 16, 25, 36, \u2026 Bilangan berikutnya adalah \u2026",
     ["42", "45", "48", "49", "64"],
@@ -8080,7 +8771,7 @@ var PU = mk2("Penalaran Umum", [
     "Pola Fibonacci: tiap bilangan jumlah dua sebelumnya. 13 + 21 = 34."
   ]
 ]);
-var KUANTITATIF = mk2("Kuantitatif", [
+var KUANTITATIF = mk3("Kuantitatif", [
   [
     "Jika 3x + 7 = 25, nilai x adalah \u2026",
     ["4", "5", "6", "7", "8"],
@@ -8374,7 +9065,7 @@ var LITERASI = [
     ]
   ])
 ];
-var TWK_EXTRA = mk2("TWK", [
+var TWK_EXTRA = mk3("TWK", [
   [
     "Piagam Jakarta dirumuskan pada tanggal \u2026",
     ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "28 Oktober 1928"],
@@ -8466,7 +9157,7 @@ var TWK_EXTRA = mk2("TWK", [
     "Pasal 36A mengatur lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
   ]
 ]);
-var TIU_EXTRA = mk2("TIU", [
+var TIU_EXTRA = mk3("TIU", [
   [
     "Sinonim kata \u201Ceksklusif\u201D adalah \u2026",
     ["Umum", "Khusus", "Terbuka", "Biasa", "Murah"],
@@ -8920,7 +9611,7 @@ var TKP_EXTRA = tkp([
     "Anti-radikalisme: cegah penyebaran paham kekerasan melalui jalur resmi."
   ]
 ]);
-var PU_EXTRA = mk2("Penalaran Umum", [
+var PU_EXTRA = mk3("Penalaran Umum", [
   [
     "Pola: 3, 7, 15, 31, 63, \u2026 Berikutnya adalah \u2026",
     ["95", "111", "127", "128", "135"],
@@ -9072,7 +9763,7 @@ var PU_EXTRA = mk2("Penalaran Umum", [
     "Dadu 6 kemungkinan \xD7 koin 2 kemungkinan = 12 hasil."
   ]
 ]);
-var KUANTITATIF_EXTRA = mk2("Kuantitatif", [
+var KUANTITATIF_EXTRA = mk3("Kuantitatif", [
   [
     "Jika 2x \u2212 5 = 11, nilai x adalah \u2026",
     ["6", "7", "8", "9", "16"],
@@ -9417,7 +10108,7 @@ var EXAMS = {
       {
         track: "cpns",
         durationMin: 100,
-        questions: [...mk2("TWK", extra.twk), ...mk2("TIU", extra.tiu), ...tkp(extra.tkp)],
+        questions: [...mk3("TWK", extra.twk), ...mk3("TIU", extra.tiu), ...tkp(extra.tkp)],
         targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
       }
     ];
@@ -10354,8 +11045,300 @@ var STRATEGI_PAGE = {
   ]
 };
 
-// src/belajar-skb.ts
+// src/belajar-skb-batch2.ts
 var SUMBER = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
+var LINKS = [
+  { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+  { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+];
+var INFO = (formasi) => [
+  { label: "Formasi 2026", value: formasi },
+  { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+  { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+  { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
+];
+var SKB_BATCH2_BELAJAR_PAGES = [
+  {
+    id: "skb-polhut-pemula",
+    track: "skb",
+    title: "SKB Polisi Kehutanan Pemula",
+    subtitle: "SKB \xB7 Kehutanan \xB7 B/5457/2024 no. 394",
+    info: INFO("Bagian dari 60.000 formasi Polhut (SLTA 21.000 \xB7 D-III 18.000 \xB7 S-1 21.000)"),
+    intro: "Materi pokok Polisi Kehutanan Pemula (B/5457/2024 no. 394): Kemampuan Umum meliputi UU 20/2023 tentang ASN, UU 41/1999 tentang Kehutanan, UU 5/1990 tentang Konservasi Sumber Daya Alam Hayati dan Ekosistem, serta pengetahuan umum dan teknis. Kemampuan Khusus meliputi UU 18/2013 tentang Pencegahan dan Pemberantasan Perusakan Hutan, Permenhut P.75/Menhut-II/2014 tentang Polisi Kehutanan, PP 23/2021 tentang Penyelenggaraan Kehutanan, dan Perkapolri 9/2021 tentang Kepolisian Khusus. " + SUMBER,
+    tips: [
+      "Hafalkan pasangan nomor dan isi peraturan: UU 20/2023 ASN, UU 41/1999 Kehutanan, UU 5/1990 Konservasi, UU 18/2013 P3H, PP 23/2021 Penyelenggaraan Kehutanan.",
+      "Pahami fungsi pokok hutan (konservasi, lindung, produksi) dan kawasan suaka/pelestarian alam.",
+      "Latih kasus dasar: kayu tanpa SKSHH, jerat satwa, hotspot dan groundcheck, suap dari pelanggar.",
+      "Ingat Polhut adalah PNS berwenang kepolisian khusus kehutanan; penyidikan oleh PPNS Kehutanan dan/atau Polri."
+    ],
+    topics: [
+      "Umum: UU 20/2023 tentang ASN",
+      "Umum: UU 41/1999 tentang Kehutanan",
+      "Umum: UU 5/1990 tentang Konservasi SDA Hayati dan Ekosistem",
+      "Umum: Pengetahuan Umum dan Teknis Kehutanan",
+      "Khusus: UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan",
+      "Khusus: Permenhut P.75/Menhut-II/2014 tentang Polisi Kehutanan",
+      "Khusus: PP 23/2021 Penyelenggaraan Kehutanan",
+      "Khusus: Perkapolri 9/2021 Kepolisian Khusus"
+    ],
+    videos: [],
+    links: LINKS,
+    syncNote: "Tryout SKB Polisi Kehutanan Pemula berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 394, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "ASN dan peraturan kehutanan dasar",
+        body: "UU 20/2023 mengatur ASN yang terdiri atas PNS dan PPPK, dengan nilai dasar BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif. UU 41/1999 adalah UU Kehutanan: berdasarkan fungsi pokoknya hutan dibedakan menjadi hutan konservasi, hutan lindung (sistem penyangga kehidupan), dan hutan produksi. UU 5/1990 mengatur konservasi: kawasan suaka alam (cagar alam, suaka margasatwa) dan kawasan pelestarian alam (taman nasional, taman hutan raya, taman wisata alam), serta perlindungan tumbuhan dan satwa liar. Hutan negara berada pada tanah yang tidak dibebani hak atas tanah; hutan hak sebaliknya.",
+        points: ["UU 20/2023 ASN; UU 41/1999 Kehutanan; UU 5/1990 Konservasi.", "Fungsi hutan: konservasi, lindung, produksi.", "Suaka alam \u2260 pelestarian alam."],
+        sync: "Soal tryout menanyakan nomor UU, BerAKHLAK, fungsi hutan, dan kawasan konservasi.",
+        examples: [{ question: "Undang-undang tentang Konservasi Sumber Daya Alam Hayati dan Ekosistemnya adalah \u2026", options: ["UU 41/1999", "UU 5/1990", "UU 18/2013", "UU 20/2023"], answerIndex: 1, explanation: "UU 5/1990 adalah UU Konservasi." }]
+      },
+      {
+        heading: "Pengetahuan umum dan teknis kehutanan",
+        body: "Konsep dasar yang diuji: deforestasi (hilangnya tutupan hutan permanen) berbeda dari degradasi (penurunan kualitas hutan); rehabilitasi memulihkan fungsi hutan rusak; hasil hutan bukan kayu contohnya rotan dan madu; jasa lingkungan contohnya wisata alam dan penyerapan karbon. Keterampilan teknis dasar: pita diameter untuk diameter batang, kompas untuk arah, GPS untuk koordinat, skala peta (1:50.000 berarti 1 cm = 500 m), dan tanda batas kawasan untuk kepastian hukum. Perambahan adalah pendudukan kawasan hutan tanpa hak; pembalakan liar adalah penebangan tanpa izin sah; angkutan hasil hutan wajib dokumen sah SKSHH.",
+        points: ["Deforestasi \u2260 degradasi.", "SKSHH dokumen sah angkutan hasil hutan.", "Skala 1:50.000 \u2192 1 cm = 500 m."],
+        sync: "Soal tryout menguji konsep dasar, alat ukur, skala peta, dan hitungan luas/kecepatan patroli."
+      },
+      {
+        heading: "UU 18/2013 dan tindak pidana kehutanan",
+        body: "UU 18/2013 tentang Pencegahan dan Pemberantasan Perusakan Hutan (P3H) melarang pembalakan liar, penggunaan kawasan hutan tanpa izin, menampung/membeli/menjual kayu ilegal, memalsukan dokumen hasil hutan, dan membakar hutan. Korporasi pelaku perusakan hutan dapat dimintai pertanggungjawaban pidana; alat berat yang digunakan dapat disita sebagai barang bukti. Penyidikan dilakukan PPNS Kehutanan dan/atau Polri mengikuti hukum acara pidana: tersangka berhak bantuan hukum dan praduga tak bersalah, alat bukti sah meliputi keterangan saksi, ahli, surat, petunjuk, dan keterangan terdakwa.",
+        points: ["UU P3H: korporasi dapat dipidana.", "Barang bukti disita dan dicatat resmi.", "Penyidikan PPNS Kehutanan dan/atau Polri."],
+        sync: "Soal tryout berbentuk kasus muatan kayu, dokumen palsu, dan langkah penindakan awal."
+      },
+      {
+        heading: "Polisi Kehutanan, penyelenggaraan kehutanan, dan Polsus",
+        body: "Permenhut P.75/Menhut-II/2014 mengatur Polisi Kehutanan: PNS dengan wewenang kepolisian khusus di bidang kehutanan, bertugas melindungi dan mengamankan hutan, kawasan hutan, dan hasil hutan melalui patroli, penjagaan, dan pemeriksaan dokumen. PP 23/2021 mengatur Penyelenggaraan Kehutanan termasuk perencanaan, pengelolaan, perhutanan sosial, persetujuan berusaha pemanfaatan hutan, dan persetujuan penggunaan kawasan hutan. Perkapolri 9/2021 mengatur Kepolisian Khusus: kepolisian pada instansi pemerintah tertentu dengan wewenang terbatas pada bidang instansinya, berkoordinasi dengan Polri. Integritas petugas: menolak suap, tidak membocorkan jadwal operasi, laporan faktual.",
+        points: ["P.75/2014 Polhut; PP 23/2021 Penyelenggaraan Kehutanan; Perkapolri 9/2021 Polsus.", "Wewenang Polsus terbatas bidang instansi.", "Integritas: tolak suap, laporan faktual."],
+        sync: "Soal tryout menguji tugas Polhut, patroli, pemeriksaan dokumen, dan integritas."
+      }
+    ]
+  },
+  {
+    id: "skb-polhut-terampil",
+    track: "skb",
+    title: "SKB Polisi Kehutanan Terampil",
+    subtitle: "SKB \xB7 Kehutanan \xB7 B/5457/2024 no. 395",
+    info: INFO("Bagian dari 60.000 formasi Polhut (SLTA 21.000 \xB7 D-III 18.000 \xB7 S-1 21.000)"),
+    intro: "Materi pokok Polisi Kehutanan Terampil (B/5457/2024 no. 395): Kemampuan Umum meliputi UU 20/2023, wawasan kehutanan, pengetahuan umum, UU 41/1999, PP 23/2021, dan UU 5/1990. Kemampuan Khusus meliputi UU 18/2013, Permenhut P.75/Menhut-II/2014, Perkapolri 9/2021, tugas pokok fungsi dan peran Polhut, operasi fungsional pengamanan hutan dan peredaran hasil hutan, kesamaptaan, penanganan kebakaran hutan, penjagaan, patroli, dan keterampilan teknis. " + SUMBER,
+    tips: [
+      "Kuasai operasi fungsional dan gabungan, pemeriksaan SKSHH (jenis, volume, asal, tujuan, masa berlaku), dan tata usaha hasil hutan.",
+      "Latih keterampilan teknis: peta topografi, koordinat UTM, volume kayu, GPS, kamera jebak, citra satelit.",
+      "Pahami kesamaptaan, pertolongan pertama lapangan, penjagaan pos, register, dan serah terima jaga.",
+      "Penanganan karhutla: pemadaman dini, sekat bakar, pompa jinjing, mopping up, keselamatan tim."
+    ],
+    topics: [
+      "Umum: UU 20/2023, Wawasan Kehutanan, Pengetahuan Umum",
+      "Umum: UU 41/1999, PP 23/2021, UU 5/1990",
+      "Khusus: UU 18/2013, Permenhut P.75/2014, Perkapolri 9/2021",
+      "Khusus: Tugas Pokok, Fungsi dan Peran Polisi Kehutanan",
+      "Khusus: Operasi Fungsional Pengamanan Hutan dan Peredaran Hasil Hutan",
+      "Khusus: Kesamaptaan",
+      "Khusus: Penanganan Kebakaran Hutan",
+      "Khusus: Penjagaan dan Patroli",
+      "Khusus: Keterampilan Teknis"
+    ],
+    videos: [],
+    links: LINKS,
+    syncNote: "Tryout SKB Polisi Kehutanan Terampil berisi 100 soal orisinal (50 Umum + 50 Khusus) mengikuti materi pokok B/5457/2024 no. 395, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Wawasan kehutanan dan pengelolaan lestari",
+        body: "Pengelolaan hutan lestari menyeimbangkan aspek ekologi, ekonomi, dan sosial. Pengukuhan kawasan hutan meliputi penunjukan, penataan batas, pemetaan, dan penetapan sehingga kawasan memiliki kepastian hukum. Kesatuan Pengelolaan Hutan (KPH) mengelola hutan di tingkat tapak. Konsep penting: hutan primer dan sekunder, spesies endemik dan invasif, koridor satwa, fragmentasi habitat, konflik manusia-satwa, mangrove pelindung pantai, gambut penyimpan karbon yang rusak oleh drainase berlebihan, serta perhutanan sosial untuk masyarakat setempat.",
+        points: ["Lestari = ekologi + ekonomi + sosial.", "KPH pengelola tingkat tapak.", "Fragmentasi mengisolasi populasi satwa."],
+        sync: "Soal tryout menguji wawasan kehutanan, KPH, gambut, mangrove, dan konflik satwa.",
+        examples: [{ question: "Kontur yang rapat pada peta topografi menunjukkan lereng \u2026", options: ["Landai", "Curam", "Datar", "Berair"], answerIndex: 1, explanation: "Kontur rapat berarti perubahan ketinggian cepat: lereng curam." }]
+      },
+      {
+        heading: "Operasi pengamanan dan peredaran hasil hutan",
+        body: "Operasi fungsional dilaksanakan rutin oleh Polhut sesuai rencana; operasi gabungan melibatkan Polri dan instansi terkait, diawali briefing tugas, sasaran, dan keselamatan. Pemeriksaan angkutan hasil hutan memeriksa kesesuaian jenis, jumlah/volume, asal, tujuan, dan masa berlaku SKSHH \u2014 dokumen kedaluwarsa tidak sah. Tata usaha hasil hutan mengawasi legalitas peredaran; penandaan kayu untuk ketertelusuran asal-usul. Stok penampungan yang jauh melebihi dokumen masuk menunjukkan dugaan kayu ilegal. Barang sitaan diamankan di tempat aman dan tercatat dengan berita acara penyitaan.",
+        points: ["Periksa SKSHH: jenis, volume, asal, tujuan, masa berlaku.", "Kelebihan stok = dugaan kayu ilegal.", "Sitaan aman dan tercatat resmi."],
+        sync: "Soal tryout berbentuk kasus dokumen, stok penampungan, dan operasi gabungan."
+      },
+      {
+        heading: "Kesamaptaan, penjagaan, dan patroli",
+        body: "Kesamaptaan meliputi kesiapan fisik, mental, dan keterampilan lapangan, dijaga dengan latihan berkala. Pertolongan pertama: pingsan karena panas dipindahkan ke tempat teduh dan diberi cairan bila sadar; gigitan ular berbisa diimobilisasi dan segera dievakuasi ke fasilitas kesehatan \u2014 jangan diiris atau disedot. Penjagaan pos mencatat kejadian dalam buku register dan serah terima disertai pemeriksaan inventaris. Patroli preventif mencegah gangguan, patroli represif menindak pelaku; rute bervariasi mencakup titik rawan agar tidak mudah ditebak, temuan didokumentasikan dengan foto berkoordinat dan waktu.",
+        points: ["Gigitan ular: imobilisasi + evakuasi.", "Register pos dan serah terima inventaris.", "Rute patroli bervariasi, titik rawan."],
+        sync: "Soal tryout menguji kesamaptaan, P3K lapangan, pos jaga, dan strategi patroli."
+      },
+      {
+        heading: "Penanganan kebakaran hutan dan keterampilan teknis",
+        body: "Pemadaman dini saat api kecil mencegah kebakaran besar. Teknik: pemadaman langsung pada tepi api yang aman, sekat bakar memutus bahan bakar, pompa jinjing menyemprotkan air, mopping up mendinginkan sisa bara. Keselamatan: perhatikan arah angin, jalur evakuasi, komunikasi tim, dan APD lengkap; api tajuk berangin kencang berbahaya didekati. Keterampilan teknis: membaca peta dan kontur, koordinat UTM dalam meter, volume kayu dari diameter dan panjang, GPS, kamera jebak, dan citra satelit untuk perubahan tutupan hutan dan hotspot.",
+        points: ["Pemadaman dini, sekat bakar, mopping up.", "UTM satuan meter; volume dari diameter \xD7 panjang.", "Keselamatan tim di atas segalanya."],
+        sync: "Soal tryout menguji teknik pemadaman, hitungan volume kayu, peta, dan GPS."
+      }
+    ]
+  },
+  {
+    id: "skb-manggala-agni",
+    track: "skb",
+    title: "SKB Manggala Agni Terampil",
+    subtitle: "SKB \xB7 Kehutanan \xB7 B/5457/2024 no. 144",
+    info: INFO("5.465 formasi Manggala Agni"),
+    intro: "Materi pokok Manggala Agni Terampil (B/5457/2024 no. 144): Kemampuan Umum meliputi wawasan regulasi dan wawasan umum lingkungan hidup dan kehutanan, pengendalian kebakaran hutan dan lahan, serta jabatan fungsional Manggala Agni. Kemampuan Khusus meliputi pendampingan pencegahan karhutla, pemeliharaan sekat bakar/sekat kanal/embung/kantong air, penyadartahuan, sistem peringatan dan deteksi dini, patroli pencegahan, groundcheck hotspot, pemadaman darat, dukungan pemadaman udara, evakuasi korban, inventarisasi areal bekas karhutla, dan inovasi pengendalian karhutla. " + SUMBER,
+    tips: [
+      "Kuasai segitiga api, tipe kebakaran (permukaan, tajuk, bawah tanah/gambut), dan perilaku api (kepala, sayap, ekor).",
+      "Pahami gambut: rewetting, sekat kanal, embung dan kantong air sebagai sumber air pemadaman.",
+      "Hotspot satelit wajib groundcheck; laporan memuat koordinat, kondisi api, luas, vegetasi, tindakan.",
+      "Keselamatan pemadaman: APD, zona aman, jalur evakuasi, komunikasi, rotasi regu, hidrasi."
+    ],
+    topics: [
+      "Umum: Regulasi Lingkungan Hidup dan Kehutanan",
+      "Umum: Regulasi Pengendalian Kebakaran Hutan dan Lahan",
+      "Umum: Regulasi Jabatan Fungsional Manggala Agni",
+      "Umum: Wawasan Umum Lingkungan Hidup, Kehutanan, dan Karhutla",
+      "Khusus: Pendampingan dan Penyadartahuan Pencegahan Karhutla",
+      "Khusus: Pemeliharaan Sekat Bakar, Sekat Kanal, Embung, Kantong Air",
+      "Khusus: Sistem Peringatan dan Deteksi Dini, Patroli Pencegahan",
+      "Khusus: Groundcheck Hotspot",
+      "Khusus: Pemadaman Darat dan Dukungan Pemadaman Udara",
+      "Khusus: Evakuasi Korban, Inventarisasi Bekas Karhutla, Inovasi"
+    ],
+    videos: [],
+    links: LINKS,
+    syncNote: "Tryout SKB Manggala Agni berisi 100 soal orisinal (50 Umum + 50 Khusus) mengikuti materi pokok B/5457/2024 no. 144, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Dasar kebakaran hutan dan lahan",
+        body: "Api memerlukan segitiga api: bahan bakar, oksigen, sumber panas. Tipe kebakaran: permukaan (serasah dan tumbuhan bawah), tajuk (menyebar di pucuk pohon dibantu angin), dan bawah tanah pada gambut yang membara lama. Perilaku api dipengaruhi bahan bakar, cuaca, dan topografi; kepala api menyebar tercepat searah angin, sayap ke samping, ekor melawan angin dan lambat. Api lebih cepat menanjak lereng karena memanaskan bahan bakar di atasnya. Kemarau panjang, kelembapan rendah, angin kencang, dan El Ni\xF1o meningkatkan bahaya karhutla. Asap mengganggu pernapasan terutama anak, lansia, ibu hamil, dan penderita asma; kualitas udara diinformasikan melalui ISPU.",
+        points: ["Segitiga api dan tiga tipe kebakaran.", "Head fire tercepat searah angin.", "Gambut terbakar di bawah permukaan."],
+        sync: "Soal tryout menguji segitiga api, tipe dan perilaku api, cuaca, dan dampak asap.",
+        examples: [{ question: "Pompa mengalirkan 200 liter/menit. Dalam 30 menit air yang dialirkan adalah \u2026", options: ["600 liter", "6.000 liter", "60.000 liter", "3.000 liter"], answerIndex: 1, explanation: "200 \xD7 30 = 6.000 liter." }]
+      },
+      {
+        heading: "Pencegahan, deteksi dini, dan patroli",
+        body: "Pencegahan melalui pendampingan dan penyadartahuan masyarakat: larangan membakar, dampak asap, sanksi, dan alternatif pembukaan lahan tanpa bakar (mekanis/manual, sisa vegetasi menjadi kompos/mulsa), dibantu Masyarakat Peduli Api (MPA). Sarana pencegahan dipelihara: sekat bakar dibersihkan dari bahan bakar, sekat kanal menahan air agar gambut basah (rewetting), embung dan kantong air menampung air pemadaman. Deteksi dini memanfaatkan hotspot satelit, data cuaca, menara pengawas, dan laporan masyarakat; hotspot bukan pasti kebakaran sehingga wajib groundcheck. Patroli pencegahan ditingkatkan pada musim kemarau memeriksa titik rawan, sekat, dan sumber air.",
+        points: ["Alternatif tanpa bakar: mekanis + kompos.", "Sekat kanal dan rewetting menjaga gambut basah.", "Hotspot wajib groundcheck."],
+        sync: "Soal tryout menguji pencegahan, sarana karhutla, deteksi dini, dan patroli."
+      },
+      {
+        heading: "Pemadaman darat dan udara",
+        body: "Pemadaman langsung (direct attack) pada tepi api yang aman didekati; pemadaman tidak langsung membuat sekat bakar di depan laju api; backfiring hanya oleh petugas terlatih secara terkendali. Prioritas: keselamatan manusia, permukiman, lalu hutan/lahan. Peralatan: pompa jinjing, selang, nozzle (kabut untuk pendinginan/perlindungan), gepyok, sekop, dan APD lengkap. Kebakaran gambut memerlukan pembasahan menyeluruh hingga dingin, bukan sekali siram permukaan. Dukungan udara water bombing efektif bila dikoordinasikan tim darat, dengan area jatuhan air bebas personel dan warga. Posko mengoordinasikan data, personel, dan logistik; rotasi regu mencegah kelelahan.",
+        points: ["Direct vs indirect attack.", "Gambut dibasahi menyeluruh.", "Water bombing terkoordinasi darat."],
+        sync: "Soal tryout berbentuk kasus pemadaman, peralatan, hitungan air/selang/regu, dan keselamatan."
+      },
+      {
+        heading: "Evakuasi, inventarisasi bekas karhutla, dan inovasi",
+        body: "Evakuasi korban diprioritaskan bagi warga terdampak asap/api terutama kelompok rentan, ke udara bersih dan fasilitas kesehatan bila bergejala sesak napas. Setelah api benar-benar padam dan area aman, inventarisasi areal bekas karhutla mencatat luas terbakar (GPS/citra satelit dan verifikasi), jenis vegetasi, tingkat kerusakan, dan kebutuhan pemulihan berupa rehabilitasi vegetasi dan pembasahan gambut. Perusahaan pemegang izin wajib memiliki sarana pengendalian karhutla dan bertanggung jawab atas kebakaran di arealnya. Inovasi pengendalian karhutla contohnya aplikasi pelaporan titik api dan patroli berbasis data satelit yang teruji membantu respons lebih cepat.",
+        points: ["Evakuasi prioritas kelompok rentan.", "Inventarisasi setelah area aman.", "Inovasi teruji dan aplikatif."],
+        sync: "Soal tryout menguji evakuasi, inventarisasi, tanggung jawab perusahaan, dan inovasi."
+      }
+    ]
+  },
+  {
+    id: "skb-peh",
+    track: "skb",
+    title: "SKB Pengendali Ekosistem Hutan (PEH) Ahli Pertama",
+    subtitle: "SKB \xB7 Kehutanan \xB7 B/5457/2024 no. 316",
+    info: INFO("1.136 formasi Pengendali Ekosistem Hutan"),
+    intro: "Materi pokok PEH Ahli Pertama (B/5457/2024 no. 316): Kemampuan Umum meliputi wawasan umum jabatan PEH, wawasan umum lingkungan hidup dan kehutanan, peraturan data dan informasi konservasi sumber daya hutan dan ekosistem, serta pengendalian kebakaran hutan dan lahan. Kemampuan Khusus meliputi peraturan data dan informasi PEH, perlindungan dan pengelolaan lingkungan hidup, tata hutan dan penyusunan rencana pengelolaan hutan, konservasi sumber daya hutan dan ekosistem, pengendalian perubahan iklim, serta pengelolaan kawasan suaka alam dan kawasan pelestarian alam. " + SUMBER,
+    tips: [
+      "Kuasai ekologi dasar: produsen-konsumen-pengurai, biodiversitas gen/spesies/ekosistem, endemik vs invasif, suksesi.",
+      "Teknik inventarisasi: plot contoh, dbh 1,3 m, transek, kamera jebak, kerapatan populasi, SIG dan penginderaan jauh.",
+      "Konservasi in-situ vs ex-situ, zonasi taman nasional, daya dukung wisata, patroli SMART.",
+      "Iklim: stok karbon, alometrik biomassa, restorasi gambut 3R, mitigasi dan adaptasi."
+    ],
+    topics: [
+      "Umum: Wawasan Umum Jabatan PEH",
+      "Umum: Wawasan Umum Lingkungan Hidup dan Kehutanan",
+      "Umum: Peraturan, Data dan Informasi Konservasi SDH dan Ekosistem",
+      "Umum: Pengendalian Kebakaran Hutan dan Lahan",
+      "Khusus: Peraturan, Data dan Informasi PEH",
+      "Khusus: Perlindungan dan Pengelolaan Lingkungan Hidup",
+      "Khusus: Tata Hutan dan Penyusunan Rencana Pengelolaan Hutan",
+      "Khusus: Konservasi SDH dan Ekosistem",
+      "Khusus: Pengendalian Perubahan Iklim",
+      "Khusus: Pengelolaan Kawasan Suaka Alam dan Pelestarian Alam"
+    ],
+    videos: [],
+    links: LINKS,
+    syncNote: "Tryout SKB PEH berisi 100 soal orisinal (50 Umum + 50 Khusus) mengikuti materi pokok B/5457/2024 no. 316, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Ekologi hutan dan biodiversitas",
+        body: "Ekosistem hutan terdiri atas komponen biotik (pohon, satwa, jamur, mikroba) dan abiotik (tanah, air, udara, cahaya). Tumbuhan hijau adalah produsen utama; energi mengalir melalui rantai makanan dan pengurai mengembalikan unsur hara. Keanekaragaman hayati meliputi tingkat gen, spesies, dan ekosistem. Spesies endemik hanya ditemukan alami di wilayah tertentu, sedangkan spesies invasif menggeser spesies asli. Habitat adalah tempat hidup alami; relung ekologi adalah peran spesies. Suksesi adalah perubahan komunitas bertahap menuju stabil; hutan primer masih alami, hutan sekunder tumbuh pascagangguan. Monokultur berisiko hama meluas dan biodiversitas rendah; agroforestri memadukan pohon dengan pertanian.",
+        points: ["Biotik + abiotik; produsen tumbuhan hijau.", "Endemik vs invasif.", "Suksesi, hutan primer/sekunder."],
+        sync: "Soal tryout menguji ekologi dasar, biodiversitas, dan tipe hutan.",
+        examples: [{ question: "Plot 20 m \xD7 20 m luasnya \u2026", options: ["0,04 hektare", "0,4 hektare", "4 hektare", "400 hektare"], answerIndex: 0, explanation: "400 m\xB2 = 0,04 ha." }]
+      },
+      {
+        heading: "Inventarisasi, data, dan informasi ekosistem",
+        body: "Inventarisasi flora-fauna mengetahui jenis dan kelimpahan spesies. Plot contoh mengukur tegakan mewakili areal luas; diameter setinggi dada (dbh) diukur 1,3 m; luas bidang dasar dari penampang batang per hektare. Transek garis untuk survei vegetasi dan satwa; kamera jebak memantau satwa sulit diamati; jejak dan kotoran adalah tanda keberadaan satwa. Kerapatan populasi adalah individu per satuan luas. SIG mengelola data spasial dan penginderaan jauh memantau tutupan hutan, kebakaran, dan perubahan lahan. Data konservasi harus akurat, mutakhir, dan dapat dipertanggungjawabkan; etika PEH melarang manipulasi data.",
+        points: ["Dbh 1,3 m; plot contoh mewakili areal.", "Kerapatan = individu per luas.", "SIG dan citra satelit untuk data spasial."],
+        sync: "Soal tryout menguji teknik inventarisasi dan hitungan plot/kerapatan/tutupan."
+      },
+      {
+        heading: "Tata hutan, lingkungan hidup, dan konservasi",
+        body: "Tata hutan menata ruang hutan berdasarkan fungsi dan rencana pengelolaan; rencana jangka panjang memuat visi, misi, dan program kawasan. Blok kawasan konservasi dibagi menurut fungsi ekosistem dan pemanfaatan yang diperbolehkan. Perlindungan lingkungan hidup berprinsip pencegahan pencemaran/kerusakan; AMDAL untuk kegiatan berdampak penting; limbah diolah sesuai baku mutu. Konservasi in-situ di habitat alami, ex-situ di penangkaran/kebun raya berizin dengan standar kesejahteraan satwa. Pelepasliaran dan translokasi memerlukan kajian kesehatan, perilaku, genetik, dan habitat. Ancaman kawasan: perambahan, perburuan, kebakaran, invasif, pencemaran; patroli SMART mencatat dan menganalisis data pengamanan.",
+        points: ["Tata hutan dan blok pengelolaan.", "AMDAL dampak penting.", "In-situ vs ex-situ."],
+        sync: "Soal tryout menguji tata hutan, AMDAL, konservasi, dan ancaman kawasan."
+      },
+      {
+        heading: "Perubahan iklim dan pengelolaan KSA/KPA",
+        body: "Karbon hutan tersimpan pada biomassa, tanah, serasah, dan kayu mati; deforestasi dan kebakaran gambut melepaskan emisi besar. Mitigasi: mengurangi deforestasi/degradasi dan menanam kembali hutan; adaptasi: jenis tahan kekeringan dan konektivitas habitat. Biomassa diukur dengan persamaan alometrik dari diameter dan tinggi. Restorasi gambut meliputi pembasahan, penanaman kembali, dan kesejahteraan masyarakat (3R). Pengelolaan kawasan suaka alam dan pelestarian alam mengutamakan kelestarian ekosistem: zona inti taman nasional perlindungan mutlak, zona pemanfaatan untuk wisata terbatas sesuai daya dukung, penelitian berizin, dan restorasi dengan jenis asli serta pemantauan keberhasilan tumbuh.",
+        points: ["Mitigasi vs adaptasi iklim.", "Restorasi gambut 3R.", "Zona inti mutlak, pemanfaatan terbatas."],
+        sync: "Soal tryout menguji karbon, alometrik, restorasi, dan zonasi kawasan."
+      }
+    ]
+  },
+  {
+    id: "skb-penyuluh-kehutanan",
+    track: "skb",
+    title: "SKB Penyuluh Kehutanan Ahli Pertama",
+    subtitle: "SKB \xB7 Kehutanan \xB7 B/5457/2024 no. 362",
+    info: INFO("1.147 formasi Penyuluh Kehutanan"),
+    intro: "Materi pokok Penyuluh Kehutanan Ahli Pertama (B/5457/2024 no. 362): Kemampuan Umum meliputi wawasan umum perencanaan penyuluhan, penyebarluasan informasi, pendampingan pemberdayaan sasaran, pengembangan sistem penyuluhan, serta pemantauan evaluasi dan pelaporan penyuluhan kehutanan. Kemampuan Khusus adalah teknis kelima bidang tersebut. Sasaran penyuluhan antara lain petani hutan, Kelompok Tani Hutan (KTH), dan masyarakat sekitar hutan, termasuk pengelola perhutanan sosial. " + SUMBER,
+    tips: [
+      "Prinsip penyuluhan: partisipatif, dialogis, bahasa sederhana, sesuai kebutuhan sasaran.",
+      "Metode perorangan, kelompok (diskusi, sekolah lapang), dan massal; demplot sebagai contoh praktik.",
+      "Perencanaan berbasis identifikasi kebutuhan; programa dan rencana kerja dengan indikator terukur.",
+      "Pendampingan KTH: kelembagaan, rencana usaha, pembukuan, pemasaran, legalitas kayu, etika anti-suap."
+    ],
+    topics: [
+      "Umum: Perencanaan Penyuluhan Kehutanan",
+      "Umum: Penyebarluasan Informasi Penyuluhan Kehutanan",
+      "Umum: Pendampingan Pemberdayaan Sasaran Penyuluhan",
+      "Umum: Pengembangan Sistem Penyuluhan Kehutanan",
+      "Umum: Pemantauan, Evaluasi dan Pelaporan Penyuluhan",
+      "Khusus: Teknis Perencanaan Penyuluhan",
+      "Khusus: Teknis Penyebarluasan Informasi",
+      "Khusus: Teknis Pendampingan Pemberdayaan Sasaran",
+      "Khusus: Teknis Pengembangan Sistem Penyuluhan",
+      "Khusus: Teknis Pemantauan, Evaluasi dan Pelaporan"
+    ],
+    videos: [],
+    links: LINKS,
+    syncNote: "Tryout SKB Penyuluh Kehutanan berisi 100 soal orisinal (50 Umum + 50 Khusus) mengikuti materi pokok B/5457/2024 no. 362, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Dasar dan perencanaan penyuluhan kehutanan",
+        body: "Penyuluhan kehutanan meningkatkan pengetahuan, keterampilan, dan sikap masyarakat sasaran \u2014 petani hutan, Kelompok Tani Hutan, masyarakat sekitar hutan \u2014 dalam pengelolaan hutan lestari, termasuk perhutanan sosial (hutan kemasyarakatan, hutan desa, hutan tanaman rakyat, kemitraan kehutanan) yang memberi akses kelola legal kepada masyarakat. Penyuluhan yang baik partisipatif dan dialogis dengan bahasa sederhana. Perencanaan diawali identifikasi potensi wilayah dan kebutuhan sasaran melalui survei, diskusi, dan pengamatan; hasilnya dituangkan dalam programa penyuluhan dan rencana kerja berisi tujuan spesifik terukur, sasaran, materi, metode, waktu, indikator keberhasilan, dan biaya. Adopsi inovasi melalui tahap sadar, minat, menilai, mencoba, menerapkan.",
+        points: ["Sasaran: KTH dan masyarakat sekitar hutan.", "Perencanaan dari identifikasi kebutuhan.", "Tujuan spesifik dan terukur."],
+        sync: "Soal tryout menguji sasaran, perhutanan sosial, programa, dan adopsi inovasi.",
+        examples: [{ question: "Biaya usaha kelompok Rp4 juta dan penerimaan Rp5,5 juta. Keuntungannya \u2026", options: ["Rp500 ribu", "Rp1,5 juta", "Rp4 juta", "Rp9,5 juta"], answerIndex: 1, explanation: "5,5 \u2212 4 = 1,5 juta." }]
+      },
+      {
+        heading: "Metode dan penyebarluasan informasi",
+        body: "Metode perorangan: kunjungan rumah/kebun dan konsultasi. Metode kelompok: diskusi kelompok dan sekolah lapang (praktik langsung di lapangan). Metode massal: radio, televisi, media sosial, kampanye. Media penyuluhan meliputi poster, leaflet, video fokus satu pesan, dan demonstrasi plot (demplot) sebagai contoh praktik langsung. Informasi yang disebarluaskan harus benar dan jelas sumbernya; hoaks diluruskan dengan informasi resmi. Materi yang sering disuluhkan: pencegahan karhutla dan lahan tanpa bakar, agroforestri, hasil hutan bukan kayu (madu, rotan, bambu, tanaman obat), rehabilitasi lahan kritis, dan mitigasi konflik satwa. Kearifan lokal dihargai dan dipadukan dengan ilmu kehutanan.",
+        points: ["Perorangan, kelompok, massal.", "Demplot contoh praktik langsung.", "Informasi benar bersumber resmi."],
+        sync: "Soal tryout menguji metode, media, dan materi penyuluhan."
+      },
+      {
+        heading: "Pendampingan pemberdayaan sasaran",
+        body: "Pendampingan bertujuan masyarakat mandiri mengelola usaha dan hutan lestari. Penguatan kelembagaan KTH meliputi AD/ART, kepengurusan, pertemuan rutin, dan pembukuan transparan. Rencana usaha memuat produk, pasar, modal, analisis biaya-penerimaan-keuntungan, dan risiko. Koperasi memperkuat modal, pemasaran, dan posisi tawar; kemitraan dituangkan dalam perjanjian tertulis; harga jual berdasarkan biaya, kualitas, dan pasar. Partisipasi perempuan dan pemuda didorong setara. Legalitas kayu hutan rakyat dibuktikan dokumen asal usul dan verifikasi legalitas agar kayu dapat dipasarkan sah. Bantuan program disalurkan transparan tepat sasaran; etika penyuluh melarang suap dan keuntungan pribadi dari bantuan.",
+        points: ["Kelembagaan dan pembukuan transparan.", "Analisis usaha: biaya, penerimaan, untung.", "Legalitas kayu dan etika anti-suap."],
+        sync: "Soal tryout berbentuk kasus usaha KTH, hitungan keuntungan, dan etika penyuluh."
+      },
+      {
+        heading: "Sistem penyuluhan serta pemantauan dan evaluasi",
+        body: "Sistem penyuluhan meliputi kelembagaan, ketenagaan, penyelenggaraan, dan sarana prasarana. Selain penyuluh PNS ada penyuluh swadaya (pelaku utama/usaha dari masyarakat) dan penyuluh swasta (dunia usaha/lembaga nonpemerintah). Kompetensi penyuluh: pengetahuan teknis, komunikasi, dan fasilitasi pemberdayaan \u2014 mendengarkan aktif, bertanya menggali pendapat, bahasa tubuh ramah. Pemantauan memastikan kegiatan sesuai rencana; evaluasi menilai perubahan pengetahuan, sikap, keterampilan, dan praktik sasaran, antara lain dengan kuesioner sebelum-sesudah. Buku kerja mencatat kegiatan, materi, peserta, tindak lanjut; laporan faktual berdata disampaikan tepat waktu; data sasaran dijaga kerahasiaan dan keakuratannya.",
+        points: ["Penyuluh PNS, swadaya, swasta.", "Evaluasi perubahan sasaran.", "Laporan faktual tepat waktu."],
+        sync: "Soal tryout menguji sistem penyuluhan, fasilitasi, monev, dan hitungan persentase."
+      }
+    ]
+  }
+];
+
+// src/belajar-skb.ts
+var SUMBER2 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
 var SKB_BELAJAR_PAGES = [
   {
     id: "skb-polhut",
@@ -10368,7 +11351,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
     ],
-    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER,
+    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER2,
     tips: [
       "Kuasai peraturan inti: UU 41/1999 Kehutanan, UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan, UU 5/1990 Konservasi, PP 23/2021 Penyelenggaraan Kehutanan.",
       "Latih soal studi kasus: penindakan di tempat kejadian, dokumen angkutan hasil hutan (SKSHH), dan prosedur yustisi.",
@@ -10490,7 +11473,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Catatan angka formasi", value: "Angka rincian per instansi; sumber lain menyebut headline berbeda \u2014 pakai rincian ini dengan catatan selisih sumber" }
     ],
-    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER,
+    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER2,
     tips: [
       "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
       "Hafalkan prinsip etik: otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan, veracity, fidelity.",
@@ -10623,7 +11606,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
       { label: "Catatan jumlah soal", value: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin bila sudah terkonfirmasi" }
     ],
-    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER,
+    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER2,
     tips: [
       "Kuasai regulasi inti: UU 17/2023, PP 28/2024 (termasuk pengecualian obat keras tertentu Pasal 922), Permenkes 72/2016 dan 74/2016.",
       "Latih perhitungan farmasi: dosis mg/kgBB, konversi sirup mg/5 ml, pengenceran C1V1=C2V2, jumlah obat.",
@@ -10753,7 +11736,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Metode Kemendiktisaintek", value: "CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5)" },
       { label: "Metode Kemenag", value: "CAT 50% + Praktik & Sikap Kerja Berwawasan Moderasi Beragama 40% + Wawancara Moderasi Beragama 10%" }
     ],
-    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER,
+    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER2,
     tips: [
       "Kuasai Tri Dharma dan etika akademik: plagiarisme, integritas, konflik kepentingan, penilaian objektif.",
       "Latih penalaran: silogisme, deret, persentase, korelasi vs kausalitas, berpikir kritis-kreatif-strategis.",
@@ -10866,6 +11849,7 @@ var SKB_BELAJAR_PAGES = [
     ]
   }
 ];
+SKB_BELAJAR_PAGES.push(...SKB_BATCH2_BELAJAR_PAGES);
 
 // src/belajar.ts
 var BELAJAR_AI_VIDEOS = {
@@ -12678,6 +13662,116 @@ var DEFAULT_PACKAGES = [
     isFree: 0,
     active: 1,
     sort: 18
+  },
+  {
+    slug: "skb-polhut-pemula-gratis",
+    track: "skb",
+    title: "SKB Polisi Kehutanan Pemula Gratis",
+    description: "Contoh soal SKB Polisi Kehutanan Pemula: 24 soal orisinal materi pokok B/5457/2024 no. 394: UU 20/2023 ASN, UU 41/1999, UU 5/1990, UU 18/2013, Permenhut P.75/Menhut-II/2014, PP 23/2021, Perkapolri 9/2021 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 19
+  },
+  {
+    slug: "skb-polhut-pemula",
+    track: "skb",
+    title: "SKB Polisi Kehutanan Pemula",
+    description: "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 394: UU 20/2023 ASN, UU 41/1999, UU 5/1990, UU 18/2013, Permenhut P.75/Menhut-II/2014, PP 23/2021, Perkapolri 9/2021, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 20
+  },
+  {
+    slug: "skb-polhut-terampil-gratis",
+    track: "skb",
+    title: "SKB Polisi Kehutanan Terampil Gratis",
+    description: "Contoh soal SKB Polisi Kehutanan Terampil: 24 soal orisinal materi pokok B/5457/2024 no. 395: wawasan kehutanan, operasi fungsional pengamanan hutan dan peredaran hasil hutan, kesamaptaan, kebakaran hutan, penjagaan, patroli, keterampilan teknis dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 21
+  },
+  {
+    slug: "skb-polhut-terampil",
+    track: "skb",
+    title: "SKB Polisi Kehutanan Terampil",
+    description: "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 395: wawasan kehutanan, operasi fungsional pengamanan hutan dan peredaran hasil hutan, kesamaptaan, kebakaran hutan, penjagaan, patroli, keterampilan teknis, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 22
+  },
+  {
+    slug: "skb-manggala-agni-gratis",
+    track: "skb",
+    title: "SKB Manggala Agni Terampil Gratis",
+    description: "Contoh soal SKB Manggala Agni Terampil: 24 soal orisinal materi pokok B/5457/2024 no. 144: regulasi dan wawasan pengendalian kebakaran hutan dan lahan, pencegahan, deteksi dini, groundcheck hotspot, pemadaman darat dan udara, evakuasi dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 23
+  },
+  {
+    slug: "skb-manggala-agni",
+    track: "skb",
+    title: "SKB Manggala Agni Terampil",
+    description: "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 144: regulasi dan wawasan pengendalian kebakaran hutan dan lahan, pencegahan, deteksi dini, groundcheck hotspot, pemadaman darat dan udara, evakuasi, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 24
+  },
+  {
+    slug: "skb-peh-gratis",
+    track: "skb",
+    title: "SKB Pengendali Ekosistem Hutan (PEH) Ahli Pertama Gratis",
+    description: "Contoh soal SKB Pengendali Ekosistem Hutan (PEH) Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 no. 316: konservasi SDH dan ekosistem, tata hutan, perlindungan lingkungan hidup, pengendalian perubahan iklim, kawasan suaka dan pelestarian alam dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 25
+  },
+  {
+    slug: "skb-peh",
+    track: "skb",
+    title: "SKB Pengendali Ekosistem Hutan (PEH) Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 316: konservasi SDH dan ekosistem, tata hutan, perlindungan lingkungan hidup, pengendalian perubahan iklim, kawasan suaka dan pelestarian alam, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 26
+  },
+  {
+    slug: "skb-penyuluh-kehutanan-gratis",
+    track: "skb",
+    title: "SKB Penyuluh Kehutanan Ahli Pertama Gratis",
+    description: "Contoh soal SKB Penyuluh Kehutanan Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 no. 362: perencanaan, penyebarluasan informasi, pendampingan pemberdayaan sasaran, pengembangan sistem, pemantauan evaluasi dan pelaporan penyuluhan kehutanan dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 27
+  },
+  {
+    slug: "skb-penyuluh-kehutanan",
+    track: "skb",
+    title: "SKB Penyuluh Kehutanan Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 362: perencanaan, penyebarluasan informasi, pendampingan pemberdayaan sasaran, pengembangan sistem, pemantauan evaluasi dan pelaporan penyuluhan kehutanan, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 28
   }
 ];
 var DEFAULT_SETTINGS = {
@@ -12955,7 +14049,12 @@ function unlocksFor(packageSlug) {
       "skb-polhut",
       "skb-perawat",
       "skb-apoteker",
-      "skb-dosen"
+      "skb-dosen",
+      "skb-polhut-pemula",
+      "skb-polhut-terampil",
+      "skb-manggala-agni",
+      "skb-peh",
+      "skb-penyuluh-kehutanan"
     ];
   return [packageSlug];
 }
@@ -13717,7 +14816,15 @@ var Actions = {
         "skb-polhut": ["skb-polhut-gratis", "skb-polhut"],
         "skb-perawat": ["skb-perawat-gratis", "skb-perawat"],
         "skb-apoteker": ["skb-apoteker-gratis", "skb-apoteker"],
-        "skb-dosen": ["skb-dosen-gratis", "skb-dosen"]
+        "skb-dosen": ["skb-dosen-gratis", "skb-dosen"],
+        "skb-polhut-pemula": ["skb-polhut-pemula-gratis", "skb-polhut-pemula"],
+        "skb-polhut-terampil": ["skb-polhut-terampil-gratis", "skb-polhut-terampil"],
+        "skb-manggala-agni": ["skb-manggala-agni-gratis", "skb-manggala-agni"],
+        "skb-peh": ["skb-peh-gratis", "skb-peh"],
+        "skb-penyuluh-kehutanan": [
+          "skb-penyuluh-kehutanan-gratis",
+          "skb-penyuluh-kehutanan"
+        ]
       };
       const relatedFor = (pageId, track) => {
         if (track === "skb") {

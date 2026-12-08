@@ -183,6 +183,127 @@ const DEFAULT_PACKAGES = [
     active: 1,
     sort: 18,
   },
+  // SKB Batch 2 — Kehutanan lanjutan (materi pokok B/5457/2024).
+  {
+    slug: "skb-polhut-pemula-gratis",
+    track: "skb" as const,
+    title: "SKB Polisi Kehutanan Pemula Gratis",
+    description:
+      "Contoh soal SKB Polisi Kehutanan Pemula: 24 soal orisinal materi pokok B/5457/2024 no. 394: UU 20/2023 ASN, UU 41/1999, UU 5/1990, UU 18/2013, Permenhut P.75/Menhut-II/2014, PP 23/2021, Perkapolri 9/2021 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 19,
+  },
+  {
+    slug: "skb-polhut-pemula",
+    track: "skb" as const,
+    title: "SKB Polisi Kehutanan Pemula",
+    description:
+      "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 394: UU 20/2023 ASN, UU 41/1999, UU 5/1990, UU 18/2013, Permenhut P.75/Menhut-II/2014, PP 23/2021, Perkapolri 9/2021, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 20,
+  },
+  {
+    slug: "skb-polhut-terampil-gratis",
+    track: "skb" as const,
+    title: "SKB Polisi Kehutanan Terampil Gratis",
+    description:
+      "Contoh soal SKB Polisi Kehutanan Terampil: 24 soal orisinal materi pokok B/5457/2024 no. 395: wawasan kehutanan, operasi fungsional pengamanan hutan dan peredaran hasil hutan, kesamaptaan, kebakaran hutan, penjagaan, patroli, keterampilan teknis dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 21,
+  },
+  {
+    slug: "skb-polhut-terampil",
+    track: "skb" as const,
+    title: "SKB Polisi Kehutanan Terampil",
+    description:
+      "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 395: wawasan kehutanan, operasi fungsional pengamanan hutan dan peredaran hasil hutan, kesamaptaan, kebakaran hutan, penjagaan, patroli, keterampilan teknis, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 22,
+  },
+  {
+    slug: "skb-manggala-agni-gratis",
+    track: "skb" as const,
+    title: "SKB Manggala Agni Terampil Gratis",
+    description:
+      "Contoh soal SKB Manggala Agni Terampil: 24 soal orisinal materi pokok B/5457/2024 no. 144: regulasi dan wawasan pengendalian kebakaran hutan dan lahan, pencegahan, deteksi dini, groundcheck hotspot, pemadaman darat dan udara, evakuasi dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 23,
+  },
+  {
+    slug: "skb-manggala-agni",
+    track: "skb" as const,
+    title: "SKB Manggala Agni Terampil",
+    description:
+      "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 144: regulasi dan wawasan pengendalian kebakaran hutan dan lahan, pencegahan, deteksi dini, groundcheck hotspot, pemadaman darat dan udara, evakuasi, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 24,
+  },
+  {
+    slug: "skb-peh-gratis",
+    track: "skb" as const,
+    title: "SKB Pengendali Ekosistem Hutan (PEH) Ahli Pertama Gratis",
+    description:
+      "Contoh soal SKB Pengendali Ekosistem Hutan (PEH) Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 no. 316: konservasi SDH dan ekosistem, tata hutan, perlindungan lingkungan hidup, pengendalian perubahan iklim, kawasan suaka dan pelestarian alam dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 25,
+  },
+  {
+    slug: "skb-peh",
+    track: "skb" as const,
+    title: "SKB Pengendali Ekosistem Hutan (PEH) Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 316: konservasi SDH dan ekosistem, tata hutan, perlindungan lingkungan hidup, pengendalian perubahan iklim, kawasan suaka dan pelestarian alam, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 26,
+  },
+  {
+    slug: "skb-penyuluh-kehutanan-gratis",
+    track: "skb" as const,
+    title: "SKB Penyuluh Kehutanan Ahli Pertama Gratis",
+    description:
+      "Contoh soal SKB Penyuluh Kehutanan Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 no. 362: perencanaan, penyebarluasan informasi, pendampingan pemberdayaan sasaran, pengembangan sistem, pemantauan evaluasi dan pelaporan penyuluhan kehutanan dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 27,
+  },
+  {
+    slug: "skb-penyuluh-kehutanan",
+    track: "skb" as const,
+    title: "SKB Penyuluh Kehutanan Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024 no. 362: perencanaan, penyebarluasan informasi, pendampingan pemberdayaan sasaran, pengembangan sistem, pemantauan evaluasi dan pelaporan penyuluhan kehutanan, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 28,
+  },
 ];
 
 const DEFAULT_SETTINGS: Record<string, string> = {
@@ -519,6 +640,11 @@ function unlocksFor(packageSlug: string): string[] {
       "skb-perawat",
       "skb-apoteker",
       "skb-dosen",
+      "skb-polhut-pemula",
+      "skb-polhut-terampil",
+      "skb-manggala-agni",
+      "skb-peh",
+      "skb-penyuluh-kehutanan",
     ];
   return [packageSlug];
 }
@@ -1519,6 +1645,14 @@ export const Actions = {
         "skb-perawat": ["skb-perawat-gratis", "skb-perawat"],
         "skb-apoteker": ["skb-apoteker-gratis", "skb-apoteker"],
         "skb-dosen": ["skb-dosen-gratis", "skb-dosen"],
+        "skb-polhut-pemula": ["skb-polhut-pemula-gratis", "skb-polhut-pemula"],
+        "skb-polhut-terampil": ["skb-polhut-terampil-gratis", "skb-polhut-terampil"],
+        "skb-manggala-agni": ["skb-manggala-agni-gratis", "skb-manggala-agni"],
+        "skb-peh": ["skb-peh-gratis", "skb-peh"],
+        "skb-penyuluh-kehutanan": [
+          "skb-penyuluh-kehutanan-gratis",
+          "skb-penyuluh-kehutanan",
+        ],
       };
       const relatedFor = (pageId: string, track: string) => {
         if (track === "skb") {

@@ -8,6 +8,7 @@
 // server ke peserta Akses Semua (pola getBelajar yang sama).
 
 import type { BelajarPage } from "./belajar";
+import { SKB_BATCH2_BELAJAR_PAGES } from "./belajar-skb-batch2";
 
 const SUMBER =
   "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 — akan dicocokkan ulang bila sudah terbit.";
@@ -534,3 +535,6 @@ export const SKB_BELAJAR_PAGES: BelajarPage[] = [
     ],
   },
 ];
+
+// Batch 2 — Kehutanan lanjutan (belajar-skb-batch2.ts)
+SKB_BELAJAR_PAGES.push(...SKB_BATCH2_BELAJAR_PAGES);
