@@ -11,6 +11,7 @@ import type { BelajarPage } from "./belajar";
 import { SKB_BATCH2_BELAJAR_PAGES } from "./belajar-skb-batch2";
 import { SKB_BATCH3_BELAJAR_PAGES } from "./belajar-skb-batch3";
 import { SKB_BATCH4_BELAJAR_PAGES } from "./belajar-skb-batch4";
+import { SKB_BATCH5_BELAJAR_PAGES } from "./belajar-skb-batch5";
 
 const SUMBER =
   "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 — akan dicocokkan ulang bila sudah terbit.";
@@ -544,3 +545,5 @@ SKB_BELAJAR_PAGES.push(...SKB_BATCH2_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH3_BELAJAR_PAGES);
 // Batch 4 — Guru + Hukum (belajar-skb-batch4.ts)
 SKB_BELAJAR_PAGES.push(...SKB_BATCH4_BELAJAR_PAGES);
+// Batch 5 — Keuangan + Statistik (belajar-skb-batch5.ts)
+SKB_BELAJAR_PAGES.push(...SKB_BATCH5_BELAJAR_PAGES);

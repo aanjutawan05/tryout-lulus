@@ -9231,7 +9231,7 @@ var SKB_BATCH4_EXAMS = {
   "skb-pemeriksa-keimigrasian": { track: "skb", durationMin: 90, questions: [...mk3(UMUM3, IMIGRASI_UMUM), ...mk3(KHUSUS3, IMIGRASI_KHUSUS)] }
 };
 
-// src/questions-skb.ts
+// src/questions-skb-batch5.ts
 function shuffled4(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
@@ -9258,6 +9258,1092 @@ var mk4 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => 
 });
 var UMUM4 = "Kemampuan Umum";
 var KHUSUS4 = "Kemampuan Khusus";
+var AUDITOR_UMUM = [
+  ["Standar Audit Intern Pemerintah Indonesia diterbitkan oleh \u2026", ["AAIPI (Asosiasi Auditor Intern Pemerintah Indonesia)", "BPK", "Kementerian Keuangan", "IAI", "BKN"], 0, "SAIPI diterbitkan AAIPI; acuan laporan: PER-01/AAIPI/DPN/2021."],
+  ["SPIP (Sistem Pengendalian Intern Pemerintah) diatur dalam \u2026", ["PP 60/2008", "PP 28/2024", "UU 17/2003", "UU 1/2004", "PP 12/2019"], 0, "PP 60/2008 tentang SPIP, acuan materi pokok Auditor."],
+  ["Lima unsur SPIP menurut PP 60/2008 adalah lingkungan pengendalian, penilaian risiko, kegiatan pengendalian, informasi dan komunikasi, serta \u2026", ["Pemantauan pengendalian intern", "Audit eksternal", "Penyusunan APBN", "Pemeriksaan BPK", "Penetapan tarif"], 0, "Unsur kelima SPIP: pemantauan pengendalian intern."],
+  ["Independensi auditor intern berarti auditor \u2026", ["Bebas dari intervensi yang mengganggu objektivitas penilaian", "Tidak boleh berkomunikasi dengan auditi", "Bekerja tanpa standar", "Selalu menyetujui auditi", "Tidak perlu melapor ke pimpinan"], 0, "Independensi menjaga objektivitas; auditor tetap berkomunikasi profesional dengan auditi."],
+  ["Objektivitas auditor menuntut penilaian berdasarkan \u2026", ["Bukti yang cukup dan tepat, bukan prasangka", "Kedekatan pribadi", "Permintaan auditi", "Pengalaman semata tanpa bukti", "Tekanan atasan auditi"], 0, "Objektivitas = penilaian tidak bias berbasis bukti."],
+  ["Kode etik auditor melarang auditor menerima \u2026", ["Gratifikasi yang memengaruhi independensi", "Dokumen dari auditi", "Undangan rapat pembukaan", "Data pendukung audit", "Konfirmasi tertulis"], 0, "Gratifikasi terkait tugas mengancam independensi dan dilarang."],
+  ["Kerahasiaan dalam kode etik auditor berarti auditor \u2026", ["Menjaga informasi auditi dan tidak menggunakannya untuk kepentingan pribadi", "Tidak membuat laporan", "Menyembunyikan temuan dari pimpinan", "Tidak mencatat hasil audit", "Menolak semua wawancara"], 0, "Informasi auditi dijaga; temuan tetap dilaporkan melalui jalur resmi."],
+  ["Kompetensi auditor intern mencakup pengetahuan, keterampilan, dan \u2026", ["Pengalaman yang diperlukan untuk melaksanakan tugas", "Jabatan struktural", "Kekayaan pribadi", "Hubungan politik", "Usia minimum 40 tahun"], 0, "Kompetensi = pengetahuan, keterampilan, pengalaman."],
+  ["Piagam audit intern (internal audit charter) berisi antara lain \u2026", ["Tujuan, kewenangan, dan tanggung jawab fungsi audit intern", "Daftar harga pengadaan", "Jadwal cuti pegawai", "Struktur gaji auditi", "Rencana promosi"], 0, "Piagam audit menetapkan mandat, kewenangan, tanggung jawab APIP."],
+  ["APIP adalah singkatan dari \u2026", ["Aparat Pengawasan Intern Pemerintah", "Asosiasi Pengawas Internal Publik", "Agen Pemeriksa Inspektorat Pemerintah", "Aparat Penegak Integritas Publik", "Asosiasi Profesi Inspektorat Pemerintah"], 0, "APIP: Inspektorat Jenderal, Inspektorat provinsi/kabupaten/kota, BPKP dalam fungsi pengawasan intern."],
+  ["BPKP berperan sebagai \u2026", ["Auditor intern pemerintah yang bertanggung jawab kepada Presiden", "Auditor eksternal negara", "Penyusun APBN", "Bank sentral", "Lembaga peradilan keuangan"], 0, "BPKP adalah APIP pusat; auditor eksternal negara adalah BPK."],
+  ["Perbedaan utama audit intern dan audit eksternal adalah \u2026", ["Audit intern membantu manajemen organisasi, audit eksternal memberi opini untuk pihak luar", "Audit intern tidak memakai standar", "Audit eksternal dilakukan pegawai auditi", "Audit intern hanya memeriksa kas", "Tidak ada perbedaan"], 0, "Intern berorientasi perbaikan tata kelola manajemen; eksternal memberi keyakinan bagi pemangku kepentingan luar."],
+  ["Prinsip integritas dalam kode etik menuntut auditor \u2026", ["Jujur, tidak mudah dipengaruhi, dan bertanggung jawab", "Menyembunyikan kesalahan sendiri", "Mengutamakan kepentingan auditi", "Menghindari dokumentasi", "Bekerja tanpa supervisi"], 0, "Integritas adalah fondasi kepercayaan pada profesi auditor."],
+  ["Benturan kepentingan (conflict of interest) harus \u2026", ["Diungkapkan dan auditor menghindar dari penugasan terkait", "Disembunyikan agar audit cepat", "Dimanfaatkan untuk negosiasi", "Diabaikan bila auditi setuju", "Dilaporkan setelah laporan terbit saja"], 0, "Benturan kepentingan diungkap dan auditor mundur dari penugasan."],
+  ["Standar atribut dalam standar audit intern mengatur \u2026", ["Karakteristik organisasi dan individu audit intern", "Format kertas kerja saja", "Tarif jasa audit", "Jadwal pemeriksaan BPK", "Sanksi pidana"], 0, "Standar atribut: tujuan-kewenangan, independensi-objektivitas, kompetensi, program QA."],
+  ["Standar kinerja dalam standar audit intern mengatur \u2026", ["Sifat kegiatan audit intern dan kriteria pengukuran kinerjanya", "Gaji auditor", "Seragam auditor", "Struktur organisasi auditi", "Harga barang"], 0, "Standar kinerja: mengelola kegiatan, sifat pekerjaan, perencanaan penugasan, pelaksanaan, komunikasi hasil."],
+  ["Program penjaminan dan peningkatan kualitas (QAIP) bertujuan \u2026", ["Menilai kesesuaian kegiatan audit intern dengan standar dan kode etik", "Menghukum auditi", "Menambah jumlah temuan", "Mengganti audit eksternal", "Menentukan promosi"], 0, "QAIP mencakup penilaian internal dan eksternal berkala."],
+  ["Penilaian eksternal mutu audit intern dilakukan sekurang-kurangnya \u2026", ["Sekali dalam lima tahun oleh penilai independen", "Setiap bulan oleh auditi", "Tidak pernah", "Setiap hari oleh pimpinan auditi", "Hanya bila ada fraud"], 0, "Standar mensyaratkan penilaian eksternal minimal 5 tahunan."],
+  ["Lingkungan pengendalian yang baik ditandai oleh \u2026", ["Integritas dan nilai etika, struktur organisasi jelas, komitmen kompetensi", "Tidak ada aturan tertulis", "Satu orang menguasai semua proses", "Tanpa delegasi wewenang", "Dokumen tidak diarsipkan"], 0, "Tone at the top dan struktur yang jelas adalah fondasi SPIP."],
+  ["Pemisahan tugas (segregation of duties) bertujuan \u2026", ["Mencegah satu orang menguasai transaksi dari awal sampai akhir", "Memperlambat pekerjaan", "Mengurangi jumlah pegawai", "Menghilangkan kebutuhan supervisi", "Memusatkan kekuasaan"], 0, "Pemisahan otorisasi, pencatatan, dan penyimpanan aset mengurangi risiko fraud/kesalahan."],
+  ["Otorisasi transaksi berarti transaksi \u2026", ["Disetujui pejabat yang berwenang sebelum dilaksanakan", "Dilaksanakan dulu baru dicatat", "Tidak perlu persetujuan", "Disetujui pelaksana sendiri", "Hanya dicatat di akhir tahun"], 0, "Otorisasi adalah kegiatan pengendalian kunci."],
+  ["Rekonsiliasi dilakukan untuk \u2026", ["Mencocokkan dua catatan dan menindaklanjuti selisihnya", "Menghapus selisih tanpa penjelasan", "Menambah saldo kas", "Mengganti laporan keuangan", "Menghindari audit"], 0, "Selisih rekonsiliasi harus ditelusuri, bukan dihapus."],
+  ["Pengendalian preventif contohnya \u2026", ["Persetujuan berjenjang sebelum pembayaran", "Audit setelah kerugian terjadi", "Investigasi fraud", "Penagihan kembali kelebihan bayar", "Sanksi disiplin"], 0, "Preventif mencegah kesalahan; detektif menemukan yang sudah terjadi."],
+  ["Pengendalian detektif contohnya \u2026", ["Rekonsiliasi bank berkala", "Kunci gudang", "Pemisahan tugas", "Otorisasi pembayaran", "Kata sandi sistem"], 0, "Rekonsiliasi mendeteksi selisih setelah transaksi terjadi."],
+  ["Risiko inheren adalah risiko \u2026", ["Sebelum mempertimbangkan pengendalian", "Setelah pengendalian diterapkan", "Yang sudah pasti terjadi", "Hanya risiko keuangan", "Risiko auditor"], 0, "Risiko inheren dinilai sebelum pengendalian; risiko residual sesudahnya."],
+  ["Risiko residual adalah risiko yang \u2026", ["Tersisa setelah pengendalian diterapkan", "Belum diidentifikasi", "Tidak dapat diukur", "Selalu nol", "Hanya ada di audit eksternal"], 0, "Residual risk = sisa risiko setelah respons/pengendalian."],
+  ["Selera risiko (risk appetite) ditetapkan oleh \u2026", ["Manajemen/pimpinan organisasi", "Auditor eksternal", "Auditi pelaksana", "Penyedia barang", "Masyarakat"], 0, "Risk appetite adalah keputusan manajemen; auditor menilai pengelolaannya."],
+  ["Tiga lini dalam tata kelola risiko: lini pertama adalah \u2026", ["Manajemen operasional pemilik risiko", "Fungsi audit intern", "Auditor eksternal", "Dewan pengawas saja", "Regulator"], 0, "Lini 1 operasional, lini 2 fungsi risiko/kepatuhan, lini 3 audit intern."],
+  ["Audit intern berada pada lini \u2026", ["Ketiga", "Pertama", "Kedua", "Di luar organisasi selalu", "Tidak termasuk model tiga lini"], 0, "Audit intern = lini ketiga yang independen."],
+  ["Governance (tata kelola) yang baik mencakup prinsip \u2026", ["Transparansi, akuntabilitas, responsibilitas, independensi, kewajaran", "Kerahasiaan total", "Kecepatan tanpa aturan", "Kekuasaan terpusat", "Tanpa pengawasan"], 0, "Prinsip GCG/TARIF: transparency, accountability, responsibility, independency, fairness."],
+  ["Akuntabilitas berarti pengelola wajib \u2026", ["Mempertanggungjawabkan pengelolaan sumber daya dan hasilnya", "Menyembunyikan laporan", "Menolak diaudit", "Menggunakan anggaran bebas", "Tidak membuat perencanaan"], 0, "Akuntabilitas = kewajiban memberi pertanggungjawaban."],
+  ["Bukti audit yang tepat (appropriate) berkaitan dengan \u2026", ["Relevansi dan keandalan bukti", "Jumlah halaman", "Warna dokumen", "Kecepatan pengumpulan saja", "Jumlah saksi"], 0, "Kecukupan = kuantitas; ketepatan = kualitas (relevan dan andal)."],
+  ["Bukti audit yang cukup (sufficient) berkaitan dengan \u2026", ["Kuantitas bukti yang memadai untuk kesimpulan", "Relevansi bukti", "Format bukti", "Sumber bukti saja", "Biaya bukti"], 0, "Sufficient = jumlah memadai; appropriate = relevan dan andal."],
+  ["Bukti dari pihak ketiga independen umumnya \u2026", ["Lebih andal daripada bukti internal auditi", "Tidak pernah dipakai", "Selalu salah", "Hanya untuk audit eksternal", "Tidak relevan"], 0, "Sumber eksternal independen lebih andal daripada internal."],
+  ["Konfirmasi adalah teknik audit berupa \u2026", ["Meminta pernyataan tertulis langsung dari pihak ketiga", "Mengamati proses kerja", "Menghitung ulang angka", "Menelusuri dokumen", "Wawancara auditi"], 0, "Konfirmasi cocok untuk saldo piutang/utang/bank."],
+  ["Observasi dalam audit berarti \u2026", ["Mengamati langsung proses atau kondisi di lapangan", "Membaca laporan lama", "Mengirim kuesioner", "Menghitung sampel", "Menyalin dokumen"], 0, "Observasi memberi bukti kondisi saat pengamatan."],
+  ["Inspeksi dokumen bertujuan \u2026", ["Memeriksa keberadaan dan isi dokumen pendukung transaksi", "Mengamati gudang", "Mengkonfirmasi ke bank", "Menghitung ulang", "Mewawancarai pimpinan"], 0, "Inspeksi = pemeriksaan dokumen/catatan/aset berwujud."],
+  ["Perhitungan ulang (reperformance/recalculation) adalah \u2026", ["Auditor menghitung kembali angka untuk memverifikasi ketepatannya", "Auditi menghitung ulang", "Menghapus angka salah", "Menyalin perhitungan auditi", "Membulatkan semua angka"], 0, "Recalculation menguji akurasi aritmetika."],
+  ["Prosedur analitis membandingkan \u2026", ["Data keuangan/operasional dengan ekspektasi, tren, atau rasio", "Dokumen dengan tanda tangan", "Aset dengan label", "Pegawai dengan absensi saja", "Harga dengan katalog saja"], 0, "Analitis: fluktuasi tidak biasa ditindaklanjuti."],
+  ["Wawancara audit yang baik diawali dengan \u2026", ["Menjelaskan tujuan dan membangun rapport", "Menuduh auditi", "Meminta gratifikasi", "Mengancam sanksi", "Menjanjikan hasil audit"], 0, "Rapport dan penjelasan tujuan membuat informasi lebih terbuka."],
+  ["Pertanyaan terbuka dalam wawancara berguna untuk \u2026", ["Menggali penjelasan luas dari auditi", "Mendapat jawaban ya/tidak saja", "Menutup pembicaraan", "Menghindari topik sensitif", "Menghemat waktu selalu"], 0, "Pertanyaan terbuka menggali; tertutup mengkonfirmasi."],
+  ["Skeptisisme profesional berarti auditor \u2026", ["Waspada terhadap kemungkinan salah saji/fraud dan menilai bukti secara kritis", "Selalu mencurigai tanpa bukti", "Menolak semua penjelasan", "Menganggap auditi pasti jujur", "Tidak perlu bukti"], 0, "Skeptisisme = pikiran yang selalu bertanya dan penilaian kritis bukti."],
+  ["Materialitas dalam audit berkaitan dengan \u2026", ["Besarnya salah saji yang dapat memengaruhi keputusan pengguna laporan", "Berat fisik dokumen", "Jumlah pegawai", "Luas kantor", "Nilai aset tetap saja"], 0, "Salah saji material memengaruhi keputusan ekonomi pengguna."],
+  ["Temuan audit yang lengkap memuat kondisi, kriteria, sebab, dan \u2026", ["Akibat/dampak", "Nama auditor saja", "Harga barang", "Jadwal cuti", "Daftar hadir"], 0, "Unsur temuan: kondisi, kriteria, sebab, akibat, rekomendasi."],
+  ["Kriteria dalam temuan audit adalah \u2026", ["Standar/ketentuan yang seharusnya dipenuhi", "Kondisi nyata di lapangan", "Penyebab masalah", "Dampak kerugian", "Rekomendasi auditor"], 0, "Kriteria = yang seharusnya; kondisi = yang sebenarnya."],
+  ["Rekomendasi audit yang baik harus \u2026", ["Spesifik, dapat dilaksanakan, dan mengatasi akar sebab", "Umum dan kabur", "Mustahil dilaksanakan", "Hanya berupa sanksi", "Tidak terkait temuan"], 0, "Rekomendasi SMART mengatasi sebab, bukan gejala."],
+  ["Tindak lanjut rekomendasi audit dipantau untuk memastikan \u2026", ["Perbaikan benar-benar dilaksanakan auditi", "Laporan ditutup tanpa perbaikan", "Auditor mendapat promosi", "Anggaran bertambah", "Temuan dihapus"], 0, "Pemantauan tindak lanjut adalah kewajiban APIP."],
+  ["Fraud berbeda dari kesalahan (error) karena fraud \u2026", ["Dilakukan dengan sengaja untuk keuntungan tidak sah", "Selalu bernilai kecil", "Tidak merugikan", "Dilakukan tanpa niat", "Hanya terjadi di kas"], 0, "Unsur kesengajaan membedakan fraud dari error."],
+  ["Segitiga fraud terdiri atas tekanan, kesempatan, dan \u2026", ["Rasionalisasi/pembenaran", "Kemampuan komputer", "Jabatan tinggi", "Usia pelaku", "Lokasi kantor"], 0, "Fraud triangle: pressure, opportunity, rationalization."],
+  ["Red flag adalah \u2026", ["Indikator awal yang menandakan kemungkinan fraud atau masalah", "Bukti pasti fraud", "Dokumen rahasia", "Tanda tangan pimpinan", "Laporan akhir audit"], 0, "Red flag adalah petunjuk untuk pendalaman, bukan kesimpulan."]
+];
+var AUDITOR_KHUSUS = [
+  ["Layanan assurance audit intern bertujuan memberikan \u2026", ["Penilaian independen atas tata kelola, manajemen risiko, dan pengendalian", "Keputusan manajemen menggantikan pimpinan", "Jasa penyusunan laporan keuangan auditi", "Persetujuan pengadaan", "Penetapan anggaran"], 0, "Assurance = penilaian independen; keputusan tetap manajemen."],
+  ["Layanan consulting audit intern bersifat \u2026", ["Memberi saran/nasihat tanpa mengambil alih tanggung jawab manajemen", "Mengambil alih operasional", "Menyetujui transaksi", "Mengganti fungsi keuangan", "Menentukan sanksi"], 0, "Konsultansi tidak boleh mengorbankan objektivitas dan tanggung jawab manajemen."],
+  ["Audit universe adalah \u2026", ["Seluruh area/objek yang dapat diaudit dalam organisasi", "Daftar temuan tahun lalu", "Nama gedung kantor", "Anggaran audit", "Daftar auditor"], 0, "Audit universe dipetakan untuk perencanaan berbasis risiko."],
+  ["Perencanaan audit berbasis risiko memprioritaskan area dengan \u2026", ["Risiko dan dampak terbesar bagi tujuan organisasi", "Jarak terdekat", "Auditi paling ramah", "Anggaran terkecil", "Dokumen paling rapi"], 0, "Risk-based audit plan fokus pada risiko tertinggi."],
+  ["Program audit (audit program) berisi \u2026", ["Langkah-langkah prosedur audit yang akan dilaksanakan", "Jadwal libur auditor", "Daftar harga", "Struktur organisasi", "Rencana promosi"], 0, "Program audit memandu pelaksanaan dan supervisi penugasan."],
+  ["Surat tugas audit berfungsi sebagai \u2026", ["Dasar kewenangan tim audit melaksanakan penugasan", "Bukti pembayaran", "Pengganti laporan", "Izin cuti", "Dokumen pengadaan"], 0, "Surat tugas memberi mandat resmi penugasan."],
+  ["Rapat pembukaan (entry meeting) bertujuan \u2026", ["Menyampaikan tujuan, ruang lingkup, dan jadwal audit kepada auditi", "Menyampaikan kesimpulan akhir", "Menetapkan sanksi", "Menutup audit", "Membagi honor"], 0, "Entry meeting menyamakan pemahaman awal audit."],
+  ["Rapat penutupan (exit meeting) bertujuan \u2026", ["Mengomunikasikan hasil audit dan meminta tanggapan auditi", "Memulai pengumpulan data", "Menentukan tim audit", "Mengajukan anggaran", "Melatih auditi"], 0, "Exit meeting membahas temuan dan rencana tindak lanjut."],
+  ["Kertas kerja audit (KKA) harus \u2026", ["Mendokumentasikan prosedur, bukti, dan kesimpulan audit", "Berisi opini pribadi tanpa bukti", "Dibuang setelah laporan", "Hanya berisi daftar hadir", "Ditulis setelah laporan terbit"], 0, "KKA adalah bukti pekerjaan audit dan dasar laporan."],
+  ["Indeksasi KKA memudahkan \u2026", ["Penelusuran silang antara laporan dan bukti pendukung", "Penyembunyian dokumen", "Penghapusan temuan", "Perhitungan gaji", "Penjadwalan cuti"], 0, "Referensi silang menghubungkan kesimpulan dengan bukti."],
+  ["Supervisi penugasan audit memastikan \u2026", ["Pekerjaan sesuai standar, tujuan tercapai, dan KKA direviu", "Auditor bekerja sendiri tanpa arahan", "Laporan tidak perlu direviu", "Temuan dikurangi", "Waktu audit diperpanjang"], 0, "Supervisi berlangsung sejak perencanaan sampai pelaporan."],
+  ["Sampling audit digunakan karena \u2026", ["Memeriksa seluruh populasi sering tidak efisien/tidak mungkin", "Auditor malas", "Populasi selalu kecil", "Standar melarang pemeriksaan menyeluruh", "Hasil sampel selalu pasti"], 0, "Sampling memberi kesimpulan atas populasi dari sebagian item."],
+  ["Risiko sampling adalah risiko kesimpulan auditor \u2026", ["Berbeda dari kesimpulan bila seluruh populasi diperiksa", "Selalu benar", "Tidak dipengaruhi ukuran sampel", "Hanya ada pada audit fraud", "Sama dengan risiko inheren"], 0, "Semakin besar sampel, risiko sampling menurun."],
+  ["Sampling statistik berbeda dari nonstatistik karena sampling statistik \u2026", ["Menggunakan teori probabilitas untuk memilih dan mengevaluasi sampel", "Tidak memakai sampel", "Selalu memeriksa semua item", "Dipilih berdasarkan firasat", "Tidak dapat dievaluasi"], 0, "Statistik: seleksi acak dan evaluasi kuantitatif."],
+  ["Populasi audit adalah \u2026", ["Seluruh data/item yang menjadi objek pengujian", "Sampel terpilih", "Jumlah pegawai", "Daftar temuan", "Anggaran auditi"], 0, "Populasi harus lengkap sebelum sampling."],
+  ["Pengujian pengendalian (test of controls) menilai \u2026", ["Efektivitas operasi pengendalian", "Saldo akhir laporan", "Kinerja pegawai", "Harga pasar", "Kepuasan masyarakat saja"], 0, "Test of controls menguji apakah pengendalian berjalan efektif."],
+  ["Pengujian substantif bertujuan mendeteksi \u2026", ["Salah saji material pada saldo/transaksi", "Kelemahan struktur organisasi saja", "Keterlambatan rapat", "Kualitas layanan saja", "Disiplin pegawai"], 0, "Substantif: detail transaksi/saldo dan prosedur analitis."],
+  ["Walkthrough dilakukan untuk \u2026", ["Menelusuri satu transaksi dari awal sampai akhir memahami proses dan pengendalian", "Menghitung populasi", "Mengkonfirmasi saldo bank", "Menilai kinerja auditor", "Menyusun anggaran"], 0, "Walkthrough memvalidasi pemahaman proses."],
+  ["Pemahaman proses bisnis auditi penting agar auditor \u2026", ["Mengidentifikasi risiko dan pengendalian kunci pada proses itu", "Menggantikan operator proses", "Menentukan harga jual", "Menghindari wawancara", "Mengurangi bukti"], 0, "Risiko melekat pada proses bisnis; auditor memetakannya."],
+  ["Risiko fraud pada pengadaan barang/jasa antara lain \u2026", ["Persekongkolan, mark-up harga, dan barang fiktif", "Harga wajar", "Dokumen lengkap", "Kompetisi sehat", "Serah terima sesuai spesifikasi"], 0, "Indikator fraud pengadaan: harga tidak wajar, penyedia sama, dokumen rekayasa."],
+  ["Mark-up harga adalah \u2026", ["Penggelembungan harga di atas harga wajar untuk keuntungan tidak sah", "Diskon pembelian", "Penyesuaian inflasi resmi", "Harga pasar", "Biaya kirim wajar"], 0, "Mark-up merugikan keuangan negara/daerah."],
+  ["Audit kinerja menilai aspek \u2026", ["Ekonomis, efisiensi, dan efektivitas", "Hanya kepatuhan dokumen", "Hanya saldo kas", "Popularitas program", "Jumlah pegawai"], 0, "3E: economy, efficiency, effectiveness."],
+  ["Ekonomis berarti memperoleh sumber daya dengan \u2026", ["Biaya terendah untuk kualitas yang sesuai", "Kualitas tertinggi tanpa batas biaya", "Harga termahal", "Tanpa perencanaan", "Dari penyedia tertentu"], 0, "Ekonomis = input berkualitas dengan biaya minimal."],
+  ["Efisiensi berarti \u2026", ["Output maksimal dari input tertentu atau input minimal untuk output tertentu", "Target tercapai berapa pun biayanya", "Input termurah tanpa peduli output", "Proses tercepat tanpa kualitas", "Anggaran habis"], 0, "Efisiensi adalah rasio output terhadap input."],
+  ["Efektivitas berarti \u2026", ["Tujuan/hasil yang direncanakan tercapai", "Biaya paling murah", "Proses paling cepat", "Dokumen paling lengkap", "Pegawai paling banyak"], 0, "Efektivitas mengukur pencapaian tujuan."],
+  ["Audit kepatuhan menilai \u2026", ["Kesesuaian kegiatan dengan peraturan dan ketentuan yang berlaku", "Rasio output-input", "Kepuasan pelanggan saja", "Harga pasar", "Kinerja saham"], 0, "Compliance audit berfokus pada ketaatan aturan."],
+  ["Audit investigatif dilakukan untuk \u2026", ["Mengungkap dugaan penyimpangan/fraud dan menghitung kerugian bila ada", "Memberi opini laporan keuangan", "Melatih auditi", "Menyusun SOP", "Menilai kepuasan"], 0, "Investigatif bersifat pendalaman dugaan penyimpangan."],
+  ["Reviu adalah penelaahan untuk memberi \u2026", ["Keyakinan terbatas bahwa informasi disajikan sesuai ketentuan", "Opini audit penuh", "Sanksi", "Persetujuan anggaran", "Jaminan tidak ada fraud"], 0, "Reviu memberi limited assurance, lebih sempit dari audit."],
+  ["Evaluasi dalam pengawasan intern bertujuan \u2026", ["Menilai capaian program/kegiatan dan memberi rekomendasi perbaikan", "Mengganti audit eksternal", "Menetapkan tarif", "Menghitung pajak", "Menyusun APBN"], 0, "Evaluasi menilai hasil dan manfaat program."],
+  ["Pemantauan (monitoring) oleh APIP contohnya \u2026", ["Pemantauan tindak lanjut rekomendasi dan penyerapan anggaran", "Menyetujui pembayaran", "Menandatangani kontrak", "Mengelola kas", "Menetapkan harga"], 0, "Monitoring memastikan perbaikan dan pelaksanaan berjalan."],
+  ["Laporan hasil audit harus \u2026", ["Akurat, objektif, jelas, ringkas, konstruktif, dan tepat waktu", "Panjang dan bertele-tele", "Berisi dugaan tanpa bukti", "Dirahasiakan dari pimpinan", "Tanpa rekomendasi"], 0, "Kriteria komunikasi hasil audit menurut standar."],
+  ["Tanggapan auditi atas temuan dicantumkan dalam laporan untuk \u2026", ["Menunjukkan pandangan auditi dan rencana tindak lanjutnya", "Menghapus temuan", "Menunda laporan selamanya", "Mengganti kesimpulan auditor", "Menghindari tindak lanjut"], 0, "Auditi berhak menanggapi; auditor menilai kecukupannya."],
+  ["Apabila auditi tidak menindaklanjuti rekomendasi, APIP \u2026", ["Melaporkan kepada pimpinan dan memantau lebih lanjut sesuai ketentuan", "Menghapus temuan", "Berhenti mengawasi", "Menetapkan sanksi pidana sendiri", "Mengumumkan ke media sosial"], 0, "Eskalasi ke pimpinan adalah jalur resmi."],
+  ["Pengendalian intern atas pelaporan keuangan bertujuan memastikan \u2026", ["Laporan keuangan andal dan sesuai standar akuntansi", "Anggaran selalu habis", "Tidak ada audit eksternal", "Harga barang murah", "Pegawai disiplin saja"], 0, "PI pelaporan keuangan menjaga keandalan LK."],
+  ["Aset negara/daerah yang tidak tercatat menimbulkan risiko \u2026", ["Kehilangan dan penyalahgunaan aset", "Laporan lebih akurat", "Penghematan", "Tidak ada risiko", "Audit lebih cepat"], 0, "Pencatatan dan inventarisasi aset adalah pengendalian dasar."],
+  ["Inventarisasi fisik aset (stock opname) membandingkan \u2026", ["Catatan aset dengan keberadaan fisiknya", "Harga dengan katalog", "Pegawai dengan jabatan", "Anggaran dengan realisasi saja", "Dokumen dengan arsip"], 0, "Opname menemukan aset hilang/rusak/tidak tercatat."],
+  ["Pengendalian akses sistem informasi contohnya \u2026", ["Kata sandi kuat dan hak akses sesuai tugas", "Satu akun bersama untuk semua", "Kata sandi ditempel di monitor", "Akses bebas ke data keuangan", "Tanpa log aktivitas"], 0, "Least privilege dan autentikasi melindungi data."],
+  ["Jejak audit (audit trail) pada sistem informasi berguna untuk \u2026", ["Menelusuri siapa melakukan apa dan kapan", "Menghapus transaksi", "Mempercepat internet", "Menambah pengguna", "Menyembunyikan perubahan"], 0, "Log aktivitas mendukung akuntabilitas."],
+  ["Data analytics dalam audit membantu auditor \u2026", ["Menguji populasi data secara menyeluruh dan menemukan anomali", "Mengganti pertimbangan profesional sepenuhnya", "Menghindari bukti", "Menulis laporan otomatis tanpa reviu", "Menghapus data"], 0, "Analitik data memperluas cakupan pengujian; judgment tetap auditor."],
+  ["Anomali data seperti pembayaran ganda perlu \u2026", ["Ditelusuri dan dikonfirmasi penyebabnya", "Diabaikan", "Dihapus dari data", "Dianggap pasti fraud tanpa bukti", "Dilaporkan sebagai temuan final tanpa verifikasi"], 0, "Anomali adalah petunjuk awal yang wajib diverifikasi."],
+  ["Perubahan metodologi pengawasan audit intern harus \u2026", ["Mengikuti standar dan kebutuhan organisasi serta didokumentasikan", "Dilakukan diam-diam", "Menghilangkan independensi", "Mengurangi bukti", "Tanpa pelatihan auditor"], 0, "Metodologi diperbarui mengikuti standar, risiko, dan teknologi."],
+  ["Kompetensi auditor perlu ditingkatkan melalui \u2026", ["Pendidikan dan pelatihan profesional berkelanjutan", "Tidak pernah belajar lagi", "Hanya pengalaman lapangan tanpa standar", "Menghindari sertifikasi", "Menolak penugasan baru"], 0, "CPD menjaga kompetensi auditor."],
+  ["Sertifikasi profesi auditor intern pemerintah antara lain \u2026", ["QIA dan sertifikasi jabatan fungsional auditor", "SIM mengemudi", "Sertifikat tanah", "Ijazah SMA saja", "Lisensi pilot"], 0, "Qualified Internal Auditor (QIA) adalah sertifikasi profesi audit intern."],
+  ["Jenjang jabatan fungsional Auditor dari terendah ke tertinggi adalah \u2026", ["Auditor Terampil, Mahir, Penyelia, Ahli Pertama, Ahli Muda, Ahli Madya, Ahli Utama", "Ahli Utama sampai Terampil", "Hanya Ahli Pertama", "Staf, Kepala Seksi, Kepala Bidang", "Pemula dan Utama saja"], 0, "JF Auditor terdiri atas kategori keterampilan dan keahlian."],
+  ["Angka kredit jabatan fungsional auditor diperoleh dari \u2026", ["Kegiatan pengawasan dan pengembangan profesi yang dinilai", "Jumlah cuti", "Usia pegawai", "Lama perjalanan dinas saja", "Jumlah rapat"], 0, "Angka kredit menilai butir kegiatan JF."],
+  ["DUPAK adalah dokumen untuk \u2026", ["Mengusulkan penilaian angka kredit jabatan fungsional", "Mengajukan cuti", "Membeli barang", "Menetapkan anggaran", "Melaporkan fraud"], 0, "Daftar Usulan Penetapan Angka Kredit."],
+  ["Auditor yang menemukan dugaan tindak pidana korupsi harus \u2026", ["Melaporkan melalui jalur resmi sesuai ketentuan dan menjaga bukti", "Memeras pelaku", "Menyembunyikan temuan", "Mengumumkan tanpa bukti", "Menangani sendiri penegakan hukumnya"], 0, "APIP melaporkan dugaan tipikor kepada pimpinan/instansi berwenang."],
+  ["Whistleblowing system berfungsi sebagai \u2026", ["Saluran pelaporan dugaan pelanggaran dengan perlindungan pelapor", "Media promosi", "Sistem absensi", "Aplikasi pengadaan", "Jadwal audit"], 0, "WBS mendukung deteksi dini pelanggaran."],
+  ["Pengendalian gratifikasi di instansi pemerintah dikelola melalui \u2026", ["Unit Pengendalian Gratifikasi (UPG) dan pelaporan ke KPK", "Auditi sendiri tanpa laporan", "Penyedia barang", "Media sosial", "Tidak perlu dikelola"], 0, "Gratifikasi terkait jabatan wajib dilaporkan melalui UPG/KPK."],
+  ["Zona integritas menuju WBK/WBBM bertujuan mewujudkan \u2026", ["Birokrasi bersih dan melayani, bebas korupsi", "Kantor tanpa pengawasan", "Anggaran tanpa batas", "Pegawai tanpa penilaian", "Pelayanan berbayar"], 0, "WBK = Wilayah Bebas dari Korupsi; WBBM = Wilayah Birokrasi Bersih dan Melayani."]
+];
+var AUDITOR_FREE = [
+  ["SPIP diatur dalam PP \u2026", ["60/2008", "28/2024", "12/2019", "11/2017", "6/2023"], 0, "PP 60/2008 tentang SPIP."],
+  ["Audit intern berada pada lini pertahanan ke-\u2026", ["Tiga", "Satu", "Dua", "Empat", "Lima"], 0, "Audit intern = lini ketiga."],
+  ["Fraud berbeda dari error karena fraud dilakukan dengan \u2026", ["Sengaja", "Tidak sengaja", "Terpaksa selalu", "Izin pimpinan", "Tanpa keuntungan"], 0, "Kesengajaan membedakan fraud dari kesalahan."],
+  ["Segitiga fraud: tekanan, kesempatan, dan \u2026", ["Rasionalisasi", "Jabatan", "Usia", "Lokasi", "Teknologi"], 0, "Pressure, opportunity, rationalization."],
+  ["Temuan audit memuat kondisi, kriteria, sebab, dan \u2026", ["Akibat", "Harga", "Jadwal", "Nama penyedia", "Daftar hadir"], 0, "Ditambah rekomendasi."],
+  ["Kriteria temuan adalah \u2026", ["Standar yang seharusnya dipenuhi", "Kondisi nyata", "Penyebab", "Dampak", "Rekomendasi"], 0, "Kriteria vs kondisi."],
+  ["Audit kinerja menilai ekonomis, efisiensi, dan \u2026", ["Efektivitas", "Popularitas", "Kecepatan saja", "Jumlah pegawai", "Luas kantor"], 0, "Aspek 3E."],
+  ["Efektivitas berarti \u2026", ["Tujuan tercapai", "Biaya termurah", "Proses tercepat", "Dokumen lengkap", "Anggaran habis"], 0, "Efektivitas = pencapaian tujuan."],
+  ["KKA adalah singkatan dari \u2026", ["Kertas Kerja Audit", "Kartu Kendali Anggaran", "Komite Kerja Auditor", "Katalog Kegiatan Audit", "Kertas Konfirmasi Auditi"], 0, "Dokumentasi pekerjaan audit."],
+  ["Audit universe adalah \u2026", ["Seluruh area yang dapat diaudit", "Daftar temuan", "Anggaran audit", "Nama gedung", "Daftar auditor"], 0, "Dasar perencanaan berbasis risiko."],
+  ["Layanan consulting auditor tidak boleh \u2026", ["Mengambil alih tanggung jawab manajemen", "Memberi saran", "Membantu perbaikan", "Menjelaskan standar", "Melatih auditi"], 0, "Keputusan tetap manajemen."],
+  ["Pemisahan tugas bertujuan mencegah \u2026", ["Satu orang menguasai transaksi penuh", "Kerja sama tim", "Supervisi", "Dokumentasi", "Rekonsiliasi"], 0, "Segregation of duties."],
+  ["Rekonsiliasi bank adalah pengendalian \u2026", ["Detektif", "Preventif murni", "Korektif pidana", "Administratif cuti", "Fisik aset"], 0, "Mendeteksi selisih setelah transaksi."],
+  ["Risiko residual adalah risiko \u2026", ["Tersisa setelah pengendalian", "Sebelum pengendalian", "Yang pasti terjadi", "Auditor", "Tanpa dampak"], 0, "Sisa risiko setelah respons."],
+  ["Bukti audit yang cukup berkaitan dengan \u2026", ["Kuantitas bukti", "Relevansi", "Format", "Warna", "Biaya"], 0, "Sufficient = kuantitas memadai."],
+  ["Konfirmasi audit meminta pernyataan dari \u2026", ["Pihak ketiga", "Auditor lain", "Pimpinan auditi saja", "Penyedia jasa audit", "Masyarakat"], 0, "Misalnya konfirmasi saldo bank."],
+  ["Red flag adalah \u2026", ["Indikator awal kemungkinan masalah", "Bukti pasti fraud", "Laporan akhir", "Dokumen rahasia", "Tanda tangan"], 0, "Petunjuk pendalaman, bukan kesimpulan."],
+  ["BPKP adalah auditor \u2026", ["Intern pemerintah", "Eksternal negara", "Swasta", "Peradilan", "Bank sentral"], 0, "BPK adalah auditor eksternal."],
+  ["Standar Audit Intern Pemerintah Indonesia diterbitkan \u2026", ["AAIPI", "BPK", "IAI", "BKN", "Kemenkeu"], 0, "PER-01/AAIPI/DPN/2021."],
+  ["Sampling audit dipakai karena memeriksa semua item \u2026", ["Sering tidak efisien", "Dilarang standar", "Selalu mustahil", "Tidak berguna", "Terlalu akurat"], 0, "Sampling untuk efisiensi dengan risiko terukur."],
+  ["Exit meeting bertujuan \u2026", ["Mengomunikasikan hasil audit ke auditi", "Memulai audit", "Menentukan tim", "Mengajukan anggaran", "Melatih pegawai"], 0, "Membahas temuan dan tindak lanjut."],
+  ["Gratifikasi terkait tugas auditor harus \u2026", ["Ditolak/dilaporkan sesuai ketentuan", "Diterima diam-diam", "Dibagi ke tim", "Ditukar hadiah lain", "Diabaikan"], 0, "Menjaga independensi."],
+  ["Program QAIP menilai kesesuaian audit intern dengan \u2026", ["Standar dan kode etik", "Target penjualan", "Jadwal cuti", "Harga barang", "Promosi pegawai"], 0, "Penjaminan mutu audit intern."],
+  ["Rekomendasi audit yang baik mengatasi \u2026", ["Akar sebab masalah", "Gejala saja", "Nama auditi", "Jadwal rapat", "Format laporan"], 0, "Rekomendasi spesifik dan dapat dilaksanakan."]
+];
+var ANGGARAN_UMUM = [
+  ["UU Keuangan Negara adalah \u2026", ["UU 17/2003", "UU 1/2004", "UU 15/2004", "UU 20/2023", "UU 9/2018"], 0, "UU 17/2003 tentang Keuangan Negara, materi umum Analis Anggaran."],
+  ["UU Perbendaharaan Negara adalah \u2026", ["UU 1/2004", "UU 17/2003", "UU 15/2004", "UU 1/2022", "UU 9/2018"], 0, "UU 1/2004 tentang Perbendaharaan Negara."],
+  ["UU Pemeriksaan Pengelolaan dan Tanggung Jawab Keuangan Negara adalah \u2026", ["UU 15/2004", "UU 17/2003", "UU 1/2004", "UU 15/2006", "UU 20/2023"], 0, "UU 15/2004 menjadi dasar pemeriksaan BPK."],
+  ["Keuangan negara menurut UU 17/2003 adalah semua hak dan kewajiban negara yang dapat dinilai dengan uang, serta \u2026", ["Segala sesuatu berupa uang dan barang yang dapat dijadikan milik negara terkait pelaksanaan hak dan kewajiban itu", "Hanya uang tunai di kas negara", "Hanya APBN", "Hanya pajak", "Hanya utang negara"], 0, "Definisi keuangan negara bersifat luas."],
+  ["APBN ditetapkan setiap tahun dengan \u2026", ["Undang-undang", "Peraturan Presiden", "Peraturan Menteri Keuangan", "Keputusan DPR saja", "Peraturan Pemerintah"], 0, "APBN ditetapkan dengan UU setelah dibahas DPR."],
+  ["Tahun anggaran APBN berjalan dari \u2026", ["1 Januari sampai 31 Desember", "1 April sampai 31 Maret", "1 Juli sampai 30 Juni", "1 Oktober sampai 30 September", "Sesuai keputusan menteri"], 0, "Tahun anggaran sama dengan tahun kalender."],
+  ["APBN terdiri atas anggaran pendapatan negara, anggaran belanja negara, dan \u2026", ["Pembiayaan negara", "Anggaran daerah", "Dana desa saja", "Cadangan devisa", "Modal BUMN saja"], 0, "Tiga komponen APBN: pendapatan, belanja, pembiayaan."],
+  ["Pendapatan negara bersumber dari penerimaan pajak, penerimaan negara bukan pajak, dan \u2026", ["Hibah", "Utang", "Penjualan aset saja", "Dana perimbangan", "Pinjaman daerah"], 0, "Hibah adalah komponen pendapatan; utang adalah pembiayaan."],
+  ["Defisit anggaran terjadi apabila \u2026", ["Belanja negara lebih besar daripada pendapatan negara", "Pendapatan lebih besar dari belanja", "Pembiayaan nol", "Pajak naik", "Belanja modal turun"], 0, "Defisit ditutup dengan pembiayaan."],
+  ["Surplus anggaran terjadi apabila \u2026", ["Pendapatan negara lebih besar daripada belanja negara", "Belanja melebihi pendapatan", "Utang bertambah", "Pembiayaan negatif", "Pajak turun"], 0, "Surplus dapat digunakan antara lain mengurangi utang/membentuk cadangan."],
+  ["Pembiayaan anggaran berfungsi \u2026", ["Menutup defisit atau memanfaatkan surplus anggaran", "Mengganti pajak", "Membayar gaji saja", "Menetapkan tarif", "Mengatur moneter"], 0, "Pembiayaan mencakup utang, investasi, pemberian pinjaman, dll."],
+  ["Pengelolaan keuangan negara dilaksanakan berdasarkan asas \u2026", ["Tahunan, universalitas, kesatuan, dan spesialisasi", "Kerahasiaan dan kecepatan", "Desentralisasi penuh tanpa aturan", "Kebebasan pengguna anggaran", "Tanpa pertanggungjawaban"], 0, "Empat asas umum pengelolaan keuangan negara UU 17/2003."],
+  ["Asas universalitas berarti APBN memuat \u2026", ["Semua pendapatan dan belanja negara tanpa pengecualian", "Hanya belanja prioritas", "Hanya pajak", "Anggaran rahasia", "Dana di luar kas negara"], 0, "Semua penerimaan dan pengeluaran masuk APBN."],
+  ["Asas kesatuan berarti semua pendapatan dan belanja disajikan dalam \u2026", ["Satu dokumen anggaran", "Banyak dokumen terpisah", "Dokumen rahasia", "Laporan BUMN", "Anggaran daerah"], 0, "Unity: satu kesatuan dokumen APBN."],
+  ["Asas spesialisasi berarti anggaran dirinci menurut \u2026", ["Organisasi, fungsi, dan jenis belanja", "Nama pegawai", "Daerah saja", "Penyedia barang", "Bulan saja"], 0, "Spesialisasi merinci peruntukan anggaran."],
+  ["Presiden sebagai kepala pemerintahan memegang kekuasaan pengelolaan keuangan negara dan menguasakannya antara lain kepada \u2026", ["Menteri Keuangan selaku pengelola fiskal", "Gubernur BI", "Ketua BPK", "Ketua DPR", "Menteri Dalam Negeri saja"], 0, "Menkeu adalah Chief Financial Officer pemerintah."],
+  ["Menteri/pimpinan lembaga selaku pengguna anggaran bertanggung jawab atas \u2026", ["Pengelolaan anggaran kementerian/lembaganya", "Kebijakan moneter", "Pemeriksaan keuangan negara", "Penetapan pajak daerah", "Pengawasan perbankan"], 0, "PA bertanggung jawab formal dan material atas anggaran K/L."],
+  ["DPR membahas RUU APBN bersama Presiden dengan memperhatikan pertimbangan \u2026", ["DPD", "BPK", "Bank Indonesia", "Mahkamah Agung", "KPK"], 0, "UUD 1945 Pasal 23: memperhatikan pertimbangan DPD."],
+  ["Apabila DPR tidak menyetujui RUU APBN, pemerintah menjalankan \u2026", ["APBN tahun anggaran sebelumnya", "Anggaran tanpa dasar hukum", "APBN usulan tanpa persetujuan", "Anggaran daerah", "Tidak ada belanja sama sekali"], 0, "Ketentuan UUD 1945 Pasal 23 ayat (3)."],
+  ["Nota Keuangan adalah dokumen yang memuat \u2026", ["Penjelasan kebijakan fiskal dan rincian RAPBN yang disampaikan Presiden kepada DPR", "Laporan pemeriksaan BPK", "Laporan keuangan BUMN", "Keputusan tarif pajak", "Jadwal sidang DPR"], 0, "Nota Keuangan menyertai RUU APBN."],
+  ["Kebijakan fiskal adalah kebijakan pemerintah terkait \u2026", ["Pendapatan, belanja, dan pembiayaan negara untuk memengaruhi perekonomian", "Suku bunga dan jumlah uang beredar", "Nilai tukar saja", "Perizinan usaha saja", "Ketenagakerjaan saja"], 0, "Fiskal = APBN; moneter = bank sentral."],
+  ["Fungsi alokasi APBN adalah \u2026", ["Mengalokasikan sumber daya untuk kebutuhan publik dan pembangunan", "Meredistribusi pendapatan saja", "Menstabilkan ekonomi saja", "Mengatur bank", "Menetapkan upah"], 0, "Fungsi APBN: alokasi, distribusi, stabilisasi."],
+  ["Fungsi distribusi APBN tampak pada \u2026", ["Subsidi dan bantuan sosial untuk pemerataan", "Pembangunan jalan saja", "Pembayaran utang", "Cadangan devisa", "Operasi moneter"], 0, "Distribusi mengurangi kesenjangan pendapatan."],
+  ["Fungsi stabilisasi APBN berarti anggaran digunakan untuk \u2026", ["Menjaga stabilitas ekonomi menghadapi guncangan", "Membangun kantor", "Membayar gaji", "Menetapkan tarif listrik saja", "Mengatur impor saja"], 0, "Misalnya belanja countercyclical saat krisis."],
+  ["Belanja pegawai, belanja barang, belanja modal, dan belanja bantuan sosial adalah klasifikasi belanja menurut \u2026", ["Jenis belanja", "Fungsi", "Organisasi", "Sumber dana", "Wilayah"], 0, "Klasifikasi ekonomi/jenis belanja."],
+  ["Belanja modal adalah belanja untuk memperoleh aset tetap yang manfaatnya \u2026", ["Lebih dari satu periode akuntansi", "Habis dalam sebulan", "Tidak menambah aset", "Hanya untuk konsumsi", "Tidak dicatat"], 0, "Contoh: tanah, gedung, peralatan, jalan."],
+  ["Belanja barang digunakan untuk \u2026", ["Pengadaan barang/jasa habis pakai dan pemeliharaan", "Pembelian tanah", "Pembangunan gedung baru", "Penyertaan modal", "Pembayaran pokok utang"], 0, "Belanja barang bersifat operasional habis pakai."],
+  ["Transfer ke daerah dan dana desa (TKDD) adalah belanja pemerintah pusat yang \u2026", ["Ditransfer kepada daerah dan desa untuk mendanai urusan pemerintahan daerah/desa", "Dibelanjakan kementerian", "Dibayar ke luar negeri", "Menjadi modal BUMN", "Disimpan di BI"], 0, "TKDD diatur antara lain UU 1/2022 HKPD."],
+  ["Penerimaan perpajakan meliputi pajak dalam negeri dan \u2026", ["Pajak perdagangan internasional (bea masuk dan bea keluar)", "PNBP", "Hibah", "Utang", "Dividen BUMN"], 0, "Bea masuk/keluar termasuk penerimaan perpajakan."],
+  ["PNBP adalah singkatan dari \u2026", ["Penerimaan Negara Bukan Pajak", "Pendapatan Nasional Bruto Pemerintah", "Penerimaan Negara Bersih Pajak", "Pembiayaan Negara Bukan Pajak", "Pendapatan Nonpajak Pemerintah"], 0, "Diatur UU 9/2018 tentang PNBP."],
+  ["Contoh PNBP adalah \u2026", ["Dividen BUMN dan penerimaan dari layanan kementerian", "PPh", "PPN", "Bea masuk", "Cukai"], 0, "Dividen, royalti, jasa layanan adalah PNBP."],
+  ["Rasio pajak (tax ratio) adalah perbandingan penerimaan perpajakan terhadap \u2026", ["Produk Domestik Bruto (PDB)", "APBN", "Jumlah penduduk", "Belanja negara", "Utang negara"], 0, "Tax ratio mengukur kapasitas pemungutan pajak relatif ekonomi."],
+  ["Utang pemerintah pusat dibatasi antara lain rasio utang terhadap PDB maksimal \u2026", ["60 persen", "3 persen", "10 persen", "100 persen", "Tidak dibatasi"], 0, "Batas rasio utang 60% PDB; defisit maksimal 3% PDB (ketentuan UU 17/2003)."],
+  ["Batas defisit APBN terhadap PDB menurut UU 17/2003 adalah maksimal \u2026", ["3 persen", "60 persen", "5 persen", "1 persen", "10 persen"], 0, "Defisit maks 3% PDB, kecuali keadaan tertentu sesuai ketentuan."],
+  ["Surat Berharga Negara (SBN) diterbitkan pemerintah untuk \u2026", ["Membiayai defisit dan mengelola portofolio utang", "Membayar pajak", "Mengganti mata uang", "Menetapkan suku bunga", "Membiayai BUMN saja"], 0, "SBN meliputi SUN dan SBSN (sukuk negara)."],
+  ["Sukuk negara (SBSN) adalah surat berharga negara yang diterbitkan berdasarkan \u2026", ["Prinsip syariah", "Prinsip bunga tetap saja", "Jaminan bank swasta", "Keputusan daerah", "Pinjaman luar negeri"], 0, "SBSN berbasis aset/proyek sesuai prinsip syariah."],
+  ["DIPA adalah singkatan dari \u2026", ["Daftar Isian Pelaksanaan Anggaran", "Dokumen Induk Perencanaan Anggaran", "Daftar Inventaris Pemerintah Pusat", "Dokumen Isian Pembayaran Anggaran", "Daftar Induk Pengadaan Anggaran"], 0, "DIPA adalah dokumen pelaksanaan anggaran K/L."],
+  ["RKA-K/L adalah \u2026", ["Rencana Kerja dan Anggaran Kementerian/Lembaga", "Rincian Kas Anggaran Kementerian/Lembaga", "Rencana Keuangan Akhir Kementerian/Lembaga", "Rekap Kegiatan Anggaran Kementerian/Lembaga", "Rencana Kerja Audit Kementerian/Lembaga"], 0, "RKA-K/L disusun K/L berdasarkan pagu dan renja."],
+  ["Renja K/L adalah \u2026", ["Rencana Kerja Kementerian/Lembaga tahunan", "Rencana jangka panjang 25 tahun", "Laporan keuangan", "Dokumen pengadaan", "Jadwal audit"], 0, "Renja menjabarkan Renstra dan RKP."],
+  ["RKP adalah \u2026", ["Rencana Kerja Pemerintah tahunan", "Rencana Keuangan Pemerintah", "Rekap Kas Pemerintah", "Rencana Kerja Presiden lima tahunan", "Dokumen APBD"], 0, "RKP menjadi dasar penyusunan RAPBN."],
+  ["RPJMN adalah rencana pembangunan jangka menengah nasional untuk periode \u2026", ["5 tahun", "1 tahun", "20 tahun", "10 tahun", "25 tahun"], 0, "RPJPN 20 tahun, RPJMN 5 tahun, RKP 1 tahun."],
+  ["Penganggaran berbasis kinerja menekankan keterkaitan anggaran dengan \u2026", ["Output dan outcome yang terukur", "Besarnya belanja tahun lalu saja", "Jumlah pegawai", "Luas kantor", "Kecepatan penyerapan saja"], 0, "Performance-based budgeting: dana terkait hasil."],
+  ["Indikator kinerja utama (IKU) digunakan untuk \u2026", ["Mengukur keberhasilan pencapaian tujuan/sasaran", "Menentukan gaji", "Menghitung pajak", "Menetapkan harga", "Memilih penyedia"], 0, "IKU harus spesifik dan terukur."],
+  ["Output adalah \u2026", ["Keluaran langsung dari kegiatan", "Dampak jangka panjang", "Masukan dana", "Proses kegiatan", "Tujuan akhir pembangunan"], 0, "Output = produk/jasa kegiatan; outcome = hasil/manfaatnya."],
+  ["Outcome adalah \u2026", ["Hasil/manfaat yang timbul dari output", "Barang yang dibeli", "Anggaran yang dibelanjakan", "Jumlah rapat", "Dokumen laporan"], 0, "Contoh outcome: meningkatnya akses layanan."],
+  ["Kerangka pengeluaran jangka menengah (KPJM/MTEF) membantu \u2026", ["Perencanaan anggaran multi-tahun yang konsisten dengan prioritas", "Penghapusan APBN tahunan", "Belanja tanpa pagu", "Penggantian UU APBN", "Penetapan pajak"], 0, "KPJM memberi pagu indikatif beberapa tahun ke depan."],
+  ["Pagu indikatif adalah \u2026", ["Ancar-ancar pagu anggaran sebagai pedoman penyusunan RKA-K/L", "Anggaran final yang tidak berubah", "Batas utang", "Tarif PNBP", "Dana cadangan"], 0, "Pagu indikatif diberikan pada tahap awal perencanaan."],
+  ["Pagu anggaran adalah \u2026", ["Batas tertinggi anggaran yang dialokasikan kepada K/L", "Anggaran minimum", "Realisasi belanja", "Sisa anggaran", "Utang K/L"], 0, "RKA-K/L disusun tidak melebihi pagu anggaran."],
+  ["Alokasi anggaran adalah batas tertinggi yang ditetapkan setelah \u2026", ["Pembahasan RAPBN dan penetapan APBN", "Penyusunan Renstra", "Audit BPK", "Pelaksanaan kegiatan", "Penetapan tarif"], 0, "Alokasi menjadi dasar DIPA."],
+  ["Revisi anggaran dilakukan apabila \u2026", ["Ada perubahan kebutuhan/prioritas sesuai ketentuan yang berlaku", "Pengguna anggaran bebas mengubah apa saja", "Tidak ada dokumen pendukung", "Untuk menghindari audit", "Setiap hari tanpa persetujuan"], 0, "Revisi DIPA mengikuti PMK tata cara revisi anggaran."]
+];
+var ANGGARAN_KHUSUS = [
+  ["PP 6/2023 mengatur tentang \u2026", ["Penyusunan Rencana Kerja dan Anggaran", "SPIP", "Pengadaan barang/jasa", "Jabatan fungsional", "Kearsipan"], 0, "PP 6/2023 tentang Penyusunan Rencana Kerja dan Anggaran, materi khusus Analis Anggaran."],
+  ["UU 1/2022 mengatur tentang \u2026", ["Hubungan Keuangan antara Pemerintah Pusat dan Pemerintahan Daerah (HKPD)", "Keuangan Negara", "PNBP", "Perbendaharaan Negara", "ASN"], 0, "UU 1/2022 HKPD menggantikan UU 33/2004."],
+  ["UU 9/2018 mengatur tentang \u2026", ["Penerimaan Negara Bukan Pajak", "APBN", "HKPD", "Perbendaharaan", "Pemeriksaan keuangan"], 0, "UU 9/2018 tentang PNBP."],
+  ["Tahapan siklus APBN secara umum adalah perencanaan, pembahasan dan penetapan, pelaksanaan, serta \u2026", ["Pertanggungjawaban", "Pemilihan umum", "Audit swasta", "Penetapan tarif", "Pembubaran K/L"], 0, "Siklus anggaran ditutup pertanggungjawaban (LKPP dan UU pertanggungjawaban)."],
+  ["Pembahasan RAPBN di DPR dilakukan oleh \u2026", ["Badan Anggaran dan komisi-komisi terkait", "Mahkamah Agung", "BPK", "Bank Indonesia", "DPD sendiri"], 0, "Banggar membahas postur makro; komisi membahas RKA K/L mitra."],
+  ["Asumsi dasar ekonomi makro RAPBN meliputi pertumbuhan ekonomi, inflasi, nilai tukar, dan \u2026", ["Suku bunga SBN, harga minyak, lifting minyak dan gas", "Jumlah penduduk saja", "Upah minimum saja", "Harga emas saja", "Indeks saham saja"], 0, "Asumsi makro menjadi dasar perhitungan pendapatan dan belanja."],
+  ["Harga minyak mentah Indonesia (ICP) memengaruhi APBN terutama melalui \u2026", ["Penerimaan migas dan subsidi energi", "Pajak penghasilan pegawai saja", "Dana desa saja", "Belanja pegawai", "Dividen BUMN saja"], 0, "ICP naik menaikkan penerimaan migas tetapi juga beban subsidi."],
+  ["Subsidi energi diberikan untuk \u2026", ["Menjaga harga BBM/listrik terjangkau bagi masyarakat", "Membiayai BUMN tanpa batas", "Menghapus pajak", "Membayar utang", "Menambah cadangan devisa"], 0, "Subsidi adalah belanja untuk menutup selisih harga keekonomian."],
+  ["Belanja bantuan sosial berbeda dari subsidi karena bantuan sosial \u2026", ["Ditujukan langsung kepada masyarakat penerima manfaat tertentu", "Diberikan kepada produsen", "Menutup selisih harga", "Untuk BUMN", "Tanpa data penerima"], 0, "Bansos berbasis data penerima manfaat."],
+  ["Analisis anggaran yang baik memeriksa kesesuaian RKA-K/L dengan \u2026", ["Prioritas nasional, Renja K/L, dan pagu anggaran", "Keinginan penyedia", "Anggaran tahun lalu tanpa perubahan", "Jumlah pegawai saja", "Luas gedung"], 0, "Analis Anggaran menelaah konsistensi perencanaan-penganggaran."],
+  ["Standar Biaya Masukan (SBM) berfungsi sebagai \u2026", ["Satuan biaya tertinggi/pedoman dalam penyusunan RKA-K/L", "Harga pasar wajib", "Tarif pajak", "Batas utang", "Gaji pegawai"], 0, "SBM diatur PMK setiap tahun."],
+  ["Standar Biaya Keluaran (SBK) adalah besaran biaya untuk menghasilkan \u2026", ["Satu satuan output tertentu", "Satu pegawai", "Satu gedung", "Satu perjalanan", "Satu dokumen"], 0, "SBK berbasis output, misalnya biaya per peserta pelatihan."],
+  ["Harga satuan pokok kegiatan (HSPK) digunakan untuk \u2026", ["Komponen biaya kegiatan yang berulang dan terstandar", "Menetapkan APBN", "Menghitung utang", "Menentukan tarif pajak", "Memilih penyedia"], 0, "HSPK membantu kewajaran biaya kegiatan."],
+  ["Efisiensi belanja barang contohnya \u2026", ["Mengurangi rapat tatap muka berbiaya tinggi dengan rapat daring", "Menambah perjalanan dinas", "Membeli barang mewah", "Menghabiskan anggaran akhir tahun", "Menghindari perencanaan"], 0, "Efisiensi tanpa mengurangi output."],
+  ["Penyerapan anggaran yang menumpuk di akhir tahun menunjukkan \u2026", ["Perencanaan dan pelaksanaan yang kurang baik", "Kinerja sempurna", "Penghematan pasti", "Tidak ada masalah", "Audit tidak perlu"], 0, "Penumpukan akhir tahun berisiko kualitas belanja rendah."],
+  ["Sisa lebih pembiayaan anggaran (SiLPA) pada APBN dikenal sebagai \u2026", ["Sisa lebih/kurang pembiayaan anggaran tahun berjalan", "Pajak terutang", "Utang baru", "Cadangan devisa", "Dividen"], 0, "SiLPA menjadi sumber pembiayaan tahun berikutnya."],
+  ["APBN Perubahan (APBN-P) ditetapkan apabila \u2026", ["Terjadi perubahan asumsi makro dan/atau kebijakan fiskal yang signifikan", "Setiap bulan", "K/L meminta tambahan tanpa dasar", "DPR libur", "Tidak ada perubahan apa pun"], 0, "Perubahan APBN ditetapkan dengan UU."],
+  ["Dalam keadaan darurat, pemerintah dapat melakukan pengeluaran yang belum tersedia anggarannya dengan \u2026", ["Persetujuan DPR dan diatur dalam UU perubahan/pertanggungjawaban", "Tanpa dasar hukum", "Keputusan penyedia", "Pinjaman pribadi menteri", "Mengambil kas daerah"], 0, "UU 17/2003 mengatur pengeluaran darurat dengan persetujuan DPR."],
+  ["Dana cadangan dalam APBN digunakan untuk \u2026", ["Kebutuhan mendesak yang tidak dapat diprediksi sesuai ketentuan", "Belanja rutin", "Gaji pegawai", "Perjalanan dinas biasa", "Pembelian kendaraan"], 0, "Penggunaan dana cadangan diatur ketat."],
+  ["Belanja negara menurut fungsi contohnya fungsi pelayanan umum, pertahanan, ketertiban dan keamanan, ekonomi, dan \u2026", ["Pendidikan, kesehatan, perlindungan sosial", "Hanya gaji", "Hanya utang", "Wilayah", "Sumber dana"], 0, "Klasifikasi fungsi menunjukkan tujuan belanja."],
+  ["Anggaran pendidikan dialokasikan sekurang-kurangnya \u2026", ["20 persen dari APBN dan APBD", "5 persen", "10 persen", "50 persen", "Tidak ada ketentuan"], 0, "UUD 1945 Pasal 31 ayat (4): minimal 20%."],
+  ["Anggaran kesehatan pemerintah pusat dialokasikan sekurang-kurangnya \u2026", ["5 persen dari APBN di luar gaji", "20 persen", "1 persen", "50 persen", "Tidak diatur"], 0, "Ketentuan UU Kesehatan: APBN kesehatan minimal 5% di luar gaji."],
+  ["Dana Alokasi Umum (DAU) bertujuan \u2026", ["Pemerataan kemampuan keuangan antardaerah", "Membiayai proyek tertentu pusat", "Mengganti pajak daerah", "Membayar utang daerah saja", "Dana desa"], 0, "DAU bersifat block grant pemerataan fiskal."],
+  ["Dana Alokasi Khusus (DAK) digunakan untuk \u2026", ["Kegiatan khusus prioritas nasional di daerah tertentu", "Belanja rutin daerah bebas", "Gaji kepala daerah", "Pembayaran utang pusat", "Modal BUMD"], 0, "DAK bersifat specific grant."],
+  ["Dana Bagi Hasil (DBH) adalah dana yang bersumber dari \u2026", ["Pendapatan APBN yang dibagihasilkan kepada daerah penghasil", "Pajak daerah", "Hibah asing saja", "Utang daerah", "Retribusi"], 0, "DBH pajak dan sumber daya alam."],
+  ["Dana Desa dialokasikan dalam APBN dan ditransfer melalui \u2026", ["APBD kabupaten/kota untuk desa", "Langsung ke rekening pribadi kepala desa", "BUMN", "Bank Indonesia", "Kementerian tanpa APBD"], 0, "Dana Desa masuk APBD kab/kota lalu ke desa."],
+  ["Otonomi daerah dalam keuangan berarti daerah berwenang \u2026", ["Mengelola APBD sesuai urusan pemerintahan daerah dan ketentuan perundangan", "Mencetak uang", "Menetapkan APBN", "Menolak audit BPK", "Memungut pajak nasional"], 0, "APBD ditetapkan dengan Perda."],
+  ["APBD ditetapkan dengan \u2026", ["Peraturan Daerah", "Undang-undang", "Peraturan Presiden", "Keputusan gubernur saja", "Peraturan Menteri"], 0, "APBD adalah Perda yang dibahas DPRD dan kepala daerah."],
+  ["Pendapatan Asli Daerah (PAD) meliputi pajak daerah, retribusi daerah, hasil pengelolaan kekayaan daerah yang dipisahkan, dan \u2026", ["Lain-lain PAD yang sah", "DAU", "DAK", "DBH", "Dana Desa"], 0, "PAD adalah pendapatan murni daerah."],
+  ["Hubungan keuangan pusat-daerah bertujuan antara lain \u2026", ["Pemerataan layanan publik dan penguatan otonomi daerah", "Menghapus daerah", "Memusatkan semua belanja", "Menghilangkan pajak daerah", "Menambah utang daerah"], 0, "HKPD menyeimbangkan desentralisasi fiskal."],
+  ["PNBP yang berasal dari pemanfaatan sumber daya alam contohnya \u2026", ["Royalti pertambangan dan penerimaan migas bagian negara", "PPh badan", "PPN", "Bea masuk", "Cukai rokok"], 0, "SDA adalah kelompok PNBP besar."],
+  ["Tarif PNBP ditetapkan dengan \u2026", ["Peraturan Pemerintah atau Peraturan Menteri sesuai kewenangan", "Keputusan penyedia", "Perda", "Kesepakatan lisan", "Harga pasar bebas"], 0, "Jenis dan tarif PNBP diatur PP/PMK."],
+  ["PNBP pada kementerian/lembaga umumnya wajib disetor ke \u2026", ["Kas negara", "Rekening pribadi pejabat", "Kas daerah", "BUMN", "Penyedia jasa"], 0, "Seluruh PNBP disetor ke kas negara; penggunaan kembali melalui APBN."],
+  ["Penggunaan PNBP oleh K/L dapat dilakukan melalui mekanisme \u2026", ["Persetujuan penggunaan sebagian dana PNBP sesuai ketentuan", "Mengambil langsung tanpa APBN", "Menyimpan di brankas", "Membagi ke pegawai", "Tanpa persetujuan Menkeu"], 0, "Penggunaan PNBP diatur UU 9/2018 dan PP pelaksana."],
+  ["Piutang negara harus dikelola dan ditagih karena merupakan \u2026", ["Hak negara yang harus direalisasikan menjadi penerimaan", "Beban negara", "Utang negara", "Cadangan", "Hibah"], 0, "Pengelolaan piutang negara diatur ketentuan perbendaharaan."],
+  ["Analisis sensitivitas APBN menguji dampak perubahan \u2026", ["Asumsi makro terhadap defisit dan pembiayaan", "Jumlah pegawai", "Struktur organisasi", "Nama program", "Jadwal rapat"], 0, "Misalnya dampak kenaikan harga minyak terhadap subsidi."],
+  ["Risiko fiskal adalah potensi beban APBN akibat \u2026", ["Kejadian yang tidak pasti, misalnya jaminan pemerintah dan bencana", "Belanja rutin pasti", "Gaji pegawai", "Pajak yang sudah diterima", "Anggaran yang sudah pasti"], 0, "Risiko fiskal dikelola melalui cadangan dan penjaminan terukur."],
+  ["Jaminan pemerintah atas proyek infrastruktur menimbulkan kewajiban \u2026", ["Kontinjensi yang dapat menjadi beban APBN bila risiko terjadi", "Pasti langsung dibayar penuh", "Tidak pernah berpengaruh", "Hanya beban daerah", "Beban swasta saja"], 0, "Kewajiban kontinjensi dicatat dan dikelola risikonya."],
+  ["Penyertaan Modal Negara (PMN) kepada BUMN adalah belanja/pembiayaan untuk \u2026", ["Menambah modal negara pada BUMN/Lembaga", "Membayar gaji ASN", "Subsidi BBM", "Bantuan sosial", "Pembayaran bunga utang"], 0, "PMN termasuk pembiayaan investasi pemerintah."],
+  ["Dividen BUMN yang menjadi hak negara dicatat sebagai \u2026", ["PNBP kekayaan negara yang dipisahkan", "Pajak", "Hibah", "Pembiayaan utang", "PAD"], 0, "Dividen BUMN adalah PNBP."],
+  ["Bunga utang adalah belanja negara untuk \u2026", ["Membayar imbalan atas utang pemerintah", "Membayar pokok utang", "Subsidi", "Modal BUMN", "Bantuan sosial"], 0, "Pokok utang dibayar melalui pembiayaan."],
+  ["Pembayaran pokok utang dicatat dalam \u2026", ["Pembiayaan anggaran", "Belanja pegawai", "Pendapatan", "Belanja barang", "Transfer daerah"], 0, "Pokok utang adalah pengeluaran pembiayaan."],
+  ["Pengelolaan utang yang prudent berarti utang digunakan untuk \u2026", ["Kegiatan produktif dengan biaya dan risiko terkendali", "Belanja konsumtif tanpa batas", "Menutup semua belanja rutin selamanya", "Tanpa perencanaan", "Menghindari pajak"], 0, "Utang dikelola dalam batas aman dan produktif."],
+  ["Refinancing utang adalah \u2026", ["Menerbitkan utang baru untuk membayar utang jatuh tempo", "Menghapus utang", "Menambah pajak", "Menjual aset negara", "Membayar dividen"], 0, "Refinancing mengelola profil jatuh tempo."],
+  ["Nota Keuangan RAPBN tahun tertentu memuat postur APBN yang diusulkan untuk \u2026", ["Tahun anggaran berikutnya", "Tahun yang sudah lewat saja", "Lima tahun sekaligus sebagai UU", "APBD", "Anggaran BUMN"], 0, "Nota Keuangan menyertai RUU APBN tahun berikutnya."],
+  ["UU APBN TA 2024 yang disebut materi pokok Analis Anggaran adalah \u2026", ["UU 19/2023", "UU 17/2003", "UU 1/2022", "UU 9/2018", "UU 20/2023"], 0, "Laporan riset menyebut UU 19/2023 tentang APBN TA 2024."],
+  ["Kementerian Keuangan melalui Direktorat Jenderal Anggaran berperan \u2026", ["Menyusun dan menelaah RAPBN serta kebijakan penganggaran", "Memeriksa keuangan negara", "Menetapkan suku bunga", "Mengadili sengketa pajak", "Mengelola cadangan devisa"], 0, "DJA adalah unit penganggaran Kemenkeu."],
+  ["Penelaahan RKA-K/L oleh Kemenkeu dan Bappenas memastikan \u2026", ["Kesesuaian dengan prioritas pembangunan dan ketersediaan anggaran", "Penyedia terpilih", "Harga barang termurah mutlak", "Jumlah pegawai bertambah", "Tidak ada output"], 0, "Trilateral meeting K/L, Kemenkeu, Bappenas."],
+  ["Forum trilateral dalam perencanaan-penganggaran melibatkan K/L, Kementerian Keuangan, dan \u2026", ["Kementerian PPN/Bappenas", "BPK", "Bank Indonesia", "DPR", "KPK"], 0, "Trilateral meeting menyelaraskan program dan anggaran."],
+  ["Indikator output yang baik harus \u2026", ["Spesifik, terukur, dan terkait kegiatan", "Kabur dan umum", "Tidak dapat diverifikasi", "Hanya berupa serapan anggaran", "Selalu berupa jumlah rapat"], 0, "Output diukur kuantitas dan kualitasnya."]
+];
+var ANGGARAN_FREE = [
+  ["UU Keuangan Negara adalah \u2026", ["UU 17/2003", "UU 1/2004", "UU 15/2004", "UU 9/2018", "UU 20/2023"], 0, "UU 17/2003."],
+  ["APBN ditetapkan dengan \u2026", ["Undang-undang", "Perpres", "PMK", "Perda", "Keputusan DPR"], 0, "APBN adalah UU."],
+  ["Tahun anggaran APBN adalah \u2026", ["1 Januari\u201331 Desember", "1 April\u201331 Maret", "1 Juli\u201330 Juni", "1 Oktober\u201330 September", "Bebas"], 0, "Sama dengan tahun kalender."],
+  ["Defisit anggaran adalah belanja \u2026 pendapatan.", ["Lebih besar dari", "Lebih kecil dari", "Sama dengan", "Tanpa", "Dua kali"], 0, "Defisit ditutup pembiayaan."],
+  ["PNBP adalah \u2026", ["Penerimaan Negara Bukan Pajak", "Pajak Nasional Baru Pemerintah", "Pembiayaan Negara Bukan Pajak", "Pendapatan Nonpajak Daerah", "Penerimaan Negara Bersih Pajak"], 0, "UU 9/2018."],
+  ["Contoh PNBP adalah \u2026", ["Dividen BUMN", "PPh", "PPN", "Bea masuk", "Cukai"], 0, "Dividen adalah PNBP."],
+  ["DIPA adalah \u2026", ["Daftar Isian Pelaksanaan Anggaran", "Dokumen Induk Perencanaan", "Daftar Inventaris Pemerintah", "Dokumen Isian Pembayaran", "Daftar Induk Pengadaan"], 0, "Dokumen pelaksanaan anggaran K/L."],
+  ["RKA-K/L adalah \u2026", ["Rencana Kerja dan Anggaran K/L", "Rincian Kas Anggaran", "Rekap Kegiatan Audit", "Rencana Keuangan Akhir", "Rencana Kerja Audit"], 0, "Disusun berdasarkan pagu."],
+  ["Batas defisit APBN terhadap PDB maksimal \u2026", ["3 persen", "60 persen", "10 persen", "1 persen", "5 persen"], 0, "UU 17/2003."],
+  ["Batas rasio utang terhadap PDB maksimal \u2026", ["60 persen", "3 persen", "10 persen", "100 persen", "25 persen"], 0, "UU 17/2003."],
+  ["Anggaran pendidikan minimal \u2026 APBN/APBD.", ["20 persen", "5 persen", "10 persen", "50 persen", "1 persen"], 0, "UUD 1945 Pasal 31."],
+  ["DAU bertujuan \u2026", ["Pemerataan keuangan antardaerah", "Proyek khusus", "Membayar utang pusat", "Modal BUMD", "Dana desa"], 0, "Block grant pemerataan."],
+  ["DAK digunakan untuk \u2026", ["Kegiatan khusus prioritas nasional di daerah", "Belanja bebas daerah", "Gaji kepala daerah", "Utang pusat", "Modal BUMN"], 0, "Specific grant."],
+  ["APBD ditetapkan dengan \u2026", ["Peraturan Daerah", "Undang-undang", "Perpres", "PMK", "Keputusan gubernur"], 0, "Perda APBD."],
+  ["Belanja modal menghasilkan aset yang manfaatnya \u2026", ["Lebih dari satu periode", "Habis sebulan", "Tidak tercatat", "Hanya konsumsi", "Tidak menambah aset"], 0, "Misalnya gedung dan peralatan."],
+  ["Fungsi APBN: alokasi, distribusi, dan \u2026", ["Stabilisasi", "Moneter", "Peradilan", "Pengawasan bank", "Penetapan upah"], 0, "Tiga fungsi APBN."],
+  ["Nota Keuangan disampaikan Presiden bersama \u2026", ["RUU APBN", "LKPP", "Laporan BPK", "RKP saja", "APBD"], 0, "Penjelasan kebijakan fiskal RAPBN."],
+  ["PP 6/2023 mengatur \u2026", ["Penyusunan Rencana Kerja dan Anggaran", "SPIP", "Pengadaan", "Kearsipan", "Jabatan fungsional"], 0, "Materi khusus Analis Anggaran."],
+  ["UU 1/2022 mengatur \u2026", ["Hubungan Keuangan Pusat dan Daerah", "Keuangan Negara", "PNBP", "Perbendaharaan", "ASN"], 0, "UU HKPD."],
+  ["Output adalah \u2026", ["Keluaran langsung kegiatan", "Dampak jangka panjang", "Dana masukan", "Proses", "Tujuan akhir"], 0, "Outcome adalah manfaatnya."],
+  ["Pagu anggaran adalah \u2026", ["Batas tertinggi anggaran K/L", "Anggaran minimum", "Realisasi", "Sisa anggaran", "Utang K/L"], 0, "RKA tidak melebihi pagu."],
+  ["SBN diterbitkan untuk \u2026", ["Membiayai defisit dan mengelola utang", "Membayar pajak", "Mengganti mata uang", "Menetapkan bunga", "Membiayai daerah saja"], 0, "SUN dan SBSN."],
+  ["Pembayaran pokok utang dicatat dalam \u2026", ["Pembiayaan", "Belanja pegawai", "Pendapatan", "Belanja barang", "Transfer"], 0, "Bunga utang adalah belanja."],
+  ["RPJMN berperiode \u2026", ["5 tahun", "1 tahun", "20 tahun", "10 tahun", "25 tahun"], 0, "RPJPN 20 tahun."]
+];
+var PEMERIKSA_UMUM = [
+  ["BPK adalah lembaga negara yang bertugas memeriksa \u2026", ["Pengelolaan dan tanggung jawab keuangan negara", "Kebijakan moneter", "Perkara pidana", "Pemilihan umum", "Perizinan usaha"], 0, "UUD 1945 Pasal 23E: BPK memeriksa pengelolaan dan tanggung jawab keuangan negara."],
+  ["UU tentang Badan Pemeriksa Keuangan adalah \u2026", ["UU 15/2006", "UU 15/2004", "UU 17/2003", "UU 1/2004", "UU 20/2023"], 0, "UU 15/2006 tentang BPK."],
+  ["Hasil pemeriksaan BPK diserahkan kepada \u2026", ["DPR, DPD, dan DPRD sesuai kewenangannya", "Presiden saja", "Mahkamah Agung", "Bank Indonesia", "KPK saja"], 0, "Pasal 23E UUD 1945."],
+  ["Nilai dasar BPK yang dikenal sebagai IIP adalah \u2026", ["Integritas, Independensi, Profesionalisme", "Inovasi, Integrasi, Produktivitas", "Integritas, Inovasi, Pelayanan", "Independensi, Inspeksi, Pemeriksaan", "Integrasi, Independensi, Profesionalisme"], 0, "Budaya IIP BPK: Integritas, Independensi, Profesionalisme."],
+  ["Independensi BPK berarti BPK \u2026", ["Bebas dari pengaruh pihak mana pun dalam pemeriksaan", "Tidak melapor ke DPR", "Dapat diperintah Presiden", "Mengikuti auditi", "Tanpa standar"], 0, "BPK adalah lembaga negara yang bebas dan mandiri."],
+  ["Anggota BPK berjumlah \u2026", ["9 orang", "5 orang", "7 orang", "11 orang", "3 orang"], 0, "Sembilan anggota, dipilih DPR dengan pertimbangan DPD dan diresmikan Presiden."],
+  ["Anggota BPK dipilih oleh \u2026", ["DPR dengan memperhatikan pertimbangan DPD", "Presiden sendiri", "Mahkamah Agung", "DPD sendiri", "Menteri Keuangan"], 0, "UUD 1945 Pasal 23F."],
+  ["Masa jabatan anggota BPK adalah \u2026", ["5 tahun dan dapat dipilih kembali untuk satu kali masa jabatan", "Seumur hidup", "10 tahun tanpa batas", "3 tahun", "Sesuai keputusan Presiden"], 0, "UU 15/2006."],
+  ["Pemeriksa BPK adalah jabatan fungsional yang melaksanakan \u2026", ["Pemeriksaan pengelolaan dan tanggung jawab keuangan negara", "Pengawasan intern K/L", "Penyusunan APBN", "Penuntutan korupsi", "Pengelolaan kas negara"], 0, "JF Pemeriksa di lingkungan BPK."],
+  ["Kode etik BPK mengatur perilaku \u2026", ["Anggota dan pemeriksa BPK", "Seluruh ASN", "Anggota DPR", "Auditi", "Penyedia barang"], 0, "Kode etik menjaga integritas dan independensi BPK."],
+  ["Pemeriksa BPK dilarang menerima \u2026", ["Gratifikasi terkait pemeriksaan", "Dokumen auditi", "Keterangan tertulis", "Akses data", "Undangan klarifikasi"], 0, "Gratifikasi mengancam independensi."],
+  ["Bahasa Indonesia dalam laporan pemeriksaan harus \u2026", ["Jelas, tepat, dan tidak menimbulkan tafsir ganda", "Penuh istilah asing", "Singkat tanpa makna", "Bertele-tele", "Menggunakan bahasa daerah saja"], 0, "Laporan harus komunikatif dan akurat."],
+  ["Komunikasi dalam pemeriksaan bertujuan \u2026", ["Memperoleh informasi dan mengomunikasikan hasil secara profesional", "Menekan auditi", "Menjanjikan hasil", "Menghindari dokumentasi", "Menyembunyikan temuan"], 0, "Komunikasi efektif mendukung pemeriksaan."],
+  ["Matematika dasar dalam pemeriksaan digunakan untuk \u2026", ["Menghitung selisih, persentase, dan kewajaran angka", "Menentukan sanksi pidana", "Menetapkan tarif", "Memilih anggota BPK", "Menyusun UU"], 0, "Kemampuan numerik dasar pemeriksa."],
+  ["Pengadaan barang/jasa pemerintah secara umum bertujuan memperoleh barang/jasa yang \u2026", ["Tepat kualitas, kuantitas, waktu, biaya, lokasi, dan penyedia", "Termahal", "Tanpa persaingan selalu", "Tanpa dokumen", "Dari penyedia tertentu saja"], 0, "Prinsip pengadaan: efisien, efektif, transparan, terbuka, bersaing, adil, akuntabel."],
+  ["Prinsip pengadaan barang/jasa pemerintah meliputi efisien, efektif, transparan, terbuka, bersaing, adil/tidak diskriminatif, dan \u2026", ["Akuntabel", "Rahasia", "Tertutup", "Monopoli", "Tanpa aturan"], 0, "Tujuh prinsip pengadaan."],
+  ["E-tendering adalah pemilihan penyedia melalui \u2026", ["Sistem pengadaan secara elektronik", "Penunjukan langsung selalu", "Undian", "Negosiasi tertutup", "Harga pasar"], 0, "SPSE/LPSE untuk pengadaan elektronik."],
+  ["HPS dalam pengadaan adalah \u2026", ["Harga Perkiraan Sendiri", "Harga Pasar Standar", "Hasil Pemeriksaan Sementara", "Harga Penawaran Sistem", "Harga Pokok Satuan"], 0, "HPS disusun PPK sebagai acuan kewajaran penawaran."],
+  ["PPK dalam pengadaan adalah \u2026", ["Pejabat Pembuat Komitmen", "Pemeriksa Pengadaan Kementerian", "Pejabat Pengelola Keuangan", "Panitia Pemeriksa Kegiatan", "Pejabat Penandatangan Kontrak saja"], 0, "PPK bertanggung jawab atas pelaksanaan pengadaan."],
+  ["Kontrak pengadaan yang tidak sesuai spesifikasi dapat menimbulkan \u2026", ["Kerugian negara/daerah dan temuan pemeriksaan", "Penghematan pasti", "Tidak ada akibat", "Kenaikan kualitas", "Pembebasan tanggung jawab"], 0, "Kekurangan volume/kualitas adalah temuan umum BPK."],
+  ["Keuangan negara yang diperiksa BPK meliputi keuangan \u2026", ["Pemerintah pusat, pemerintah daerah, lembaga negara, BI, BUMN, BUMD, dan badan lain yang mengelola keuangan negara", "Hanya APBN", "Hanya APBD", "Perusahaan swasta murni", "Rumah tangga"], 0, "Lingkup pemeriksaan BPK sangat luas."],
+  ["BUMN diperiksa BPK karena modalnya berasal dari \u2026", ["Kekayaan negara yang dipisahkan", "Saham publik saja", "Pinjaman swasta", "Hibah asing", "Pajak daerah"], 0, "Kekayaan negara yang dipisahkan tetap keuangan negara."],
+  ["Laporan Keuangan Pemerintah Pusat (LKPP) disusun oleh \u2026", ["Menteri Keuangan selaku pengelola fiskal", "BPK", "DPR", "Bank Indonesia", "Bappenas"], 0, "LKPP diperiksa BPK dan disampaikan ke DPR."],
+  ["Laporan Keuangan Pemerintah Daerah (LKPD) disusun oleh \u2026", ["Kepala daerah melalui PPKD", "BPK perwakilan", "DPRD", "Menteri Dalam Negeri", "Gubernur BI"], 0, "LKPD diperiksa BPK."],
+  ["Opini BPK atas laporan keuangan antara lain Wajar Tanpa Pengecualian (WTP) yang berarti \u2026", ["Laporan keuangan disajikan secara wajar dalam semua hal material sesuai standar akuntansi", "Tidak ada temuan sama sekali", "Tidak ada korupsi pasti", "Anggaran habis", "Kinerja sempurna"], 0, "WTP bukan jaminan bebas fraud/temuan kepatuhan."],
+  ["Opini Wajar Dengan Pengecualian (WDP) diberikan apabila \u2026", ["Ada pengecualian material tetapi tidak menyeluruh pada laporan keuangan", "Laporan sempurna", "Auditor tidak dapat memperoleh bukti sama sekali", "Laporan tidak wajar menyeluruh", "Tidak ada laporan"], 0, "WDP = qualified opinion."],
+  ["Opini Tidak Wajar (adverse) diberikan apabila laporan keuangan \u2026", ["Tidak disajikan secara wajar secara material dan menyeluruh", "Wajar tanpa pengecualian", "Belum selesai", "Tidak diaudit", "Hanya terlambat"], 0, "Adverse opinion."],
+  ["Tidak Memberikan Pendapat (TMP/disclaimer) terjadi apabila \u2026", ["Pemeriksa tidak dapat memperoleh bukti yang cukup dan tepat", "Laporan wajar", "Ada satu temuan kecil", "Auditi kooperatif penuh", "Anggaran surplus"], 0, "Disclaimer karena pembatasan lingkup/bukti."],
+  ["Standar Akuntansi Pemerintahan (SAP) ditetapkan dengan \u2026", ["Peraturan Pemerintah", "Peraturan BPK", "UU APBN", "Perda", "Keputusan DPR"], 0, "SAP diatur PP 71/2010."],
+  ["Basis akrual dalam akuntansi pemerintahan mengakui transaksi pada saat \u2026", ["Terjadinya hak/kewajiban, bukan hanya kas diterima/dibayar", "Kas diterima saja", "Akhir tahun saja", "Audit dilakukan", "Anggaran disahkan"], 0, "Akrual mengakui pendapatan/beban saat terjadi."],
+  ["Laporan Realisasi Anggaran (LRA) menyajikan \u2026", ["Realisasi pendapatan, belanja, transfer, surplus/defisit, dan pembiayaan", "Posisi aset saja", "Arus kas saja", "Catatan saja", "Anggaran tahun depan"], 0, "LRA membandingkan anggaran dan realisasi."],
+  ["Neraca pemerintah menyajikan \u2026", ["Aset, kewajiban, dan ekuitas pada tanggal tertentu", "Pendapatan dan belanja setahun", "Arus kas", "Anggaran", "Daftar pegawai"], 0, "Neraca adalah posisi keuangan."],
+  ["Laporan Operasional (LO) menyajikan \u2026", ["Pendapatan-LO, beban, surplus/defisit operasional", "Realisasi kas saja", "Aset tetap saja", "Utang saja", "Anggaran"], 0, "LO berbasis akrual."],
+  ["Laporan Arus Kas menyajikan arus kas dari aktivitas operasi, investasi, pendanaan, dan \u2026", ["Transitoris", "Produksi", "Pemasaran", "Sumber daya manusia", "Pengadaan saja"], 0, "Empat aktivitas arus kas pemerintah."],
+  ["Catatan atas Laporan Keuangan (CaLK) berfungsi \u2026", ["Menjelaskan rincian dan kebijakan akuntansi laporan keuangan", "Mengganti semua laporan", "Menyembunyikan angka", "Menetapkan anggaran", "Memilih opini"], 0, "CaLK adalah bagian tak terpisahkan LK."],
+  ["Sejarah BPK: BPK dibentuk pada masa awal kemerdekaan dan pertama kali berkedudukan di \u2026", ["Magelang, kemudian Yogyakarta, lalu Jakarta", "Surabaya", "Bandung", "Semarang", "Medan"], 0, "BPK dibentuk 1946, berkedudukan awal di Magelang."],
+  ["BPK perwakilan berada di \u2026", ["Setiap provinsi", "Setiap kabupaten", "Hanya Jakarta", "Luar negeri", "Setiap kementerian"], 0, "BPK memiliki perwakilan provinsi."],
+  ["Tugas pemeriksaan BPK meliputi pemeriksaan keuangan, pemeriksaan kinerja, dan \u2026", ["Pemeriksaan dengan tujuan tertentu", "Pemeriksaan perkara", "Pemeriksaan kesehatan", "Pemeriksaan pemilu", "Pemeriksaan perizinan"], 0, "Tiga jenis pemeriksaan BPK."],
+  ["Pemeriksaan keuangan bertujuan memberi opini atas \u2026", ["Kewajaran laporan keuangan", "Efektivitas program", "Dugaan fraud saja", "Kinerja pegawai", "Kepatuhan saja"], 0, "Financial audit."],
+  ["Pemeriksaan kinerja menilai \u2026", ["Ekonomis, efisiensi, dan efektivitas pengelolaan keuangan negara", "Kewajaran LK saja", "Dugaan pidana", "Harga pasar", "Jumlah pegawai"], 0, "Performance audit aspek 3E."],
+  ["Pemeriksaan dengan tujuan tertentu (PDTT) antara lain pemeriksaan \u2026", ["Kepatuhan dan investigatif", "Opini LK", "Kinerja saja", "Kesehatan", "Pemilu"], 0, "PDTT di luar pemeriksaan keuangan dan kinerja."],
+  ["Apabila ditemukan unsur pidana dalam pemeriksaan, BPK melaporkan kepada \u2026", ["Instansi yang berwenang sesuai ketentuan peraturan perundang-undangan", "Media massa", "Auditi saja", "Penyedia barang", "DPRD saja"], 0, "UU 15/2004: dilaporkan ke instansi berwenang."],
+  ["Kerugian negara adalah kekurangan uang/surat berharga/barang yang nyata dan pasti jumlahnya akibat perbuatan \u2026", ["Melawan hukum, baik sengaja maupun lalai", "Kebijakan yang sah", "Bencana alam", "Perubahan kurs saja", "Keputusan DPR"], 0, "Definisi kerugian negara UU 1/2004."],
+  ["Tuntutan ganti kerugian negara dikenakan kepada \u2026", ["Bendahara/pejabat yang merugikan keuangan negara", "Seluruh pegawai", "Masyarakat", "Penyedia saja selalu", "Anggota DPR"], 0, "Mekanisme TGR/Tuntutan Perbendaharaan."],
+  ["Bendahara wajib mempertanggungjawabkan pengelolaan uang yang berada dalam \u2026", ["Penguasaannya", "Penguasaan auditi lain", "Bank swasta", "Penyedia", "Masyarakat"], 0, "Bendahara bertanggung jawab pribadi atas uang dalam penguasaannya."],
+  ["Uang persediaan (UP) adalah uang muka kerja untuk \u2026", ["Membiayai kegiatan operasional satker yang tidak dapat dibayar langsung", "Gaji pegawai", "Pembangunan gedung besar", "Utang negara", "Bantuan sosial"], 0, "UP dikelola bendahara pengeluaran."],
+  ["Pembayaran langsung (LS) dilakukan dari kas negara kepada \u2026", ["Pihak yang berhak atas dasar kontrak/keputusan", "Bendahara untuk semua belanja", "Penyedia tanpa dokumen", "Pegawai secara tunai bebas", "Daerah"], 0, "LS untuk belanja kontraktual dan gaji."],
+  ["SPM adalah \u2026", ["Surat Perintah Membayar", "Surat Pemeriksaan Mendalam", "Standar Pemeriksaan Mutu", "Surat Penetapan Modal", "Sistem Pengelolaan Mutu"], 0, "SPM diterbitkan PA/KPA kepada KPPN."],
+  ["SP2D diterbitkan oleh \u2026", ["KPPN selaku kuasa bendahara umum negara", "BPK", "Auditi", "Penyedia", "DPR"], 0, "Surat Perintah Pencairan Dana oleh KPPN."],
+  ["KPPN adalah \u2026", ["Kantor Pelayanan Perbendaharaan Negara", "Komisi Pemeriksa Keuangan Negara", "Kantor Pengawasan Perbankan Negara", "Komite Perencanaan Pembangunan Nasional", "Kantor Pelayanan Pajak Negara"], 0, "KPPN di bawah Ditjen Perbendaharaan Kemenkeu."]
+];
+var PEMERIKSA_KHUSUS = [
+  ["SPKN adalah singkatan dari \u2026", ["Standar Pemeriksaan Keuangan Negara", "Sistem Pemeriksaan Keuangan Nasional", "Standar Pengelolaan Kas Negara", "Sistem Pelaporan Keuangan Negara", "Standar Pemeriksaan Kinerja Nasional"], 0, "SPKN ditetapkan Peraturan BPK."],
+  ["SPKN menjadi pedoman bagi \u2026", ["Pemeriksa BPK dan akuntan publik yang memeriksa keuangan negara atas nama BPK", "Seluruh auditi", "Penyedia barang", "DPR", "Bank"], 0, "SPKN wajib dipatuhi pemeriksa keuangan negara."],
+  ["Pernyataan standar umum SPKN mengatur antara lain \u2026", ["Kompetensi, independensi, dan kehati-hatian profesional pemeriksa", "Format APBN", "Tarif pajak", "Sanksi pidana", "Struktur auditi"], 0, "Standar umum SPKN."],
+  ["Pernyataan standar pekerjaan lapangan SPKN mengatur \u2026", ["Perencanaan, supervisi, pemahaman pengendalian intern, dan bukti pemeriksaan", "Opini saja", "Kode etik saja", "Anggaran BPK", "Promosi pemeriksa"], 0, "Standar pekerjaan lapangan."],
+  ["Pernyataan standar pelaporan SPKN mengatur \u2026", ["Bentuk, isi, dan penyampaian laporan hasil pemeriksaan", "Perencanaan audit", "Sampling", "Wawancara", "Pengadaan"], 0, "Standar pelaporan SPKN."],
+  ["Sistem pengendalian intern (SPI) auditi dipahami pemeriksa untuk \u2026", ["Menentukan sifat, saat, dan luas prosedur pemeriksaan", "Mengganti bukti", "Menentukan opini langsung", "Menghindari pengujian substantif selalu", "Menetapkan anggaran"], 0, "Pemahaman SPI memengaruhi strategi pemeriksaan."],
+  ["Risiko pemeriksaan terdiri atas risiko inheren, risiko pengendalian, dan \u2026", ["Risiko deteksi", "Risiko pasar", "Risiko kredit", "Risiko likuiditas", "Risiko reputasi saja"], 0, "Audit risk model."],
+  ["Risiko deteksi adalah risiko prosedur pemeriksa \u2026", ["Tidak mendeteksi salah saji material", "Menemukan semua salah saji", "Terlalu luas", "Tidak efisien", "Ditolak auditi"], 0, "Detection risk dikendalikan pemeriksa melalui prosedur."],
+  ["Materialitas pemeriksaan ditentukan untuk \u2026", ["Menilai besarnya salah saji yang memengaruhi pengguna laporan", "Menentukan jumlah pemeriksa", "Menghitung gaji", "Memilih auditi", "Menetapkan jadwal"], 0, "Materialitas memandu luas pengujian."],
+  ["Bukti pemeriksaan harus cukup dan \u2026", ["Tepat (relevan dan andal)", "Banyak halaman", "Berwarna", "Cepat diperoleh saja", "Dari auditi saja"], 0, "Sufficient appropriate evidence."],
+  ["Proses bisnis pemerintah pusat/KL dipahami pemeriksa agar \u2026", ["Mengidentifikasi risiko dan area pemeriksaan yang signifikan", "Menggantikan manajemen", "Menetapkan kebijakan", "Menghindari dokumen", "Menentukan tarif"], 0, "Pemahaman entitas adalah tahap awal pemeriksaan."],
+  ["Proses bisnis pemerintah daerah berkaitan dengan \u2026", ["Urusan pemerintahan daerah, APBD, dan pelayanan publik daerah", "Moneter", "Pertahanan saja", "Hubungan luar negeri", "Peradilan"], 0, "Pemeriksaan LKPD memahami proses bisnis pemda."],
+  ["Pengelolaan keuangan negara diatur terutama oleh UU 17/2003, UU 1/2004, dan \u2026", ["UU 15/2004", "UU 20/2023", "UU 9/2018", "UU 1/2022", "UU 15/2006 saja"], 0, "Tiga paket UU keuangan negara."],
+  ["Pengelolaan keuangan daerah diatur antara lain PP \u2026", ["12/2019", "60/2008", "71/2010", "6/2023", "28/2024"], 0, "PP 12/2019 tentang Pengelolaan Keuangan Daerah."],
+  ["Aspek hukum pemeriksaan mencakup kewenangan BPK untuk \u2026", ["Meminta keterangan dan dokumen dari pihak yang diperiksa", "Menangkap tersangka", "Menetapkan tersangka", "Mengadili perkara", "Menyita aset tanpa prosedur"], 0, "BPK berwenang meminta data/keterangan; penegakan hukum oleh APH."],
+  ["Pihak yang menolak memberikan keterangan/dokumen kepada BPK dapat dikenai \u2026", ["Sanksi sesuai ketentuan peraturan perundang-undangan", "Tidak ada akibat", "Hadiah", "Pembebasan pemeriksaan", "Promosi"], 0, "UU 15/2004 mengatur sanksi penghalangan pemeriksaan."],
+  ["Advokasi pemeriksaan BPK bertujuan \u2026", ["Meningkatkan pemahaman dan tindak lanjut hasil pemeriksaan oleh pemangku kepentingan", "Membela auditi yang bersalah", "Menjual jasa audit", "Menghindari laporan", "Menetapkan sanksi"], 0, "Advokasi mendorong perbaikan pengelolaan keuangan negara."],
+  ["Tindak lanjut rekomendasi BPK wajib dilakukan auditi dan dilaporkan kepada BPK paling lambat \u2026", ["60 hari setelah laporan hasil pemeriksaan diterima", "1 tahun", "Tidak ada batas", "7 hari selalu", "Setelah audit berikutnya"], 0, "UU 15/2004: jawaban/tindak lanjut maks 60 hari."],
+  ["Pemantauan tindak lanjut hasil pemeriksaan BPK dilakukan untuk menilai \u2026", ["Kesesuaian tindak lanjut dengan rekomendasi", "Kinerja pemeriksa", "Anggaran auditi", "Harga barang", "Jumlah pegawai"], 0, "Status: sesuai, belum sesuai, belum ditindaklanjuti, tidak dapat ditindaklanjuti."],
+  ["Rekomendasi BPK yang tidak dapat ditindaklanjuti harus \u2026", ["Dijelaskan alasannya oleh auditi dan dinilai BPK", "Dihapus diam-diam", "Diabaikan", "Diganti auditi sendiri", "Dilaporkan ke media"], 0, "Alasan sah dinilai dalam pemantauan TLRHP."],
+  ["Pengolahan data dalam pemeriksaan (auditing data) membantu pemeriksa \u2026", ["Menguji data elektronik secara menyeluruh dan menemukan anomali", "Mengganti judgment", "Menghapus data", "Menulis opini otomatis", "Menghindari bukti fisik"], 0, "CAATs/data analytics dalam pemeriksaan."],
+  ["CAATs adalah \u2026", ["Computer Assisted Audit Techniques", "Central Audit Accounting System", "Computer Accounting Audit Standard", "Certified Auditor Assessment Test", "Centralized Audit Trail System"], 0, "Teknik audit berbantuan komputer."],
+  ["Data elektronik auditi harus diuji \u2026", ["Keandalan dan kelengkapannya sebelum digunakan sebagai bukti", "Warna tampilannya", "Ukuran filenya saja", "Nama filenya", "Kecepatan internet"], 0, "Reliabilitas data sistem informasi dinilai pemeriksa."],
+  ["Sampling pemeriksaan digunakan untuk \u2026", ["Menarik kesimpulan atas populasi dari sebagian item yang diuji", "Menghindari semua pengujian", "Menentukan opini tanpa bukti", "Memilih auditi", "Menghitung materialitas saja"], 0, "Sampling statistik/nonstatistik."],
+  ["Konfirmasi saldo bank dalam pemeriksaan keuangan dilakukan kepada \u2026", ["Bank tempat auditi menyimpan rekening", "Auditi saja", "Penyedia", "DPR", "Masyarakat"], 0, "Bukti eksternal atas kas di bank."],
+  ["Pengamatan fisik persediaan (stock opname) oleh pemeriksa bertujuan \u2026", ["Memverifikasi keberadaan dan kondisi persediaan", "Menentukan harga jual", "Menghitung pajak", "Menilai pegawai", "Menyusun anggaran"], 0, "Eksistensi persediaan diuji fisik."],
+  ["Cut-off pemeriksaan menguji \u2026", ["Pencatatan transaksi pada periode yang tepat", "Harga barang", "Jumlah pegawai", "Kualitas layanan", "Jadwal audit"], 0, "Transaksi akhir tahun dicatat pada periode benar."],
+  ["Pemeriksaan atas belanja modal sering menemukan \u2026", ["Kekurangan volume pekerjaan dan ketidaksesuaian spesifikasi", "Kelebihan kualitas selalu", "Tidak ada masalah", "Harga terlalu murah", "Dokumen terlalu lengkap"], 0, "Temuan fisik pekerjaan konstruksi."],
+  ["Kekurangan volume pekerjaan mengakibatkan \u2026", ["Kelebihan pembayaran yang harus dikembalikan ke kas negara/daerah", "Penghematan", "Kenaikan aset", "Opini WTP otomatis", "Tidak ada tindak lanjut"], 0, "Kelebihan bayar ditagih kembali."],
+  ["Belanja yang tidak didukung bukti lengkap menimbulkan temuan \u2026", ["Ketidakpatuhan dan potensi kerugian negara", "Kinerja baik", "Penghematan", "Opini membaik", "Tidak ada temuan"], 0, "Bukti pertanggungjawaban wajib lengkap dan sah."],
+  ["Perjalanan dinas fiktif adalah contoh \u2026", ["Penyimpangan yang merugikan keuangan negara", "Efisiensi", "Penghematan", "Kebijakan sah", "Belanja modal"], 0, "Perjadin tanpa pelaksanaan nyata adalah fraud."],
+  ["Aset tetap yang tidak tercatat dalam neraca menunjukkan kelemahan \u2026", ["Penatausahaan barang milik negara/daerah", "Kebijakan moneter", "Pajak", "Pengadaan saja", "SDM"], 0, "BMN/BMD harus dicatat dan diinventarisasi."],
+  ["Barang milik negara (BMN) dikelola oleh \u2026", ["Pengguna barang dan pengelola barang sesuai ketentuan", "Penyedia", "Auditor", "DPR", "Bank"], 0, "Pengelola BMN adalah Menteri Keuangan; pengguna adalah K/L."],
+  ["Sertifikasi tanah negara bertujuan \u2026", ["Memberi kepastian hukum atas aset tanah negara", "Menjual tanah", "Menghapus aset", "Menambah utang", "Menghindari audit"], 0, "Tanah BMN/BMD wajib bersertifikat atas nama negara/daerah."],
+  ["Piutang pajak yang kedaluwarsa penagihannya menunjukkan kelemahan \u2026", ["Pengelolaan piutang negara", "Belanja modal", "Pengadaan", "SDM", "Moneter"], 0, "Piutang harus ditagih sebelum daluwarsa."],
+  ["Pemeriksaan kinerja atas program menilai apakah program \u2026", ["Ekonomis, efisien, dan efektif mencapai tujuannya", "Hanya menghabiskan anggaran", "Populer", "Tanpa indikator", "Dilaksanakan pegawai banyak"], 0, "Kinerja diukur dengan indikator hasil."],
+  ["Indikator kinerja program yang tidak terukur menyulitkan \u2026", ["Penilaian efektivitas program", "Pembayaran gaji", "Pengadaan", "Pencatatan kas", "Audit keuangan saja"], 0, "Tanpa indikator, capaian tidak dapat dinilai."],
+  ["Laporan hasil pemeriksaan (LHP) BPK bersifat \u2026", ["Terbuka untuk umum setelah diserahkan kepada lembaga perwakilan, kecuali yang dirahasiakan menurut UU", "Selalu rahasia", "Hanya untuk auditi", "Hanya untuk Presiden", "Tidak boleh dibaca masyarakat"], 0, "Transparansi LHP sesuai UU 15/2004."],
+  ["Ikhtisar Hasil Pemeriksaan Semesteran (IHPS) disusun BPK setiap \u2026", ["Semester", "Bulan", "Tahun sekali saja", "Lima tahun", "Hari"], 0, "IHPS disampaikan ke DPR/DPD/DPRD."],
+  ["Pemeriksa wajib menjaga kerahasiaan informasi yang diperoleh selama pemeriksaan dan \u2026", ["Tidak menggunakannya untuk kepentingan pribadi", "Menjualnya", "Mengumumkan sebelum laporan", "Memberi ke penyedia", "Menghapusnya"], 0, "Kerahasiaan adalah kewajiban pemeriksa."],
+  ["Supervisi pemeriksaan memastikan \u2026", ["Pemeriksaan sesuai SPKN dan tujuan tercapai", "Pemeriksa bekerja tanpa arahan", "Laporan tanpa reviu", "Temuan dikurangi", "Waktu diperpanjang"], 0, "Supervisi oleh ketua tim/pengendali teknis."],
+  ["Program pemeriksaan (P2) berisi \u2026", ["Tujuan, lingkup, metodologi, dan langkah pemeriksaan", "Jadwal cuti", "Daftar harga", "Struktur auditi", "Rencana promosi"], 0, "P2 menjadi panduan pelaksanaan pemeriksaan."],
+  ["Kertas kerja pemeriksaan (KKP) harus \u2026", ["Mendokumentasikan prosedur, bukti, dan kesimpulan pemeriksa", "Dibuang setelah LHP", "Berisi opini tanpa bukti", "Hanya daftar hadir", "Ditulis auditi"], 0, "KKP adalah bukti pekerjaan pemeriksaan."],
+  ["Temuan pemeriksaan yang baik memuat kondisi, kriteria, sebab, akibat, dan \u2026", ["Rekomendasi", "Nama penyedia saja", "Harga pasar", "Jadwal rapat", "Daftar hadir"], 0, "Unsur temuan pemeriksaan."],
+  ["Kriteria temuan pemeriksaan adalah \u2026", ["Ketentuan/standar yang seharusnya dipenuhi auditi", "Kondisi nyata", "Penyebab", "Dampak", "Rekomendasi"], 0, "Kriteria vs kondisi."],
+  ["Pemeriksaan investigatif BPK bertujuan \u2026", ["Mengungkap dugaan penyimpangan dan menghitung kerugian negara", "Memberi opini LK", "Menilai kinerja saja", "Melatih auditi", "Menyusun SOP"], 0, "Investigatif atas permintaan/dugaan penyimpangan."],
+  ["Penghitungan kerugian negara oleh BPK dapat diminta oleh \u2026", ["Aparat penegak hukum sesuai ketentuan", "Penyedia barang", "Masyarakat umum", "Auditi yang diperiksa saja", "Media"], 0, "BPK berwenang menetapkan kerugian negara."],
+  ["Penetapan kerugian negara oleh BPK bersifat \u2026", ["Keputusan yang dapat menjadi dasar penagihan/pengembalian", "Saran biasa", "Tidak mengikat sama sekali", "Rahasia selalu", "Hanya untuk internal"], 0, "UU 15/2006 memberi kewenangan penetapan kerugian negara."],
+  ["Akuntan publik dapat memeriksa keuangan negara apabila \u2026", ["Bekerja untuk dan atas nama BPK sesuai ketentuan", "Diminta auditi sendiri menggantikan BPK", "Tanpa standar", "Tanpa izin", "Untuk kepentingan penyedia"], 0, "AP wajib mematuhi SPKN bila atas nama BPK."],
+  ["Metode SKB BPK menurut sumber sekunder meliputi CAT kemampuan umum dan khusus, psikologi lanjutan, tes psikiatri, dan wawancara pengguna; sikap yang tepat adalah \u2026", ["Mengecek pengumuman resmi BPK untuk kepastiannya karena belum terverifikasi langsung", "Menganggapnya pasti resmi", "Mengabaikan CAT", "Tidak belajar materi pokok", "Menunggu tanpa persiapan"], 0, "Laporan riset menandai metode SKB BPK sebagai sekunder."]
+];
+var PEMERIKSA_FREE = [
+  ["BPK memeriksa \u2026", ["Pengelolaan dan tanggung jawab keuangan negara", "Moneter", "Perkara pidana", "Pemilu", "Perizinan"], 0, "Pasal 23E UUD 1945."],
+  ["UU BPK adalah \u2026", ["UU 15/2006", "UU 15/2004", "UU 17/2003", "UU 1/2004", "UU 20/2023"], 0, "UU 15/2006."],
+  ["IIP BPK adalah Integritas, Independensi, dan \u2026", ["Profesionalisme", "Inovasi", "Inspeksi", "Integrasi", "Pelayanan"], 0, "Nilai dasar BPK."],
+  ["Anggota BPK berjumlah \u2026", ["9 orang", "5 orang", "7 orang", "11 orang", "3 orang"], 0, "Dipilih DPR pertimbangan DPD."],
+  ["Opini WTP berarti laporan keuangan \u2026", ["Disajikan wajar dalam semua hal material", "Bebas temuan pasti", "Bebas korupsi pasti", "Anggaran habis", "Kinerja sempurna"], 0, "Wajar Tanpa Pengecualian."],
+  ["SPKN adalah \u2026", ["Standar Pemeriksaan Keuangan Negara", "Sistem Pelaporan Keuangan Negara", "Standar Pengelolaan Kas Negara", "Sistem Pemeriksaan Kinerja Nasional", "Standar Pemeriksaan Kas Negara"], 0, "Ditetapkan Peraturan BPK."],
+  ["Jenis pemeriksaan BPK: keuangan, kinerja, dan \u2026", ["Tujuan tertentu", "Kesehatan", "Pemilu", "Perkara", "Perizinan"], 0, "PDTT."],
+  ["Tindak lanjut rekomendasi BPK dilaporkan maks \u2026 setelah LHP diterima.", ["60 hari", "1 tahun", "7 hari", "Tidak ada batas", "5 tahun"], 0, "UU 15/2004."],
+  ["LKPP disusun oleh \u2026", ["Menteri Keuangan", "BPK", "DPR", "BI", "Bappenas"], 0, "Diperiksa BPK."],
+  ["SAP ditetapkan dengan \u2026", ["Peraturan Pemerintah", "Peraturan BPK", "Perda", "UU APBN", "Keputusan DPR"], 0, "PP 71/2010."],
+  ["Neraca menyajikan aset, kewajiban, dan \u2026", ["Ekuitas", "Pendapatan", "Belanja", "Arus kas", "Anggaran"], 0, "Posisi keuangan."],
+  ["Kerugian negara adalah kekurangan yang nyata dan pasti akibat perbuatan \u2026", ["Melawan hukum sengaja/lalai", "Bencana", "Kurs", "Kebijakan sah", "Keputusan DPR"], 0, "Definisi UU 1/2004."],
+  ["SP2D diterbitkan oleh \u2026", ["KPPN", "BPK", "Auditi", "Penyedia", "DPR"], 0, "Kuasa BUN."],
+  ["HPS pengadaan adalah \u2026", ["Harga Perkiraan Sendiri", "Harga Pasar Standar", "Hasil Pemeriksaan Sementara", "Harga Penawaran Sistem", "Harga Pokok Satuan"], 0, "Disusun PPK."],
+  ["PPK pengadaan adalah \u2026", ["Pejabat Pembuat Komitmen", "Pemeriksa Pengadaan", "Pengelola Keuangan", "Panitia Pemeriksa", "Penandatangan saja"], 0, "Bertanggung jawab pelaksanaan pengadaan."],
+  ["Risiko pemeriksaan: inheren, pengendalian, dan \u2026", ["Deteksi", "Pasar", "Kredit", "Likuiditas", "Reputasi"], 0, "Model risiko audit."],
+  ["Bukti pemeriksaan harus cukup dan \u2026", ["Tepat", "Banyak", "Berwarna", "Cepat saja", "Internal saja"], 0, "Relevan dan andal."],
+  ["Temuan memuat kondisi, kriteria, sebab, akibat, dan \u2026", ["Rekomendasi", "Harga", "Jadwal", "Daftar hadir", "Nama penyedia"], 0, "Unsur temuan."],
+  ["IHPS disusun BPK setiap \u2026", ["Semester", "Bulan", "Tahun", "Lima tahun", "Hari"], 0, "Ikhtisar Hasil Pemeriksaan Semesteran."],
+  ["BPK perwakilan berada di setiap \u2026", ["Provinsi", "Kabupaten", "Kementerian", "Kecamatan", "Desa"], 0, "Perwakilan provinsi."],
+  ["Pemeriksaan kinerja menilai ekonomis, efisiensi, dan \u2026", ["Efektivitas", "Popularitas", "Kecepatan saja", "Jumlah pegawai", "Luas kantor"], 0, "Aspek 3E."],
+  ["Opini TMP diberikan bila pemeriksa \u2026", ["Tidak dapat memperoleh bukti cukup dan tepat", "Menemukan laporan wajar", "Ada temuan kecil", "Auditi kooperatif", "Surplus"], 0, "Disclaimer."],
+  ["Kekurangan volume pekerjaan mengakibatkan \u2026", ["Kelebihan pembayaran harus dikembalikan", "Penghematan", "Opini naik", "Aset naik", "Tidak ada tindak lanjut"], 0, "Temuan fisik konstruksi."],
+  ["Hasil pemeriksaan BPK diserahkan kepada \u2026", ["DPR, DPD, DPRD sesuai kewenangan", "Presiden saja", "MA", "BI", "KPK saja"], 0, "Pasal 23E UUD 1945."]
+];
+var AKPD_UMUM = [
+  ["Pengantar akuntansi pemerintah: akuntansi pemerintahan bertujuan menyajikan informasi keuangan untuk \u2026", ["Akuntabilitas dan pengambilan keputusan pengelolaan keuangan negara/daerah", "Keuntungan pemegang saham", "Menentukan harga jual", "Menghitung dividen", "Promosi produk"], 0, "Akuntansi pemerintah berorientasi akuntabilitas publik."],
+  ["Persamaan dasar akuntansi adalah \u2026", ["Aset = Kewajiban + Ekuitas", "Aset = Pendapatan + Belanja", "Kas = Utang + Modal saja", "Pendapatan = Belanja + Pembiayaan", "Aset = Kas + Piutang"], 0, "Persamaan akuntansi dasar."],
+  ["Aset adalah sumber daya yang dikuasai entitas sebagai akibat peristiwa masa lalu dan diharapkan memberi \u2026", ["Manfaat ekonomi/sosial di masa depan", "Utang baru", "Beban pasti", "Pajak", "Sanksi"], 0, "Definisi aset dalam SAP."],
+  ["Kewajiban adalah utang entitas yang timbul dari peristiwa masa lalu yang penyelesaiannya mengakibatkan \u2026", ["Arus keluar sumber daya ekonomi", "Arus masuk kas", "Kenaikan aset", "Pendapatan", "Surplus"], 0, "Definisi kewajiban."],
+  ["Ekuitas adalah hak residual atas aset setelah dikurangi \u2026", ["Kewajiban", "Pendapatan", "Belanja", "Kas", "Piutang"], 0, "Ekuitas = aset - kewajiban."],
+  ["Jurnal adalah pencatatan transaksi secara \u2026", ["Kronologis dengan debit dan kredit", "Acak tanpa tanggal", "Hanya akhir tahun", "Tanpa bukti", "Lisan"], 0, "Jurnal adalah buku pencatatan pertama."],
+  ["Debit pada akun aset berarti \u2026", ["Penambahan aset", "Pengurangan aset", "Penambahan kewajiban", "Penambahan pendapatan", "Pengurangan ekuitas selalu"], 0, "Aset dan beban bertambah di debit."],
+  ["Kredit pada akun kewajiban berarti \u2026", ["Penambahan kewajiban", "Pengurangan kewajiban", "Penambahan aset", "Penambahan beban", "Pengurangan pendapatan selalu"], 0, "Kewajiban, ekuitas, pendapatan bertambah di kredit."],
+  ["Buku besar berfungsi \u2026", ["Mengelompokkan transaksi menurut akun", "Mencatat kronologis pertama", "Menyajikan neraca", "Menghitung pajak", "Menetapkan anggaran"], 0, "Posting jurnal ke buku besar."],
+  ["Neraca saldo disusun untuk \u2026", ["Memeriksa keseimbangan debit dan kredit buku besar", "Menetapkan opini", "Menghitung APBD", "Memilih penyedia", "Menentukan tarif"], 0, "Trial balance sebelum penyesuaian."],
+  ["Jurnal penyesuaian diperlukan untuk \u2026", ["Mengakui pendapatan/beban akrual dan koreksi pada akhir periode", "Menghapus transaksi", "Menambah anggaran", "Membayar utang", "Menetapkan harga"], 0, "Penyesuaian akrual, deferral, penyusutan."],
+  ["Penyusutan aset tetap adalah alokasi sistematis nilai aset selama \u2026", ["Masa manfaatnya", "Satu bulan", "Tahun anggaran saja", "Masa jabatan pejabat", "Tidak ditentukan"], 0, "Penyusutan mencerminkan konsumsi manfaat aset."],
+  ["Metode penyusutan garis lurus membebankan penyusutan \u2026", ["Sama besar setiap periode", "Menurun setiap periode", "Naik setiap periode", "Sekali di awal", "Berdasarkan penjualan"], 0, "Straight line method."],
+  ["Piutang adalah hak entitas untuk menerima \u2026", ["Pembayaran uang dari pihak lain", "Barang gratis", "Jasa tanpa bayar", "Aset tetap", "Hibah selalu"], 0, "Piutang pajak/retribusi adalah aset lancar."],
+  ["Persediaan adalah aset berupa barang yang \u2026", ["Disimpan untuk digunakan/diserahkan dalam kegiatan pemerintahan", "Dijual untuk laba selalu", "Aset tetap", "Utang", "Kas"], 0, "Persediaan habis pakai dan untuk diserahkan ke masyarakat."],
+  ["Statistik dasar: mean adalah \u2026", ["Rata-rata hitung sekumpulan data", "Nilai tengah", "Nilai tersering", "Selisih terbesar-terkecil", "Nilai terbesar"], 0, "Mean = jumlah data dibagi banyak data."],
+  ["Median adalah \u2026", ["Nilai tengah data terurut", "Rata-rata", "Nilai tersering", "Rentang", "Standar deviasi"], 0, "Median membagi data menjadi dua sama banyak."],
+  ["Modus adalah \u2026", ["Nilai yang paling sering muncul", "Nilai tengah", "Rata-rata", "Nilai terkecil", "Selisih kuartil"], 0, "Modus data."],
+  ["Rentang (range) adalah \u2026", ["Selisih nilai terbesar dan terkecil", "Rata-rata", "Nilai tengah", "Jumlah data", "Varians"], 0, "Range mengukur penyebaran sederhana."],
+  ["Varians dan standar deviasi mengukur \u2026", ["Penyebaran data terhadap rata-rata", "Nilai tengah", "Nilai tersering", "Jumlah data", "Tren waktu saja"], 0, "Semakin besar, data semakin menyebar."],
+  ["Data PAD lima tahun yang disajikan dalam grafik garis cocok untuk melihat \u2026", ["Tren dari waktu ke waktu", "Komposisi satu tahun", "Perbandingan kategori saja", "Hubungan dua variabel saja", "Distribusi frekuensi"], 0, "Grafik garis untuk data deret waktu."],
+  ["Diagram lingkaran cocok menyajikan \u2026", ["Komposisi/proporsi bagian terhadap keseluruhan", "Tren waktu panjang", "Hubungan sebab-akibat", "Data mentah", "Ramalan"], 0, "Pie chart untuk proporsi."],
+  ["Persentase pertumbuhan PAD dihitung dari \u2026", ["Selisih PAD tahun ini dan tahun lalu dibagi PAD tahun lalu kali 100%", "PAD dibagi APBD", "PAD dibagi penduduk", "Selisih dibagi APBN", "PAD tahun ini saja"], 0, "Rumus pertumbuhan year on year."],
+  ["Rata-rata PAD 100, 120, dan 140 adalah \u2026", ["120", "100", "140", "360", "110"], 0, "(100+120+140)/3 = 120."],
+  ["Median data 3, 5, 7, 9, 11 adalah \u2026", ["7", "5", "9", "3", "11"], 0, "Nilai tengah data terurut."],
+  ["Ilmu ekonomi: kelangkaan (scarcity) berarti sumber daya terbatas sedangkan kebutuhan manusia \u2026", ["Tidak terbatas", "Terbatas juga selalu", "Tidak ada", "Sudah terpenuhi semua", "Tidak berubah"], 0, "Kelangkaan adalah masalah dasar ekonomi."],
+  ["Biaya peluang (opportunity cost) adalah \u2026", ["Nilai alternatif terbaik yang dikorbankan", "Biaya produksi total", "Harga pasar", "Biaya tetap", "Pajak"], 0, "Pilihan ekonomi selalu mengorbankan alternatif."],
+  ["Hukum permintaan menyatakan harga naik, jumlah diminta cenderung \u2026", ["Turun, ceteris paribus", "Naik", "Tetap selalu", "Tidak berhubungan", "Menjadi nol selalu"], 0, "Hubungan negatif harga-permintaan."],
+  ["Hukum penawaran menyatakan harga naik, jumlah ditawarkan cenderung \u2026", ["Naik, ceteris paribus", "Turun", "Tetap", "Nol", "Tidak berhubungan"], 0, "Hubungan positif harga-penawaran."],
+  ["Inflasi adalah kenaikan harga barang/jasa secara \u2026", ["Umum dan terus-menerus", "Satu barang sesaat", "Musiman saja", "Di satu toko", "Tanpa sebab"], 0, "Inflasi diukur antara lain IHK."],
+  ["Produk Domestik Bruto (PDB) adalah nilai barang/jasa akhir yang dihasilkan \u2026", ["Di dalam wilayah negara dalam periode tertentu", "Warga negara di mana pun", "Pemerintah saja", "Ekspor saja", "Rumah tangga saja"], 0, "PDB berbasis wilayah; PNB berbasis kewarganegaraan."],
+  ["Pertumbuhan ekonomi diukur dari kenaikan \u2026", ["PDB riil", "PDB nominal saja", "Jumlah uang beredar", "Harga saham", "Utang"], 0, "PDB riil menghilangkan pengaruh inflasi."],
+  ["Kebijakan fiskal ekspansif dilakukan dengan \u2026", ["Menambah belanja dan/atau menurunkan pajak untuk mendorong ekonomi", "Menaikkan suku bunga", "Mengurangi belanja saat resesi selalu", "Menjual SBN saja", "Mengatur kurs"], 0, "Ekspansif mendorong permintaan agregat."],
+  ["Kebijakan moneter dilakukan oleh \u2026", ["Bank Indonesia", "Kementerian Keuangan", "DPR", "BPK", "Pemerintah daerah"], 0, "BI mengatur suku bunga dan likuiditas."],
+  ["Pasar persaingan sempurna ditandai banyak penjual-pembeli dan produk \u2026", ["Homogen", "Unik tanpa substitusi", "Satu penjual", "Harga ditetapkan penjual", "Tanpa informasi"], 0, "Ciri pasar persaingan sempurna."],
+  ["Monopoli adalah pasar dengan \u2026", ["Satu penjual menguasai penawaran", "Banyak penjual", "Produk homogen", "Harga oleh pasar", "Tanpa hambatan masuk"], 0, "Monopolis adalah price maker."],
+  ["Eksternalitas negatif contohnya \u2026", ["Polusi pabrik yang merugikan masyarakat sekitar", "Pendidikan yang bermanfaat luas", "Vaksinasi", "Taman kota", "Riset"], 0, "Eksternalitas adalah dampak ke pihak ketiga."],
+  ["Barang publik bersifat non-rival dan \u2026", ["Non-excludable", "Eksklusif", "Bersaing ketat", "Hanya untuk pembayar", "Habis dipakai satu orang"], 0, "Contoh: pertahanan, penerangan jalan."],
+  ["Pengangguran friksional terjadi karena \u2026", ["Perpindahan pekerjaan/pencarian kerja sementara", "Resesi", "Teknologi mengganti tenaga kerja", "Musim", "Upah terlalu tinggi saja"], 0, "Friksional bersifat sementara."],
+  ["Nilai tukar rupiah melemah berarti \u2026", ["Rupiah yang dibutuhkan untuk satu unit mata uang asing bertambah", "Rupiah menguat", "Ekspor pasti berhenti", "Inflasi nol", "Utang hilang"], 0, "Depresiasi rupiah."],
+  ["Akuntansi pemerintah menggunakan Standar Akuntansi Pemerintahan yang ditetapkan \u2026", ["PP 71/2010", "PP 60/2008", "PP 12/2019", "UU 17/2003", "Peraturan BPK"], 0, "SAP berbasis akrual."],
+  ["Laporan keuangan pemerintah daerah diperiksa oleh \u2026", ["BPK", "Inspektorat saja", "DPRD", "Kemenkeu", "Bank Indonesia"], 0, "BPK memberi opini LKPD."],
+  ["Sistem Informasi Pemerintahan Daerah (SIPD) digunakan untuk \u2026", ["Perencanaan, penganggaran, dan pelaporan keuangan daerah terintegrasi", "Pemilu", "Perizinan saja", "Kependudukan", "Kesehatan"], 0, "SIPD Kemendagri."],
+  ["Anggaran berbasis kinerja di daerah mengaitkan belanja dengan \u2026", ["Program, kegiatan, output, dan outcome", "Serapan saja", "Jumlah pegawai", "Luas wilayah", "Nama pejabat"], 0, "Performance budgeting daerah."],
+  ["Indikator kinerja daerah harus \u2026", ["Spesifik, terukur, dapat dicapai, relevan, berjangka waktu", "Kabur", "Tidak terukur", "Hanya serapan", "Tanpa target"], 0, "Prinsip SMART."],
+  ["Musrenbang adalah forum \u2026", ["Musyawarah perencanaan pembangunan dengan pemangku kepentingan", "Penetapan APBD", "Audit daerah", "Pemilihan kepala daerah", "Pengadaan barang"], 0, "Musrenbang berjenjang desa sampai nasional."],
+  ["RKPD adalah \u2026", ["Rencana Kerja Pemerintah Daerah tahunan", "Rencana Keuangan Pemerintah Daerah", "Rekap Kas Pemerintah Daerah", "Rencana Kerja Presiden Daerah", "Dokumen APBD"], 0, "RKPD menjabarkan RPJMD dan RKP."],
+  ["RPJMD berperiode \u2026", ["5 tahun", "1 tahun", "20 tahun", "10 tahun", "25 tahun"], 0, "RPJPD 20 tahun, RPJMD 5 tahun, RKPD 1 tahun."],
+  ["KUA-PPAS adalah dokumen kesepakatan kepala daerah dan DPRD tentang \u2026", ["Kebijakan umum APBD dan prioritas plafon anggaran sementara", "Hasil audit", "Tarif pajak", "Struktur organisasi", "Jadwal pemilu"], 0, "KUA-PPAS dasar penyusunan RKA SKPD."],
+  ["DPA SKPD adalah dokumen pelaksanaan anggaran yang menjadi dasar \u2026", ["Pelaksanaan belanja dan penerimaan SKPD", "Audit BPK", "Penetapan Perda", "Pemilihan penyedia saja", "Penetapan tarif"], 0, "Dokumen Pelaksanaan Anggaran SKPD."]
+];
+var AKPD_KHUSUS = [
+  ["Desentralisasi fiskal adalah penyerahan kewenangan keuangan kepada daerah untuk \u2026", ["Mengelola pendapatan dan belanja daerah sesuai urusan pemerintahan daerah", "Mencetak uang", "Menetapkan APBN", "Mengatur moneter", "Menolak transfer"], 0, "Desentralisasi fiskal dalam otonomi daerah."],
+  ["Hubungan keuangan pusat dan daerah diatur UU \u2026", ["1/2022 tentang HKPD", "17/2003", "9/2018", "23/2014 saja", "20/2023"], 0, "UU 1/2022 HKPD."],
+  ["Urusan pemerintahan yang menjadi kewenangan daerah antara lain pendidikan, kesehatan, pekerjaan umum, dan \u2026", ["Pelayanan dasar dan urusan konkuren lainnya", "Pertahanan", "Moneter", "Hubungan luar negeri", "Peradilan"], 0, "Urusan konkuren dibagi pusat-provinsi-kab/kota."],
+  ["Urusan absolut pemerintah pusat meliputi politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta \u2026", ["Agama", "Pendidikan dasar", "Kesehatan dasar", "Jalan kabupaten", "Pasar tradisional"], 0, "Enam urusan absolut UU 23/2014."],
+  ["Transfer ke daerah bertujuan antara lain mengurangi \u2026", ["Kesenjangan fiskal vertikal dan horizontal", "PAD", "Belanja daerah", "Pelayanan publik", "Otonomi"], 0, "Kesenjangan vertikal pusat-daerah, horizontal antardaerah."],
+  ["Kesenjangan fiskal horizontal adalah perbedaan kemampuan keuangan \u2026", ["Antardaerah", "Pusat dan daerah", "Antar kementerian", "Antar desa saja", "Pemerintah dan swasta"], 0, "DAU mengatasi kesenjangan horizontal."],
+  ["DAU dihitung antara lain berdasarkan celah fiskal, yaitu selisih kebutuhan fiskal dan \u2026", ["Kapasitas fiskal daerah", "Jumlah penduduk saja", "Luas wilayah saja", "PAD saja", "Utang daerah"], 0, "Celah fiskal = kebutuhan - kapasitas."],
+  ["DAK fisik digunakan untuk \u2026", ["Pembangunan sarana/prasarana layanan publik daerah", "Gaji pegawai", "Bantuan operasional saja", "Pembayaran utang", "Modal BUMD"], 0, "DAK fisik bidang pendidikan, kesehatan, jalan, dll."],
+  ["DAK nonfisik contohnya \u2026", ["Dana BOS dan Bantuan Operasional Kesehatan", "Pembangunan jalan", "Pembangunan gedung", "Pembelian tanah", "Jembatan"], 0, "DAK nonfisik untuk operasional layanan."],
+  ["Dana insentif daerah diberikan berdasarkan \u2026", ["Kinerja daerah dalam pengelolaan keuangan dan pelayanan publik", "Jumlah penduduk saja", "Luas wilayah", "Kedekatan politik", "Utang terbesar"], 0, "Insentif atas kinerja baik daerah."],
+  ["Dana otonomi khusus diberikan kepada daerah tertentu seperti \u2026", ["Papua dan Aceh sesuai ketentuan", "Semua daerah sama rata", "DKI saja", "Daerah kaya saja", "Desa"], 0, "Otsus berdasarkan UU khusus."],
+  ["Dana keistimewaan diberikan kepada \u2026", ["Daerah Istimewa Yogyakarta", "Papua", "Aceh", "DKI Jakarta", "Bali"], 0, "Dana keistimewaan DIY."],
+  ["Pajak daerah provinsi contohnya pajak kendaraan bermotor, bea balik nama kendaraan bermotor, dan \u2026", ["Pajak bahan bakar kendaraan bermotor", "Pajak hotel", "Pajak restoran", "PBB perdesaan perkotaan", "BPHTB"], 0, "Pajak provinsi diatur UU HKPD."],
+  ["Pajak daerah kabupaten/kota contohnya PBB-P2, BPHTB, pajak hotel/restoran (PBJT), dan \u2026", ["Pajak reklame", "Pajak kendaraan bermotor", "Pajak bahan bakar", "Pajak air permukaan provinsi", "Cukai"], 0, "PBJT menggabungkan beberapa pajak konsumsi daerah."],
+  ["Opsen adalah pungutan tambahan pajak menurut persentase tertentu yang dipungut \u2026", ["Provinsi/kabupaten-kota atas pajak tertentu sesuai UU HKPD", "Pusat atas PAD", "Desa atas APBD", "Swasta", "Bank"], 0, "Opsen PKB dan BBNKB untuk kab/kota."],
+  ["Retribusi daerah dipungut atas \u2026", ["Jasa atau izin tertentu yang disediakan pemerintah daerah", "Penghasilan warga", "Kepemilikan tanah saja", "Transaksi jual beli umum", "Kendaraan saja"], 0, "Retribusi jasa umum, jasa usaha, perizinan tertentu."],
+  ["Perbedaan pajak dan retribusi adalah retribusi memiliki \u2026", ["Imbalan jasa langsung yang dapat ditunjuk", "Sifat memaksa tanpa imbalan", "Dasar UU saja", "Pungutan pusat", "Tanpa layanan"], 0, "Pajak tanpa imbalan langsung; retribusi ada jasa."],
+  ["PAD yang tinggi menunjukkan \u2026", ["Kemandirian fiskal daerah yang lebih baik", "Ketergantungan transfer tinggi", "Belanja rendah", "Utang tinggi", "Pelayanan buruk pasti"], 0, "Rasio PAD terhadap pendapatan daerah."],
+  ["Rasio kemandirian fiskal daerah dihitung antara lain PAD dibagi \u2026", ["Total pendapatan daerah", "Belanja pegawai", "Jumlah penduduk", "Luas wilayah", "Utang"], 0, "Semakin tinggi semakin mandiri."],
+  ["Belanja pegawai daerah yang terlalu dominan dapat mengurangi ruang fiskal untuk \u2026", ["Belanja modal dan pelayanan publik", "Gaji", "Operasional kantor", "Perjalanan dinas", "Rapat"], 0, "Ruang fiskal adalah sisa kemampuan belanja prioritas."],
+  ["Ruang fiskal (fiscal space) adalah kemampuan pemerintah menyediakan anggaran untuk tujuan tertentu tanpa mengorbankan \u2026", ["Keberlanjutan fiskal", "Popularitas", "Jumlah pegawai", "Struktur organisasi", "Jadwal rapat"], 0, "Fiscal space mempertimbangkan utang dan defisit."],
+  ["Pinjaman daerah hanya dapat dilakukan untuk \u2026", ["Membiayai kegiatan investasi/prasarana yang memberi manfaat dan sesuai ketentuan", "Belanja rutin pegawai", "Menutup defisit tanpa batas", "Bantuan sosial saja", "Perjalanan dinas"], 0, "Pinjaman daerah diatur ketat PP dan PMK."],
+  ["Obligasi daerah diterbitkan pemerintah daerah untuk \u2026", ["Membiayai investasi publik dengan persetujuan sesuai ketentuan", "Belanja rutin", "Gaji", "Subsidi", "Menutup kas kosong harian"], 0, "Obligasi daerah adalah surat berharga daerah."],
+  ["Defisit APBD dibatasi dan dibiayai antara lain dari \u2026", ["SiLPA, pinjaman daerah, dan penerimaan pembiayaan lain yang sah", "Pencetakan uang", "Pajak pusat", "Hibah tanpa dasar", "Kas desa"], 0, "Pembiayaan daerah menutup defisit APBD."],
+  ["SiLPA adalah \u2026", ["Sisa lebih pembiayaan anggaran tahun sebelumnya", "Utang baru", "Pajak terutang", "Cadangan devisa", "Dividen BUMD"], 0, "SiLPA menjadi penerimaan pembiayaan."],
+  ["Pengelolaan keuangan daerah diatur PP \u2026", ["12/2019", "60/2008", "71/2010", "6/2023", "28/2024"], 0, "PP 12/2019 Pengelolaan Keuangan Daerah."],
+  ["Kepala daerah selaku pemegang kekuasaan pengelolaan keuangan daerah melimpahkan kewenangan kepada \u2026", ["Sekretaris daerah selaku koordinator dan PPKD selaku BUD", "DPRD", "Inspektorat", "BPK", "Bank daerah"], 0, "Struktur pengelolaan keuangan daerah."],
+  ["PPKD adalah \u2026", ["Pejabat Pengelola Keuangan Daerah", "Pemeriksa Pengelolaan Keuangan Daerah", "Panitia Pengadaan Keuangan Daerah", "Pejabat Penandatangan Kontrak Daerah", "Pengawas Perbendaharaan Keuangan Daerah"], 0, "PPKD merangkap Bendahara Umum Daerah."],
+  ["BUD adalah \u2026", ["Bendahara Umum Daerah", "Badan Urusan Daerah", "Bendahara Unit Dinas", "Biro Umum Daerah", "Badan Usaha Daerah"], 0, "BUD mengelola kas daerah."],
+  ["Pengguna anggaran daerah adalah \u2026", ["Kepala SKPD yang bertanggung jawab atas anggaran SKPD", "Kepala daerah saja", "DPRD", "Inspektorat", "Bendahara"], 0, "PA daerah adalah kepala perangkat daerah."],
+  ["Bendahara pengeluaran SKPD bertugas \u2026", ["Menerima, menyimpan, membayarkan, menatausahakan, dan mempertanggungjawabkan uang persediaan", "Menetapkan APBD", "Mengaudit SKPD", "Menetapkan pajak", "Memilih penyedia"], 0, "Fungsi bendahara pengeluaran."],
+  ["SPP, SPM, dan SP2D daerah adalah dokumen \u2026", ["Pengajuan, perintah membayar, dan pencairan dana belanja daerah", "Perencanaan pembangunan", "Audit", "Pengadaan saja", "Kepegawaian"], 0, "Alur pencairan belanja daerah."],
+  ["Kas daerah disimpan pada \u2026", ["Bank yang ditunjuk sebagai pemegang kas daerah (RKUD)", "Brankas SKPD", "Rekening pribadi bendahara", "Bank Indonesia selalu", "Penyedia barang"], 0, "Rekening Kas Umum Daerah."],
+  ["Hukum administrasi keuangan negara mengatur \u2026", ["Kewenangan, prosedur, dan pertanggungjawaban pengelolaan keuangan negara/daerah", "Pidana umum", "Perdata waris", "Perdagangan internasional", "Ketenagakerjaan saja"], 0, "Materi khusus Analis Keuangan Pusat dan Daerah."],
+  ["Asas legalitas dalam keuangan negara berarti setiap pengeluaran harus berdasarkan \u2026", ["Peraturan perundang-undangan dan anggaran yang disahkan", "Keinginan pejabat", "Kebiasaan", "Permintaan penyedia", "Kesepakatan lisan"], 0, "Tidak ada belanja tanpa dasar hukum dan anggaran."],
+  ["Larangan melakukan pengeluaran atas beban APBN/APBD apabila anggaran tidak tersedia dikenal sebagai \u2026", ["Prinsip tidak ada pengeluaran tanpa anggaran", "Asas universalitas", "Asas kesatuan", "Desentralisasi", "Otonomi"], 0, "Pengeluaran harus tersedia anggarannya dalam DIPA/DPA."],
+  ["Pejabat yang melakukan tindakan merugikan keuangan negara dapat dikenai \u2026", ["Tuntutan ganti kerugian dan sanksi sesuai ketentuan", "Hadiah", "Promosi otomatis", "Pembebasan selalu", "Tidak ada akibat"], 0, "TGR dan sanksi administrasi/pidana bila memenuhi unsur."],
+  ["Analisis keuangan pusat dan daerah mencakup analisis \u2026", ["Kapasitas fiskal, kebutuhan fiskal, dan kinerja keuangan daerah", "Harga saham", "Kurs saja", "Jumlah pegawai saja", "Struktur organisasi saja"], 0, "Tugas Analis Keuangan Pusat dan Daerah."],
+  ["Kapasitas fiskal daerah diukur dari \u2026", ["PAD dan dana transfer umum yang dapat digunakan daerah", "Belanja modal saja", "Utang saja", "Jumlah penduduk saja", "Luas wilayah saja"], 0, "Kapasitas fiskal untuk alokasi transfer."],
+  ["Kebutuhan fiskal daerah dipengaruhi jumlah penduduk, luas wilayah, kemiskinan, dan \u2026", ["Indeks kemahalan konstruksi serta PDRB per kapita", "Nama kepala daerah", "Jumlah partai", "Warna lambang", "Jarak ke ibu kota saja"], 0, "Variabel formula DAU."],
+  ["PDRB per kapita yang rendah menunjukkan \u2026", ["Tingkat kesejahteraan ekonomi daerah relatif rendah", "PAD pasti tinggi", "Belanja pegawai rendah", "Utang rendah", "Inflasi nol"], 0, "PDRB per kapita indikator kesejahteraan."],
+  ["Indeks Pembangunan Manusia (IPM) mengukur dimensi kesehatan, pendidikan, dan \u2026", ["Standar hidup layak", "Pertahanan", "Moneter", "Perdagangan", "Teknologi saja"], 0, "IPM BPS."],
+  ["Tingkat kemiskinan daerah memengaruhi kebutuhan belanja \u2026", ["Perlindungan sosial dan pelayanan dasar", "Perjalanan dinas", "Kendaraan dinas", "Gedung mewah", "Promosi"], 0, "Kemiskinan adalah variabel kebutuhan fiskal."],
+  ["Sinkronisasi perencanaan pusat dan daerah dilakukan melalui \u2026", ["Musrenbang dan penyelarasan RKPD dengan RKP", "Audit BPK", "Pemilu", "Pengadaan", "Penetapan tarif"], 0, "RKPD selaras RPJMD dan RKP."],
+  ["Standar pelayanan minimal (SPM) adalah ketentuan jenis dan mutu pelayanan dasar yang \u2026", ["Wajib disediakan pemerintah daerah kepada masyarakat", "Boleh diabaikan", "Hanya untuk pusat", "Tanpa indikator", "Ditentukan penyedia"], 0, "SPM pendidikan, kesehatan, PU, perumahan, trantibum, sosial."],
+  ["Belanja wajib daerah antara lain untuk pendidikan minimal 20% dan kesehatan \u2026", ["Sesuai ketentuan peraturan perundang-undangan", "Tidak diatur", "50%", "1%", "Hanya gaji"], 0, "Mandatory spending daerah."],
+  ["Evaluasi APBD oleh gubernur/Mendagri bertujuan memastikan APBD \u2026", ["Sesuai ketentuan dan kepentingan umum", "Menguntungkan pejabat", "Tanpa PAD", "Tanpa belanja modal", "Tidak diaudit"], 0, "Evaluasi Raperda APBD provinsi/kab-kota."],
+  ["Perda APBD yang terlambat ditetapkan dapat berakibat \u2026", ["Sanksi administratif dan terganggunya pelaksanaan anggaran", "Hadiah", "Tambahan DAU otomatis", "Pembebasan audit", "Tidak ada akibat"], 0, "Ketepatan waktu APBD diatur UU HKPD/Pemda."],
+  ["Laporan keuangan daerah yang memperoleh opini WTP menunjukkan \u2026", ["Penyajian wajar sesuai SAP dalam hal material", "Tidak ada temuan kepatuhan pasti", "PAD tertinggi", "Belanja terendah", "Tidak ada utang"], 0, "WTP bukan jaminan bebas penyimpangan."],
+  ["Analis Keuangan Pusat dan Daerah perlu memahami data keuangan daerah dari \u2026", ["LKPD, APBD, dan sistem informasi keuangan daerah", "Media sosial saja", "Kabar burung", "Harga pasar saja", "Jadwal rapat"], 0, "Analisis berbasis data resmi."]
+];
+var AKPD_FREE = [
+  ["Persamaan akuntansi: Aset = Kewajiban + \u2026", ["Ekuitas", "Pendapatan", "Belanja", "Kas", "Piutang"], 0, "Persamaan dasar akuntansi."],
+  ["Mean data 100, 120, 140 adalah \u2026", ["120", "100", "140", "360", "110"], 0, "Rata-rata hitung."],
+  ["Median adalah \u2026", ["Nilai tengah data terurut", "Rata-rata", "Nilai tersering", "Rentang", "Varians"], 0, "Median data."],
+  ["Inflasi adalah kenaikan harga secara \u2026", ["Umum dan terus-menerus", "Satu barang", "Sesaat", "Di satu toko", "Musiman saja"], 0, "Diukur IHK."],
+  ["PDB dihasilkan di dalam \u2026 negara.", ["Wilayah", "Kewarganegaraan", "Pemerintah saja", "Ekspor saja", "Bank"], 0, "PDB berbasis wilayah."],
+  ["UU HKPD adalah \u2026", ["UU 1/2022", "UU 17/2003", "UU 9/2018", "UU 20/2023", "UU 23/2014"], 0, "Hubungan Keuangan Pusat-Daerah."],
+  ["DAU bertujuan \u2026", ["Pemerataan keuangan antardaerah", "Proyek khusus", "Utang pusat", "Modal BUMD", "Dana desa"], 0, "Mengatasi kesenjangan fiskal."],
+  ["PAD meliputi pajak daerah, retribusi, hasil kekayaan dipisahkan, dan \u2026", ["Lain-lain PAD sah", "DAU", "DAK", "DBH", "Dana Desa"], 0, "Pendapatan asli daerah."],
+  ["Pajak kendaraan bermotor adalah pajak \u2026", ["Provinsi", "Kabupaten/kota", "Pusat", "Desa", "BUMN"], 0, "Pajak provinsi."],
+  ["PBB-P2 adalah pajak \u2026", ["Kabupaten/kota", "Provinsi", "Pusat", "Desa", "Swasta"], 0, "Pajak daerah kab/kota."],
+  ["Retribusi dipungut atas \u2026", ["Jasa/izin tertentu pemda", "Penghasilan", "Tanah saja", "Transaksi umum", "Kendaraan saja"], 0, "Ada imbalan jasa langsung."],
+  ["APBD ditetapkan dengan \u2026", ["Peraturan Daerah", "UU", "Perpres", "PMK", "Keputusan kepala daerah"], 0, "Perda APBD."],
+  ["PPKD adalah \u2026", ["Pejabat Pengelola Keuangan Daerah", "Pemeriksa Keuangan Daerah", "Panitia Pengadaan", "Pengawas Perbendaharaan", "Penandatangan Kontrak"], 0, "Merangkap BUD."],
+  ["SiLPA adalah \u2026", ["Sisa lebih pembiayaan anggaran", "Utang baru", "Pajak terutang", "Cadangan devisa", "Dividen"], 0, "Penerimaan pembiayaan."],
+  ["Urusan absolut pusat antara lain pertahanan, keamanan, moneter-fiskal, dan \u2026", ["Agama", "Pendidikan dasar", "Jalan kabupaten", "Pasar", "Kesehatan dasar"], 0, "Enam urusan absolut."],
+  ["Musrenbang adalah forum \u2026", ["Perencanaan pembangunan", "Audit", "Pemilu", "Pengadaan", "Penetapan APBD"], 0, "Musyawarah perencanaan pembangunan."],
+  ["RKPD adalah rencana kerja pemda \u2026", ["Tahunan", "5 tahun", "20 tahun", "10 tahun", "25 tahun"], 0, "Menjabarkan RPJMD."],
+  ["Penyusutan aset tetap dialokasikan selama \u2026", ["Masa manfaat", "Sebulan", "Setahun selalu", "Masa jabatan", "Tidak tentu"], 0, "Konsumsi manfaat aset."],
+  ["Debit akun aset berarti \u2026", ["Penambahan aset", "Pengurangan aset", "Penambahan utang", "Penambahan pendapatan", "Pengurangan ekuitas"], 0, "Aset bertambah di debit."],
+  ["Barang publik bersifat non-rival dan \u2026", ["Non-excludable", "Eksklusif", "Bersaing", "Hanya pembayar", "Habis dipakai"], 0, "Contoh penerangan jalan."],
+  ["Kebijakan moneter dilakukan \u2026", ["Bank Indonesia", "Kemenkeu", "DPR", "BPK", "Pemda"], 0, "Suku bunga dan likuiditas."],
+  ["Dana otonomi khusus diberikan antara lain kepada \u2026", ["Papua dan Aceh", "Semua daerah", "DKI saja", "Daerah kaya", "Desa"], 0, "Berdasarkan UU khusus."],
+  ["Dana keistimewaan untuk \u2026", ["DI Yogyakarta", "Papua", "Aceh", "DKI", "Bali"], 0, "Dana keistimewaan DIY."],
+  ["Rasio kemandirian fiskal antara lain PAD dibagi \u2026", ["Total pendapatan daerah", "Belanja pegawai", "Penduduk", "Luas wilayah", "Utang"], 0, "Semakin tinggi semakin mandiri."]
+];
+var PRANATA_UMUM = [
+  ["UU Keuangan Negara adalah \u2026", ["UU 17/2003", "UU 1/2004", "UU 15/2004", "UU 9/2018", "UU 20/2023"], 0, "Paket UU keuangan negara."],
+  ["UU Perbendaharaan Negara adalah \u2026", ["UU 1/2004", "UU 17/2003", "UU 15/2004", "UU 1/2022", "UU 15/2006"], 0, "UU 1/2004 Perbendaharaan Negara."],
+  ["UU Pemeriksaan Pengelolaan dan Tanggung Jawab Keuangan Negara adalah \u2026", ["UU 15/2004", "UU 17/2003", "UU 1/2004", "UU 15/2006", "UU 9/2018"], 0, "Dasar pemeriksaan BPK."],
+  ["Bendahara Umum Negara (BUN) dijabat oleh \u2026", ["Menteri Keuangan", "Gubernur BI", "Ketua BPK", "Presiden", "Menteri Dalam Negeri"], 0, "Menkeu adalah BUN."],
+  ["Kuasa BUN di daerah dilaksanakan oleh \u2026", ["KPPN", "Kanwil DJP", "BPK perwakilan", "Pemda", "Bank daerah"], 0, "KPPN adalah kuasa BUN."],
+  ["Kas negara disimpan pada \u2026", ["Rekening Kas Umum Negara di Bank Indonesia", "Brankas kementerian", "Rekening pribadi bendahara", "Bank swasta bebas", "Penyedia barang"], 0, "RKUN di BI."],
+  ["Seluruh penerimaan negara wajib disetor ke \u2026", ["Kas negara", "Kas satker", "Rekening bendahara pribadi", "Penyedia", "Daerah"], 0, "Asas kesatuan kas."],
+  ["Pengeluaran negara dilakukan atas beban APBN berdasarkan \u2026", ["Dokumen pelaksanaan anggaran yang sah", "Permintaan lisan", "Kebutuhan mendadak tanpa dokumen", "Kesepakatan penyedia", "Kebiasaan"], 0, "Tidak ada pengeluaran tanpa anggaran/dokumen sah."],
+  ["DIPA adalah dokumen pelaksanaan anggaran yang disahkan oleh \u2026", ["Menteri Keuangan selaku BUN", "BPK", "DPR", "Kepala satker sendiri", "Penyedia"], 0, "DIPA disahkan Dirjen Perbendaharaan atas nama Menkeu."],
+  ["Pengguna Anggaran (PA) adalah menteri/pimpinan lembaga yang bertanggung jawab atas \u2026", ["Pengelolaan anggaran K/L", "Moneter", "Pemeriksaan", "Pajak daerah", "Perbankan"], 0, "PA melimpahkan kepada KPA."],
+  ["Kuasa Pengguna Anggaran (KPA) adalah pejabat yang memperoleh kuasa dari PA untuk \u2026", ["Melaksanakan sebagian kewenangan pengelolaan anggaran satker", "Mengaudit satker", "Menetapkan APBN", "Memungut pajak", "Menetapkan tarif"], 0, "KPA biasanya kepala satker."],
+  ["Pejabat Pembuat Komitmen (PPK) bertugas \u2026", ["Melaksanakan pengadaan dan menandatangani kontrak atas nama PA/KPA", "Menguji pembayaran", "Menyimpan kas", "Mengaudit", "Menetapkan APBN"], 0, "PPK adalah pejabat pengadaan/komitmen."],
+  ["Pejabat Penandatangan SPM (PPSPM) bertugas \u2026", ["Menguji dan menandatangani SPM", "Membuat kontrak", "Menyimpan uang", "Memilih penyedia", "Mengaudit"], 0, "PPSPM menguji kelengkapan tagihan."],
+  ["Bendahara pengeluaran bertugas \u2026", ["Menerima, menyimpan, membayarkan, menatausahakan, dan mempertanggungjawabkan UP", "Menetapkan anggaran", "Mengaudit", "Menandatangani kontrak besar", "Memungut pajak"], 0, "Fungsi bendahara pengeluaran satker."],
+  ["Bendahara penerimaan bertugas \u2026", ["Menerima, menyimpan, menyetorkan, menatausahakan, dan mempertanggungjawabkan penerimaan negara", "Membayar belanja", "Membuat kontrak", "Mengaudit", "Menetapkan tarif"], 0, "Bendahara penerimaan PNBP."],
+  ["Pemisahan tugas PPK, PPSPM, dan bendahara bertujuan \u2026", ["Pengendalian intern agar tidak ada satu pejabat menguasai transaksi penuh", "Memperlambat pembayaran", "Menambah jabatan", "Menghindari dokumen", "Memusatkan kekuasaan"], 0, "Segregation of duties perbendaharaan."],
+  ["SPP adalah \u2026", ["Surat Permintaan Pembayaran", "Surat Perintah Pembayaran", "Standar Pengelolaan Perbendaharaan", "Surat Penetapan Pagu", "Sistem Pembayaran Pemerintah"], 0, "SPP diajukan PPK kepada PPSPM."],
+  ["SPM adalah \u2026", ["Surat Perintah Membayar", "Surat Permintaan Membayar", "Standar Pemeriksaan Mutu", "Surat Penetapan Modal", "Sistem Pengelolaan Mutu"], 0, "SPM diterbitkan PPSPM kepada KPPN."],
+  ["SP2D adalah \u2026", ["Surat Perintah Pencairan Dana", "Surat Permintaan Pencairan Dana", "Standar Pengelolaan Dana", "Surat Penetapan Dana", "Sistem Pencairan Dana"], 0, "SP2D diterbitkan KPPN."],
+  ["Alur pembayaran belanja secara umum adalah SPP, SPM, lalu \u2026", ["SP2D", "DIPA", "RKA", "LHP", "BAST saja"], 0, "SPP-SPM-SP2D."],
+  ["Pembayaran langsung (LS) dilakukan KPPN langsung kepada \u2026", ["Pihak penerima yang berhak", "Bendahara untuk semua belanja", "PPK", "PPSPM", "Penyedia tanpa rekening"], 0, "LS ke rekening penerima."],
+  ["Uang persediaan (UP) diberikan kepada bendahara pengeluaran untuk \u2026", ["Belanja operasional yang tidak dapat dilakukan dengan LS", "Gaji pegawai", "Kontrak besar", "Bantuan sosial", "Utang"], 0, "UP untuk kebutuhan operasional satker."],
+  ["Tambahan uang persediaan (TUP) diberikan apabila \u2026", ["UP tidak cukup untuk kebutuhan mendesak dalam satu bulan", "Satker ingin menambah anggaran", "Tidak ada DIPA", "Bendahara meminta tanpa alasan", "Akhir tahun"], 0, "TUP dengan persetujuan KPPN."],
+  ["Ganti uang persediaan (GUP) adalah \u2026", ["Pengisian kembali UP setelah dipertanggungjawabkan", "Penambahan pagu", "Pembayaran gaji", "Pengembalian belanja", "Pinjaman bendahara"], 0, "GUP setelah UP digunakan dan di-SPJ-kan."],
+  ["Pertanggungjawaban UP dilakukan dengan menyampaikan \u2026", ["Surat pertanggungjawaban (SPTB) dan bukti pengeluaran yang sah", "Laporan lisan", "Foto kegiatan saja", "Daftar hadir saja", "Tanpa bukti"], 0, "SPJ UP wajib bukti sah."],
+  ["Bukti pengeluaran yang sah antara lain kuitansi, faktur, dan \u2026", ["Berita acara serah terima untuk pengadaan barang/jasa", "Catatan pribadi", "Pesan singkat", "Foto tanpa dokumen", "Kesepakatan lisan"], 0, "BAST membuktikan penerimaan barang/jasa."],
+  ["Pajak atas belanja pemerintah wajib \u2026", ["Dipungut/dipotong dan disetor sesuai ketentuan perpajakan", "Diabaikan", "Dibagi pegawai", "Disimpan bendahara", "Dibayar penyedia tanpa bukti"], 0, "Bendahara adalah wajib pungut/potong."],
+  ["PPN atas pembelian barang/jasa pemerintah umumnya dipungut oleh \u2026", ["Bendahara pengeluaran selaku wajib pungut", "Penyedia saja selalu", "KPPN", "BPK", "DPR"], 0, "Pemungutan PPN oleh bendahara pemerintah."],
+  ["PPh Pasal 22 dipungut atas \u2026", ["Pembelian barang oleh bendahara pemerintah dari penyedia", "Gaji pegawai", "Sewa gedung", "Jasa konsultan", "Hadiah"], 0, "PPh 22 pembelian barang."],
+  ["PPh Pasal 21 dipotong atas \u2026", ["Penghasilan pegawai/orang pribadi dari pekerjaan/jasa", "Pembelian barang", "Sewa tanah", "Dividen", "Bunga deposito saja"], 0, "PPh 21 penghasilan orang pribadi."],
+  ["PPh Pasal 23 dipotong atas \u2026", ["Sewa dan jasa tertentu selain yang dipotong PPh 21", "Gaji", "Pembelian barang", "Tanah", "Hadiah undian"], 0, "PPh 23 sewa/jasa."],
+  ["PPh Pasal 4 ayat (2) bersifat final antara lain atas \u2026", ["Sewa tanah/bangunan dan jasa konstruksi tertentu", "Gaji", "Pembelian ATK", "Honor narasumber selalu", "Dividen BUMN"], 0, "PPh final sewa tanah/bangunan, konstruksi."],
+  ["E-billing digunakan untuk \u2026", ["Membayar pajak secara elektronik dengan kode billing", "Membuat DIPA", "Mengajukan SPM", "Memilih penyedia", "Mengaudit"], 0, "Pembayaran pajak via kode billing."],
+  ["NTPN adalah \u2026", ["Nomor Transaksi Penerimaan Negara", "Nomor Tagihan Pajak Negara", "Nomor Transfer Pembayaran Negara", "Nomor Tanda Penerimaan Negara saja", "Nomor Transaksi Perbendaharaan Nasional"], 0, "Bukti setoran penerimaan negara."],
+  ["SSBP adalah \u2026", ["Surat Setoran Bukan Pajak", "Surat Setoran Belanja Pemerintah", "Standar Setoran Bukan Pajak", "Surat Simpan Bukan Pajak", "Sistem Setoran Bukan Pajak"], 0, "Untuk menyetor PNBP."],
+  ["Pengembalian belanja yang kelebihan bayar disetor kembali ke \u2026", ["Kas negara", "Bendahara", "Penyedia", "Pegawai", "Daerah"], 0, "Kelebihan bayar adalah hak negara."],
+  ["Rekonsiliasi satker dengan KPPN dilakukan untuk \u2026", ["Mencocokkan realisasi anggaran dan kas satker dengan catatan KPPN", "Menambah pagu", "Menghapus selisih", "Memilih penyedia", "Menetapkan tarif"], 0, "Rekonsiliasi bulanan melalui aplikasi."],
+  ["SAKTI adalah aplikasi \u2026", ["Sistem Aplikasi Keuangan Tingkat Instansi", "Sistem Audit Keuangan Terpadu Indonesia", "Standar Akuntansi Keuangan Tingkat Instansi", "Sistem Anggaran K/L Terintegrasi", "Sistem Aplikasi Kas Tingkat Instansi"], 0, "SAKTI digunakan satker untuk perencanaan sampai pelaporan."],
+  ["SPAN adalah \u2026", ["Sistem Perbendaharaan dan Anggaran Negara", "Sistem Pemeriksaan Anggaran Negara", "Standar Pengelolaan Anggaran Nasional", "Sistem Pembayaran Anggaran Negara", "Sistem Perencanaan Anggaran Nasional"], 0, "SPAN digunakan Kemenkeu/KPPN."],
+  ["OM-SPAN dan MonSAKTI digunakan untuk \u2026", ["Pemantauan data perbendaharaan dan satker", "Pengadaan barang", "Pemilu", "Kependudukan", "Perizinan"], 0, "Monitoring perbendaharaan."],
+  ["Laporan keuangan satker disusun berdasarkan \u2026", ["Standar Akuntansi Pemerintahan", "Standar akuntansi swasta saja", "Kebiasaan satker", "Peraturan penyedia", "Keputusan bendahara"], 0, "SAP PP 71/2010."],
+  ["Laporan realisasi anggaran satker menyajikan \u2026", ["Anggaran dan realisasi pendapatan/belanja satker", "Aset saja", "Utang saja", "Arus kas saja", "Daftar pegawai"], 0, "LRA satker."],
+  ["Neraca satker menyajikan \u2026", ["Aset, kewajiban, ekuitas satker", "Pendapatan belanja", "Arus kas", "Anggaran", "Kontrak"], 0, "Posisi keuangan satker."],
+  ["Barang milik negara yang diperoleh satker wajib \u2026", ["Dicatat dalam aplikasi BMN dan diinventarisasi", "Disimpan tanpa catatan", "Dibagi pegawai", "Dijual bebas", "Tidak dilaporkan"], 0, "Penatausahaan BMN."],
+  ["Persediaan satker dicatat dan dilakukan opname fisik untuk \u2026", ["Memastikan kesesuaian catatan dan fisik persediaan", "Menambah belanja", "Menghapus persediaan", "Menetapkan harga", "Memilih penyedia"], 0, "Stock opname persediaan."],
+  ["Penghapusan BMN dilakukan apabila barang \u2026", ["Rusak berat, hilang, atau tidak dapat digunakan sesuai ketentuan", "Masih baik dan dibutuhkan", "Baru dibeli", "Diminta pegawai", "Tanpa persetujuan"], 0, "Penghapusan melalui prosedur persetujuan."],
+  ["Pemeriksaan pengelolaan keuangan negara dilakukan oleh \u2026", ["BPK", "KPPN", "Satker sendiri saja", "Penyedia", "DPR"], 0, "BPK auditor eksternal."],
+  ["Pengawasan intern K/L dilakukan oleh \u2026", ["Inspektorat Jenderal/APIP K/L", "BPK", "KPPN", "DPR", "Bank"], 0, "APIP pengawasan intern."],
+  ["Pranata Keuangan APBN adalah jabatan fungsional yang melaksanakan kegiatan \u2026", ["Pengelolaan keuangan APBN pada instansi pemerintah", "Pemeriksaan BPK", "Kebijakan moneter", "Penuntutan", "Pengelolaan APBD saja"], 0, "JF Pranata Keuangan APBN di K/L."],
+  ["Jenjang Pranata Keuangan APBN kategori keterampilan antara lain Terampil, Mahir, dan \u2026", ["Penyelia", "Ahli Utama", "Ahli Madya", "Pemula saja", "Utama"], 0, "Terampil-Mahir-Penyelia."]
+];
+var PRANATA_KHUSUS = [
+  ["Penyelesaian pembayaran dalam rangka pelaksanaan APBN harus didukung \u2026", ["Dokumen tagihan yang sah dan lengkap", "Permintaan lisan", "Foto saja", "Kesepakatan penyedia", "Tanpa kontrak untuk pengadaan kontraktual"], 0, "Tagihan sah adalah syarat pembayaran."],
+  ["Pengujian tagihan oleh PPSPM meliputi kebenaran perhitungan, ketersediaan dana, dan \u2026", ["Kelengkapan dokumen pendukung serta kesesuaian dengan kontrak/peraturan", "Harga pasar termurah mutlak", "Jumlah pegawai", "Jadwal rapat", "Nama penyedia saja"], 0, "PPSPM menguji tagihan sebelum SPM."],
+  ["Apabila dokumen tagihan tidak lengkap, PPSPM harus \u2026", ["Menolak/mengembalikan SPP untuk dilengkapi", "Tetap menerbitkan SPM", "Membayar tunai", "Mengubah dokumen sendiri", "Mengabaikan"], 0, "SPM hanya untuk tagihan lengkap dan sah."],
+  ["Pembayaran belanja modal kontraktual dilakukan berdasarkan \u2026", ["Kontrak, berita acara kemajuan/serah terima, dan dokumen tagihan", "Kuitansi saja tanpa kontrak", "Permintaan penyedia", "Foto gedung", "Laporan lisan"], 0, "Pembayaran termin sesuai prestasi pekerjaan."],
+  ["Uang muka pekerjaan dapat diberikan kepada penyedia sesuai \u2026", ["Ketentuan kontrak dan jaminan uang muka", "Permintaan tanpa jaminan", "Keputusan bendahara", "Tanpa kontrak", "Setelah pekerjaan selesai selalu"], 0, "Uang muka dijamin bank garansi."],
+  ["Jaminan pelaksanaan pengadaan bertujuan \u2026", ["Menjamin penyedia melaksanakan kontrak sesuai ketentuan", "Menambah harga", "Mengganti kontrak", "Membayar pajak", "Menjamin gaji pegawai"], 0, "Performance bond."],
+  ["Denda keterlambatan pekerjaan dikenakan apabila penyedia \u2026", ["Terlambat menyelesaikan pekerjaan dari jadwal kontrak", "Selesai tepat waktu", "Kualitas baik", "Harga murah", "Dokumen lengkap"], 0, "Denda per hari keterlambatan sesuai kontrak."],
+  ["Analisis kinerja pelaksanaan anggaran menilai antara lain penyerapan, konsistensi, dan \u2026", ["Capaian output", "Jumlah rapat", "Luas kantor", "Nama pejabat", "Harga barang saja"], 0, "IKPA mengukur kinerja pelaksanaan anggaran."],
+  ["IKPA adalah \u2026", ["Indikator Kinerja Pelaksanaan Anggaran", "Indeks Keuangan Pemerintah Pusat", "Indikator Kepatuhan Pengadaan Anggaran", "Indeks Kinerja Pegawai Anggaran", "Indikator Kas Pemerintah Pusat"], 0, "IKPA dinilai Ditjen Perbendaharaan."],
+  ["Penyerapan anggaran yang rendah di awal tahun dan menumpuk di akhir menunjukkan \u2026", ["Perencanaan kas dan pelaksanaan yang kurang baik", "Kinerja sempurna", "Penghematan pasti", "Tidak ada masalah", "Output tercapai"], 0, "Deviasi rencana penarikan dana memengaruhi IKPA."],
+  ["Rencana penarikan dana (RPD) disusun satker untuk \u2026", ["Perencanaan kas dan jadwal pelaksanaan anggaran", "Menambah pagu", "Menghindari SPM", "Memilih penyedia", "Menetapkan tarif"], 0, "RPD pada halaman III DIPA."],
+  ["Deviasi RPD adalah selisih antara \u2026", ["Rencana penarikan dana dan realisasi pencairan", "Anggaran dan pagu", "Pendapatan dan belanja", "Kas dan bank", "Kontrak dan tagihan"], 0, "Deviasi besar menurunkan nilai IKPA."],
+  ["Perencanaan pelaksanaan anggaran yang baik dimulai dari \u2026", ["Penyusunan jadwal kegiatan dan RPD yang realistis", "Menunggu akhir tahun", "Menghabiskan UP", "Membeli tanpa kebutuhan", "Tanpa koordinasi"], 0, "Perencanaan kas yang baik."],
+  ["Penatausahaan penerimaan negara oleh bendahara penerimaan wajib \u2026", ["Mencatat, menyetorkan ke kas negara tepat waktu, dan melaporkan", "Menyimpan penerimaan untuk belanja langsung", "Membagi ke pegawai", "Menunda setoran", "Tanpa bukti"], 0, "Penerimaan tidak boleh digunakan langsung."],
+  ["PNBP yang diterima satker tidak boleh digunakan langsung untuk belanja karena \u2026", ["Seluruh penerimaan wajib disetor ke kas negara dan belanja melalui APBN", "PNBP bukan uang negara", "Satker bebas", "Tidak ada aturan", "Bendahara berhak"], 0, "Asas universalitas dan kesatuan kas."],
+  ["Penatausahaan pengeluaran negara oleh bendahara pengeluaran wajib mencatat setiap transaksi dalam \u2026", ["Buku kas umum dan buku pembantu terkait", "Catatan pribadi", "Pesan singkat", "Tanpa catatan", "Laporan tahunan saja"], 0, "BKU dan buku pembantu bendahara."],
+  ["Buku kas umum (BKU) mencatat \u2026", ["Seluruh penerimaan dan pengeluaran bendahara", "Hanya gaji", "Hanya pajak", "Kontrak saja", "Aset saja"], 0, "BKU adalah catatan utama bendahara."],
+  ["Saldo kas bendahara harus cocok antara BKU, uang tunai, dan \u2026", ["Rekening bendahara", "Kas penyedia", "Anggaran", "Kontrak", "Daftar pegawai"], 0, "Pemeriksaan kas bendahara."],
+  ["Pemeriksaan kas bendahara dilakukan oleh \u2026", ["KPA/pejabat yang ditunjuk secara berkala dan mendadak", "Penyedia", "BPK saja", "DPR", "Bank"], 0, "Cash opname bendahara."],
+  ["Penyelenggaraan akuntansi dan pelaporan keuangan K/L mengacu \u2026", ["SAP dan kebijakan akuntansi pemerintah pusat", "Kebiasaan satker", "Standar swasta saja", "Peraturan penyedia", "Keputusan bendahara"], 0, "Akuntansi pemerintah pusat."],
+  ["Jurnal akuntansi satker dicatat dalam aplikasi \u2026", ["SAKTI", "SPAN saja", "SIPD", "SPSE", "E-billing"], 0, "Modul akuntansi SAKTI."],
+  ["Rekonsiliasi data SAKTI dengan SPAN dilakukan untuk \u2026", ["Memastikan kesesuaian data anggaran, realisasi, dan kas", "Menambah pagu", "Menghapus selisih", "Memilih penyedia", "Menetapkan tarif"], 0, "Rekonsiliasi eksternal satker-KPPN."],
+  ["Laporan keuangan K/L dikonsolidasikan menjadi \u2026", ["Laporan Keuangan Pemerintah Pusat (LKPP)", "LKPD", "Laporan BUMN", "APBD", "Laporan BI"], 0, "Konsolidasi LK K/L oleh Kemenkeu."],
+  ["Pengelolaan kontrak pengadaan barang/jasa meliputi pengendalian pelaksanaan, pembayaran, dan \u2026", ["Serah terima hasil pekerjaan", "Pemilihan anggota DPR", "Penetapan APBN", "Audit BPK", "Penetapan tarif pajak"], 0, "Manajemen kontrak oleh PPK."],
+  ["Perubahan kontrak (adendum) dapat dilakukan apabila \u2026", ["Ada perubahan kebutuhan/ruang lingkup sesuai ketentuan dan kesepakatan para pihak", "Penyedia meminta naik harga tanpa dasar", "PPK ingin mengubah sepihak bebas", "Tanpa dokumen", "Setelah serah terima final selalu"], 0, "Adendum mengikuti Perpres pengadaan dan kontrak."],
+  ["Serah terima pekerjaan dituangkan dalam \u2026", ["Berita acara serah terima (BAST)", "Kuitansi saja", "Foto", "Laporan lisan", "SPM"], 0, "BAST dasar pembayaran dan pencatatan aset."],
+  ["Masa pemeliharaan pekerjaan konstruksi bertujuan \u2026", ["Penyedia memperbaiki kerusakan/cacat selama masa pemeliharaan", "Menambah kontrak baru", "Menghindari pembayaran", "Menunda serah terima selamanya", "Menghapus jaminan"], 0, "Retensi/jaminan pemeliharaan."],
+  ["Pembayaran gaji ASN dilakukan melalui \u2026", ["LS gaji berdasarkan daftar gaji yang sah", "UP bendahara tunai bebas", "Penyedia jasa", "Kas daerah", "Hibah"], 0, "Belanja pegawai LS."],
+  ["Tunjangan kinerja dibayarkan berdasarkan \u2026", ["Kehadiran dan capaian kinerja pegawai sesuai ketentuan", "Keinginan atasan bebas", "Jumlah rapat", "Lama perjalanan", "Tanpa penilaian"], 0, "Tukin berbasis kinerja."],
+  ["Perjalanan dinas dibayarkan berdasarkan \u2026", ["Surat tugas, SPPD, dan bukti pengeluaran riil sesuai ketentuan", "Permintaan pegawai", "Foto perjalanan saja", "Tanpa surat tugas", "Kesepakatan lisan"], 0, "SPPD dan bukti perjadin."],
+  ["Uang harian perjalanan dinas diberikan untuk \u2026", ["Makan, transport lokal, dan uang saku selama perjalanan dinas", "Gaji", "Pembelian aset", "Bantuan sosial", "Modal"], 0, "Komponen biaya perjadin."],
+  ["Honorarium narasumber dibayarkan sesuai \u2026", ["Standar biaya masukan dan bukti pelaksanaan kegiatan", "Permintaan narasumber bebas", "Tanpa daftar hadir", "Tanpa surat tugas/undangan", "Harga pasar"], 0, "SBM mengatur satuan honorarium."],
+  ["Belanja bantuan pemerintah disalurkan kepada penerima berdasarkan \u2026", ["Keputusan penetapan penerima dan pedoman bantuan pemerintah", "Permintaan lisan", "Tanpa data penerima", "Penyedia barang", "Bendahara"], 0, "Bantuan pemerintah akuntabel."],
+  ["Pengadaan langsung adalah metode pemilihan penyedia untuk nilai pengadaan \u2026", ["Sampai batas tertentu sesuai ketentuan pengadaan", "Semua nilai tanpa batas", "Hanya konstruksi besar", "Tanpa dokumen", "Tanpa persaingan selalu untuk nilai besar"], 0, "Pengadaan langsung nilai kecil."],
+  ["Tender adalah metode pemilihan penyedia yang \u2026", ["Kompetitif dan terbuka melalui SPSE untuk nilai tertentu", "Penunjukan langsung", "Undian", "Negosiasi tertutup", "Harga pasar"], 0, "Tender untuk pengadaan bernilai besar."],
+  ["E-katalog digunakan untuk pengadaan barang/jasa yang \u2026", ["Sudah tercantum dalam katalog elektronik LKPP", "Tidak ada spesifikasinya", "Konstruksi kompleks selalu", "Tanpa anggaran", "Rahasia"], 0, "E-purchasing melalui katalog."],
+  ["LKPP adalah lembaga yang merumuskan kebijakan \u2026", ["Pengadaan barang/jasa pemerintah", "Moneter", "Pajak", "Kepegawaian", "Pemeriksaan"], 0, "Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah."],
+  ["Perpres pengadaan barang/jasa pemerintah yang berlaku umum adalah \u2026", ["Perpres 16/2018 sebagaimana diubah Perpres 12/2021", "Perpres 60/2008", "PP 12/2019", "UU 17/2003", "PMK SBM"], 0, "Perpres PBJ."],
+  ["Prinsip pengadaan meliputi efisien, efektif, transparan, terbuka, bersaing, adil, dan \u2026", ["Akuntabel", "Rahasia", "Monopoli", "Tertutup", "Tanpa aturan"], 0, "Tujuh prinsip PBJ."],
+  ["Konflik kepentingan dalam pengadaan harus \u2026", ["Dihindari dan diungkapkan oleh pejabat pengadaan", "Disembunyikan", "Dimanfaatkan", "Diabaikan", "Dilaporkan setelah kontrak saja"], 0, "Integritas pengadaan."],
+  ["Gratifikasi terkait pengadaan wajib \u2026", ["Ditolak dan dilaporkan sesuai ketentuan", "Diterima", "Dibagi tim", "Ditukar hadiah", "Diabaikan"], 0, "Pengendalian gratifikasi."],
+  ["Analisis kinerja anggaran satker yang baik melihat realisasi belanja dan \u2026", ["Capaian output kegiatan", "Serapan saja", "Jumlah pegawai", "Luas kantor", "Harga barang"], 0, "Kinerja bukan hanya serapan."],
+  ["Sisa anggaran akhir tahun yang tidak digunakan akan \u2026", ["Menjadi sisa lebih pembiayaan anggaran dan tidak dapat digunakan satker tahun berikutnya tanpa penganggaran kembali", "Menjadi milik satker", "Dibagi pegawai", "Disimpan bendahara", "Otomatis menambah pagu"], 0, "Anggaran tahunan berakhir 31 Desember."],
+  ["Pengeluaran akhir tahun anggaran diatur ketat untuk memastikan \u2026", ["Pembayaran hanya atas pekerjaan/barang yang benar-benar diterima sesuai ketentuan", "Anggaran habis", "Dokumen dilengkapi belakangan bebas", "Penyedia dibayar di muka penuh", "Tidak ada pemeriksaan"], 0, "Langkah akhir tahun perbendaharaan."],
+  ["SPM yang diajukan melewati batas waktu akhir tahun dapat \u2026", ["Tidak diproses KPPN sesuai ketentuan langkah akhir tahun", "Tetap dibayar tunai", "Dibayar bendahara pribadi", "Diubah tanggalnya", "Diabaikan aturannya"], 0, "Batas pengajuan SPM akhir tahun."],
+  ["Hibah langsung kepada K/L wajib \u2026", ["Diregistrasi dan dicatat dalam APBN sesuai ketentuan hibah", "Digunakan tanpa catatan", "Disimpan pejabat", "Tidak dilaporkan", "Dibagi pegawai"], 0, "Hibah pemerintah diatur PP/PMK hibah."],
+  ["Pinjaman luar negeri pemerintah dikelola oleh \u2026", ["Kementerian Keuangan sesuai ketentuan pengelolaan utang", "Satker sendiri", "Penyedia", "Daerah bebas", "Bank swasta"], 0, "Utang pemerintah pusat oleh Kemenkeu."],
+  ["Pranata Keuangan APBN Terampil melaksanakan tugas teknis pengelolaan keuangan antara lain \u2026", ["Penatausahaan, verifikasi dokumen, dan penyusunan laporan keuangan satker", "Menetapkan kebijakan fiskal", "Mengaudit BPK", "Menetapkan suku bunga", "Menuntut korupsi"], 0, "Tugas teknis JF Pranata Keuangan APBN."],
+  ["Angka kredit Pranata Keuangan APBN diperoleh dari \u2026", ["Butir kegiatan jabatan fungsional yang dinilai", "Jumlah cuti", "Usia", "Perjalanan dinas saja", "Rapat"], 0, "Penilaian angka kredit JF."],
+  ["Pengembangan profesi Pranata Keuangan APBN dilakukan melalui \u2026", ["Pelatihan dan sertifikasi perbendaharaan/akuntansi pemerintah", "Tidak belajar lagi", "Menghindari aplikasi baru", "Menolak penugasan", "Tanpa standar"], 0, "Kompetensi perbendaharaan berkelanjutan."]
+];
+var PRANATA_FREE = [
+  ["UU Perbendaharaan Negara adalah \u2026", ["UU 1/2004", "UU 17/2003", "UU 15/2004", "UU 9/2018", "UU 20/2023"], 0, "UU 1/2004."],
+  ["BUN dijabat \u2026", ["Menteri Keuangan", "Gubernur BI", "Ketua BPK", "Presiden", "Mendagri"], 0, "Bendahara Umum Negara."],
+  ["Kuasa BUN di daerah adalah \u2026", ["KPPN", "Kanwil DJP", "BPK", "Pemda", "Bank daerah"], 0, "KPPN kuasa BUN."],
+  ["DIPA adalah \u2026", ["Daftar Isian Pelaksanaan Anggaran", "Dokumen Induk Perencanaan", "Daftar Inventaris Pemerintah", "Dokumen Isian Pembayaran", "Daftar Induk Pengadaan"], 0, "Dokumen pelaksanaan anggaran."],
+  ["SPP diajukan PPK kepada \u2026", ["PPSPM", "KPPN langsung", "BPK", "Penyedia", "DPR"], 0, "Alur SPP-SPM-SP2D."],
+  ["SP2D diterbitkan \u2026", ["KPPN", "Satker", "BPK", "Penyedia", "DPR"], 0, "Surat Perintah Pencairan Dana."],
+  ["UP diberikan kepada \u2026", ["Bendahara pengeluaran", "PPK", "PPSPM", "Penyedia", "KPA pribadi"], 0, "Uang persediaan operasional."],
+  ["GUP adalah \u2026", ["Ganti uang persediaan", "Tambahan pagu", "Pembayaran gaji", "Pengembalian belanja", "Pinjaman"], 0, "Pengisian kembali UP."],
+  ["PPh 21 dipotong atas \u2026", ["Penghasilan pegawai", "Pembelian barang", "Sewa tanah", "Dividen", "Bunga saja"], 0, "Penghasilan orang pribadi."],
+  ["PPh 22 dipungut atas \u2026", ["Pembelian barang oleh bendahara", "Gaji", "Sewa gedung", "Jasa konsultan", "Hadiah"], 0, "Pembelian barang pemerintah."],
+  ["NTPN adalah \u2026", ["Nomor Transaksi Penerimaan Negara", "Nomor Tagihan Pajak", "Nomor Transfer Pembayaran", "Nomor Tanda Penerimaan saja", "Nomor Transaksi Perbendaharaan"], 0, "Bukti setoran negara."],
+  ["SAKTI digunakan \u2026", ["Satker untuk keuangan instansi", "BPK untuk audit", "DPR untuk legislasi", "BI untuk moneter", "Penyedia untuk tender"], 0, "Sistem Aplikasi Keuangan Tingkat Instansi."],
+  ["SPAN digunakan \u2026", ["Kemenkeu/KPPN perbendaharaan", "Satker saja", "Pemda", "BUMN", "Penyedia"], 0, "Sistem Perbendaharaan dan Anggaran Negara."],
+  ["IKPA mengukur \u2026", ["Kinerja pelaksanaan anggaran", "Kinerja pegawai", "Kepatuhan pengadaan saja", "Kas pemerintah", "Keuangan daerah"], 0, "Indikator Kinerja Pelaksanaan Anggaran."],
+  ["BAST adalah \u2026", ["Berita acara serah terima", "Bukti anggaran satker terpadu", "Berita acara serah tugas", "Buku anggaran satker tahunan", "Berita acara seleksi tender"], 0, "Dasar pembayaran pengadaan."],
+  ["LKPP adalah lembaga kebijakan \u2026", ["Pengadaan barang/jasa pemerintah", "Moneter", "Pajak", "Kepegawaian", "Pemeriksaan"], 0, "LKPP."],
+  ["E-katalog untuk pengadaan melalui \u2026", ["Katalog elektronik LKPP", "Tender manual", "Penunjukan bebas", "Pasar tradisional", "Undian"], 0, "E-purchasing."],
+  ["Bendahara penerimaan wajib menyetorkan penerimaan ke \u2026", ["Kas negara", "Kas satker untuk belanja", "Pegawai", "Penyedia", "Daerah"], 0, "Tidak boleh digunakan langsung."],
+  ["BKU mencatat \u2026", ["Seluruh penerimaan dan pengeluaran bendahara", "Gaji saja", "Pajak saja", "Kontrak saja", "Aset saja"], 0, "Buku kas umum."],
+  ["Pembayaran gaji ASN melalui \u2026", ["LS gaji", "UP tunai bebas", "Penyedia", "Kas daerah", "Hibah"], 0, "Pembayaran langsung gaji."],
+  ["Sisa anggaran akhir tahun \u2026", ["Tidak menjadi milik satker", "Dibagi pegawai", "Disimpan bendahara", "Otomatis menambah pagu", "Dijual"], 0, "Anggaran tahunan berakhir."],
+  ["PPSPM bertugas \u2026", ["Menguji dan menandatangani SPM", "Membuat kontrak", "Menyimpan uang", "Memilih penyedia", "Mengaudit"], 0, "Pengujian tagihan."],
+  ["PPK bertugas \u2026", ["Melaksanakan pengadaan dan kontrak", "Menguji SPM", "Menyimpan kas", "Mengaudit", "Menetapkan APBN"], 0, "Pejabat Pembuat Komitmen."],
+  ["Rekonsiliasi satker-KPPN mencocokkan \u2026", ["Realisasi anggaran dan kas", "Pagu dan harga", "Pegawai dan jabatan", "Kontrak dan penyedia", "Aset dan utang saja"], 0, "Rekonsiliasi bulanan."]
+];
+var STATISTISI_UMUM = [
+  ["UU tentang Statistik adalah \u2026", ["UU 16/1997", "UU 17/2003", "UU 20/2023", "UU 1/2022", "UU 9/2018"], 0, "UU 16/1997 tentang Statistik."],
+  ["PP tentang Penyelenggaraan Statistik adalah \u2026", ["PP 51/1999", "PP 60/2008", "PP 12/2019", "PP 71/2010", "PP 28/2024"], 0, "PP 51/1999."],
+  ["BPS adalah singkatan dari \u2026", ["Badan Pusat Statistik", "Biro Pusat Statistik", "Badan Pengelola Statistik", "Biro Pengolahan Statistik", "Badan Penelitian Statistik"], 0, "BPS lembaga pemerintah nonkementerian."],
+  ["Satu Data Indonesia diatur dengan \u2026", ["Perpres 39/2019", "UU 16/1997", "PP 51/1999", "UU 20/2023", "Perpres 12/2021"], 0, "Perpres 39/2019 Satu Data Indonesia."],
+  ["Jabatan fungsional Statistisi diatur antara lain PermenPANRB \u2026", ["12/2022", "1/2023", "10/2023", "11/2022", "6/2023"], 0, "Laporan riset menyebut PermenPANRB 12/2022 JF Statistisi."],
+  ["Statistik dasar adalah statistik yang pemanfaatannya ditujukan untuk keperluan yang bersifat \u2026", ["Luas, baik bagi pemerintah maupun masyarakat, dan memiliki ciri lintas sektoral", "Internal instansi saja", "Rahasia", "Komersial saja", "Satu perusahaan"], 0, "Definisi UU 16/1997; diselenggarakan BPS."],
+  ["Statistik sektoral diselenggarakan oleh \u2026", ["Instansi pemerintah sesuai tugas dan fungsinya", "BPS saja", "Swasta saja", "Masyarakat", "Bank"], 0, "Statistik sektoral oleh kementerian/lembaga/pemda."],
+  ["Statistik khusus diselenggarakan oleh \u2026", ["Lembaga, organisasi, perorangan, dan unsur masyarakat lainnya", "BPS", "Pemerintah saja", "DPR", "Bank Indonesia saja"], 0, "Statistik khusus di luar statistik dasar dan sektoral."],
+  ["Sistem Statistik Nasional (SSN) bertujuan \u2026", ["Mewujudkan statistik yang andal, efektif, dan efisien melalui koordinasi penyelenggara statistik", "Menghapus statistik sektoral", "Memusatkan semua data di swasta", "Menghindari standar", "Menjual data"], 0, "SSN mengoordinasikan BPS dan instansi."],
+  ["Populasi dalam statistika adalah \u2026", ["Seluruh unit yang menjadi objek penelitian", "Sebagian unit terpilih", "Data terbesar", "Rata-rata", "Kuesioner"], 0, "Populasi vs sampel."],
+  ["Sampel adalah \u2026", ["Sebagian anggota populasi yang dipilih untuk diteliti", "Seluruh populasi", "Data yang hilang", "Kuesioner kosong", "Hasil akhir"], 0, "Sampel mewakili populasi."],
+  ["Parameter adalah ukuran yang menggambarkan \u2026", ["Populasi", "Sampel", "Kuesioner", "Responden saja", "Grafik"], 0, "Parameter populasi; statistik sampel."],
+  ["Statistik (dalam arti ukuran sampel) adalah ukuran yang menggambarkan \u2026", ["Sampel", "Populasi", "Negara", "Anggaran", "Peta"], 0, "Statistik sampel mengestimasi parameter."],
+  ["Data kuantitatif adalah data berupa \u2026", ["Angka yang dapat dihitung/diukur", "Kategori nama saja", "Warna", "Pendapat bebas", "Foto"], 0, "Contoh: pendapatan, umur, produksi."],
+  ["Data kualitatif adalah data berupa \u2026", ["Kategori/atribut bukan angka pengukuran", "Berat badan", "Tinggi badan", "Pendapatan", "Suhu"], 0, "Contoh: jenis kelamin, pekerjaan."],
+  ["Skala nominal contohnya \u2026", ["Jenis kelamin dan agama", "Suhu Celsius", "Pendapatan", "Tinggi badan", "Peringkat kelas"], 0, "Nominal hanya membedakan kategori."],
+  ["Skala ordinal contohnya \u2026", ["Tingkat pendidikan SD, SMP, SMA, sarjana", "Jenis kelamin", "Suhu", "Berat", "Pendapatan"], 0, "Ordinal memiliki urutan tanpa jarak pasti."],
+  ["Skala interval contohnya \u2026", ["Suhu dalam Celsius", "Jenis kelamin", "Peringkat", "Berat badan", "Jumlah anak"], 0, "Interval jarak sama, nol tidak mutlak."],
+  ["Skala rasio contohnya \u2026", ["Pendapatan dan berat badan", "Suhu Celsius", "Peringkat", "Agama", "Jenis kelamin"], 0, "Rasio memiliki nol mutlak."],
+  ["Mean data 4, 6, 8, 10 adalah \u2026", ["7", "6", "8", "28", "5"], 0, "Jumlah 28 dibagi 4 = 7."],
+  ["Median data 2, 4, 6, 8 adalah \u2026", ["5", "4", "6", "2", "8"], 0, "Rata-rata dua nilai tengah (4+6)/2=5."],
+  ["Modus data 3, 5, 5, 7, 9 adalah \u2026", ["5", "3", "7", "9", "6"], 0, "Nilai tersering 5."],
+  ["Rentang data 12 sampai 47 adalah \u2026", ["35", "59", "47", "12", "30"], 0, "47-12=35."],
+  ["Kuartil pertama (Q1) adalah nilai yang membagi data terurut pada persentil \u2026", ["25", "50", "75", "10", "90"], 0, "Q1=P25, Q2=median, Q3=P75."],
+  ["Simpangan baku (standar deviasi) adalah akar dari \u2026", ["Varians", "Mean", "Median", "Rentang", "Modus"], 0, "SD = akar varians."],
+  ["Koefisien variasi digunakan membandingkan penyebaran relatif data dengan \u2026", ["Satuan/rata-rata yang berbeda", "Jumlah sama", "Nama sama", "Warna sama", "Lokasi sama"], 0, "CV = SD/mean \xD7 100%."],
+  ["Peluang kejadian mustahil adalah \u2026", ["0", "1", "0,5", "Tidak tentu", "2"], 0, "Peluang berkisar 0 sampai 1."],
+  ["Peluang kejadian pasti adalah \u2026", ["1", "0", "0,5", "2", "Tidak tentu"], 0, "Peluang pasti = 1."],
+  ["Dua kejadian saling lepas (mutually exclusive) berarti \u2026", ["Tidak dapat terjadi bersamaan", "Selalu bersamaan", "Saling bebas", "Sama persis", "Tidak berhubungan dengan peluang"], 0, "P(A\u2229B)=0."],
+  ["Kejadian saling bebas berarti terjadinya satu kejadian \u2026", ["Tidak memengaruhi peluang kejadian lain", "Mencegah kejadian lain", "Selalu diikuti kejadian lain", "Sama dengan kejadian lain", "Tidak dapat dihitung"], 0, "P(A\u2229B)=P(A)P(B)."],
+  ["Distribusi binomial digunakan untuk percobaan dengan hasil \u2026", ["Dua kemungkinan: sukses atau gagal, berulang dan bebas", "Banyak kategori nominal", "Kontinu tak terbatas", "Tanpa peluang", "Satu kali saja"], 0, "Binomial: n percobaan Bernoulli."],
+  ["Distribusi Poisson digunakan memodelkan \u2026", ["Jumlah kejadian dalam interval waktu/ruang tertentu", "Tinggi badan", "Pendapatan kontinu", "Peringkat", "Kategori nominal"], 0, "Poisson untuk kejadian jarang per interval."],
+  ["Distribusi normal berbentuk \u2026", ["Simetris menyerupai lonceng", "Miring kanan selalu", "Datar", "Dua puncak selalu", "Menurun"], 0, "Kurva normal simetris terhadap mean."],
+  ["Pada distribusi normal, mean, median, dan modus \u2026", ["Sama nilainya", "Berbeda jauh", "Tidak ada", "Selalu nol", "Tidak dapat dihitung"], 0, "Simetri normal."],
+  ["Aturan empiris distribusi normal: sekitar 68% data berada dalam \u2026", ["Satu standar deviasi dari mean", "Dua standar deviasi", "Tiga standar deviasi", "Setengah SD", "Empat SD"], 0, "68-95-99,7 rule."],
+  ["Skor z menunjukkan \u2026", ["Jarak nilai dari mean dalam satuan standar deviasi", "Nilai mentah", "Peringkat", "Peluang pasti", "Jumlah data"], 0, "z=(x-mean)/SD."],
+  ["Distribusi t Student digunakan terutama apabila \u2026", ["Sampel kecil dan simpangan baku populasi tidak diketahui", "Populasi sangat besar dan sigma diketahui", "Data nominal", "Tidak ada sampel", "Data pasti normal sempurna"], 0, "Distribusi t untuk inferensia sampel kecil."],
+  ["Distribusi chi-square digunakan antara lain untuk uji \u2026", ["Kecocokan dan independensi data kategorik", "Mean dua populasi saja", "Korelasi saja", "Regresi saja", "Median saja"], 0, "Chi-square untuk data kategorik dan varians."],
+  ["Distribusi F digunakan antara lain dalam \u2026", ["Analisis varians (ANOVA) membandingkan varians antar kelompok", "Uji proporsi saja", "Data nominal saja", "Peluang binomial", "Median"], 0, "F ratio varians."],
+  ["Estimasi titik adalah pendugaan parameter dengan \u2026", ["Satu nilai tunggal dari sampel", "Interval nilai", "Dugaan bebas", "Nilai populasi pasti", "Grafik"], 0, "Contoh mean sampel mengestimasi mean populasi."],
+  ["Selang kepercayaan 95% berarti metode pembuatan selang akan mencakup parameter sebenarnya pada \u2026", ["95% dari pengulangan pengambilan sampel", "95% data pasti", "Selalu pasti", "Tidak pernah", "50% pengulangan"], 0, "Interpretasi frekuentis selang kepercayaan."],
+  ["Margin of error membesar apabila \u2026", ["Ukuran sampel mengecil", "Sampel membesar", "Varians mengecil", "Tingkat kepercayaan menurun", "Data lengkap"], 0, "Sampel kecil, galat baku besar."],
+  ["Hipotesis nol (H0) adalah pernyataan \u2026", ["Tidak ada perbedaan/pengaruh yang diuji", "Pasti benar selalu", "Hasil penelitian", "Kesimpulan akhir", "Data sampel"], 0, "H0 diuji terhadap H1."],
+  ["Kesalahan tipe I adalah \u2026", ["Menolak H0 yang sebenarnya benar", "Menerima H0 yang salah", "Salah hitung", "Data hilang", "Sampel kecil"], 0, "Type I error = false positive."],
+  ["Kesalahan tipe II adalah \u2026", ["Gagal menolak H0 yang sebenarnya salah", "Menolak H0 benar", "Salah ketik", "Responden menolak", "Data ganda"], 0, "Type II error = false negative."],
+  ["Nilai p (p-value) kecil menunjukkan bukti melawan \u2026", ["Hipotesis nol", "Hipotesis alternatif selalu", "Data", "Sampel", "Peneliti"], 0, "p < alpha, H0 ditolak."],
+  ["Tingkat signifikansi alpha adalah peluang maksimum \u2026", ["Kesalahan tipe I yang ditoleransi", "Kesalahan tipe II", "Data hilang", "Sampel bias", "Nonrespons"], 0, "Umumnya 0,05."],
+  ["Korelasi mengukur \u2026", ["Kekuatan dan arah hubungan linear dua variabel kuantitatif", "Sebab-akibat pasti", "Perbedaan mean", "Proporsi", "Peringkat saja"], 0, "Korelasi bukan kausalitas."],
+  ["Koefisien korelasi r bernilai antara \u2026", ["-1 dan 1", "0 dan 100", "-100 dan 100", "0 dan 1 saja", "Tidak terbatas"], 0, "r=-1 negatif sempurna, r=1 positif sempurna."],
+  ["Regresi linear sederhana memodelkan hubungan variabel terikat dengan \u2026", ["Satu variabel bebas", "Banyak variabel bebas selalu", "Kategori nominal saja", "Waktu saja", "Tidak ada variabel"], 0, "Y = a + bX."]
+];
+var STATISTISI_KHUSUS = [
+  ["Tahapan kegiatan statistik secara umum meliputi persiapan, pengumpulan, pengolahan, analisis, dan \u2026", ["Diseminasi hasil", "Penghapusan data", "Penjualan data", "Audit keuangan", "Pemilu"], 0, "Lima tahap materi khusus Statistisi."],
+  ["Persiapan kegiatan statistik meliputi perancangan metodologi, instrumen, dan \u2026", ["Kerangka sampel", "Publikasi akhir", "Analisis regresi saja", "Penghapusan data", "Penetapan tarif"], 0, "Desain survei/sensus."],
+  ["Sensus adalah pengumpulan data terhadap \u2026", ["Seluruh unit populasi", "Sebagian sampel", "Responden sukarela saja", "Data administrasi saja", "Satu wilayah saja selalu"], 0, "Sensus penduduk dan pertanian oleh BPS."],
+  ["Survei adalah pengumpulan data terhadap \u2026", ["Sebagian populasi (sampel) untuk mengestimasi karakteristik populasi", "Seluruh populasi", "Data lama saja", "Satu responden", "Dokumen saja"], 0, "Survei berbasis sampel."],
+  ["Kompilasi produk administrasi menggunakan data yang \u2026", ["Sudah tersedia dari catatan administrasi instansi", "Dikumpulkan wawancara baru selalu", "Dibuat peneliti", "Dari media sosial saja", "Tanpa sumber"], 0, "Contoh data kependudukan, pendidikan."],
+  ["Kerangka sampel (sampling frame) adalah \u2026", ["Daftar unit populasi yang menjadi dasar pemilihan sampel", "Hasil analisis", "Kuesioner", "Grafik", "Laporan akhir"], 0, "Frame harus lengkap dan mutakhir."],
+  ["Sampling probabilitas berarti setiap unit populasi memiliki \u2026", ["Peluang terpilih yang diketahui dan bukan nol", "Peluang sama nol", "Kesempatan sukarela", "Tidak dapat dihitung", "Pasti terpilih"], 0, "Probability sampling memungkinkan inferensia."],
+  ["Simple random sampling memilih sampel dengan cara \u2026", ["Acak sederhana setiap unit berpeluang sama", "Berdasarkan kemudahan", "Kuota peneliti", "Sukarela", "Berurutan nama"], 0, "SRS adalah dasar sampling probabilitas."],
+  ["Stratified random sampling membagi populasi menjadi strata yang \u2026", ["Homogen di dalam dan heterogen antar strata", "Sama semua", "Acak tanpa ciri", "Berdasarkan nama", "Satu kelompok"], 0, "Stratifikasi meningkatkan presisi."],
+  ["Cluster sampling memilih \u2026", ["Kelompok/cluster secara acak lalu meneliti unit di dalamnya", "Individu satu per satu selalu", "Responden sukarela", "Data administrasi", "Wilayah terkaya"], 0, "Efisien bila populasi tersebar geografis."],
+  ["Systematic sampling memilih unit dengan \u2026", ["Interval tetap dari titik awal acak", "Kuota", "Kemudahan", "Sukarela", "Nama urut tanpa acak"], 0, "Sampling sistematis."],
+  ["Non-probability sampling contohnya convenience dan \u2026", ["Purposive/judgment sampling", "Stratified", "Cluster acak", "Simple random", "Systematic acak"], 0, "Tidak dapat digeneralisasi secara statistik."],
+  ["Ukuran sampel yang lebih besar umumnya menghasilkan estimasi \u2026", ["Lebih presisi (galat baku lebih kecil)", "Lebih bias selalu", "Tidak berubah", "Lebih mahal tanpa manfaat", "Pasti salah"], 0, "Presisi meningkat dengan n."],
+  ["Nonrespons adalah keadaan responden terpilih \u2026", ["Tidak memberikan jawaban/data", "Menjawab lengkap", "Pindah alamat tercatat", "Menolak kuesioner kosong saja", "Data ganda"], 0, "Nonrespons dapat menimbulkan bias."],
+  ["Penanganan nonrespons antara lain kunjungan ulang, penyesuaian bobot, dan \u2026", ["Imputasi sesuai metode", "Menghapus semua data", "Mengarang jawaban bebas", "Mengabaikan tanpa catatan", "Mengganti responden sembarangan tanpa prosedur"], 0, "Nonresponse adjustment."],
+  ["Bobot survei (sampling weight) digunakan untuk \u2026", ["Mengembalikan representasi sampel terhadap populasi", "Menambah data", "Menghapus outlier", "Menentukan kuesioner", "Menghitung mean sederhana saja"], 0, "Bobot adalah kebalikan peluang terpilih, disesuaikan."],
+  ["Kuesioner yang baik memiliki pertanyaan \u2026", ["Jelas, tidak ambigu, tidak mengarahkan, dan sesuai konsep", "Panjang dan bertele-tele", "Mengarahkan jawaban", "Dua makna", "Tanpa pilihan jawaban untuk pertanyaan tertutup"], 0, "Desain instrumen yang valid."],
+  ["Pertanyaan mengarahkan (leading question) harus dihindari karena \u2026", ["Menimbulkan bias jawaban responden", "Mempercepat wawancara selalu baik", "Menambah data", "Memudahkan analisis", "Tidak berpengaruh"], 0, "Leading question membiaskan."],
+  ["Uji coba kuesioner (pretest/pilot) bertujuan \u2026", ["Menguji kejelasan pertanyaan dan prosedur lapangan", "Mengumpulkan data final", "Menentukan populasi", "Menghapus responden", "Menetapkan anggaran saja"], 0, "Pilot memperbaiki instrumen."],
+  ["Validitas instrumen berarti instrumen mengukur \u2026", ["Konsep yang seharusnya diukur", "Selalu konsisten saja", "Cepat", "Murah", "Banyak pertanyaan"], 0, "Validitas vs reliabilitas."],
+  ["Reliabilitas instrumen berarti hasil pengukuran \u2026", ["Konsisten apabila diulang pada kondisi sama", "Selalu benar konsepnya", "Cepat", "Tanpa error pasti", "Sama dengan validitas"], 0, "Reliabel belum tentu valid."],
+  ["Wawancara tatap muka (CAPI) menggunakan \u2026", ["Komputer/tablet untuk mencatat jawaban saat wawancara", "Kertas saja", "Telepon saja", "Surat", "Media sosial"], 0, "Computer Assisted Personal Interviewing."],
+  ["CAWI adalah pengumpulan data melalui \u2026", ["Web/internet yang diisi responden sendiri", "Wawancara tatap muka", "Telepon", "Kertas", "Observasi satelit"], 0, "Computer Assisted Web Interviewing."],
+  ["Manajemen kualitas lapangan meliputi pelatihan petugas, pengawasan, dan \u2026", ["Pemeriksaan konsistensi data lapangan", "Penghapusan data", "Penetapan tarif", "Publikasi", "Analisis regresi"], 0, "Quality control pengumpulan data."],
+  ["Editing data adalah proses \u2026", ["Memeriksa kelengkapan dan konsistensi data", "Mengubah jawaban sesuka hati", "Menghapus responden", "Membuat grafik", "Menulis laporan"], 0, "Editing sebelum pengolahan."],
+  ["Coding data adalah \u2026", ["Memberi kode numerik/kategori pada jawaban untuk pengolahan", "Mengenkripsi rahasia saja", "Menghapus data", "Membuat kuesioner", "Menentukan sampel"], 0, "Pengkodean jawaban terbuka/kategori."],
+  ["Data entry yang baik dilengkapi validasi untuk \u2026", ["Mencegah kesalahan input di luar rentang/konsistensi", "Mempercepat tanpa cek", "Menghapus data", "Menambah responden", "Mengubah konsep"], 0, "Range dan consistency check."],
+  ["Outlier adalah data yang \u2026", ["Jauh berbeda dari pola data lainnya dan perlu diperiksa", "Selalu salah dan harus dihapus", "Data tengah", "Data hilang", "Data ganda"], 0, "Outlier diverifikasi, tidak otomatis dihapus."],
+  ["Imputasi adalah pengisian data hilang dengan \u2026", ["Nilai dugaan berdasarkan metode statistik", "Angka bebas peneliti", "Nol selalu", "Mean tanpa pertimbangan selalu", "Data responden lain sembarangan"], 0, "Imputasi terdokumentasi."],
+  ["Analisis deskriptif menyajikan data dalam tabel, grafik, dan \u2026", ["Ukuran pemusatan serta penyebaran", "Uji hipotesis saja", "Ramalan saja", "Model sebab-akibat", "Peta saja"], 0, "Deskriptif merangkum data."],
+  ["Analisis inferensia bertujuan \u2026", ["Menarik kesimpulan populasi berdasarkan sampel", "Merangkum sampel saja", "Membuat tabel saja", "Menghapus data", "Menentukan kuesioner"], 0, "Estimasi dan uji hipotesis."],
+  ["Indeks Harga Konsumen (IHK) mengukur perubahan harga \u2026", ["Paket barang/jasa konsumsi rumah tangga", "Harga produsen", "Harga ekspor", "Harga saham", "Harga tanah saja"], 0, "IHK dasar inflasi."],
+  ["Inflasi dihitung dari perubahan \u2026", ["IHK periode berjalan terhadap periode sebelumnya", "PDB", "Kurs", "Suku bunga", "Jumlah uang"], 0, "Inflasi IHK."],
+  ["Produk Domestik Regional Bruto (PDRB) mengukur nilai tambah yang dihasilkan \u2026", ["Di wilayah provinsi/kabupaten/kota", "Seluruh negara", "Satu perusahaan", "Rumah tangga saja", "Pemerintah saja"], 0, "PDRB wilayah."],
+  ["Pertumbuhan ekonomi daerah dihitung dari kenaikan \u2026", ["PDRB atas dasar harga konstan", "PDRB harga berlaku saja", "PAD", "Inflasi", "Penduduk"], 0, "ADHK menghilangkan pengaruh harga."],
+  ["Tingkat pengangguran terbuka (TPT) adalah persentase pengangguran terhadap \u2026", ["Angkatan kerja", "Penduduk total", "Penduduk bekerja", "Usia sekolah", "Rumah tangga"], 0, "TPT = penganggur/angkatan kerja."],
+  ["Angkatan kerja adalah penduduk usia kerja yang \u2026", ["Bekerja atau mencari pekerjaan", "Sekolah saja", "Pensiun", "Mengurus rumah tangga saja", "Di bawah 15 tahun"], 0, "Bekerja + pengangguran."],
+  ["Tingkat partisipasi angkatan kerja (TPAK) adalah persentase angkatan kerja terhadap \u2026", ["Penduduk usia kerja", "Penduduk total", "Pekerja", "Penganggur", "Rumah tangga"], 0, "TPAK."],
+  ["Garis kemiskinan adalah nilai pengeluaran minimum untuk memenuhi kebutuhan \u2026", ["Makanan dan bukan makanan", "Makanan saja", "Perumahan saja", "Pendidikan saja", "Transportasi saja"], 0, "GKM + GKNM."],
+  ["Persentase penduduk miskin adalah penduduk dengan pengeluaran per kapita di bawah \u2026", ["Garis kemiskinan", "Upah minimum", "Pendapatan rata-rata", "PDB per kapita", "Median pengeluaran"], 0, "Headcount ratio kemiskinan."],
+  ["Indeks Pembangunan Manusia dihitung dari dimensi umur panjang/sehat, pengetahuan, dan \u2026", ["Standar hidup layak", "Pertahanan", "Moneter", "Perdagangan", "Teknologi"], 0, "IPM BPS."],
+  ["Rasio gini mengukur \u2026", ["Ketimpangan distribusi pendapatan/pengeluaran", "Kemiskinan absolut saja", "Inflasi", "Pengangguran", "Pertumbuhan"], 0, "Gini 0 merata sempurna, 1 timpang sempurna."],
+  ["Diseminasi hasil statistik harus memperhatikan \u2026", ["Kerahasiaan data individu dan ketepatan waktu rilis", "Menjual data individu", "Mengumumkan sebelum jadwal untuk pihak tertentu", "Mengubah angka", "Tanpa metadata"], 0, "Kerahasiaan responden dilindungi UU Statistik."],
+  ["Metadata statistik menjelaskan \u2026", ["Konsep, definisi, metodologi, dan kualitas data", "Nama responden", "Alamat responden", "Data individu", "Rahasia perusahaan"], 0, "Metadata membantu pengguna memahami data."],
+  ["Jadwal rilis data (advance release calendar) bertujuan \u2026", ["Memberi kepastian waktu publikasi dan akses yang setara", "Memberi keuntungan pihak tertentu", "Menunda data", "Menyembunyikan data", "Mengubah angka"], 0, "Transparansi diseminasi."],
+  ["Kerahasiaan data individu dalam statistik berarti data perorangan \u2026", ["Tidak boleh diungkapkan/dipublikasikan secara teridentifikasi", "Boleh dijual", "Boleh diumumkan", "Diberikan ke penyedia", "Dipakai untuk pajak individu oleh BPS"], 0, "UU 16/1997 melindungi kerahasiaan."],
+  ["Data mikro statistik dapat diakses peneliti dengan \u2026", ["Prosedur dan anonimisai sesuai ketentuan", "Bebas tanpa izin", "Membeli dari petugas", "Mengambil dari responden", "Tanpa syarat"], 0, "Akses data mikro terkendali."],
+  ["Kualitas data statistik dinilai dari relevansi, akurasi, ketepatan waktu, aksesibilitas, koherensi, dan \u2026", ["Komparabilitas", "Harga", "Jumlah halaman", "Warna grafik", "Nama petugas"], 0, "Dimensi kualitas data."],
+  ["Rekomendasi statistik (romantik) untuk survei sektoral bertujuan \u2026", ["Memastikan kegiatan statistik instansi sesuai kaidah dan tidak duplikasi", "Menghentikan semua survei", "Menambah anggaran", "Menghapus data", "Menentukan tarif"], 0, "Rekomendasi kegiatan statistik oleh BPS."],
+  ["Metode SKB BPS menurut laporan riset adalah \u2026", ["Hanya CAT", "CAT dan kesamaptaan", "CAT dan microteaching", "Wawancara saja", "Portofolio saja"], 0, "Laporan: metode SKB BPS hanya CAT (sumber laporan formasi)."]
+];
+var STATISTISI_FREE = [
+  ["UU Statistik adalah \u2026", ["UU 16/1997", "UU 17/2003", "UU 20/2023", "UU 1/2022", "UU 9/2018"], 0, "UU 16/1997."],
+  ["BPS adalah \u2026", ["Badan Pusat Statistik", "Biro Pusat Statistik", "Badan Pengelola Statistik", "Biro Pengolahan Statistik", "Badan Penelitian Statistik"], 0, "Penyelenggara statistik dasar."],
+  ["Sensus meneliti \u2026", ["Seluruh populasi", "Sampel", "Sukarelawan", "Data administrasi saja", "Satu wilayah"], 0, "Sensus penduduk/pertanian."],
+  ["Survei meneliti \u2026", ["Sampel populasi", "Seluruh populasi", "Satu responden", "Dokumen saja", "Data lama"], 0, "Mengestimasi populasi."],
+  ["Mean 4, 6, 8, 10 adalah \u2026", ["7", "6", "8", "28", "5"], 0, "28/4=7."],
+  ["Median 2, 4, 6, 8 adalah \u2026", ["5", "4", "6", "2", "8"], 0, "(4+6)/2=5."],
+  ["Modus adalah nilai \u2026", ["Paling sering muncul", "Tengah", "Rata-rata", "Terkecil", "Terbesar"], 0, "Modus data."],
+  ["Peluang kejadian pasti adalah \u2026", ["1", "0", "0,5", "2", "Tidak tentu"], 0, "Peluang 0-1."],
+  ["Distribusi normal berbentuk \u2026", ["Simetris lonceng", "Miring selalu", "Datar", "Dua puncak", "Menurun"], 0, "Mean=median=modus."],
+  ["Korelasi bukan berarti \u2026", ["Sebab-akibat pasti", "Hubungan linear", "Arah hubungan", "Kekuatan hubungan", "Nilai -1 sampai 1"], 0, "Korelasi \u2260 kausalitas."],
+  ["Sampling probabilitas memberi setiap unit \u2026", ["Peluang terpilih diketahui bukan nol", "Peluang nol", "Sukarela", "Pasti terpilih", "Tidak terhitung"], 0, "Dasar inferensia."],
+  ["Stratified sampling membagi populasi menjadi \u2026", ["Strata homogen di dalam", "Kelompok acak nama", "Satu kelompok", "Responden sukarela", "Wilayah kaya"], 0, "Meningkatkan presisi."],
+  ["Nonrespons adalah responden \u2026", ["Tidak memberikan data", "Menjawab lengkap", "Pindah tercatat", "Data ganda", "Menjawab dua kali"], 0, "Dapat menimbulkan bias."],
+  ["Editing data memeriksa \u2026", ["Kelengkapan dan konsistensi", "Harga", "Sampel", "Grafik", "Laporan"], 0, "Sebelum pengolahan."],
+  ["IHK mengukur harga \u2026", ["Paket konsumsi rumah tangga", "Produsen", "Ekspor", "Saham", "Tanah"], 0, "Dasar inflasi."],
+  ["TPT adalah pengangguran dibagi \u2026", ["Angkatan kerja", "Penduduk total", "Pekerja", "Usia sekolah", "Rumah tangga"], 0, "Tingkat pengangguran terbuka."],
+  ["Garis kemiskinan mencakup kebutuhan makanan dan \u2026", ["Bukan makanan", "Perumahan saja", "Pendidikan saja", "Transportasi saja", "Hiburan"], 0, "GKM+GKNM."],
+  ["Rasio gini mengukur \u2026", ["Ketimpangan distribusi", "Inflasi", "Pengangguran", "Pertumbuhan", "Kemiskinan absolut saja"], 0, "0 merata, 1 timpang."],
+  ["Metadata menjelaskan \u2026", ["Konsep dan metodologi data", "Nama responden", "Alamat responden", "Data individu", "Rahasia perusahaan"], 0, "Membantu memahami data."],
+  ["Kerahasiaan data individu berarti data perorangan \u2026", ["Tidak diungkap teridentifikasi", "Boleh dijual", "Boleh diumumkan", "Diberi penyedia", "Dipakai bebas"], 0, "Dilindungi UU Statistik."],
+  ["Satu Data Indonesia diatur \u2026", ["Perpres 39/2019", "UU 16/1997", "PP 51/1999", "UU 20/2023", "Perpres 12/2021"], 0, "Perpres 39/2019."],
+  ["Skala nominal contohnya \u2026", ["Jenis kelamin", "Suhu", "Pendapatan", "Tinggi", "Peringkat"], 0, "Kategori tanpa urutan."],
+  ["Kesalahan tipe I adalah \u2026", ["Menolak H0 yang benar", "Menerima H0 salah", "Salah hitung", "Data hilang", "Sampel kecil"], 0, "False positive."],
+  ["Diseminasi adalah tahap \u2026", ["Penyebarluasan hasil statistik", "Persiapan", "Pengumpulan", "Pengolahan", "Analisis saja"], 0, "Tahap akhir kegiatan statistik."]
+];
+var ASISTEN_STAT_UMUM = [
+  ["Asisten Statistisi Terampil melaksanakan kegiatan statistik pada tingkat \u2026", ["Teknis/operasional di bawah bimbingan Statistisi", "Kebijakan nasional", "Audit keuangan", "Moneter", "Peradilan"], 0, "JF keterampilan membantu kegiatan statistik."],
+  ["Enam topik materi Asisten Statistisi sama dengan Statistisi: statistik dasar, persiapan, pengumpulan, pengolahan, analisis, dan \u2026", ["Diseminasi", "Audit", "Pengadaan", "Kepegawaian", "Moneter"], 0, "Laporan riset: 6 topik yang sama."],
+  ["Data adalah \u2026", ["Keterangan berupa angka atau kategori yang dikumpulkan untuk dianalisis", "Kesimpulan akhir", "Opini tanpa bukti", "Grafik saja", "Laporan saja"], 0, "Data adalah bahan statistik."],
+  ["Responden adalah \u2026", ["Unit/orang yang memberikan jawaban/data dalam survei/sensus", "Petugas pencacah", "Pengolah data", "Peneliti saja", "Pembaca laporan"], 0, "Responden sumber data primer."],
+  ["Pencacah adalah petugas yang \u2026", ["Mengumpulkan data dari responden di lapangan", "Menganalisis data akhir", "Menetapkan kebijakan", "Mengaudit keuangan", "Menulis UU"], 0, "Enumerator lapangan."],
+  ["Pengawas lapangan bertugas \u2026", ["Membimbing dan memeriksa hasil kerja pencacah", "Menjawab kuesioner responden", "Mengubah data bebas", "Menetapkan sampel nasional", "Mempublikasikan data"], 0, "Pengawasan kualitas lapangan."],
+  ["Kuesioner adalah instrumen berisi \u2026", ["Daftar pertanyaan untuk mengumpulkan data", "Hasil analisis", "Peta wilayah", "Daftar pegawai", "Anggaran"], 0, "Instrumen pengumpulan data."],
+  ["Variabel adalah karakteristik yang \u2026", ["Nilainya dapat berbeda antar unit pengamatan", "Selalu tetap", "Tidak dapat diukur", "Hanya nama", "Tidak dicatat"], 0, "Contoh umur, pendapatan, pendidikan."],
+  ["Observasi/pengamatan dalam statistik adalah \u2026", ["Unit yang diamati/dicatat datanya", "Kesimpulan", "Grafik", "Rata-rata", "Kuesioner kosong"], 0, "Unit observasi."],
+  ["Tabel frekuensi menyajikan \u2026", ["Jumlah kemunculan setiap nilai/kategori data", "Hubungan sebab-akibat", "Peta", "Ramalan", "Data individu lengkap"], 0, "Distribusi frekuensi."],
+  ["Frekuensi relatif adalah frekuensi dibagi \u2026", ["Total frekuensi", "Nilai terbesar", "Mean", "Median", "Rentang"], 0, "Proporsi kategori."],
+  ["Histogram digunakan untuk data \u2026", ["Kuantitatif berkelompok", "Nominal saja", "Nama responden", "Peta", "Teks"], 0, "Batang berdempetan untuk data kontinu berkelompok."],
+  ["Diagram batang cocok membandingkan \u2026", ["Kategori yang berbeda", "Tren waktu kontinu saja", "Proporsi lingkaran", "Hubungan dua variabel kontinu", "Distribusi normal"], 0, "Bar chart kategori."],
+  ["Mean data 10, 20, 30 adalah \u2026", ["20", "10", "30", "60", "15"], 0, "60/3=20."],
+  ["Median data 1, 3, 5, 7, 9 adalah \u2026", ["5", "3", "7", "1", "9"], 0, "Nilai tengah."],
+  ["Modus data 2, 2, 3, 4 adalah \u2026", ["2", "3", "4", "2,75", "Tidak ada"], 0, "Nilai tersering."],
+  ["Nilai terbesar 85 dan terkecil 40, rentangnya \u2026", ["45", "125", "85", "40", "62,5"], 0, "85-40=45."],
+  ["Persentase 25 dari 200 adalah \u2026", ["12,5%", "25%", "8%", "50%", "2,5%"], 0, "25/200\xD7100%=12,5%."],
+  ["Proporsi 0,35 sama dengan \u2026", ["35%", "3,5%", "0,35%", "350%", "35"], 0, "Proporsi ke persen kali 100."],
+  ["Data umur responden termasuk data \u2026", ["Kuantitatif rasio", "Nominal", "Ordinal saja", "Kualitatif", "Kategori nama"], 0, "Umur terukur dengan nol mutlak."],
+  ["Data tingkat kepuasan sangat puas sampai sangat tidak puas termasuk skala \u2026", ["Ordinal", "Nominal", "Rasio", "Interval suhu", "Biner saja"], 0, "Ada urutan tingkat."],
+  ["Data pekerjaan responden termasuk skala \u2026", ["Nominal", "Rasio", "Interval", "Ordinal peringkat", "Kontinu"], 0, "Kategori tanpa urutan."],
+  ["Peluang muncul angka pada koin seimbang adalah \u2026", ["1/2", "1", "0", "1/4", "2"], 0, "Satu dari dua sisi."],
+  ["Peluang muncul mata dadu 6 pada dadu seimbang adalah \u2026", ["1/6", "1/2", "1", "6", "1/3"], 0, "Satu dari enam mata."],
+  ["Kejadian yang peluangnya 0,9 berarti \u2026", ["Sangat mungkin terjadi", "Mustahil", "Pasti tidak terjadi", "Sama peluangnya", "Tidak dapat dihitung"], 0, "Peluang mendekati 1."],
+  ["Rata-rata tertimbang digunakan apabila setiap nilai memiliki \u2026", ["Bobot/frekuensi berbeda", "Nilai sama", "Tanpa data", "Kategori nominal", "Urutan"], 0, "Weighted mean."],
+  ["Indeks sederhana membandingkan nilai periode berjalan terhadap \u2026", ["Periode dasar", "Nilai terbesar", "Mean", "Median", "Total"], 0, "Indeks = nilai berjalan/nilai dasar \xD7100."],
+  ["Angka indeks 110 berarti naik \u2026 dari periode dasar.", ["10%", "110%", "1%", "0%", "Tidak tentu"], 0, "Indeks dasar 100."],
+  ["Data deret waktu adalah data yang dicatat menurut \u2026", ["Urutan waktu", "Kategori", "Wilayah saja", "Nama", "Ukuran"], 0, "Time series."],
+  ["Data cross-section adalah data yang dikumpulkan pada \u2026", ["Satu titik/periode waktu untuk banyak unit", "Banyak tahun satu unit", "Urutan waktu panjang", "Peta saja", "Tanpa unit"], 0, "Data penampang."],
+  ["Panel data menggabungkan \u2026", ["Cross-section dan deret waktu", "Nominal dan ordinal", "Mean dan median", "Sensus dan survei saja", "Tabel dan grafik"], 0, "Data panel."],
+  ["Kesalahan pengukuran (measurement error) terjadi apabila \u2026", ["Nilai tercatat berbeda dari nilai sebenarnya", "Sampel besar", "Data lengkap", "Kuesioner jelas", "Petugas terlatih"], 0, "Error pengukuran."],
+  ["Bias adalah kesalahan sistematis yang menyebabkan estimasi \u2026", ["Menyimpang secara konsisten dari nilai sebenarnya", "Selalu tepat", "Acak seimbang", "Tidak berpengaruh", "Lebih presisi"], 0, "Bias vs varians."],
+  ["Kesalahan sampling timbul karena \u2026", ["Hanya sebagian populasi yang diteliti", "Kuesioner salah", "Petugas tidak terlatih", "Data hilang", "Input salah"], 0, "Sampling error."],
+  ["Kesalahan nonsampling contohnya \u2026", ["Kesalahan responden, pewawancara, dan pengolahan", "Variasi sampel", "Ukuran sampel", "Peluang terpilih", "Stratifikasi"], 0, "Nonsampling error."],
+  ["UU Statistik mewajibkan responden memberikan keterangan yang \u2026", ["Benar sesuai keadaan sebenarnya", "Menguntungkan responden", "Sesuai keinginan petugas", "Tidak perlu benar", "Rahasia dari BPS"], 0, "Kewajiban responden UU 16/1997."],
+  ["Petugas statistik wajib menjaga \u2026", ["Kerahasiaan keterangan individu responden", "Nama responden untuk publikasi", "Data untuk dijual", "Alamat untuk promosi", "Jawaban untuk pajak individu"], 0, "Kerahasiaan statistik."],
+  ["BPS menyelenggarakan statistik \u2026", ["Dasar", "Khusus saja", "Sektoral saja", "Komersial", "Partai politik"], 0, "Statistik dasar oleh BPS."],
+  ["Kementerian menyelenggarakan statistik \u2026", ["Sektoral sesuai tugasnya", "Dasar", "Khusus masyarakat", "Tanpa standar", "Rahasia selalu"], 0, "Statistik sektoral instansi."],
+  ["Satu Data Indonesia bertujuan menyediakan data yang \u2026", ["Akurat, mutakhir, terpadu, dan dapat dipertanggungjawabkan", "Rahasia semua", "Terpisah-pisah", "Tanpa standar", "Hanya untuk pusat"], 0, "Prinsip SDI: standar data, metadata, interoperabilitas, kode referensi."],
+  ["Standar data adalah \u2026", ["Konsep, definisi, klasifikasi, dan ukuran yang baku", "Format warna laporan", "Nama file", "Jadwal rilis saja", "Anggaran"], 0, "Standar data SDI."],
+  ["Kode referensi/induk data digunakan untuk \u2026", ["Menyamakan identifikasi data antar instansi", "Mengenkripsi data", "Menghapus data", "Menentukan sampel", "Membuat grafik"], 0, "Contoh kode wilayah."],
+  ["Klasifikasi Baku Lapangan Usaha Indonesia (KBLI) mengklasifikasikan \u2026", ["Kegiatan ekonomi/lapangan usaha", "Pekerjaan", "Pendidikan", "Wilayah", "Komoditas saja"], 0, "KBLI untuk usaha."],
+  ["Klasifikasi Baku Jabatan Indonesia (KBJI) mengklasifikasikan \u2026", ["Jabatan/pekerjaan", "Lapangan usaha", "Wilayah", "Pendidikan", "Barang"], 0, "KBJI untuk pekerjaan."],
+  ["Kode wilayah administrasi pemerintahan digunakan untuk \u2026", ["Mengidentifikasi provinsi, kabupaten/kota, kecamatan, desa secara baku", "Menentukan sampel saja", "Menghitung mean", "Membuat peta saja", "Menetapkan pajak"], 0, "Kode Kemendagri/BPS."],
+  ["Wilayah kerja statistik (wilkerstat) adalah \u2026", ["Pembagian wilayah untuk pelaksanaan sensus/survei", "Wilayah administrasi baru", "Daerah pemilihan", "Kawasan industri", "Zona waktu"], 0, "Blok sensus dan SLS."],
+  ["Blok sensus adalah wilayah kerja pencacahan yang \u2026", ["Memiliki batas jelas dan jumlah muatan tertentu", "Sama dengan provinsi", "Tanpa batas", "Hanya perkotaan", "Ditentukan responden"], 0, "Blok sensus BPS."],
+  ["Satuan Lingkungan Setempat (SLS) contohnya \u2026", ["RT/RW atau dusun", "Provinsi", "Kabupaten", "Negara", "Benua"], 0, "SLS di bawah desa/kelurahan."],
+  ["Peta wilayah kerja membantu petugas \u2026", ["Menemukan batas dan lokasi unit pencacahan", "Menghitung mean", "Menentukan kuesioner", "Menganalisis regresi", "Mempublikasikan data"], 0, "Peta blok sensus."],
+  ["Listing adalah kegiatan \u2026", ["Mendaftar bangunan/rumah tangga/unit dalam wilayah kerja sebelum pencacahan", "Menganalisis data", "Mempublikasikan hasil", "Menghitung indeks", "Menentukan tarif"], 0, "Pemutakhiran muatan blok sensus."]
+];
+var ASISTEN_STAT_KHUSUS = [
+  ["Persiapan lapangan asisten statistisi meliputi mempelajari pedoman, kuesioner, dan \u2026", ["Peta wilayah kerja serta daftar sampel", "Hasil akhir", "Laporan tahun lalu saja", "Anggaran negara", "Jadwal pemilu"], 0, "Persiapan pencacahan."],
+  ["Daftar sampel berisi \u2026", ["Unit terpilih yang harus dicacah", "Seluruh populasi", "Hasil analisis", "Nama petugas saja", "Anggaran"], 0, "Sampel terpilih tidak diganti sembarangan."],
+  ["Apabila rumah tangga sampel tidak ditemui, petugas harus \u2026", ["Melakukan kunjungan ulang sesuai pedoman dan mencatat statusnya", "Mengganti dengan tetangga tanpa prosedur", "Mengarang jawaban", "Menghapus sampel diam-diam", "Menitipkan kuesioner tanpa tindak lanjut"], 0, "Prosedur nonrespons lapangan."],
+  ["Penggantian sampel hanya boleh dilakukan \u2026", ["Sesuai prosedur dan persetujuan pengawas bila memenuhi syarat", "Sesuka petugas", "Apabila responden sulit", "Apabila jarak jauh", "Tanpa catatan"], 0, "Menjaga desain sampel."],
+  ["Wawancara yang baik dimulai dengan \u2026", ["Memperkenalkan diri, menunjukkan tanda pengenal, dan menjelaskan tujuan", "Langsung menanyakan pendapatan", "Menjanjikan bantuan", "Mengancam sanksi", "Meminta uang"], 0, "Etika wawancara statistik."],
+  ["Petugas dilarang menjanjikan bantuan/program kepada responden karena \u2026", ["Dapat membiaskan jawaban dan bukan kewenangan petugas statistik", "Mempercepat wawancara", "Menambah data", "Tidak berpengaruh", "Responden senang"], 0, "Netralitas petugas."],
+  ["Pertanyaan kuesioner harus dibacakan \u2026", ["Sesuai redaksi pedoman tanpa mengubah makna", "Dengan tafsir petugas bebas", "Disingkat sesuka hati", "Dilewati bila sulit", "Ditambah janji"], 0, "Standardisasi wawancara."],
+  ["Probing adalah teknik \u2026", ["Menggali jawaban responden yang belum jelas tanpa mengarahkan", "Memaksa jawaban tertentu", "Mengulang pertanyaan dengan marah", "Mengganti responden", "Menghapus jawaban"], 0, "Probing netral."],
+  ["Jawaban responden yang tidak konsisten perlu \u2026", ["Dikonfirmasi kembali secara sopan", "Diubah petugas diam-diam", "Dihapus", "Dianggap benar tanpa cek", "Dilaporkan sebagai fraud"], 0, "Konsistensi jawaban."],
+  ["Pencatatan jawaban pada CAPI harus dilakukan \u2026", ["Saat wawancara berlangsung sesuai jawaban responden", "Di rumah petugas dari ingatan", "Setelah kegiatan selesai", "Oleh responden tanpa panduan selalu", "Tanpa memeriksa peringatan aplikasi"], 0, "CAPI real time."],
+  ["Peringatan validasi pada aplikasi CAPI harus \u2026", ["Diperiksa dan dikonfirmasi ke responden", "Diabaikan selalu", "Dihapus datanya", "Menghentikan wawancara selamanya", "Diubah tanpa konfirmasi"], 0, "Validasi CAPI."],
+  ["Sinkronisasi data CAPI dilakukan untuk \u2026", ["Mengirim data hasil pencacahan ke server", "Menghapus data", "Mengubah jawaban", "Menentukan sampel", "Membuat laporan"], 0, "Upload data lapangan."],
+  ["Keamanan data lapangan dijaga dengan \u2026", ["Kata sandi perangkat dan tidak membagikan data responden", "Membagikan file ke grup bebas", "Menyimpan tanpa kunci", "Mengirim ke email pribadi bebas", "Mencetak dan membuang sembarangan"], 0, "Perlindungan data."],
+  ["Editing kuesioner kertas dilakukan untuk memeriksa \u2026", ["Kelengkapan isian, konsistensi, dan kewajaran jawaban", "Tulisan tangan saja", "Warna kertas", "Jumlah halaman saja", "Nama petugas saja"], 0, "Editing dokumen."],
+  ["Kuesioner yang belum lengkap harus \u2026", ["Dikembalikan/dikonfirmasi untuk dilengkapi sesuai prosedur", "Diisi petugas dari perkiraan", "Dibuang", "Dianggap lengkap", "Diganti responden lain"], 0, "Kelengkapan data."],
+  ["Coding lapangan usaha menggunakan klasifikasi \u2026", ["KBLI", "KBJI", "Kode wilayah", "Klasifikasi pendidikan", "Kode pos"], 0, "KBLI lapangan usaha."],
+  ["Coding jabatan/pekerjaan menggunakan \u2026", ["KBJI", "KBLI", "Kode wilayah", "Klasifikasi komoditas", "Kode pos"], 0, "KBJI jabatan."],
+  ["Data entry harus sesuai dokumen sumber dan dilengkapi \u2026", ["Pemeriksaan ulang/validasi", "Perkiraan operator", "Penghapusan data sulit", "Tanpa cek", "Kecepatan saja"], 0, "Akurasi input."],
+  ["Double entry digunakan untuk \u2026", ["Membandingkan dua kali input guna menemukan kesalahan ketik", "Menambah data", "Menghapus duplikat responden", "Mempercepat tanpa cek", "Mengubah jawaban"], 0, "Verifikasi input."],
+  ["Data duplikat dalam pengolahan harus \u2026", ["Diperiksa dan ditangani sesuai prosedur deduplikasi", "Dibiarkan selalu", "Dihapus tanpa cek", "Ditambah lagi", "Dianggap responden baru"], 0, "Deduplikasi data."],
+  ["Tabulasi adalah penyajian data dalam bentuk \u2026", ["Tabel menurut kategori/variabel", "Cerita bebas", "Peta saja", "Foto", "Rekaman"], 0, "Tabulasi hasil pengolahan."],
+  ["Tabel silang (cross-tabulation) menyajikan hubungan \u2026", ["Dua variabel kategorik atau lebih", "Satu variabel saja", "Data mentah", "Peta wilayah", "Deret waktu saja"], 0, "Cross-tab."],
+  ["Grafik yang tepat untuk tren inflasi bulanan adalah \u2026", ["Grafik garis", "Diagram lingkaran", "Histogram kategori", "Peta", "Diagram batang nominal saja"], 0, "Deret waktu garis."],
+  ["Pembulatan angka dalam tabel harus \u2026", ["Konsisten dan diberi catatan bila jumlah tidak sama karena pembulatan", "Mengubah total sesuka hati", "Tanpa aturan", "Menghilangkan desimal selalu", "Menambah angka"], 0, "Catatan pembulatan."],
+  ["Sumber data pada tabel publikasi wajib dicantumkan untuk \u2026", ["Menunjukkan asal dan pertanggungjawaban data", "Mengisi ruang", "Promosi", "Menghindari metadata", "Menambah halaman"], 0, "Sumber data tabel."],
+  ["Catatan kaki tabel menjelaskan \u2026", ["Definisi, cakupan, atau hal khusus pada angka tabel", "Nama petugas", "Anggaran", "Jadwal rapat", "Harga"], 0, "Footnote tabel."],
+  ["Analisis sederhana asisten statistisi dapat berupa menghitung persentase, rata-rata, dan \u2026", ["Pertumbuhan/perubahan antarperiode", "Model ekonometrika kompleks selalu", "Kebijakan fiskal", "Audit", "Penetapan tarif"], 0, "Analisis deskriptif dasar."],
+  ["Pertumbuhan produksi dari 200 menjadi 220 adalah \u2026", ["10%", "20%", "5%", "110%", "2%"], 0, "(220-200)/200=10%."],
+  ["Rata-rata pengeluaran 5 rumah tangga total Rp10 juta adalah \u2026", ["Rp2 juta per rumah tangga", "Rp5 juta", "Rp10 juta", "Rp1 juta", "Rp50 juta"], 0, "10/5=2 juta."],
+  ["Persentase penduduk bekerja 60 dari angkatan kerja 75 adalah \u2026", ["80%", "60%", "75%", "20%", "125%"], 0, "60/75=80%."],
+  ["Diseminasi data oleh asisten statistisi dapat berupa menyiapkan tabel, grafik, dan \u2026", ["Bahan publikasi sesuai arahan", "Data individu responden", "Kuesioner mentah untuk umum", "Nama responden", "Alamat responden"], 0, "Publikasi agregat."],
+  ["Data agregat adalah data yang disajikan dalam bentuk \u2026", ["Ringkasan kelompok, bukan individu teridentifikasi", "Per orang lengkap", "Nama dan alamat", "Kuesioner mentah", "Rekaman wawancara"], 0, "Agregat melindungi kerahasiaan."],
+  ["Pelayanan data statistik kepada pengguna harus \u2026", ["Sesuai prosedur dan menjaga kerahasiaan data individu", "Memberi data individu bebas", "Menjual data responden", "Tanpa catatan", "Mengutamakan kenalan"], 0, "Layanan data BPS/instansi."],
+  ["Permintaan data yang tidak tersedia diarahkan kepada \u2026", ["Unit/publikasi terkait atau dicatat sebagai kebutuhan data", "Dijawab dengan karangan", "Diabaikan kasar", "Diberi data individu", "Dijual"], 0, "Pelayanan data profesional."],
+  ["Kompilasi data sektoral dari instansi harus memeriksa \u2026", ["Definisi, cakupan, periode, dan konsistensi data", "Warna laporan", "Nama pejabat saja", "Jumlah halaman", "Harga"], 0, "Kualitas data sektoral."],
+  ["Data administrasi yang definisinya berbeda antarinstansi perlu \u2026", ["Diharmonisasi dengan standar data", "Digabung tanpa catatan", "Dihapus", "Dianggap sama", "Disembunyikan"], 0, "Harmonisasi standar data."],
+  ["Pemutakhiran kerangka sampel dilakukan untuk \u2026", ["Menjaga daftar unit tetap lengkap dan mutakhir", "Menghapus unit sulit", "Menambah responden sukarela", "Mengubah populasi diam-diam", "Menghindari lapangan"], 0, "Frame maintenance."],
+  ["Sensus penduduk mengumpulkan data \u2026", ["Seluruh penduduk dan rumah tangga", "Sampel penduduk", "Perusahaan saja", "Pertanian saja", "Pegawai saja"], 0, "SP oleh BPS."],
+  ["Sensus pertanian mengumpulkan data \u2026", ["Unit usaha pertanian dan rumah tangga usaha pertanian", "Penduduk saja", "Industri besar saja", "Perdagangan saja", "Pegawai"], 0, "ST oleh BPS."],
+  ["Survei Sosial Ekonomi Nasional (Susenas) mengumpulkan data \u2026", ["Sosial ekonomi rumah tangga seperti pendidikan, kesehatan, pengeluaran", "Produksi pabrik saja", "Harga saham", "Cuaca", "Pertahanan"], 0, "Susenas BPS."],
+  ["Survei Angkatan Kerja Nasional (Sakernas) mengumpulkan data \u2026", ["Ketenagakerjaan penduduk", "Harga konsumen", "Produksi pertanian saja", "Perdagangan luar negeri", "Keuangan daerah"], 0, "Sakernas BPS."],
+  ["Survei Harga Konsumen mengumpulkan data untuk menghitung \u2026", ["IHK dan inflasi", "PDB", "Kemiskinan saja", "Pengangguran", "IPM saja"], 0, "SHK BPS."],
+  ["Data ekspor-impor bersumber terutama dari dokumen \u2026", ["Pemberitahuan ekspor/impor kepabeanan", "Kuesioner rumah tangga", "Sensus penduduk", "Survei harga", "Data cuaca"], 0, "Statistik perdagangan luar negeri."],
+  ["PDRB dihitung BPS bersama \u2026", ["Instansi terkait data sektoral daerah", "Penyedia barang", "Bank swasta saja", "Masyarakat bebas", "Partai politik"], 0, "Penghitungan PDRB."],
+  ["Kemiskinan diukur BPS terutama dari data \u2026", ["Pengeluaran rumah tangga Susenas", "Pendapatan perusahaan", "Harga saham", "Ekspor", "Pajak"], 0, "Pengeluaran per kapita."],
+  ["IPM dihitung dari data kesehatan, pendidikan, dan \u2026", ["Pengeluaran per kapita disesuaikan", "Ekspor", "Inflasi", "Pengangguran saja", "PAD"], 0, "Dimensi standar hidup."],
+  ["Petugas statistik yang menemukan responden menolak harus \u2026", ["Menjelaskan tujuan dan kerahasiaan secara sopan, lalu mencatat status sesuai pedoman", "Memaksa masuk rumah", "Mengancam", "Mengarang jawaban", "Mengganti diam-diam"], 0, "Penanganan penolakan."],
+  ["Keselamatan petugas lapangan dijaga dengan \u2026", ["Mengikuti prosedur, membawa tanda pengenal, dan berkoordinasi dengan pengawas/aparat setempat", "Bekerja tanpa identitas", "Mengabaikan wilayah rawan", "Membawa data responden terbuka", "Tidak melapor"], 0, "K3 lapangan statistik."],
+  ["Laporan kegiatan lapangan berisi \u2026", ["Realisasi pencacahan, kendala, dan tindak lanjut", "Data individu untuk publikasi", "Opini politik", "Anggaran pribadi", "Janji bantuan"], 0, "Monitoring lapangan."],
+  ["Asisten Statistisi wajib mengikuti pelatihan petugas agar \u2026", ["Memahami konsep, definisi, dan prosedur pengumpulan data secara seragam", "Mendapat sertifikat saja", "Menghindari lapangan", "Menentukan kebijakan", "Mengubah kuesioner"], 0, "Pelatihan petugas survei/sensus."]
+];
+var ASISTEN_STAT_FREE = [
+  ["Asisten Statistisi melaksanakan kegiatan statistik tingkat \u2026", ["Teknis/operasional", "Kebijakan nasional", "Audit", "Moneter", "Peradilan"], 0, "Di bawah bimbingan Statistisi."],
+  ["Responden adalah \u2026", ["Pemberi jawaban/data", "Pencacah", "Pengolah", "Peneliti saja", "Pembaca"], 0, "Sumber data primer."],
+  ["Kuesioner berisi \u2026", ["Daftar pertanyaan pengumpulan data", "Hasil analisis", "Peta", "Daftar pegawai", "Anggaran"], 0, "Instrumen survei."],
+  ["Mean 10, 20, 30 adalah \u2026", ["20", "10", "30", "60", "15"], 0, "60/3=20."],
+  ["Median 1, 3, 5, 7, 9 adalah \u2026", ["5", "3", "7", "1", "9"], 0, "Nilai tengah."],
+  ["Persentase 25 dari 200 adalah \u2026", ["12,5%", "25%", "8%", "50%", "2,5%"], 0, "25/200=12,5%."],
+  ["Peluang mata dadu 6 adalah \u2026", ["1/6", "1/2", "1", "6", "1/3"], 0, "Satu dari enam."],
+  ["Data pekerjaan termasuk skala \u2026", ["Nominal", "Rasio", "Interval", "Ordinal", "Kontinu"], 0, "Kategori tanpa urutan."],
+  ["Blok sensus adalah \u2026", ["Wilayah kerja pencacahan berbatas jelas", "Provinsi", "Tanpa batas", "Kota saja", "Daerah pemilihan"], 0, "Wilkerstat BPS."],
+  ["Listing adalah \u2026", ["Mendaftar unit dalam wilayah kerja", "Menganalisis", "Mempublikasikan", "Menghitung indeks", "Menetapkan tarif"], 0, "Pemutakhiran muatan."],
+  ["Sampel terpilih tidak boleh \u2026", ["Diganti sembarangan tanpa prosedur", "Dicacah", "Dikunjungi ulang", "Dicatat statusnya", "Dilaporkan pengawas"], 0, "Menjaga desain sampel."],
+  ["Probing adalah \u2026", ["Menggali jawaban belum jelas tanpa mengarahkan", "Memaksa jawaban", "Mengganti responden", "Menghapus jawaban", "Mengancam"], 0, "Probing netral."],
+  ["CAPI mencatat jawaban dengan \u2026", ["Komputer/tablet saat wawancara", "Kertas saja", "Telepon saja", "Surat", "Media sosial"], 0, "Wawancara berbantuan komputer."],
+  ["Coding lapangan usaha memakai \u2026", ["KBLI", "KBJI", "Kode wilayah", "Kode pos", "Klasifikasi pendidikan"], 0, "KBLI usaha."],
+  ["Coding jabatan memakai \u2026", ["KBJI", "KBLI", "Kode wilayah", "Kode pos", "Klasifikasi barang"], 0, "KBJI pekerjaan."],
+  ["Tabulasi menyajikan data dalam \u2026", ["Tabel kategori/variabel", "Cerita", "Foto", "Rekaman", "Peta saja"], 0, "Tabulasi pengolahan."],
+  ["Pertumbuhan 200 ke 220 adalah \u2026", ["10%", "20%", "5%", "110%", "2%"], 0, "20/200=10%."],
+  ["Susenas mengumpulkan data \u2026", ["Sosial ekonomi rumah tangga", "Pabrik saja", "Saham", "Cuaca", "Pertahanan"], 0, "Survei BPS."],
+  ["Sakernas mengumpulkan data \u2026", ["Ketenagakerjaan", "Harga", "Ekspor", "Keuangan daerah", "Pertanian saja"], 0, "Survei angkatan kerja."],
+  ["Data agregat disajikan sebagai \u2026", ["Ringkasan kelompok", "Individu teridentifikasi", "Nama alamat", "Kuesioner mentah", "Rekaman"], 0, "Melindungi kerahasiaan."],
+  ["Petugas wajib menjaga \u2026 responden.", ["Kerahasiaan data individu", "Nama untuk publikasi", "Data untuk dijual", "Alamat promosi", "Jawaban pajak"], 0, "UU Statistik."],
+  ["Histogram untuk data \u2026", ["Kuantitatif berkelompok", "Nominal", "Nama", "Peta", "Teks"], 0, "Data kontinu berkelompok."],
+  ["Indeks 110 berarti naik \u2026 dari dasar.", ["10%", "110%", "1%", "0%", "Tidak tentu"], 0, "Dasar 100."],
+  ["Pengawas lapangan bertugas \u2026", ["Membimbing dan memeriksa pencacah", "Menjawab kuesioner", "Mengubah data bebas", "Menetapkan sampel", "Mempublikasikan"], 0, "Kualitas lapangan."]
+];
+var SURVEYOR_UMUM = [
+  ["Informasi geospasial adalah data geospasial yang sudah diolah sehingga dapat digunakan sebagai \u2026", ["Alat bantu perumusan kebijakan, pengambilan keputusan, dan pelaksanaan kegiatan terkait ruang kebumian", "Hiasan peta", "Data keuangan", "Dokumen kepegawaian", "Arsip tanpa guna"], 0, "Definisi UU 4/2011 tentang Informasi Geospasial."],
+  ["UU tentang Informasi Geospasial adalah \u2026", ["UU 4/2011", "UU 16/1997", "UU 17/2003", "UU 20/2023", "UU 1/2022"], 0, "UU 4/2011."],
+  ["BIG adalah singkatan dari \u2026", ["Badan Informasi Geospasial", "Biro Informasi Geografi", "Badan Intelijen Geospasial", "Biro Inventarisasi Geodesi", "Badan Informasi Geologi"], 0, "BIG penyelenggara informasi geospasial dasar."],
+  ["Data geospasial adalah data tentang lokasi geografis, dimensi/ukuran, dan karakteristik objek alam/buatan manusia yang berada di \u2026", ["Bawah, pada, atau di atas permukaan bumi", "Luar angkasa saja", "Dokumen keuangan", "Internet saja", "Ruang rapat"], 0, "Definisi UU 4/2011."],
+  ["Peta adalah gambaran permukaan bumi pada bidang datar dengan skala tertentu melalui \u2026", ["Sistem proyeksi", "Foto bebas", "Sketsa tanpa skala", "Tabel angka", "Grafik batang"], 0, "Peta memiliki skala dan proyeksi."],
+  ["Skala peta 1:50.000 berarti 1 cm di peta sama dengan \u2026 di lapangan.", ["500 meter", "50 meter", "5 kilometer", "50 kilometer", "5 meter"], 0, "1 cm \xD7 50.000 = 50.000 cm = 500 m."],
+  ["Skala besar menunjukkan wilayah yang digambarkan \u2026", ["Lebih sempit tetapi lebih rinci", "Lebih luas kurang rinci", "Seluruh dunia", "Tanpa detail", "Tanpa skala"], 0, "Contoh 1:1.000 lebih rinci dari 1:250.000."],
+  ["Proyeksi peta diperlukan karena permukaan bumi yang melengkung digambarkan pada \u2026", ["Bidang datar sehingga terjadi distorsi", "Bola globe", "Tabel", "Foto udara saja", "Dokumen"], 0, "Proyeksi menimbulkan distorsi bentuk/luas/jarak/arah."],
+  ["Proyeksi silinder cocok untuk wilayah \u2026", ["Sekitar khatulistiwa memanjang timur-barat", "Kutub saja", "Satu kota kecil saja", "Bawah laut saja", "Tanpa distorsi"], 0, "Contoh proyeksi Mercator."],
+  ["Sistem koordinat geografis menggunakan \u2026", ["Lintang dan bujur", "X dan Y meter saja", "Baris dan kolom", "Kode pos", "Nomor bidang"], 0, "Latitude dan longitude."],
+  ["Lintang 0 derajat adalah \u2026", ["Khatulistiwa/ekuator", "Kutub utara", "Meridian Greenwich", "Garis balik utara", "Kutub selatan"], 0, "Ekuator membagi bumi utara-selatan."],
+  ["Bujur 0 derajat melalui \u2026", ["Greenwich, London", "Jakarta", "Khatulistiwa", "Kutub", "Paris saja"], 0, "Meridian utama Greenwich."],
+  ["Indonesia berada pada bujur \u2026", ["Timur", "Barat", "Utara saja", "Selatan saja", "Nol"], 0, "Sekitar 95\xB0\u2013141\xB0 BT."],
+  ["Datum geodetik adalah model matematis bumi yang menjadi acuan \u2026", ["Koordinat horizontal dan vertikal", "Harga tanah", "Nama wilayah", "Batas administrasi saja", "Cuaca"], 0, "Contoh WGS84 dan SRGI2013."],
+  ["SRGI2013 adalah \u2026", ["Sistem Referensi Geospasial Indonesia 2013", "Sistem Registrasi Geografi Indonesia", "Standar Rujukan Geologi Indonesia", "Sistem Referensi Geodesi Internasional", "Standar Ruang Geospasial Indonesia"], 0, "Datum nasional Indonesia."],
+  ["Elipsoid referensi adalah model bumi berbentuk \u2026", ["Elipsoid putar yang mendekati bentuk bumi", "Bola sempurna", "Kubus", "Bidang datar", "Kerucut"], 0, "Contoh elipsoid WGS84."],
+  ["Geoid adalah permukaan equipotensial gravitasi yang mendekati \u2026", ["Permukaan laut rata-rata", "Puncak gunung", "Dasar laut", "Bidang datar peta", "Elipsoid saja"], 0, "Geoid acuan ketinggian ortometrik."],
+  ["Ketinggian ortometrik diukur dari \u2026", ["Geoid/permukaan laut rata-rata", "Elipsoid", "Tanah setempat", "Puncak gedung", "Dasar sungai"], 0, "Elevasi di atas muka laut."],
+  ["Ketinggian elipsoid diukur dari \u2026", ["Permukaan elipsoid referensi", "Permukaan laut", "Tanah", "Geoid", "Sungai"], 0, "GNSS memberi tinggi elipsoid."],
+  ["Azimut adalah sudut horizontal yang diukur dari arah \u2026", ["Utara searah jarum jam", "Selatan berlawanan jarum jam", "Timur", "Barat", "Titik pengamat bebas"], 0, "Azimut 0\xB0 utara, 90\xB0 timur."],
+  ["Azimut ke arah timur adalah \u2026", ["90 derajat", "0 derajat", "180 derajat", "270 derajat", "360 derajat saja"], 0, "Utara 0, timur 90, selatan 180, barat 270."],
+  ["Jarak horizontal adalah jarak yang diproyeksikan pada \u2026", ["Bidang horizontal", "Permukaan miring tanah", "Garis vertikal", "Peta saja tanpa koreksi", "Udara"], 0, "Jarak datar untuk peta."],
+  ["Beda tinggi adalah selisih \u2026", ["Ketinggian dua titik", "Jarak dua titik", "Azimut dua titik", "Koordinat dua titik", "Skala dua peta"], 0, "\u0394h = h2-h1."],
+  ["Kontur adalah garis yang menghubungkan titik-titik dengan \u2026", ["Ketinggian yang sama", "Jarak yang sama", "Nama yang sama", "Warna yang sama", "Kemiringan nol selalu"], 0, "Garis kontur pada peta topografi."],
+  ["Kontur yang rapat menunjukkan lereng \u2026", ["Curam", "Landai", "Datar", "Tidak ada lereng", "Sungai"], 0, "Rapat = curam, renggang = landai."],
+  ["Interval kontur adalah selisih ketinggian antara \u2026", ["Dua garis kontur berurutan", "Dua puncak", "Dua sungai", "Dua peta", "Dua titik kontrol"], 0, "Contour interval."],
+  ["Peta rupabumi Indonesia (RBI) adalah peta dasar yang menyajikan \u2026", ["Unsur alam dan buatan manusia di permukaan bumi", "Kepemilikan tanah saja", "Cuaca", "Geologi saja", "Administrasi saja"], 0, "RBI diterbitkan BIG."],
+  ["Peta tematik menyajikan tema tertentu seperti \u2026", ["Penggunaan lahan, geologi, atau kepadatan penduduk", "Semua unsur dasar saja", "Tanpa legenda", "Tanpa skala", "Foto udara mentah"], 0, "Tematik fokus satu tema."],
+  ["Legenda peta berfungsi menjelaskan \u2026", ["Simbol dan warna pada peta", "Judul peta", "Skala saja", "Pembuat peta saja", "Tahun peta saja"], 0, "Legenda kunci simbol."],
+  ["Orientasi peta umumnya menunjukkan arah \u2026", ["Utara", "Selatan", "Timur", "Barat", "Bawah"], 0, "Tanda arah mata angin."],
+  ["SIG adalah singkatan dari \u2026", ["Sistem Informasi Geografis", "Sistem Informasi Geologi", "Standar Informasi Geospasial", "Sistem Inventarisasi Geografi", "Sistem Informasi Geodesi"], 0, "GIS dalam bahasa Inggris."],
+  ["Data vektor dalam SIG berbentuk \u2026", ["Titik, garis, dan poligon", "Piksel saja", "Tabel saja", "Foto saja", "Teks"], 0, "Vektor untuk objek diskret."],
+  ["Data raster dalam SIG berbentuk \u2026", ["Grid/piksel", "Titik saja", "Poligon saja", "Tabel", "Garis saja"], 0, "Raster untuk citra dan fenomena kontinu."],
+  ["Layer dalam SIG adalah \u2026", ["Lapisan tema data yang dapat ditumpangsusunkan", "Warna peta", "Skala", "Legenda", "Judul"], 0, "Overlay antar layer."],
+  ["Overlay dalam SIG adalah \u2026", ["Menumpangsusunkan dua layer atau lebih untuk analisis", "Menghapus layer", "Mencetak peta", "Mengukur jarak lapangan", "Memotret udara"], 0, "Analisis tumpang susun."],
+  ["Buffer dalam SIG membuat \u2026", ["Zona jarak tertentu di sekitar objek", "Garis kontur", "Peta baru tanpa data", "Tabel atribut", "Simbol titik"], 0, "Analisis kedekatan."],
+  ["Atribut data spasial adalah \u2026", ["Informasi deskriptif yang melekat pada objek spasial", "Koordinat saja", "Warna peta", "Skala", "Legenda"], 0, "Contoh nama jalan, luas bidang."],
+  ["Metadata geospasial menjelaskan \u2026", ["Sumber, kualitas, waktu, dan metode pembuatan data", "Nama responden", "Harga tanah", "Pemilik bidang saja", "Cuaca"], 0, "Metadata data spasial."],
+  ["Jaringan titik kontrol geodetik berfungsi sebagai \u2026", ["Kerangka acuan pengukuran dan pemetaan", "Batas tanah pribadi", "Tanda lalu lintas", "Patok desa saja", "Stasiun cuaca"], 0, "Jaring kontrol horizontal dan vertikal."],
+  ["Benchmark (BM) adalah titik kontrol \u2026", ["Ketinggian/vertikal", "Horizontal saja", "Administrasi", "Kepemilikan", "Cuaca"], 0, "Tanda tinggi geodetik."],
+  ["GNSS adalah sistem navigasi satelit yang meliputi GPS, GLONASS, Galileo, dan \u2026", ["BeiDou", "Landsat", "Sentinel", "TerraSAR", "MODIS"], 0, "Global Navigation Satellite System."],
+  ["GPS menentukan posisi berdasarkan sinyal dari \u2026", ["Satelit", "Menara seluler saja", "Kompas", "Peta kertas", "Bintang saja"], 0, "Trilaterasi satelit."],
+  ["Ketelitian posisi GNSS dipengaruhi jumlah satelit, geometri satelit (DOP), dan \u2026", ["Gangguan sinyal/multipath", "Warna alat", "Nama operator", "Skala peta", "Legenda"], 0, "DOP kecil lebih baik."],
+  ["Multipath adalah kesalahan GNSS akibat sinyal \u2026", ["Memantul dari bangunan/permukaan sebelum diterima antena", "Terlalu kuat", "Dari satelit banyak", "Tanpa halangan", "Di ruang terbuka"], 0, "Multipath di area terbangun."],
+  ["Penginderaan jauh adalah memperoleh informasi objek tanpa \u2026", ["Kontak langsung dengan objek", "Sensor", "Satelit/pesawat", "Data", "Analisis"], 0, "Remote sensing."],
+  ["Citra satelit resolusi spasial tinggi berarti pikselnya \u2026", ["Kecil sehingga detail objek lebih jelas", "Besar dan kasar", "Tanpa warna", "Hanya hitam putih", "Tidak dapat dianalisis"], 0, "Resolusi spasial."],
+  ["Fotogrametri adalah teknik memperoleh ukuran dan bentuk objek dari \u2026", ["Foto udara/citra", "Tabel", "Wawancara", "Peta lama saja", "Dokumen tanah"], 0, "Fotogrametri udara dan terestris."],
+  ["Drone/UAV dalam pemetaan digunakan untuk \u2026", ["Mengambil foto udara resolusi tinggi area terbatas", "Mengganti semua survei satelit", "Mengukur kedalaman laut dalam", "Menetapkan batas negara", "Menghitung pajak"], 0, "Pemetaan UAV."],
+  ["Batas wilayah administrasi ditetapkan berdasarkan \u2026", ["Peraturan perundang-undangan dan penegasan batas di lapangan", "Keinginan warga saja", "Peta lama tanpa dasar hukum", "Foto udara saja", "Nama wilayah"], 0, "Penegasan batas daerah."],
+  ["Surveyor Pemetaan adalah jabatan fungsional yang melaksanakan kegiatan \u2026", ["Pengukuran dan pemetaan serta pengelolaan informasi geospasial", "Pemeriksaan keuangan", "Penuntutan", "Moneter", "Kesehatan"], 0, "JF Surveyor Pemetaan."]
+];
+var SURVEYOR_KHUSUS = [
+  ["Survei terestris adalah pengukuran yang dilakukan \u2026", ["Di permukaan tanah secara langsung", "Dari satelit saja", "Di bawah laut saja", "Dari pesawat saja", "Tanpa alat"], 0, "Pengukuran darat."],
+  ["Total station mengukur \u2026", ["Sudut horizontal, sudut vertikal, dan jarak elektronik", "Kedalaman laut", "Suhu udara", "Kualitas air", "Tekanan tanah"], 0, "Alat ukur sudut dan jarak."],
+  ["Theodolite mengukur \u2026", ["Sudut horizontal dan vertikal", "Jarak elektronik saja", "Kedalaman", "Kecepatan aliran", "Ketinggian satelit"], 0, "Theodolite untuk sudut."],
+  ["Waterpass/level digunakan untuk mengukur \u2026", ["Beda tinggi dengan garis bidik horizontal", "Sudut horizontal saja", "Jarak miring", "Azimut", "Koordinat satelit"], 0, "Sipatan/levelling."],
+  ["Rambu ukur (bak ukur) digunakan bersama waterpass untuk membaca \u2026", ["Ketinggian garis bidik pada titik", "Jarak horizontal saja", "Sudut", "Azimut", "Koordinat"], 0, "Pembacaan benang tengah."],
+  ["Pengukuran poligon adalah rangkaian titik yang dihubungkan dengan pengukuran \u2026", ["Sudut dan jarak", "Ketinggian saja", "Foto udara", "Satelit saja", "Kedalaman"], 0, "Poligon kerangka horizontal."],
+  ["Poligon tertutup berakhir pada \u2026", ["Titik awal pengukuran", "Titik lain bebas", "Titik tertinggi", "Sungai", "Batas negara"], 0, "Kontrol kesalahan sudut/jarak."],
+  ["Kesalahan penutup sudut poligon harus \u2026", ["Dibagi/dikoreksi sesuai toleransi pengukuran", "Diabaikan selalu", "Ditambah ke satu sudut bebas", "Menghapus data", "Mengulang tanpa catatan"], 0, "Perataan poligon."],
+  ["Pengukuran detail situasi bertujuan memperoleh \u2026", ["Posisi dan ketinggian objek detail untuk penggambaran peta", "Batas negara", "Harga tanah", "Data penduduk", "Cuaca"], 0, "Detail planimetri dan topografi."],
+  ["Metode tachimetri mengukur jarak dan beda tinggi menggunakan \u2026", ["Theodolite/total station dan rambu ukur", "GPS saja", "Foto udara", "Echosounder", "Kompas saja"], 0, "Tachimetri."],
+  ["Pengukuran sipat datar memanjang digunakan untuk \u2026", ["Menentukan ketinggian titik sepanjang jalur", "Mengukur sudut", "Menentukan azimut", "Memotret udara", "Mengukur kedalaman"], 0, "Levelling memanjang."],
+  ["Pengukuran sipat datar profil digunakan untuk \u2026", ["Penampang memanjang dan melintang jalur/rencana konstruksi", "Batas tanah", "Peta tematik", "Citra satelit", "Data penduduk"], 0, "Profil jalan/saluran."],
+  ["Survei hidrografi adalah pengukuran dan pemetaan \u2026", ["Perairan, kedalaman, dan dasar laut/sungai", "Gunung", "Kota", "Hutan saja", "Tambang bawah tanah saja"], 0, "Hidrografi untuk navigasi dan kelautan."],
+  ["Echosounder mengukur kedalaman air berdasarkan \u2026", ["Waktu tempuh gelombang suara pantul dari dasar perairan", "Cahaya matahari", "Arus", "Suhu", "Tekanan udara"], 0, "Singlebeam/multibeam echosounder."],
+  ["Multibeam echosounder menghasilkan data kedalaman \u2026", ["Menyapu area dasar perairan secara luas", "Satu titik saja", "Di darat", "Tanpa posisi", "Hanya permukaan"], 0, "MBES untuk batimetri rinci."],
+  ["Pasang surut air laut perlu diamati dalam survei hidrografi untuk \u2026", ["Mereduksi kedalaman terhadap datum peta laut", "Menentukan harga ikan", "Mengukur daratan", "Menetapkan batas desa", "Menghitung penduduk"], 0, "Koreksi pasut."],
+  ["Datum peta laut (chart datum) umumnya mengacu pada \u2026", ["Muka air rendah tertentu", "Muka air tertinggi", "Permukaan tanah", "Elipsoid", "Puncak gelombang"], 0, "Kedalaman peta laut direduksi ke chart datum."],
+  ["Batimetri adalah pengukuran \u2026", ["Kedalaman dan topografi dasar perairan", "Ketinggian gunung", "Curah hujan", "Arus lalu lintas", "Kualitas tanah"], 0, "Peta batimetri."],
+  ["Side scan sonar digunakan untuk \u2026", ["Mencitrakan objek dan tekstur dasar perairan", "Mengukur daratan", "Menentukan koordinat satelit", "Menghitung penduduk", "Memotret udara"], 0, "Sonar citra dasar laut."],
+  ["Fotogrametri udara menggunakan foto yang diambil dari \u2026", ["Pesawat udara/drone dengan pertampalan tertentu", "Satelit saja", "Tanah saja", "Kapal saja", "Ruang rapat"], 0, "Foto udara tegak."],
+  ["Pertampalan foto udara (overlap) diperlukan untuk \u2026", ["Melihat stereoskopis dan membuat model tiga dimensi", "Menghemat film saja", "Menghindari analisis", "Menambah distorsi", "Menghapus objek"], 0, "Overlap depan dan samping."],
+  ["Titik kontrol tanah (GCP) dalam fotogrametri berfungsi \u2026", ["Mengikat model foto ke sistem koordinat tanah", "Menandai kepemilikan", "Mengukur kedalaman", "Menentukan cuaca", "Menghitung penduduk"], 0, "Ground control point."],
+  ["Ortofoto adalah foto udara yang sudah dikoreksi sehingga memiliki sifat \u2026", ["Peta dengan skala seragam dan posisi objek benar", "Foto miring bebas", "Tanpa skala", "Tanpa koordinat", "Hanya artistik"], 0, "Orthorectification."],
+  ["Digital Elevation Model (DEM) menyajikan \u2026", ["Ketinggian permukaan bumi dalam grid", "Kepemilikan tanah", "Nama jalan saja", "Data penduduk", "Cuaca"], 0, "DEM/DTM/DSM."],
+  ["DSM mencakup ketinggian permukaan termasuk \u2026", ["Bangunan dan vegetasi", "Tanah kosong saja", "Dasar laut saja", "Jalan saja", "Sungai saja"], 0, "Digital Surface Model."],
+  ["DTM menyajikan ketinggian \u2026", ["Permukaan tanah tanpa bangunan/vegetasi", "Atap bangunan", "Pohon", "Awan", "Permukaan air saja"], 0, "Digital Terrain Model."],
+  ["Pengolahan data penginderaan jauh meliputi koreksi geometrik, koreksi radiometrik, dan \u2026", ["Klasifikasi citra", "Pengukuran poligon", "Sipatan", "Penetapan batas", "Penghitungan pajak"], 0, "Preprocessing dan klasifikasi."],
+  ["Koreksi geometrik citra bertujuan \u2026", ["Menempatkan citra pada posisi koordinat yang benar", "Memperindah warna", "Menghapus awan", "Menambah piksel", "Mengklasifikasi lahan"], 0, "Georeferencing citra."],
+  ["Klasifikasi terbimbing (supervised) menggunakan \u2026", ["Contoh area latih yang diketahui kelasnya", "Tanpa contoh", "Pengelompokan otomatis penuh", "Data tabel saja", "Foto bebas"], 0, "Training area."],
+  ["Klasifikasi tidak terbimbing mengelompokkan piksel berdasarkan \u2026", ["Kesamaan nilai spektral secara otomatis", "Contoh latih", "Nama wilayah", "Batas administrasi", "Harga lahan"], 0, "Clustering citra."],
+  ["NDVI digunakan untuk menilai \u2026", ["Kehijauan/kerapatan vegetasi dari band merah dan inframerah dekat", "Kedalaman laut", "Ketinggian bangunan", "Suhu permukaan saja", "Kelembapan tanah saja"], 0, "Normalized Difference Vegetation Index."],
+  ["Band inframerah dekat sangat dipantulkan oleh \u2026", ["Vegetasi sehat", "Air jernih", "Aspal", "Awan saja", "Tanah kering saja"], 0, "Karakteristik spektral vegetasi."],
+  ["Penyajian data hasil survei dapat berupa peta, profil, tabel koordinat, dan \u2026", ["Laporan teknis pengukuran", "Opini keuangan", "Daftar pegawai", "Anggaran", "Jadwal rapat"], 0, "Produk survei pemetaan."],
+  ["Peta situasi menyajikan \u2026", ["Detail objek dan topografi area terbatas skala besar", "Seluruh negara", "Tema penduduk saja", "Geologi regional", "Cuaca"], 0, "Site plan/topografi."],
+  ["Gambar profil memanjang menyajikan \u2026", ["Ketinggian sepanjang sumbu jalur", "Denah bangunan", "Peta wilayah", "Tabel atribut", "Citra satelit"], 0, "Long section."],
+  ["Pemanfaatan informasi geospasial antara lain untuk perencanaan tata ruang, mitigasi bencana, dan \u2026", ["Pembangunan infrastruktur", "Penetapan suku bunga", "Audit keuangan", "Pemilu saja", "Penuntutan"], 0, "IG untuk pembangunan."],
+  ["Peta rawan bencana digunakan untuk \u2026", ["Mitigasi dan perencanaan evakuasi", "Menentukan harga tanah saja", "Menghapus risiko", "Menetapkan pajak", "Memilih penyedia"], 0, "Peta risiko bencana."],
+  ["Analisis kesesuaian lahan dalam SIG mempertimbangkan kemiringan, tanah, air, dan \u2026", ["Penggunaan lahan serta aturan tata ruang", "Nama pemilik saja", "Harga pasar saja", "Jumlah pegawai", "Jadwal rapat"], 0, "Land suitability analysis."],
+  ["Pengukuran batas bidang tanah dilakukan untuk \u2026", ["Menentukan letak, batas, dan luas bidang tanah", "Menetapkan harga jual", "Menghitung pajak saja", "Menentukan pemilik tanpa dokumen", "Menghapus sengketa otomatis"], 0, "Kadastral oleh BPN/juru ukur berlisensi."],
+  ["Peta bidang tanah memuat \u2026", ["Batas, luas, dan letak bidang tanah", "Harga pasar", "Nama tetangga saja", "Cuaca", "Data penduduk"], 0, "Produk pengukuran kadastral."],
+  ["Sertifikat tanah diterbitkan oleh \u2026", ["Kementerian ATR/BPN", "BIG", "BPS", "Pemda saja", "Bank"], 0, "Pendaftaran tanah oleh BPN."],
+  ["Pengukuran GNSS metode statik digunakan untuk \u2026", ["Titik kontrol dengan ketelitian tinggi melalui pengamatan lama", "Navigasi cepat saja", "Detail situasi cepat", "Kedalaman laut", "Foto udara"], 0, "Static GNSS."],
+  ["Pengukuran GNSS RTK memberikan posisi \u2026", ["Real time dengan ketelitian sentimeter menggunakan koreksi", "Tanpa koreksi meteran selalu", "Hanya setelah pengolahan lama", "Tanpa satelit", "Di bawah air"], 0, "Real Time Kinematic."],
+  ["CORS adalah stasiun referensi GNSS yang menyediakan \u2026", ["Data koreksi untuk pengukuran posisi teliti", "Peta kertas", "Data penduduk", "Cuaca saja", "Harga tanah"], 0, "Continuously Operating Reference Station."],
+  ["Kalibrasi alat ukur dilakukan untuk \u2026", ["Memastikan alat memberikan hasil ukur yang benar dan tertelusur", "Memperindah alat", "Menambah harga", "Menghindari perawatan", "Menghapus data"], 0, "Kalibrasi total station/waterpass."],
+  ["Kesalahan sistematik pengukuran dapat dikurangi dengan \u2026", ["Kalibrasi alat dan metode pengukuran yang benar", "Mengabaikan", "Menambah data acak", "Menghapus catatan", "Mengubah hasil"], 0, "Systematic error."],
+  ["Kesalahan acak pengukuran ditangani dengan \u2026", ["Pengukuran berulang dan perataan kuadrat terkecil", "Satu kali ukur saja", "Mengarang data", "Menghapus semua data", "Tanpa kontrol"], 0, "Random error dan adjustment."],
+  ["Perataan kuadrat terkecil (least squares) bertujuan memperoleh nilai ukur \u2026", ["Paling mendekati nilai sebenarnya dengan residu minimum", "Terbesar", "Terkecil", "Tanpa residu selalu", "Sesuai keinginan"], 0, "Least squares adjustment."],
+  ["Toleransi pengukuran adalah batas kesalahan yang \u2026", ["Masih dapat diterima sesuai standar/spesifikasi", "Bebas tanpa batas", "Ditentukan responden", "Selalu nol", "Tidak perlu"], 0, "Quality control survei."],
+  ["Keselamatan kerja survei lapangan meliputi penggunaan APD, kewaspadaan lalu lintas/perairan, dan \u2026", ["Koordinasi serta komunikasi dengan tim", "Bekerja sendiri tanpa kabar", "Mengabaikan cuaca", "Tanpa tanda pengenal", "Melanggar batas area berbahaya"], 0, "K3 survei pemetaan."]
+];
+var SURVEYOR_FREE = [
+  ["UU Informasi Geospasial adalah \u2026", ["UU 4/2011", "UU 16/1997", "UU 17/2003", "UU 20/2023", "UU 1/2022"], 0, "UU 4/2011."],
+  ["BIG adalah \u2026", ["Badan Informasi Geospasial", "Biro Informasi Geografi", "Badan Intelijen Geospasial", "Biro Inventarisasi Geodesi", "Badan Informasi Geologi"], 0, "Penyelenggara IG dasar."],
+  ["Skala 1:50.000, 1 cm di peta = \u2026 lapangan.", ["500 meter", "50 meter", "5 km", "50 km", "5 meter"], 0, "50.000 cm = 500 m."],
+  ["Lintang 0 derajat adalah \u2026", ["Khatulistiwa", "Kutub utara", "Greenwich", "Garis balik", "Kutub selatan"], 0, "Ekuator."],
+  ["Azimut ke timur adalah \u2026", ["90 derajat", "0 derajat", "180 derajat", "270 derajat", "45 derajat"], 0, "Utara 0, timur 90."],
+  ["Kontur rapat menunjukkan lereng \u2026", ["Curam", "Landai", "Datar", "Sungai", "Tidak ada"], 0, "Kontur rapat curam."],
+  ["Data vektor SIG berbentuk titik, garis, dan \u2026", ["Poligon", "Piksel", "Tabel", "Foto", "Teks"], 0, "Vektor objek diskret."],
+  ["Data raster berbentuk \u2026", ["Grid/piksel", "Titik saja", "Poligon saja", "Tabel", "Garis saja"], 0, "Raster citra."],
+  ["GNSS meliputi GPS, GLONASS, Galileo, dan \u2026", ["BeiDou", "Landsat", "Sentinel", "MODIS", "TerraSAR"], 0, "Sistem navigasi satelit."],
+  ["Total station mengukur sudut dan \u2026", ["Jarak elektronik", "Kedalaman", "Suhu", "Kualitas air", "Tekanan"], 0, "Sudut dan jarak."],
+  ["Waterpass mengukur \u2026", ["Beda tinggi", "Sudut horizontal saja", "Azimut", "Koordinat satelit", "Kedalaman"], 0, "Sipatan."],
+  ["Echosounder mengukur \u2026", ["Kedalaman air", "Ketinggian gunung", "Jarak darat", "Sudut", "Azimut"], 0, "Gelombang suara pantul."],
+  ["Ortofoto adalah foto udara yang \u2026", ["Dikoreksi berskala seragam seperti peta", "Miring bebas", "Tanpa skala", "Tanpa koordinat", "Artistik"], 0, "Orthorectification."],
+  ["DEM menyajikan \u2026", ["Ketinggian permukaan bumi grid", "Kepemilikan", "Nama jalan", "Penduduk", "Cuaca"], 0, "Model elevasi digital."],
+  ["NDVI menilai \u2026", ["Kehijauan vegetasi", "Kedalaman laut", "Bangunan", "Suhu saja", "Tanah saja"], 0, "Indeks vegetasi."],
+  ["GCP fotogrametri berfungsi \u2026", ["Mengikat model foto ke koordinat tanah", "Menandai milik", "Mengukur kedalaman", "Cuaca", "Penduduk"], 0, "Ground control point."],
+  ["RTK GNSS memberi posisi \u2026", ["Real time teliti sentimeter", "Tanpa koreksi", "Setelah lama saja", "Tanpa satelit", "Bawah air"], 0, "Real Time Kinematic."],
+  ["Batimetri adalah pengukuran \u2026", ["Kedalaman dasar perairan", "Gunung", "Hujan", "Lalu lintas", "Tanah"], 0, "Topografi dasar perairan."],
+  ["Legenda peta menjelaskan \u2026", ["Simbol dan warna", "Judul saja", "Skala saja", "Pembuat saja", "Tahun saja"], 0, "Kunci simbol."],
+  ["Buffer SIG membuat \u2026", ["Zona jarak sekitar objek", "Kontur", "Tabel", "Simbol", "Peta tanpa data"], 0, "Analisis kedekatan."],
+  ["Datum nasional Indonesia adalah \u2026", ["SRGI2013", "WGS84 saja", "Khatulistiwa", "Greenwich", "Geoid saja"], 0, "Sistem Referensi Geospasial Indonesia."],
+  ["Pengukuran poligon mengukur sudut dan \u2026", ["Jarak", "Ketinggian saja", "Foto", "Kedalaman", "Suhu"], 0, "Kerangka horizontal."],
+  ["Sertifikat tanah diterbitkan \u2026", ["ATR/BPN", "BIG", "BPS", "Pemda saja", "Bank"], 0, "Pendaftaran tanah."],
+  ["Kalibrasi alat ukur memastikan hasil \u2026", ["Benar dan tertelusur", "Indah", "Mahal", "Tanpa perawatan", "Tanpa data"], 0, "Quality control alat."]
+];
+var SKB_BATCH5_EXAMS = {
+  "skb-auditor-gratis": { track: "skb", durationMin: 25, questions: mk4(UMUM4, AUDITOR_FREE) },
+  "skb-auditor": { track: "skb", durationMin: 90, questions: [...mk4(UMUM4, AUDITOR_UMUM), ...mk4(KHUSUS4, AUDITOR_KHUSUS)] },
+  "skb-analis-anggaran-gratis": { track: "skb", durationMin: 25, questions: mk4(UMUM4, ANGGARAN_FREE) },
+  "skb-analis-anggaran": { track: "skb", durationMin: 90, questions: [...mk4(UMUM4, ANGGARAN_UMUM), ...mk4(KHUSUS4, ANGGARAN_KHUSUS)] },
+  "skb-pemeriksa-bpk-gratis": { track: "skb", durationMin: 25, questions: mk4(UMUM4, PEMERIKSA_FREE) },
+  "skb-pemeriksa-bpk": { track: "skb", durationMin: 90, questions: [...mk4(UMUM4, PEMERIKSA_UMUM), ...mk4(KHUSUS4, PEMERIKSA_KHUSUS)] },
+  "skb-analis-keuangan-gratis": { track: "skb", durationMin: 25, questions: mk4(UMUM4, AKPD_FREE) },
+  "skb-analis-keuangan": { track: "skb", durationMin: 90, questions: [...mk4(UMUM4, AKPD_UMUM), ...mk4(KHUSUS4, AKPD_KHUSUS)] },
+  "skb-pranata-keuangan-apbn-gratis": { track: "skb", durationMin: 25, questions: mk4(UMUM4, PRANATA_FREE) },
+  "skb-pranata-keuangan-apbn": { track: "skb", durationMin: 90, questions: [...mk4(UMUM4, PRANATA_UMUM), ...mk4(KHUSUS4, PRANATA_KHUSUS)] },
+  "skb-statistisi-gratis": { track: "skb", durationMin: 25, questions: mk4(UMUM4, STATISTISI_FREE) },
+  "skb-statistisi": { track: "skb", durationMin: 90, questions: [...mk4(UMUM4, STATISTISI_UMUM), ...mk4(KHUSUS4, STATISTISI_KHUSUS)] },
+  "skb-asisten-statistisi-gratis": { track: "skb", durationMin: 25, questions: mk4(UMUM4, ASISTEN_STAT_FREE) },
+  "skb-asisten-statistisi": { track: "skb", durationMin: 90, questions: [...mk4(UMUM4, ASISTEN_STAT_UMUM), ...mk4(KHUSUS4, ASISTEN_STAT_KHUSUS)] },
+  "skb-surveyor-pemetaan-gratis": { track: "skb", durationMin: 25, questions: mk4(UMUM4, SURVEYOR_FREE) },
+  "skb-surveyor-pemetaan": { track: "skb", durationMin: 90, questions: [...mk4(UMUM4, SURVEYOR_UMUM), ...mk4(KHUSUS4, SURVEYOR_KHUSUS)] }
+};
+
+// src/questions-skb.ts
+function shuffled5(stem, items, answer) {
+  let seed = 0;
+  for (let i = 0;i < stem.length; i++)
+    seed = seed * 31 + stem.charCodeAt(i) >>> 0;
+  const order = items.map((_, i) => i);
+  for (let i = order.length - 1;i > 0; i--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed = seed >>> 0;
+    const j = (seed >>> 8) % (i + 1);
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return {
+    items: order.map((i) => items[i]),
+    answer: order.indexOf(answer)
+  };
+}
+var mk5 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled5(stem, options, answer);
+  return { subtest, stem, options: s.items, answer: s.answer, explanation };
+});
+var UMUM5 = "Kemampuan Umum";
+var KHUSUS5 = "Kemampuan Khusus";
 var POLHUT_UMUM = [
   ["Tiga unsur yang harus ada agar api dapat menyala (segitiga api) adalah \u2026", ["Bahan bakar, oksigen, dan sumber panas", "Air, angin, dan bahan bakar", "Oksigen, karbon dioksida, dan panas", "Bahan bakar, air, dan tanah", "Panas, asap, dan bara"], 0, "Segitiga api terdiri atas bahan bakar, oksigen, dan sumber panas; memutus salah satu unsur akan memadamkan api."],
   ["Kebakaran yang membakar lapisan bahan organik di bawah permukaan tanah gambut disebut kebakaran \u2026", ["Tajuk", "Permukaan", "Bawah tanah", "Serasah", "Pohon berdiri"], 2, "Kebakaran bawah tanah membakar gambut/bahan organik di bawah permukaan dan sulit dipadamkan karena membara lama."],
@@ -9782,50 +10868,51 @@ var SKB_EXAMS = {
   "skb-polhut-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk4(UMUM4, POLHUT_FREE)
+    questions: mk5(UMUM5, POLHUT_FREE)
   },
   "skb-polhut": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk4(UMUM4, POLHUT_UMUM), ...mk4(KHUSUS4, POLHUT_KHUSUS)]
+    questions: [...mk5(UMUM5, POLHUT_UMUM), ...mk5(KHUSUS5, POLHUT_KHUSUS)]
   },
   "skb-perawat-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk4(UMUM4, PERAWAT_FREE)
+    questions: mk5(UMUM5, PERAWAT_FREE)
   },
   "skb-perawat": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk4(UMUM4, PERAWAT_UMUM), ...mk4(KHUSUS4, PERAWAT_KHUSUS)]
+    questions: [...mk5(UMUM5, PERAWAT_UMUM), ...mk5(KHUSUS5, PERAWAT_KHUSUS)]
   },
   "skb-apoteker-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk4(UMUM4, APOTEKER_FREE)
+    questions: mk5(UMUM5, APOTEKER_FREE)
   },
   "skb-apoteker": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk4(UMUM4, APOTEKER_UMUM), ...mk4(KHUSUS4, APOTEKER_KHUSUS)]
+    questions: [...mk5(UMUM5, APOTEKER_UMUM), ...mk5(KHUSUS5, APOTEKER_KHUSUS)]
   },
   "skb-dosen-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk4(KHUSUS4, DOSEN_FREE)
+    questions: mk5(KHUSUS5, DOSEN_FREE)
   },
   "skb-dosen": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk4(KHUSUS4, DOSEN_KHUSUS), ...mk4(UMUM4, DOSEN_UMUM)]
+    questions: [...mk5(KHUSUS5, DOSEN_KHUSUS), ...mk5(UMUM5, DOSEN_UMUM)]
   },
   ...SKB_BATCH2_EXAMS,
   ...SKB_BATCH3_EXAMS,
-  ...SKB_BATCH4_EXAMS
+  ...SKB_BATCH4_EXAMS,
+  ...SKB_BATCH5_EXAMS
 };
 
 // src/questions.ts
-function shuffled5(stem, items, answer) {
+function shuffled6(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
     seed = seed * 31 + stem.charCodeAt(i) >>> 0;
@@ -9846,12 +10933,12 @@ function shuffled5(stem, items, answer) {
     order
   };
 }
-var mk5 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled5(stem, options, answer);
+var mk6 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled6(stem, options, answer);
   return { subtest, stem, options: s.items, answer: s.answer, explanation };
 });
 var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled5(stem, options, answer);
+  const s = shuffled6(stem, options, answer);
   return {
     subtest,
     passage,
@@ -9864,7 +10951,7 @@ var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanat
 var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
   const weights = opts.map((o) => o[1]);
   const best = weights.indexOf(Math.max(...weights));
-  const s = shuffled5(stem, opts, best);
+  const s = shuffled6(stem, opts, best);
   return {
     subtest: "TKP",
     stem,
@@ -9874,7 +10961,7 @@ var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
     explanation
   };
 });
-var TWK = mk5("TWK", [
+var TWK = mk6("TWK", [
   [
     "Bunyi sila ketiga Pancasila adalah \u2026",
     ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia", "Ketuhanan Yang Maha Esa"],
@@ -10014,7 +11101,7 @@ var TWK = mk5("TWK", [
     "Indonesia Raya diperdengarkan secara instrumental pada Kongres Pemuda II, 28 Oktober 1928."
   ]
 ]);
-var TIU = mk5("TIU", [
+var TIU = mk6("TIU", [
   [
     "Sinonim kata \u201Cabsah\u201D adalah \u2026",
     ["Batal", "Sah", "Ragu", "Palsu", "Lama"],
@@ -10409,7 +11496,7 @@ var TKP = tkp([
     "Anti-radikalisme dan intoleransi: jangan menyebar hasutan, ingatkan, dan laporkan melalui jalur yang ada."
   ]
 ]);
-var PU = mk5("Penalaran Umum", [
+var PU = mk6("Penalaran Umum", [
   [
     "Pola bilangan: 4, 9, 16, 25, 36, \u2026 Bilangan berikutnya adalah \u2026",
     ["42", "45", "48", "49", "64"],
@@ -10549,7 +11636,7 @@ var PU = mk5("Penalaran Umum", [
     "Pola Fibonacci: tiap bilangan jumlah dua sebelumnya. 13 + 21 = 34."
   ]
 ]);
-var KUANTITATIF = mk5("Kuantitatif", [
+var KUANTITATIF = mk6("Kuantitatif", [
   [
     "Jika 3x + 7 = 25, nilai x adalah \u2026",
     ["4", "5", "6", "7", "8"],
@@ -10843,7 +11930,7 @@ var LITERASI = [
     ]
   ])
 ];
-var TWK_EXTRA = mk5("TWK", [
+var TWK_EXTRA = mk6("TWK", [
   [
     "Piagam Jakarta dirumuskan pada tanggal \u2026",
     ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "28 Oktober 1928"],
@@ -10935,7 +12022,7 @@ var TWK_EXTRA = mk5("TWK", [
     "Pasal 36A mengatur lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
   ]
 ]);
-var TIU_EXTRA = mk5("TIU", [
+var TIU_EXTRA = mk6("TIU", [
   [
     "Sinonim kata \u201Ceksklusif\u201D adalah \u2026",
     ["Umum", "Khusus", "Terbuka", "Biasa", "Murah"],
@@ -11389,7 +12476,7 @@ var TKP_EXTRA = tkp([
     "Anti-radikalisme: cegah penyebaran paham kekerasan melalui jalur resmi."
   ]
 ]);
-var PU_EXTRA = mk5("Penalaran Umum", [
+var PU_EXTRA = mk6("Penalaran Umum", [
   [
     "Pola: 3, 7, 15, 31, 63, \u2026 Berikutnya adalah \u2026",
     ["95", "111", "127", "128", "135"],
@@ -11541,7 +12628,7 @@ var PU_EXTRA = mk5("Penalaran Umum", [
     "Dadu 6 kemungkinan \xD7 koin 2 kemungkinan = 12 hasil."
   ]
 ]);
-var KUANTITATIF_EXTRA = mk5("Kuantitatif", [
+var KUANTITATIF_EXTRA = mk6("Kuantitatif", [
   [
     "Jika 2x \u2212 5 = 11, nilai x adalah \u2026",
     ["6", "7", "8", "9", "16"],
@@ -11886,7 +12973,7 @@ var EXAMS = {
       {
         track: "cpns",
         durationMin: 100,
-        questions: [...mk5("TWK", extra.twk), ...mk5("TIU", extra.tiu), ...tkp(extra.tkp)],
+        questions: [...mk6("TWK", extra.twk), ...mk6("TIU", extra.tiu), ...tkp(extra.tkp)],
         targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
       }
     ];
@@ -13865,8 +14952,487 @@ var SKB_BATCH4_BELAJAR_PAGES = [
   }
 ];
 
-// src/belajar-skb.ts
+// src/belajar-skb-batch5.ts
 var SUMBER4 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
+var LINKS4 = [
+  { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+  { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+];
+var INFO4 = (formasi) => [
+  { label: "Formasi 2026", value: formasi },
+  { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+  { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+  { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
+];
+var SKB_BATCH5_BELAJAR_PAGES = [
+  {
+    id: "skb-auditor",
+    track: "skb",
+    title: "SKB Auditor Ahli Pertama",
+    subtitle: "SKB \xB7 Keuangan \xB7 B/5457/2024 no. 60",
+    info: INFO4("1.749 formasi di 12 instansi (BPKP 1.500 dari total BPKP 2.007)"),
+    intro: "Materi pokok Auditor Ahli Pertama (B/5457/2024 no. 60): Kemampuan Umum meliputi Standar Audit serta Kode Etik dan Pedoman Perilaku. Kemampuan Khusus meliputi peran internal audit dan layanan audit assurance & consulting; audit plan, audit universe, dan audit program; governance, risk & control; risiko fraud; proses bisnis dan risiko; penerapan metodologi pengawasan; buku audit dan kertas kerja audit (KKA); serta perubahan metodologi pengawasan audit intern. Standar acuan: Standar Audit Intern Pemerintah Indonesia (PER-01/AAIPI/DPN/2021) dan PP 60/2008 tentang SPIP. Rumpun BPKP antara lain Akuntansi, Manajemen, TI, dan Teknik Sipil. Metode SKB BPKP menurut sumber sekunder yang mengutip pengumuman BPKP: CAT BKN 50% + psikotes 40% (menggugurkan, skor minimum 61) + wawancara 10% \u2014 cek pengumuman resmi BPKP untuk kepastiannya. " + SUMBER4,
+    tips: [
+      "Kuasai lima unsur SPIP PP 60/2008 dan model tiga lini: operasional, fungsi risiko/kepatuhan, audit intern.",
+      "Bedakan assurance vs consulting, pengendalian preventif vs detektif, risiko inheren vs residual, bukti cukup vs tepat.",
+      "Hafalkan unsur temuan: kondisi, kriteria, sebab, akibat, rekomendasi \u2014 dan segitiga fraud: tekanan, kesempatan, rasionalisasi.",
+      "Latih soal kasus pengadaan: mark-up, persekongkolan, barang fiktif, dan red flag yang harus diverifikasi, bukan langsung disimpulkan."
+    ],
+    topics: [
+      "Umum: Standar Audit Intern Pemerintah Indonesia (AAIPI)",
+      "Umum: Kode Etik, Independensi, Objektivitas, dan Kerahasiaan",
+      "Umum: SPIP PP 60/2008 dan Lingkungan Pengendalian",
+      "Umum: Bukti Audit, Materialitas, dan Skeptisisme Profesional",
+      "Khusus: Layanan Assurance dan Consulting",
+      "Khusus: Audit Plan, Audit Universe, dan Audit Program",
+      "Khusus: Governance, Risk & Control dan Model Tiga Lini",
+      "Khusus: Risiko Fraud dan Red Flag",
+      "Khusus: Proses Bisnis dan Risiko",
+      "Khusus: Metodologi Pengawasan dan Sampling Audit",
+      "Khusus: Kertas Kerja Audit (KKA) dan Supervisi",
+      "Khusus: Temuan, Rekomendasi, dan Tindak Lanjut"
+    ],
+    videos: [],
+    links: LINKS4,
+    syncNote: "Tryout SKB Auditor Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 60, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Standar audit, kode etik, dan SPIP",
+        body: "Standar Audit Intern Pemerintah Indonesia diterbitkan AAIPI (PER-01/AAIPI/DPN/2021) dan menjadi acuan APIP, termasuk BPKP sebagai auditor intern pemerintah yang bertanggung jawab kepada Presiden \u2014 berbeda dari BPK sebagai auditor eksternal negara. Kode etik menuntut integritas, objektivitas, kerahasiaan, dan kompetensi; auditor wajib menolak gratifikasi yang memengaruhi independensi dan mengungkapkan benturan kepentingan. SPIP menurut PP 60/2008 memiliki lima unsur: lingkungan pengendalian, penilaian risiko, kegiatan pengendalian, informasi dan komunikasi, serta pemantauan pengendalian intern. Pengendalian kunci antara lain pemisahan tugas, otorisasi, dan rekonsiliasi.",
+        points: ["SAIPI diterbitkan AAIPI; SPIP diatur PP 60/2008.", "Audit intern = lini ketiga.", "Gratifikasi terkait tugas dilarang."],
+        sync: "Soal tryout menguji unsur SPIP, independensi-objektivitas, dan perbedaan audit intern-eksternal.",
+        examples: [{ question: "Satu pegawai menguasai penerimaan, pencatatan, dan penyimpanan kas. Kelemahan pengendalian ini adalah tidak adanya \u2026", options: ["Pemisahan tugas", "Otorisasi anggaran", "Rekonsiliasi bank", "Audit eksternal"], answerIndex: 0, explanation: "Pemisahan tugas mencegah satu orang menguasai transaksi dari awal sampai akhir." }]
+      },
+      {
+        heading: "Perencanaan audit berbasis risiko",
+        body: "Audit universe adalah seluruh area yang dapat diaudit; perencanaan audit berbasis risiko memprioritaskan area dengan risiko dan dampak terbesar bagi tujuan organisasi. Program audit memuat langkah prosedur yang akan dilaksanakan, didukung surat tugas, rapat pembukaan, dan supervisi sejak perencanaan sampai pelaporan. Layanan assurance memberi penilaian independen atas tata kelola, manajemen risiko, dan pengendalian, sedangkan consulting memberi saran tanpa mengambil alih tanggung jawab manajemen. Risiko inheren dinilai sebelum pengendalian, risiko residual adalah sisa risiko setelah pengendalian diterapkan, dan selera risiko ditetapkan manajemen.",
+        points: ["Audit universe dipetakan untuk perencanaan berbasis risiko.", "Consulting tidak mengambil alih keputusan manajemen.", "Residual risk = sisa risiko setelah pengendalian."],
+        sync: "Soal tryout berbentuk kasus prioritas audit, audit universe, dan assurance vs consulting."
+      },
+      {
+        heading: "Pelaksanaan audit, bukti, dan sampling",
+        body: "Bukti audit harus cukup (kuantitas memadai) dan tepat (relevan dan andal); bukti dari pihak ketiga independen umumnya lebih andal daripada bukti internal. Teknik pengumpulan bukti meliputi inspeksi, observasi, konfirmasi, perhitungan ulang, prosedur analitis, dan wawancara. Pengujian pengendalian menilai efektivitas operasi pengendalian, sedangkan pengujian substantif mendeteksi salah saji material. Sampling digunakan karena memeriksa seluruh populasi sering tidak efisien; risiko sampling menurun bila ukuran sampel membesar. Kertas kerja audit mendokumentasikan prosedur, bukti, dan kesimpulan, dengan indeksasi untuk penelusuran silang ke laporan.",
+        points: ["Cukup = kuantitas; tepat = relevan dan andal.", "Konfirmasi cocok untuk saldo bank/piutang.", "KKA adalah dasar laporan audit."],
+        sync: "Soal tryout menguji teknik bukti, sampling, walkthrough, dan KKA."
+      },
+      {
+        heading: "Fraud, temuan, dan tindak lanjut",
+        body: "Fraud berbeda dari kesalahan karena dilakukan dengan sengaja untuk keuntungan tidak sah; segitiga fraud terdiri atas tekanan, kesempatan, dan rasionalisasi. Red flag adalah indikator awal kemungkinan masalah yang wajib diverifikasi, bukan kesimpulan. Temuan audit yang lengkap memuat kondisi, kriteria, sebab, akibat, dan rekomendasi yang spesifik serta mengatasi akar sebab. Laporan hasil audit harus akurat, objektif, jelas, ringkas, konstruktif, dan tepat waktu, memuat tanggapan auditi. APIP memantau tindak lanjut rekomendasi dan mengeskalasi kepada pimpinan bila auditi tidak menindaklanjuti.",
+        points: ["Fraud = kesengajaan; error = tidak sengaja.", "Kriteria = seharusnya; kondisi = sebenarnya.", "Rekomendasi mengatasi akar sebab."],
+        sync: "Soal tryout menguji segitiga fraud, unsur temuan, dan pemantauan tindak lanjut."
+      }
+    ]
+  },
+  {
+    id: "skb-analis-anggaran",
+    track: "skb",
+    title: "SKB Analis Anggaran Ahli Pertama",
+    subtitle: "SKB \xB7 Keuangan \xB7 B/5457/2024 no. 5",
+    info: INFO4("Bagian dari 2.867 formasi penerimaan & pengawasan keuangan \u2014 rincian per jabatan lihat daftar formasi SSCASN"),
+    intro: "Materi pokok Analis Anggaran Ahli Pertama (B/5457/2024 no. 5): Kemampuan Umum adalah UU 17/2003 tentang Keuangan Negara. Kemampuan Khusus meliputi Nota Keuangan R-APBN, UU APBN (materi pokok menyebut UU 19/2023 tentang APBN TA 2024), UU 1/2022 tentang Hubungan Keuangan Pusat dan Daerah, UU 9/2018 tentang PNBP, dan PP 6/2023 tentang Penyusunan Rencana Kerja dan Anggaran. Analis Anggaran menelaah kesesuaian RKA-K/L dengan prioritas nasional, Renja K/L, dan pagu anggaran dalam forum trilateral bersama Kementerian Keuangan dan Bappenas. " + SUMBER4,
+    tips: [
+      "Kuasai paket UU keuangan negara: UU 17/2003, UU 1/2004, UU 15/2004 \u2014 dan batas defisit 3% PDB serta utang 60% PDB.",
+      "Bedakan pendapatan (pajak, PNBP, hibah), belanja, dan pembiayaan; pokok utang masuk pembiayaan, bunga utang masuk belanja.",
+      "Hafalkan alur perencanaan: RPJMN, RKP, Renja K/L, pagu indikatif, RKA-K/L, pagu anggaran, alokasi, DIPA.",
+      "Latih hitungan sederhana: tax ratio, pertumbuhan, defisit, dan dampak asumsi makro (ICP, kurs) terhadap APBN."
+    ],
+    topics: [
+      "Umum: UU 17/2003 Keuangan Negara dan Asas Pengelolaan",
+      "Umum: Struktur APBN \u2014 Pendapatan, Belanja, Pembiayaan",
+      "Umum: Kebijakan Fiskal dan Fungsi APBN",
+      "Umum: Defisit, Surplus, Utang, dan SBN",
+      "Khusus: Nota Keuangan dan UU APBN",
+      "Khusus: PP 6/2023 Penyusunan Rencana Kerja dan Anggaran",
+      "Khusus: RKA-K/L, Pagu, Standar Biaya, dan DIPA",
+      "Khusus: UU 1/2022 HKPD dan Transfer ke Daerah",
+      "Khusus: UU 9/2018 PNBP",
+      "Khusus: Penganggaran Berbasis Kinerja, Output, dan Outcome",
+      "Khusus: Risiko Fiskal dan Analisis Sensitivitas",
+      "Khusus: APBN Perubahan dan Pertanggungjawaban"
+    ],
+    videos: [],
+    links: LINKS4,
+    syncNote: "Tryout SKB Analis Anggaran Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 5, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Keuangan negara dan struktur APBN",
+        body: "UU 17/2003 mendefinisikan keuangan negara secara luas: semua hak dan kewajiban negara yang dapat dinilai dengan uang beserta segala sesuatu berupa uang dan barang yang dapat dijadikan milik negara. Pengelolaannya berasas tahunan, universalitas, kesatuan, dan spesialisasi. APBN ditetapkan setiap tahun dengan undang-undang, terdiri atas pendapatan negara (penerimaan perpajakan, PNBP, hibah), belanja negara, dan pembiayaan negara. Defisit terjadi bila belanja melebihi pendapatan dan ditutup dengan pembiayaan; batas defisit maksimal 3% PDB dan rasio utang maksimal 60% PDB. Presiden menguasakan pengelolaan keuangan negara antara lain kepada Menteri Keuangan selaku pengelola fiskal.",
+        points: ["APBN ditetapkan dengan UU; tahun anggaran 1 Januari\u201331 Desember.", "Defisit maks 3% PDB; utang maks 60% PDB.", "Hibah adalah pendapatan; utang adalah pembiayaan."],
+        sync: "Soal tryout menguji definisi, asas, struktur APBN, dan batas fiskal.",
+        examples: [{ question: "Pendapatan negara Rp2.000 triliun dan belanja negara Rp2.300 triliun. Selisih Rp300 triliun adalah \u2026", options: ["Defisit yang ditutup pembiayaan", "Surplus anggaran", "PNBP", "Dana cadangan"], answerIndex: 0, explanation: "Belanja melebihi pendapatan berarti defisit, ditutup dengan pembiayaan." }]
+      },
+      {
+        heading: "Perencanaan dan penyusunan anggaran",
+        body: "PP 6/2023 mengatur penyusunan rencana kerja dan anggaran. Alurnya: RPJMN lima tahunan dijabarkan dalam RKP tahunan dan Renja K/L; pemerintah menyampaikan pagu indikatif sebagai ancar-ancar, K/L menyusun RKA-K/L, lalu ditetapkan pagu anggaran sebagai batas tertinggi alokasi. Penelaahan dilakukan dalam forum trilateral K/L, Kementerian Keuangan (Ditjen Anggaran), dan Bappenas untuk memastikan kesesuaian prioritas pembangunan dan ketersediaan anggaran. Standar Biaya Masukan menjadi pedoman satuan biaya, Standar Biaya Keluaran berbasis output. Setelah APBN ditetapkan, alokasi anggaran menjadi dasar penerbitan DIPA sebagai dokumen pelaksanaan anggaran.",
+        points: ["RPJPN 20 tahun, RPJMN 5 tahun, RKP 1 tahun.", "Pagu indikatif \u2192 RKA-K/L \u2192 pagu anggaran \u2192 alokasi \u2192 DIPA.", "SBM satuan biaya; SBK berbasis output."],
+        sync: "Soal tryout menguji alur perencanaan, pagu, standar biaya, dan trilateral meeting."
+      },
+      {
+        heading: "Hubungan keuangan pusat-daerah dan PNBP",
+        body: "UU 1/2022 tentang HKPD mengatur transfer ke daerah dan dana desa: DAU untuk pemerataan kemampuan keuangan antardaerah, DAK untuk kegiatan khusus prioritas nasional, DBH dari pendapatan APBN yang dibagihasilkan kepada daerah penghasil, serta Dana Desa yang ditransfer melalui APBD kabupaten/kota. APBD ditetapkan dengan Peraturan Daerah; PAD meliputi pajak daerah, retribusi daerah, hasil pengelolaan kekayaan daerah yang dipisahkan, dan lain-lain PAD yang sah. UU 9/2018 mengatur PNBP seperti dividen BUMN dan penerimaan layanan kementerian; seluruh PNBP wajib disetor ke kas negara dan penggunaannya melalui APBN.",
+        points: ["DAU pemerataan; DAK kegiatan khusus; DBH bagi hasil.", "APBD adalah Peraturan Daerah.", "PNBP disetor ke kas negara."],
+        sync: "Soal tryout menguji DAU/DAK/DBH, PAD, dan pengelolaan PNBP."
+      },
+      {
+        heading: "Kinerja anggaran dan risiko fiskal",
+        body: "Penganggaran berbasis kinerja mengaitkan anggaran dengan output (keluaran langsung kegiatan) dan outcome (hasil/manfaat) yang terukur melalui indikator kinerja. Kerangka pengeluaran jangka menengah membantu perencanaan multi-tahun yang konsisten. Risiko fiskal adalah potensi beban APBN akibat kejadian tidak pasti seperti jaminan pemerintah dan bencana; kewajiban kontinjensi dari penjaminan proyek dapat menjadi beban APBN bila risiko terjadi. Analisis sensitivitas menguji dampak perubahan asumsi makro \u2014 pertumbuhan, inflasi, nilai tukar, suku bunga SBN, harga dan lifting minyak-gas \u2014 terhadap defisit dan pembiayaan. APBN Perubahan ditetapkan dengan UU bila asumsi dan kebijakan fiskal berubah signifikan.",
+        points: ["Output = keluaran; outcome = manfaat.", "Risiko fiskal dikelola melalui cadangan dan penjaminan terukur.", "APBN-P ditetapkan dengan UU."],
+        sync: "Soal tryout menguji output-outcome, risiko fiskal, dan analisis sensitivitas."
+      }
+    ]
+  },
+  {
+    id: "skb-pemeriksa-bpk",
+    track: "skb",
+    title: "SKB Pemeriksa Ahli Pertama (BPK)",
+    subtitle: "SKB \xB7 Keuangan \xB7 B/5457/2024 no. 194 \xB7 BPK",
+    info: INFO4("BPK total 952 formasi"),
+    intro: "Materi pokok Pemeriksa Ahli Pertama (B/5457/2024 no. 194): Kemampuan Khusus meliputi proses bisnis pemerintah pusat/KL dan pemerintah daerah; sistem pengendalian intern (SPI); pengelolaan keuangan negara dan daerah (UUD 1945, UU 17/2003, UU 1/2004, UU 15/2004); aspek hukum dalam pemeriksaan (termasuk UU 12/2011, PP 38/2016, Peraturan BPK 3/2007); Standar Pemeriksaan Keuangan Negara (SPKN); advokasi pemeriksaan; pelaporan pemeriksaan; serta auditing pengolahan data. Kemampuan Umum meliputi sejarah dan lembaga BPK, ASN BPK (fungsional Pemeriksa), kode etik dan budaya IIP (Integritas, Independensi, Profesionalisme), bahasa Indonesia dalam penyusunan laporan, dasar komunikasi dalam pemeriksaan, matematika dasar, dan pengadaan barang/jasa pemerintah secara umum. Metode SKB BPK menurut sumber sekunder: CAT kemampuan umum dan khusus, psikologi lanjutan, tes psikiatri, dan wawancara pengguna \u2014 belum terverifikasi dari pengumuman BPK langsung, cek pengumuman resmi BPK untuk kepastiannya. " + SUMBER4,
+    tips: [
+      "Kuasai dasar konstitusional BPK Pasal 23E\u201323G UUD 1945, UU 15/2006, dan budaya IIP.",
+      "Bedakan tiga jenis pemeriksaan: keuangan (opini LK), kinerja (3E), dan tujuan tertentu (kepatuhan/investigatif).",
+      "Hafalkan empat opini LK: WTP, WDP, Tidak Wajar, TMP \u2014 WTP bukan jaminan bebas temuan atau korupsi.",
+      "Ingat tindak lanjut rekomendasi BPK dilaporkan paling lambat 60 hari setelah LHP diterima."
+    ],
+    topics: [
+      "Umum: Sejarah dan Lembaga BPK",
+      "Umum: Kode Etik dan Budaya IIP",
+      "Umum: Bahasa Laporan dan Komunikasi Pemeriksaan",
+      "Umum: Matematika Dasar dan Pengadaan Barang/Jasa",
+      "Khusus: Proses Bisnis Pemerintah Pusat/KL dan Daerah",
+      "Khusus: Sistem Pengendalian Intern (SPI)",
+      "Khusus: Pengelolaan Keuangan Negara dan Daerah",
+      "Khusus: Aspek Hukum dalam Pemeriksaan",
+      "Khusus: Standar Pemeriksaan Keuangan Negara (SPKN)",
+      "Khusus: Advokasi dan Pelaporan Pemeriksaan",
+      "Khusus: Auditing Pengolahan Data",
+      "Khusus: Temuan, Kerugian Negara, dan Tindak Lanjut"
+    ],
+    videos: [],
+    links: LINKS4,
+    syncNote: "Tryout SKB Pemeriksa Ahli Pertama (BPK) berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 194, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Lembaga BPK dan nilai dasar IIP",
+        body: "BPK adalah lembaga negara yang bebas dan mandiri, bertugas memeriksa pengelolaan dan tanggung jawab keuangan negara menurut Pasal 23E UUD 1945 dan UU 15/2006. Hasil pemeriksaan diserahkan kepada DPR, DPD, dan DPRD sesuai kewenangannya. Anggota BPK berjumlah sembilan orang, dipilih DPR dengan pertimbangan DPD, masa jabatan lima tahun dan dapat dipilih kembali satu kali. Budaya kerja BPK adalah IIP: Integritas, Independensi, Profesionalisme. Lingkup pemeriksaan meliputi pemerintah pusat, pemerintah daerah, lembaga negara, Bank Indonesia, BUMN, BUMD, dan badan lain yang mengelola keuangan negara, termasuk kekayaan negara yang dipisahkan.",
+        points: ["BPK memeriksa keuangan negara; hasil ke DPR/DPD/DPRD.", "Anggota BPK 9 orang.", "IIP: Integritas, Independensi, Profesionalisme."],
+        sync: "Soal tryout menguji kedudukan, tugas, anggota, dan lingkup pemeriksaan BPK.",
+        examples: [{ question: "Opini Wajar Tanpa Pengecualian (WTP) atas laporan keuangan berarti \u2026", options: ["Laporan disajikan wajar dalam semua hal material sesuai standar akuntansi", "Tidak ada temuan sama sekali", "Pasti tidak ada korupsi", "Kinerja program sempurna"], answerIndex: 0, explanation: "WTP menilai kewajaran penyajian LK, bukan jaminan bebas temuan kepatuhan atau fraud." }]
+      },
+      {
+        heading: "Jenis pemeriksaan dan opini laporan keuangan",
+        body: "Pemeriksaan BPK meliputi pemeriksaan keuangan untuk memberi opini atas kewajaran laporan keuangan, pemeriksaan kinerja menilai ekonomis-efisiensi-efektivitas, dan pemeriksaan dengan tujuan tertentu termasuk kepatuhan dan investigatif. Opini atas LK ada empat: Wajar Tanpa Pengecualian, Wajar Dengan Pengecualian (pengecualian material tetapi tidak menyeluruh), Tidak Wajar (tidak wajar material dan menyeluruh), dan Tidak Memberikan Pendapat (bukti cukup dan tepat tidak dapat diperoleh). LKPP disusun Menteri Keuangan, LKPD disusun kepala daerah, keduanya berdasarkan Standar Akuntansi Pemerintahan PP 71/2010 berbasis akrual.",
+        points: ["Keuangan = opini; kinerja = 3E; PDTT = kepatuhan/investigatif.", "TMP bila bukti tidak cukup dan tepat.", "SAP diatur PP 71/2010."],
+        sync: "Soal tryout menguji jenis pemeriksaan, opini, dan komponen laporan keuangan."
+      },
+      {
+        heading: "SPKN, SPI, dan pelaksanaan pemeriksaan",
+        body: "Standar Pemeriksaan Keuangan Negara (SPKN) ditetapkan Peraturan BPK dan wajib dipatuhi pemeriksa BPK serta akuntan publik yang memeriksa keuangan negara atas nama BPK. SPKN memuat standar umum (kompetensi, independensi, kehati-hatian profesional), standar pekerjaan lapangan (perencanaan, supervisi, pemahaman pengendalian intern, bukti), dan standar pelaporan. Pemahaman SPI auditi menentukan sifat, saat, dan luas prosedur; risiko pemeriksaan terdiri atas risiko inheren, risiko pengendalian, dan risiko deteksi. Bukti harus cukup dan tepat, didukung program pemeriksaan dan kertas kerja pemeriksaan.",
+        points: ["SPKN: standar umum, pekerjaan lapangan, pelaporan.", "Risiko pemeriksaan = inheren \xD7 pengendalian \xD7 deteksi.", "Bukti cukup dan tepat."],
+        sync: "Soal tryout menguji SPKN, SPI, risiko pemeriksaan, dan bukti."
+      },
+      {
+        heading: "Temuan, kerugian negara, dan tindak lanjut",
+        body: "Temuan pemeriksaan memuat kondisi, kriteria, sebab, akibat, dan rekomendasi. Kekurangan volume pekerjaan dan ketidaksesuaian spesifikasi menimbulkan kelebihan pembayaran yang harus dikembalikan ke kas negara/daerah. Kerugian negara adalah kekurangan uang, surat berharga, atau barang yang nyata dan pasti jumlahnya akibat perbuatan melawan hukum baik sengaja maupun lalai; BPK berwenang menetapkan kerugian negara dan penghitungannya dapat diminta aparat penegak hukum. Apabila ditemukan unsur pidana, BPK melaporkan kepada instansi berwenang. Auditi wajib menindaklanjuti rekomendasi dan melaporkannya kepada BPK paling lambat 60 hari setelah LHP diterima; LHP bersifat terbuka untuk umum setelah diserahkan kepada lembaga perwakilan kecuali yang dirahasiakan menurut UU.",
+        points: ["Kerugian negara: nyata, pasti, melawan hukum.", "Tindak lanjut maks 60 hari setelah LHP diterima.", "Unsur pidana dilaporkan ke instansi berwenang."],
+        sync: "Soal tryout menguji temuan, kerugian negara, IHPS, dan pemantauan tindak lanjut."
+      }
+    ]
+  },
+  {
+    id: "skb-analis-keuangan",
+    track: "skb",
+    title: "SKB Analis Keuangan Pusat dan Daerah Ahli Pertama",
+    subtitle: "SKB \xB7 Keuangan \xB7 B/5457/2024 no. 15",
+    info: INFO4("Bagian dari 2.867 formasi penerimaan & pengawasan keuangan \u2014 rincian per jabatan lihat daftar formasi SSCASN"),
+    intro: "Materi pokok Analis Keuangan Pusat dan Daerah Ahli Pertama (B/5457/2024 no. 15): Kemampuan Umum meliputi Pengantar Akuntansi Pemerintah, Pengantar Statistik, dan Pengantar Ilmu Ekonomi. Kemampuan Khusus meliputi Pengelolaan Keuangan Negara/Daerah, Desentralisasi Fiskal: Hubungan Keuangan Pusat dan Daerah, dan Hukum Administrasi Keuangan Negara. Jabatan ini menganalisis kapasitas fiskal, kebutuhan fiskal, dan kinerja keuangan daerah berdasarkan LKPD, APBD, dan sistem informasi keuangan daerah, dalam kerangka UU 1/2022 tentang HKPD. " + SUMBER4,
+    tips: [
+      "Kuasai persamaan akuntansi, debit-kredit, dan laporan keuangan pemerintah (LRA, neraca, LO, arus kas, CaLK).",
+      "Latih statistik dasar: mean, median, modus, rentang, persentase pertumbuhan, dan membaca grafik tren/komposisi.",
+      "Bedakan pajak provinsi vs kabupaten/kota, pajak vs retribusi, dan DAU vs DAK vs DBH.",
+      "Pahami celah fiskal DAU: kebutuhan fiskal dikurangi kapasitas fiskal daerah."
+    ],
+    topics: [
+      "Umum: Pengantar Akuntansi Pemerintah",
+      "Umum: Jurnal, Buku Besar, dan Laporan Keuangan",
+      "Umum: Pengantar Statistik \u2014 Pemusatan dan Penyebaran",
+      "Umum: Pengantar Ilmu Ekonomi dan Kebijakan Fiskal",
+      "Khusus: Pengelolaan Keuangan Negara",
+      "Khusus: Pengelolaan Keuangan Daerah PP 12/2019",
+      "Khusus: Desentralisasi Fiskal dan UU 1/2022 HKPD",
+      "Khusus: Transfer ke Daerah \u2014 DAU, DAK, DBH, Dana Desa",
+      "Khusus: PAD, Pajak Daerah, Retribusi, dan Opsen",
+      "Khusus: Kapasitas Fiskal, Kebutuhan Fiskal, dan Ruang Fiskal",
+      "Khusus: Pinjaman Daerah dan Pembiayaan APBD",
+      "Khusus: Hukum Administrasi Keuangan Negara"
+    ],
+    videos: [],
+    links: LINKS4,
+    syncNote: "Tryout SKB Analis Keuangan Pusat dan Daerah Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 15, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Akuntansi pemerintah dan statistik dasar",
+        body: "Akuntansi pemerintahan bertujuan menyajikan informasi untuk akuntabilitas dan pengambilan keputusan, berdasarkan Standar Akuntansi Pemerintahan PP 71/2010 berbasis akrual. Persamaan dasarnya Aset = Kewajiban + Ekuitas; aset dan beban bertambah di debit, kewajiban, ekuitas, dan pendapatan bertambah di kredit. Transaksi dicatat kronologis dalam jurnal, diposting ke buku besar, diringkas dalam neraca saldo, disesuaikan, lalu disajikan dalam LRA, neraca, laporan operasional, laporan arus kas, dan CaLK. Statistik dasar mencakup mean, median, modus, rentang, varians, dan standar deviasi, serta penyajian tren dengan grafik garis dan komposisi dengan diagram lingkaran.",
+        points: ["Aset = Kewajiban + Ekuitas.", "SAP PP 71/2010 berbasis akrual.", "Mean, median, modus adalah ukuran pemusatan."],
+        sync: "Soal tryout menguji jurnal, debit-kredit, penyusutan, dan hitungan statistik dasar.",
+        examples: [{ question: "PAD daerah naik dari Rp100 miliar menjadi Rp120 miliar. Pertumbuhannya adalah \u2026", options: ["20%", "120%", "2%", "12%"], answerIndex: 0, explanation: "(120-100)/100 \xD7 100% = 20%." }]
+      },
+      {
+        heading: "Ekonomi dan kebijakan fiskal",
+        body: "Kelangkaan sumber daya menghadapi kebutuhan yang tidak terbatas sehingga setiap pilihan memiliki biaya peluang. Hukum permintaan dan penawaran bekerja ceteris paribus; inflasi adalah kenaikan harga umum dan terus-menerus yang diukur antara lain dengan IHK. PDB mengukur nilai barang/jasa akhir di dalam wilayah negara, pertumbuhan ekonomi diukur dari PDB riil. Kebijakan fiskal ekspansif menambah belanja dan/atau menurunkan pajak untuk mendorong ekonomi, sedangkan kebijakan moneter dilakukan Bank Indonesia. Barang publik bersifat non-rival dan non-excludable, eksternalitas adalah dampak kegiatan kepada pihak ketiga.",
+        points: ["Biaya peluang = alternatif terbaik yang dikorbankan.", "Fiskal oleh pemerintah; moneter oleh BI.", "Pertumbuhan dari PDB riil."],
+        sync: "Soal tryout menguji kelangkaan, permintaan-penawaran, inflasi, dan PDB."
+      },
+      {
+        heading: "Desentralisasi fiskal dan transfer ke daerah",
+        body: "Desentralisasi fiskal menyerahkan kewenangan keuangan kepada daerah untuk mengelola pendapatan dan belanja sesuai urusan pemerintahan daerah, diatur UU 1/2022 tentang HKPD. Urusan absolut pusat meliputi politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama. Transfer ke daerah mengurangi kesenjangan fiskal vertikal dan horizontal: DAU dihitung dari celah fiskal (kebutuhan dikurangi kapasitas), DAK fisik untuk sarana/prasarana dan DAK nonfisik seperti BOS, DBH dibagihasilkan kepada daerah penghasil, dana otonomi khusus untuk daerah tertentu seperti Papua dan Aceh, dana keistimewaan untuk DI Yogyakarta. PAD meliputi pajak daerah, retribusi, hasil kekayaan dipisahkan, dan lain-lain PAD yang sah.",
+        points: ["Celah fiskal = kebutuhan \u2212 kapasitas.", "Pajak kendaraan bermotor adalah pajak provinsi; PBB-P2 pajak kab/kota.", "Retribusi memiliki imbalan jasa langsung."],
+        sync: "Soal tryout menguji DAU/DAK/DBH, PAD, pajak daerah, dan opsen."
+      },
+      {
+        heading: "Pengelolaan keuangan daerah dan hukum administrasi",
+        body: "Pengelolaan keuangan daerah diatur PP 12/2019: kepala daerah pemegang kekuasaan pengelolaan keuangan daerah, sekretaris daerah koordinator, PPKD selaku Bendahara Umum Daerah, kepala SKPD selaku pengguna anggaran, dan bendahara pengeluaran mengelola uang persediaan. APBD ditetapkan dengan Peraturan Daerah setelah KUA-PPAS disepakati kepala daerah dan DPRD, dilaksanakan melalui DPA SKPD dan alur SPP-SPM-SP2D daerah, dengan kas daerah pada RKUD. Defisit APBD dibiayai SiLPA dan pinjaman daerah untuk investasi/prasarana sesuai ketentuan. Hukum administrasi keuangan negara menegaskan asas legalitas: tidak ada pengeluaran tanpa dasar hukum dan anggaran yang tersedia.",
+        points: ["PPKD merangkap BUD; PA daerah adalah kepala SKPD.", "KUA-PPAS dasar penyusunan RKA SKPD.", "Tidak ada pengeluaran tanpa anggaran."],
+        sync: "Soal tryout menguji struktur pengelola keuangan daerah, APBD, dan asas legalitas."
+      }
+    ]
+  },
+  {
+    id: "skb-pranata-keuangan-apbn",
+    track: "skb",
+    title: "SKB Pranata Keuangan APBN Terampil",
+    subtitle: "SKB \xB7 Keuangan \xB7 B/5457/2024 no. 402",
+    info: INFO4("Bagian dari 2.867 formasi penerimaan & pengawasan keuangan \u2014 rincian per jabatan lihat daftar formasi SSCASN"),
+    intro: "Materi pokok Pranata Keuangan APBN Terampil (B/5457/2024 no. 402): Kemampuan Umum meliputi Keuangan Negara, Perbendaharaan Negara, dan Pemeriksaan Pengelolaan dan Pertanggungjawaban Keuangan Negara. Kemampuan Khusus meliputi Penyelesaian Pembayaran dalam Rangka Pelaksanaan APBN, Analisis Kinerja Pelaksanaan Anggaran, Perencanaan Pelaksanaan Anggaran, Penatausahaan Penerimaan dan Pengeluaran Negara, Penyelenggaraan Akuntansi dan Pelaporan Keuangan K/L, serta Pengelolaan Kontrak Pengadaan Barang/Jasa Pemerintah. Jabatan fungsional ini melaksanakan kegiatan teknis pengelolaan keuangan APBN pada instansi pemerintah, antara lain penatausahaan, verifikasi dokumen, dan penyusunan laporan keuangan satker. " + SUMBER4,
+    tips: [
+      "Kuasai alur pembayaran SPP \u2192 SPM \u2192 SP2D dan peran PPK, PPSPM, bendahara pengeluaran/penerimaan.",
+      "Bedakan LS vs UP/TUP/GUP dan dokumen pendukungnya: kontrak, BAST, kuitansi, SPTB.",
+      "Hafalkan pajak bendahara: PPh 21 gaji, PPh 22 pembelian barang, PPh 23 sewa/jasa, PPh final sewa tanah/bangunan, PPN wajib pungut.",
+      "Pahami IKPA: penyerapan, konsistensi RPD, capaian output \u2014 kinerja bukan hanya serapan."
+    ],
+    topics: [
+      "Umum: Keuangan Negara UU 17/2003",
+      "Umum: Perbendaharaan Negara UU 1/2004",
+      "Umum: Pemeriksaan Keuangan Negara UU 15/2004",
+      "Umum: BUN, KPPN, DIPA, PA/KPA, PPK, PPSPM, Bendahara",
+      "Khusus: Penyelesaian Pembayaran Pelaksanaan APBN",
+      "Khusus: LS, UP, TUP, GUP, dan Pertanggungjawaban",
+      "Khusus: Analisis Kinerja Pelaksanaan Anggaran (IKPA)",
+      "Khusus: Perencanaan Pelaksanaan Anggaran dan RPD",
+      "Khusus: Penatausahaan Penerimaan dan Pengeluaran Negara",
+      "Khusus: Akuntansi dan Pelaporan Keuangan K/L (SAKTI/SPAN)",
+      "Khusus: Pengelolaan Kontrak Pengadaan Barang/Jasa",
+      "Khusus: Pajak Bendahara dan Setoran Negara"
+    ],
+    videos: [],
+    links: LINKS4,
+    syncNote: "Tryout SKB Pranata Keuangan APBN Terampil berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 402, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Perbendaharaan negara dan pejabat pengelola anggaran",
+        body: "UU 1/2004 mengatur perbendaharaan negara: Menteri Keuangan adalah Bendahara Umum Negara, KPPN adalah kuasa BUN di daerah, kas negara disimpan pada Rekening Kas Umum Negara di Bank Indonesia, dan seluruh penerimaan wajib disetor ke kas negara. DIPA adalah dokumen pelaksanaan anggaran yang disahkan Menteri Keuangan selaku BUN. Pengguna Anggaran melimpahkan kewenangan kepada Kuasa Pengguna Anggaran; PPK melaksanakan pengadaan dan menandatangani kontrak, PPSPM menguji dan menandatangani SPM, bendahara pengeluaran mengelola uang persediaan, bendahara penerimaan menyetorkan penerimaan negara. Pemisahan tugas ketiganya adalah pengendalian intern agar tidak ada satu pejabat menguasai transaksi penuh.",
+        points: ["Menkeu = BUN; KPPN = kuasa BUN.", "PPK kontrak, PPSPM uji SPM, bendahara kas/UP.", "Tidak ada pengeluaran tanpa anggaran dan dokumen sah."],
+        sync: "Soal tryout menguji BUN, DIPA, dan pemisahan tugas PPK-PPSPM-bendahara.",
+        examples: [{ question: "Urutan alur pembayaran belanja yang benar adalah \u2026", options: ["SPP \u2192 SPM \u2192 SP2D", "SPM \u2192 SPP \u2192 SP2D", "SP2D \u2192 SPM \u2192 SPP", "DIPA \u2192 SP2D \u2192 SPP"], answerIndex: 0, explanation: "PPK mengajukan SPP, PPSPM menerbitkan SPM, KPPN menerbitkan SP2D." }]
+      },
+      {
+        heading: "Penyelesaian pembayaran dan uang persediaan",
+        body: "Pembayaran langsung (LS) dilakukan KPPN langsung kepada pihak penerima yang berhak, misalnya gaji dan belanja kontraktual berdasarkan kontrak, berita acara kemajuan/serah terima, dan dokumen tagihan. Uang persediaan diberikan kepada bendahara pengeluaran untuk belanja operasional yang tidak dapat dilakukan dengan LS; tambahan UP diberikan bila UP tidak cukup untuk kebutuhan mendesak dalam satu bulan dengan persetujuan KPPN, dan ganti UP mengisi kembali UP setelah dipertanggungjawabkan dengan SPTB dan bukti pengeluaran yang sah. PPSPM menguji kebenaran perhitungan, ketersediaan dana, kelengkapan dokumen, dan kesesuaian kontrak; tagihan tidak lengkap dikembalikan untuk dilengkapi.",
+        points: ["LS ke rekening penerima; UP untuk operasional satker.", "GUP setelah UP di-SPJ-kan.", "Tagihan tidak lengkap tidak diterbitkan SPM."],
+        sync: "Soal tryout berbentuk kasus LS/UP/TUP/GUP dan pengujian tagihan."
+      },
+      {
+        heading: "Kinerja pelaksanaan anggaran dan penatausahaan",
+        body: "Analisis kinerja pelaksanaan anggaran menilai penyerapan, konsistensi rencana penarikan dana, dan capaian output melalui Indikator Kinerja Pelaksanaan Anggaran (IKPA) dari Ditjen Perbendaharaan; penyerapan menumpuk di akhir tahun menunjukkan perencanaan kas yang kurang baik. Penatausahaan penerimaan mewajibkan bendahara penerimaan mencatat, menyetorkan ke kas negara tepat waktu, dan melaporkan \u2014 PNBP tidak boleh digunakan langsung untuk belanja. Bendahara pengeluaran mencatat seluruh transaksi dalam buku kas umum dan buku pembantu, saldo kas dicocokkan dengan uang tunai dan rekening bendahara, dan pemeriksaan kas dilakukan KPA secara berkala dan mendadak.",
+        points: ["IKPA menilai penyerapan, RPD, dan output.", "PNBP disetor ke kas negara, tidak dipakai langsung.", "BKU mencatat seluruh penerimaan dan pengeluaran bendahara."],
+        sync: "Soal tryout menguji IKPA, RPD, BKU, dan pemeriksaan kas bendahara."
+      },
+      {
+        heading: "Akuntansi K/L, kontrak pengadaan, dan pajak bendahara",
+        body: "Penyelenggaraan akuntansi dan pelaporan keuangan K/L mengacu SAP dan kebijakan akuntansi pemerintah pusat, dicatat satker dalam aplikasi SAKTI dan direkonsiliasi dengan SPAN di KPPN; laporan keuangan K/L dikonsolidasikan menjadi LKPP. Pengelolaan kontrak pengadaan meliputi pengendalian pelaksanaan, pembayaran sesuai prestasi, denda keterlambatan, adendum sesuai ketentuan, dan serah terima hasil pekerjaan dalam BAST. Bendahara adalah wajib pungut/potong pajak: PPh 21 atas penghasilan pegawai, PPh 22 atas pembelian barang, PPh 23 atas sewa/jasa tertentu, PPh final atas sewa tanah/bangunan, dan pemungutan PPN, disetor melalui e-billing dengan bukti NTPN.",
+        points: ["SAKTI di satker; SPAN di Kemenkeu/KPPN.", "BAST dasar pembayaran dan pencatatan aset.", "PPh 21 gaji, 22 barang, 23 sewa/jasa."],
+        sync: "Soal tryout menguji SAKTI/SPAN, kontrak pengadaan, dan pajak bendahara."
+      }
+    ]
+  },
+  {
+    id: "skb-statistisi",
+    track: "skb",
+    title: "SKB Statistisi Ahli Pertama",
+    subtitle: "SKB \xB7 Statistik \xB7 B/5457/2024 no. 428 \xB7 BPS",
+    info: INFO4("7.002 formasi Statistisi Ahli Pertama di BPS (BPS total 7.285)"),
+    intro: "Materi pokok Statistisi Ahli Pertama (B/5457/2024 no. 428): Kemampuan Umum adalah Statistik Dasar. Kemampuan Khusus meliputi Persiapan Kegiatan Statistik, Pengumpulan Data, Pengolahan Data, Analisis Data Statistik, dan Diseminasi Hasil Kegiatan Statistik. Pendalaman menurut sumber sekunder yang mengutip PermenPANRB 12/2022 dan kisi-kisi KemenPANRB: UU 16/1997 tentang Statistik, PP 51/1999 tentang Penyelenggaraan Statistik, Sistem Statistik Nasional, Satu Data Indonesia; statistika deskriptif; probabilitas dan distribusi Binomial, Poisson, Normal, Student-t, Chi-Square, F; statistika inferensia dasar; serta siklus kegiatan statistik dari perancangan metodologi, instrumen/kuesioner, kerangka sampel, teknik sampling, pencacahan lapangan, penanganan non-response, sampai editing, coding, dan pengolahan data. Metode SKB BPS menurut laporan formasi: hanya CAT. Regulasi pendukung: PermenPANRB 12/2022, UU 16/1997, PP 51/1999, Perpres 39/2019 tentang Satu Data Indonesia. " + SUMBER4,
+    tips: [
+      "Kuasai statistika deskriptif dan hitungan cepat: mean, median, modus, kuartil, varians, standar deviasi, skor z.",
+      "Bedakan distribusi: binomial (sukses-gagal), Poisson (kejadian per interval), normal (simetris), t (sampel kecil), chi-square (kategorik), F (ANOVA).",
+      "Pahami inferensia: estimasi, selang kepercayaan, H0/H1, kesalahan tipe I/II, p-value, korelasi bukan kausalitas.",
+      "Hafalkan siklus statistik: persiapan, pengumpulan, pengolahan, analisis, diseminasi \u2014 plus kerahasiaan data individu."
+    ],
+    topics: [
+      "Umum: UU 16/1997, PP 51/1999, SSN, dan Satu Data Indonesia",
+      "Umum: Statistika Deskriptif \u2014 Pemusatan dan Penyebaran",
+      "Umum: Probabilitas dan Distribusi (Binomial, Poisson, Normal)",
+      "Umum: Distribusi t, Chi-Square, dan F",
+      "Umum: Inferensia \u2014 Estimasi dan Selang Kepercayaan",
+      "Umum: Uji Hipotesis, Korelasi, dan Regresi",
+      "Khusus: Persiapan \u2014 Metodologi, Instrumen, Kerangka Sampel",
+      "Khusus: Teknik Sampling Probabilitas dan Nonprobabilitas",
+      "Khusus: Pengumpulan Data \u2014 Sensus, Survei, Kompilasi Administrasi",
+      "Khusus: Nonrespons, Bobot Survei, dan Kualitas Lapangan",
+      "Khusus: Pengolahan \u2014 Editing, Coding, Imputasi, Outlier",
+      "Khusus: Analisis dan Diseminasi Hasil Statistik"
+    ],
+    videos: [],
+    links: LINKS4,
+    syncNote: "Tryout SKB Statistisi Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 428, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Statistik dasar dan kelembagaan statistik",
+        body: "UU 16/1997 membagi statistik menjadi statistik dasar yang diselenggarakan BPS untuk keperluan luas dan lintas sektoral, statistik sektoral oleh instansi pemerintah sesuai tugasnya, dan statistik khusus oleh lembaga, organisasi, perorangan, dan masyarakat. PP 51/1999 mengatur penyelenggaraan statistik, Sistem Statistik Nasional mengoordinasikan penyelenggara statistik, dan Perpres 39/2019 tentang Satu Data Indonesia menuntut data akurat, mutakhir, terpadu, dan dapat dipertanggungjawabkan dengan standar data, metadata, interoperabilitas, dan kode referensi. Jabatan fungsional Statistisi diatur antara lain PermenPANRB 12/2022.",
+        points: ["Statistik dasar oleh BPS; sektoral oleh instansi; khusus oleh masyarakat.", "Satu Data Indonesia: Perpres 39/2019.", "Kerahasiaan data individu dilindungi UU Statistik."],
+        sync: "Soal tryout menguji UU 16/1997, jenis statistik, SSN, dan Satu Data Indonesia.",
+        examples: [{ question: "Mean data 4, 6, 8, 10 adalah \u2026", options: ["7", "6", "8", "28"], answerIndex: 0, explanation: "Jumlah 28 dibagi 4 sama dengan 7." }]
+      },
+      {
+        heading: "Deskriptif, probabilitas, dan distribusi",
+        body: "Statistika deskriptif merangkum data dengan tabel, grafik, ukuran pemusatan (mean, median, modus), dan penyebaran (rentang, kuartil, varians, standar deviasi, koefisien variasi). Skala pengukuran meliputi nominal, ordinal, interval, dan rasio. Probabilitas berkisar 0 sampai 1; kejadian saling lepas tidak dapat terjadi bersamaan, kejadian saling bebas tidak saling memengaruhi. Distribusi binomial memodelkan percobaan sukses-gagal berulang, Poisson jumlah kejadian per interval, normal berbentuk simetris lonceng dengan mean sama dengan median dan modus serta aturan empiris 68-95-99,7, t Student untuk sampel kecil, chi-square untuk data kategorik, dan F untuk analisis varians.",
+        points: ["SD adalah akar varians; skor z dalam satuan SD.", "Normal: mean = median = modus.", "Chi-square untuk kategorik; F untuk ANOVA."],
+        sync: "Soal tryout banyak hitungan deskriptif dan pemilihan distribusi yang tepat."
+      },
+      {
+        heading: "Inferensia: estimasi dan uji hipotesis",
+        body: "Parameter menggambarkan populasi, statistik menggambarkan sampel. Estimasi titik menduga parameter dengan satu nilai, selang kepercayaan memberi interval dengan tingkat kepercayaan tertentu; margin of error membesar bila sampel mengecil. Uji hipotesis membandingkan hipotesis nol tidak ada perbedaan/pengaruh melawan hipotesis alternatif; kesalahan tipe I menolak H0 yang benar, tipe II gagal menolak H0 yang salah, dan p-value kecil adalah bukti melawan H0. Korelasi mengukur kekuatan dan arah hubungan linear dua variabel kuantitatif dengan r antara -1 dan 1, tetapi korelasi bukan kausalitas. Regresi linear sederhana memodelkan variabel terikat dari satu variabel bebas.",
+        points: ["Parameter populasi; statistik sampel.", "Tipe I false positive; tipe II false negative.", "Korelasi bukan sebab-akibat."],
+        sync: "Soal tryout menguji selang kepercayaan, H0/H1, p-value, korelasi, dan regresi."
+      },
+      {
+        heading: "Siklus kegiatan statistik",
+        body: "Persiapan meliputi perancangan metodologi, penyusunan instrumen/kuesioner yang jelas dan tidak mengarahkan, uji coba, serta kerangka sampel yang lengkap dan mutakhir. Sampling probabilitas memberi setiap unit peluang terpilih yang diketahui dan bukan nol \u2014 acak sederhana, stratifikasi, cluster, sistematis \u2014 sedangkan nonprobabilitas seperti convenience dan purposive tidak dapat digeneralisasi secara statistik. Pengumpulan data melalui sensus seluruh populasi, survei sampel, atau kompilasi produk administrasi, dengan manajemen kualitas lapangan dan penanganan nonrespons melalui kunjungan ulang, penyesuaian bobot, dan imputasi. Pengolahan meliputi editing, coding, validasi input, pemeriksaan outlier, lalu analisis deskriptif/inferensia dan diseminasi dengan metadata, jadwal rilis, dan perlindungan kerahasiaan data individu.",
+        points: ["Strata homogen di dalam, heterogen antar strata.", "Outlier diverifikasi, tidak otomatis dihapus.", "Diseminasi menjaga kerahasiaan data individu."],
+        sync: "Soal tryout menguji sampling, nonrespons, editing-coding, dan diseminasi."
+      }
+    ]
+  },
+  {
+    id: "skb-asisten-statistisi",
+    track: "skb",
+    title: "SKB Asisten Statistisi Terampil",
+    subtitle: "SKB \xB7 Statistik \xB7 B/5457/2024 \xB7 BPS",
+    info: INFO4("Bagian dari 7.285 formasi statistik & data pembangunan \u2014 rincian per jabatan lihat daftar formasi SSCASN"),
+    intro: "Materi pokok Asisten Statistisi Terampil menurut sumber sekunder yang mengutip B/5457/2024 terdiri atas enam topik yang sama dengan Statistisi: Statistik Dasar, Persiapan Kegiatan Statistik, Pengumpulan Data, Pengolahan Data, Analisis Data Statistik, dan Diseminasi Hasil Kegiatan Statistik. Entri resminya ada di B/5457/2024; detailnya belum sempat diekstrak baris per baris dalam riset, jadi halaman ini menekankan pelaksanaan teknis/operasional kegiatan statistik di bawah bimbingan Statistisi: pencacahan lapangan, editing, coding, tabulasi, dan pelayanan data, dengan kerahasiaan data individu sesuai UU 16/1997. " + SUMBER4,
+    tips: [
+      "Kuasai konsep dasar: populasi, sampel, responden, variabel, skala nominal-ordinal-rasio, mean-median-modus.",
+      "Pahami etika lapangan: perkenalkan diri, jelaskan tujuan dan kerahasiaan, jangan menjanjikan bantuan, jangan mengganti sampel sembarangan.",
+      "Bedakan KBLI untuk lapangan usaha dan KBJI untuk jabatan/pekerjaan saat coding.",
+      "Latih hitungan praktis: persentase, pertumbuhan, rata-rata, indeks, dan membaca tabel/grafik."
+    ],
+    topics: [
+      "Umum: Statistik Dasar dan Kelembagaan Statistik",
+      "Umum: Data, Variabel, Responden, dan Skala Pengukuran",
+      "Umum: Tabel Frekuensi, Grafik, Mean, Median, Modus",
+      "Umum: Persentase, Proporsi, Indeks, dan Pertumbuhan",
+      "Umum: Peluang Dasar dan Kesalahan Pengukuran",
+      "Umum: Standar Data, Metadata, KBLI, dan KBJI",
+      "Khusus: Persiapan Lapangan dan Wilayah Kerja Statistik",
+      "Khusus: Pencacahan, Wawancara, dan Penanganan Nonrespons",
+      "Khusus: CAPI/CAWI dan Keamanan Data Lapangan",
+      "Khusus: Editing, Coding, dan Data Entry",
+      "Khusus: Tabulasi dan Analisis Deskriptif Sederhana",
+      "Khusus: Diseminasi dan Pelayanan Data Statistik"
+    ],
+    videos: [],
+    links: LINKS4,
+    syncNote: "Tryout SKB Asisten Statistisi Terampil berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti enam topik materi pokok B/5457/2024, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Konsep dasar statistik untuk petugas teknis",
+        body: "Data adalah keterangan angka atau kategori yang dikumpulkan untuk dianalisis dari responden sebagai sumber data primer, dicatat pencacah di lapangan dan diperiksa pengawas lapangan. Variabel adalah karakteristik yang nilainya berbeda antar unit, diukur dengan skala nominal seperti pekerjaan, ordinal seperti tingkat kepuasan, dan rasio seperti umur dan pendapatan. Tabel frekuensi menyajikan jumlah kemunculan kategori, histogram untuk data kuantitatif berkelompok, diagram batang membandingkan kategori, grafik garis melihat tren, dan diagram lingkaran menyajikan komposisi. Mean, median, dan modus adalah ukuran pemusatan; rentang mengukur penyebaran sederhana.",
+        points: ["Responden pemberi data; pencacah pengumpul data.", "Nominal tanpa urutan; ordinal berurutan; rasio nol mutlak.", "Garis untuk tren; lingkaran untuk komposisi."],
+        sync: "Soal tryout menguji konsep dasar, skala, dan hitungan mean-median-persentase.",
+        examples: [{ question: "Persentase 25 dari 200 adalah \u2026", options: ["12,5%", "25%", "8%", "50%"], answerIndex: 0, explanation: "25 dibagi 200 kali 100% sama dengan 12,5%." }]
+      },
+      {
+        heading: "Persiapan dan pencacahan lapangan",
+        body: "Persiapan lapangan meliputi mempelajari pedoman dan kuesioner, peta wilayah kerja, serta daftar sampel; blok sensus adalah wilayah kerja pencacahan berbatas jelas, satuan lingkungan setempat contohnya RT/RW, dan listing mendaftar unit dalam wilayah kerja sebelum pencacahan. Sampel terpilih tidak diganti sembarangan; rumah tangga yang tidak ditemui dikunjungi ulang dan dicatat statusnya, penggantian hanya sesuai prosedur dan persetujuan pengawas. Wawancara diawali perkenalan, tanda pengenal, dan penjelasan tujuan serta kerahasiaan; pertanyaan dibacakan sesuai redaksi pedoman, probing menggali jawaban belum jelas tanpa mengarahkan, dan petugas dilarang menjanjikan bantuan kepada responden.",
+        points: ["Sampel tidak diganti tanpa prosedur.", "Probing netral, tidak mengarahkan.", "Jangan menjanjikan bantuan/program."],
+        sync: "Soal tryout berbentuk kasus lapangan: nonrespons, penolakan, dan etika wawancara."
+      },
+      {
+        heading: "Pengolahan: editing, coding, dan tabulasi",
+        body: "Editing memeriksa kelengkapan, konsistensi, dan kewajaran jawaban; kuesioner belum lengkap dikonfirmasi untuk dilengkapi, bukan diisi perkiraan petugas. Coding memberi kode pada jawaban menggunakan KBLI untuk lapangan usaha dan KBJI untuk jabatan/pekerjaan. Data entry harus sesuai dokumen sumber dengan validasi dan pemeriksaan ulang, double entry membandingkan dua kali input untuk menemukan kesalahan ketik, dan data duplikat ditangani sesuai prosedur deduplikasi. Tabulasi menyajikan data dalam tabel kategori/variabel, tabel silang menyajikan hubungan dua variabel kategorik, dengan sumber data dan catatan kaki serta pembulatan yang konsisten.",
+        points: ["KBLI lapangan usaha; KBJI jabatan.", "Editing memeriksa kelengkapan dan konsistensi.", "Sumber data wajib dicantumkan pada tabel."],
+        sync: "Soal tryout menguji editing, coding KBLI/KBJI, data entry, dan tabulasi."
+      },
+      {
+        heading: "Analisis sederhana dan diseminasi",
+        body: "Analisis deskriptif sederhana menghitung persentase, rata-rata, pertumbuhan antarperiode, dan indeks terhadap periode dasar; indeks 110 berarti naik 10% dari periode dasar. Survei utama BPS antara lain Susenas untuk sosial ekonomi rumah tangga, Sakernas untuk ketenagakerjaan, dan Survei Harga Konsumen untuk IHK dan inflasi; kemiskinan diukur dari pengeluaran rumah tangga Susenas dan IPM dari kesehatan, pendidikan, dan standar hidup layak. Diseminasi menyajikan data agregat ringkasan kelompok, bukan individu teridentifikasi, dan pelayanan data dilakukan sesuai prosedur dengan menjaga kerahasiaan data individu.",
+        points: ["Pertumbuhan = selisih dibagi nilai awal.", "Susenas sosial ekonomi; Sakernas ketenagakerjaan.", "Data agregat melindungi kerahasiaan."],
+        sync: "Soal tryout menguji hitungan pertumbuhan, survei BPS, dan pelayanan data."
+      }
+    ]
+  },
+  {
+    id: "skb-surveyor-pemetaan",
+    track: "skb",
+    title: "SKB Surveyor Pemetaan Ahli Pertama",
+    subtitle: "SKB \xB7 Statistik & Data \xB7 B/5457/2024 no. 429",
+    info: INFO4("Bagian dari 7.285 formasi statistik & data pembangunan \u2014 rincian per jabatan lihat daftar formasi SSCASN"),
+    intro: "Materi pokok Surveyor Pemetaan Ahli Pertama (B/5457/2024 no. 429): Kemampuan Umum adalah Pemahaman Dasar Informasi Geospasial. Kemampuan Khusus meliputi pengukuran/pengumpulan dan pengolahan data hasil survei terestris dan survei hidrografi; pengumpulan dan pengolahan data fotogrametri/foto udara; penyajian data hasil survei; pengolahan data penginderaan jauh; serta pemanfaatan data dan informasi geospasial. Informasi geospasial diatur UU 4/2011 dengan BIG sebagai penyelenggara informasi geospasial dasar dan SRGI2013 sebagai sistem referensi geospasial Indonesia. " + SUMBER4,
+    tips: [
+      "Kuasai skala peta dan hitungannya: 1:50.000 berarti 1 cm di peta sama dengan 500 meter di lapangan.",
+      "Bedakan data vektor (titik, garis, poligon) dan raster (grid/piksel), serta overlay dan buffer dalam SIG.",
+      "Hafalkan alat dan fungsinya: total station sudut-jarak, waterpass beda tinggi, echosounder kedalaman, GNSS posisi satelit.",
+      "Pahami datum, geoid vs elipsoid, azimut, kontur rapat berarti lereng curam."
+    ],
+    topics: [
+      "Umum: Pemahaman Dasar Informasi Geospasial UU 4/2011",
+      "Umum: Peta, Skala, Proyeksi, dan Sistem Koordinat",
+      "Umum: Datum, SRGI2013, Geoid, dan Elipsoid",
+      "Umum: Azimut, Jarak, Beda Tinggi, dan Kontur",
+      "Umum: SIG \u2014 Vektor, Raster, Overlay, Buffer",
+      "Umum: GNSS dan Titik Kontrol Geodetik",
+      "Khusus: Survei Terestris \u2014 Poligon, Detail, Sipat Datar",
+      "Khusus: Survei Hidrografi dan Batimetri",
+      "Khusus: Fotogrametri dan Foto Udara",
+      "Khusus: Penyajian Data Hasil Survei",
+      "Khusus: Pengolahan Data Penginderaan Jauh",
+      "Khusus: Pemanfaatan Data dan Informasi Geospasial"
+    ],
+    videos: [],
+    links: LINKS4,
+    syncNote: "Tryout SKB Surveyor Pemetaan Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 429, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Dasar informasi geospasial dan peta",
+        body: "UU 4/2011 mendefinisikan data geospasial sebagai data tentang lokasi geografis, dimensi, dan karakteristik objek di bawah, pada, atau di atas permukaan bumi; informasi geospasial adalah data yang sudah diolah untuk perumusan kebijakan dan pengambilan keputusan terkait ruang kebumian, dengan BIG sebagai penyelenggara informasi geospasial dasar. Peta menggambarkan permukaan bumi pada bidang datar dengan skala dan sistem proyeksi yang menimbulkan distorsi; skala besar menggambarkan wilayah sempit lebih rinci. Koordinat geografis menggunakan lintang dan bujur, datum geodetik seperti SRGI2013 menjadi acuan koordinat, geoid mendekati permukaan laut rata-rata sebagai acuan ketinggian ortometrik, sedangkan GNSS memberi ketinggian elipsoid.",
+        points: ["Skala 1:50.000: 1 cm = 500 m.", "Lintang 0 khatulistiwa; bujur 0 Greenwich.", "Kontur rapat = lereng curam."],
+        sync: "Soal tryout menguji skala, proyeksi, datum, azimut, dan kontur.",
+        examples: [{ question: "Jarak dua titik di peta skala 1:25.000 adalah 4 cm. Jarak sebenarnya adalah \u2026", options: ["1 kilometer", "100 meter", "10 kilometer", "250 meter"], answerIndex: 0, explanation: "4 cm \xD7 25.000 = 100.000 cm = 1.000 meter = 1 kilometer." }]
+      },
+      {
+        heading: "SIG, GNSS, dan titik kontrol",
+        body: "Sistem Informasi Geografis mengelola data vektor berbentuk titik, garis, dan poligon untuk objek diskret serta data raster grid/piksel untuk citra dan fenomena kontinu, dalam layer tema yang dapat ditumpangsusunkan melalui overlay dan dianalisis kedekatannya dengan buffer. Atribut adalah informasi deskriptif yang melekat pada objek spasial, metadata menjelaskan sumber, kualitas, waktu, dan metode pembuatan data. GNSS meliputi GPS, GLONASS, Galileo, dan BeiDou; ketelitian posisi dipengaruhi geometri satelit dan multipath. Jaringan titik kontrol geodetik menjadi kerangka acuan pengukuran, benchmark adalah titik kontrol ketinggian, dan CORS menyediakan data koreksi untuk pengukuran posisi teliti seperti RTK sentimeter.",
+        points: ["Vektor titik-garis-poligon; raster piksel.", "Overlay menumpangsusunkan layer.", "RTK memberi posisi real time teliti sentimeter."],
+        sync: "Soal tryout menguji SIG, GNSS, multipath, dan titik kontrol."
+      },
+      {
+        heading: "Survei terestris dan hidrografi",
+        body: "Survei terestris mengukur langsung di permukaan tanah: total station mengukur sudut horizontal, sudut vertikal, dan jarak elektronik; theodolite mengukur sudut; waterpass mengukur beda tinggi dengan garis bidik horizontal dan rambu ukur. Pengukuran poligon menghubungkan rangkaian titik dengan sudut dan jarak, poligon tertutup berakhir pada titik awal untuk kontrol kesalahan, pengukuran detail situasi memperoleh posisi objek untuk peta, dan sipat datar profil menyajikan penampang jalur. Survei hidrografi memetakan perairan dan kedalaman dengan echosounder berdasarkan waktu tempuh gelombang suara pantul, multibeam menyapu dasar perairan, pasang surut diamati untuk mereduksi kedalaman terhadap datum peta laut, dan batimetri menyajikan topografi dasar perairan.",
+        points: ["Total station sudut dan jarak; waterpass beda tinggi.", "Poligon tertutup kembali ke titik awal.", "Echosounder mengukur kedalaman dari pantulan suara."],
+        sync: "Soal tryout menguji alat ukur, poligon, sipat datar, dan hidrografi."
+      },
+      {
+        heading: "Fotogrametri, penginderaan jauh, dan pemanfaatan IG",
+        body: "Fotogrametri memperoleh ukuran dan bentuk objek dari foto udara pesawat/drone dengan pertampalan untuk model tiga dimensi, diikat titik kontrol tanah ke sistem koordinat, dan ortofoto adalah foto yang dikoreksi berskala seragam seperti peta. DEM menyajikan ketinggian grid, DSM termasuk bangunan dan vegetasi, DTM permukaan tanah tanpa bangunan/vegetasi. Pengolahan penginderaan jauh meliputi koreksi geometrik dan radiometrik serta klasifikasi terbimbing dengan area latih atau tidak terbimbing berdasarkan kesamaan spektral; NDVI menilai kehijauan vegetasi. Hasil survei disajikan sebagai peta situasi, profil, tabel koordinat, dan laporan teknis, dimanfaatkan untuk tata ruang, mitigasi bencana, infrastruktur, dan pengukuran bidang tanah oleh ATR/BPN.",
+        points: ["GCP mengikat model foto ke koordinat tanah.", "DSM termasuk bangunan; DTM tanah kosong.", "NDVI untuk kerapatan vegetasi."],
+        sync: "Soal tryout menguji fotogrametri, DEM/DSM/DTM, klasifikasi citra, dan pemanfaatan IG."
+      }
+    ]
+  }
+];
+
+// src/belajar-skb.ts
+var SUMBER5 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
 var SKB_BELAJAR_PAGES = [
   {
     id: "skb-polhut",
@@ -13879,7 +15445,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
     ],
-    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER4,
+    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER5,
     tips: [
       "Kuasai peraturan inti: UU 41/1999 Kehutanan, UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan, UU 5/1990 Konservasi, PP 23/2021 Penyelenggaraan Kehutanan.",
       "Latih soal studi kasus: penindakan di tempat kejadian, dokumen angkutan hasil hutan (SKSHH), dan prosedur yustisi.",
@@ -14001,7 +15567,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Catatan angka formasi", value: "Angka rincian per instansi; sumber lain menyebut headline berbeda \u2014 pakai rincian ini dengan catatan selisih sumber" }
     ],
-    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER4,
+    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER5,
     tips: [
       "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
       "Hafalkan prinsip etik: otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan, veracity, fidelity.",
@@ -14134,7 +15700,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
       { label: "Catatan jumlah soal", value: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin bila sudah terkonfirmasi" }
     ],
-    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER4,
+    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER5,
     tips: [
       "Kuasai regulasi inti: UU 17/2023, PP 28/2024 (termasuk pengecualian obat keras tertentu Pasal 922), Permenkes 72/2016 dan 74/2016.",
       "Latih perhitungan farmasi: dosis mg/kgBB, konversi sirup mg/5 ml, pengenceran C1V1=C2V2, jumlah obat.",
@@ -14264,7 +15830,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Metode Kemendiktisaintek", value: "CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5)" },
       { label: "Metode Kemenag", value: "CAT 50% + Praktik & Sikap Kerja Berwawasan Moderasi Beragama 40% + Wawancara Moderasi Beragama 10%" }
     ],
-    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER4,
+    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER5,
     tips: [
       "Kuasai Tri Dharma dan etika akademik: plagiarisme, integritas, konflik kepentingan, penilaian objektif.",
       "Latih penalaran: silogisme, deret, persentase, korelasi vs kausalitas, berpikir kritis-kreatif-strategis.",
@@ -14380,6 +15946,7 @@ var SKB_BELAJAR_PAGES = [
 SKB_BELAJAR_PAGES.push(...SKB_BATCH2_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH3_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH4_BELAJAR_PAGES);
+SKB_BELAJAR_PAGES.push(...SKB_BATCH5_BELAJAR_PAGES);
 
 // src/belajar.ts
 var BELAJAR_AI_VIDEOS = {
@@ -16588,6 +18155,182 @@ var DEFAULT_PACKAGES = [
     isFree: 0,
     active: 1,
     sort: 54
+  },
+  {
+    slug: "skb-auditor-gratis",
+    track: "skb",
+    title: "SKB Auditor Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 60 (standar audit, kode etik, SPIP, fraud) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 55
+  },
+  {
+    slug: "skb-auditor",
+    track: "skb",
+    title: "SKB Auditor Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 60 (assurance/consulting, audit universe, governance-risk-control, KKA), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 56
+  },
+  {
+    slug: "skb-analis-anggaran-gratis",
+    track: "skb",
+    title: "SKB Analis Anggaran Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 5 (UU 17/2003, APBN, defisit, PNBP) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 57
+  },
+  {
+    slug: "skb-analis-anggaran",
+    track: "skb",
+    title: "SKB Analis Anggaran Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 5 (Nota Keuangan, RKA-K/L, HKPD, PP 6/2023), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 58
+  },
+  {
+    slug: "skb-pemeriksa-bpk-gratis",
+    track: "skb",
+    title: "SKB Pemeriksa BPK Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 194 (lembaga BPK, IIP, opini LK, pengadaan) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 59
+  },
+  {
+    slug: "skb-pemeriksa-bpk",
+    track: "skb",
+    title: "SKB Pemeriksa Ahli Pertama (BPK)",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 194 (SPKN, SPI, pelaporan, auditing data), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 60
+  },
+  {
+    slug: "skb-analis-keuangan-gratis",
+    track: "skb",
+    title: "SKB Analis Keuangan Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 15 (akuntansi pemerintah, statistik, ekonomi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 61
+  },
+  {
+    slug: "skb-analis-keuangan",
+    track: "skb",
+    title: "SKB Analis Keuangan Pusat dan Daerah Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 15 (keuangan negara/daerah, desentralisasi fiskal, hukum administrasi keuangan), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 62
+  },
+  {
+    slug: "skb-pranata-keuangan-apbn-gratis",
+    track: "skb",
+    title: "SKB Pranata Keuangan APBN Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 402 (keuangan negara, perbendaharaan, pemeriksaan) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 63
+  },
+  {
+    slug: "skb-pranata-keuangan-apbn",
+    track: "skb",
+    title: "SKB Pranata Keuangan APBN Terampil",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 402 (penyelesaian pembayaran, IKPA, penatausahaan, akuntansi K/L, kontrak pengadaan), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 64
+  },
+  {
+    slug: "skb-statistisi-gratis",
+    track: "skb",
+    title: "SKB Statistisi Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 428 (statistik dasar, distribusi, inferensia) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 65
+  },
+  {
+    slug: "skb-statistisi",
+    track: "skb",
+    title: "SKB Statistisi Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 428 (persiapan, pengumpulan, pengolahan, analisis, diseminasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 66
+  },
+  {
+    slug: "skb-asisten-statistisi-gratis",
+    track: "skb",
+    title: "SKB Asisten Statistisi Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 enam topik (statistik dasar, pencacahan, editing) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 67
+  },
+  {
+    slug: "skb-asisten-statistisi",
+    track: "skb",
+    title: "SKB Asisten Statistisi Terampil",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 enam topik (persiapan, pengumpulan, pengolahan, analisis, diseminasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 68
+  },
+  {
+    slug: "skb-surveyor-pemetaan-gratis",
+    track: "skb",
+    title: "SKB Surveyor Pemetaan Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 429 (informasi geospasial, peta, SIG, GNSS) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 69
+  },
+  {
+    slug: "skb-surveyor-pemetaan",
+    track: "skb",
+    title: "SKB Surveyor Pemetaan Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 429 (survei terestris-hidrografi, fotogrametri, penginderaan jauh), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 70
   }
 ];
 var DEFAULT_SETTINGS = {
@@ -16891,7 +18634,15 @@ function unlocksFor(packageSlug) {
       "skb-guru",
       "skb-jaksa",
       "skb-analis-hukum",
-      "skb-pemeriksa-keimigrasian"
+      "skb-pemeriksa-keimigrasian",
+      "skb-auditor",
+      "skb-analis-anggaran",
+      "skb-pemeriksa-bpk",
+      "skb-analis-keuangan",
+      "skb-pranata-keuangan-apbn",
+      "skb-statistisi",
+      "skb-asisten-statistisi",
+      "skb-surveyor-pemetaan"
     ];
   return [packageSlug];
 }
@@ -17680,7 +19431,15 @@ var Actions = {
         "skb-pemeriksa-keimigrasian": [
           "skb-pemeriksa-keimigrasian-gratis",
           "skb-pemeriksa-keimigrasian"
-        ]
+        ],
+        "skb-auditor": ["skb-auditor-gratis", "skb-auditor"],
+        "skb-analis-anggaran": ["skb-analis-anggaran-gratis", "skb-analis-anggaran"],
+        "skb-pemeriksa-bpk": ["skb-pemeriksa-bpk-gratis", "skb-pemeriksa-bpk"],
+        "skb-analis-keuangan": ["skb-analis-keuangan-gratis", "skb-analis-keuangan"],
+        "skb-pranata-keuangan-apbn": ["skb-pranata-keuangan-apbn-gratis", "skb-pranata-keuangan-apbn"],
+        "skb-statistisi": ["skb-statistisi-gratis", "skb-statistisi"],
+        "skb-asisten-statistisi": ["skb-asisten-statistisi-gratis", "skb-asisten-statistisi"],
+        "skb-surveyor-pemetaan": ["skb-surveyor-pemetaan-gratis", "skb-surveyor-pemetaan"]
       };
       const relatedFor = (pageId, track) => {
         if (track === "skb") {
