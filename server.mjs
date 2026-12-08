@@ -7,9 +7,11 @@
 //     - ctx.db      -> libsql SQLite file + Drizzle (schema lives inside the
 //                      actions bundle; this adapter only supplies the driver)
 //     - ctx.invalidateQueries -> no-op (client refetches on focus/actions)
-//   * Applies the Drizzle SQL migrations in drizzle/ on a fresh database
-//     (0001 creates the legacy `entries` table, 0002 replaces it with the
-//     real tables: packages, orders, attempts, settings).
+//   * Applies the Drizzle SQL migrations in drizzle/ and tracks them in
+//     _migrations_applied, so new migrations also run on an existing
+//     database (0001 creates the legacy `entries` table, 0002 replaces
+//     it with the real tables, 0003 adds participants + Akses Semua,
+//     0004 updates descriptions).
 //
 // What this file does NOT do:
 //   * It does not rebuild or modify client/dist or server/dist.
@@ -83,19 +85,48 @@ async function tableExists(name) {
   return r.rows.length > 0;
 }
 
+// Migration tracking: _migrations_applied records every migration file
+// already applied to this database, so a redeploy with new migrations
+// applies only the pending ones instead of skipping everything when
+// the schema already exists (the v1 bug: 0003/0004 never ran on the
+// live database because the packages table already existed, which
+// broke getHome with "no such column: attempts.participant_id").
+async function appliedMigrations() {
+  await dbClient.execute(
+    "CREATE TABLE IF NOT EXISTS _migrations_applied (name TEXT PRIMARY KEY, applied_at INTEGER NOT NULL)",
+  );
+  const r = await dbClient.execute("SELECT name FROM _migrations_applied");
+  return new Set(r.rows.map((row) => row.name));
+}
+
 async function runMigrationFile(file) {
   const sql = await readFile(path.join(DRIZZLE_DIR, file), "utf8");
   const cleaned = sql
     .split("\n")
     .filter((l) => !l.trimStart().startsWith("-->"))
     .join("\n");
-  // libsql executeMultiple runs a multi-statement script.
-  if (typeof dbClient.executeMultiple === "function") {
-    await dbClient.executeMultiple(cleaned);
-  } else {
+  // Run each migration inside its own transaction (and record it in
+  // the same transaction) so a failure or a restart mid-file never
+  // leaves the schema half-applied. Statements run one by one: this
+  // libsql version's executeMultiple() ends the surrounding
+  // transaction by itself, so it cannot be used inside BEGIN/COMMIT.
+  // (All current migration files use ";" only as a statement
+  // terminator, so splitting on it is safe.)
+  await dbClient.execute("BEGIN");
+  try {
     for (const stmt of cleaned.split(";")) {
       if (stmt.trim()) await dbClient.execute(stmt);
     }
+    await dbClient.execute({
+      sql: "INSERT OR IGNORE INTO _migrations_applied (name, applied_at) VALUES (?, ?)",
+      args: [file, Date.now()],
+    });
+    await dbClient.execute("COMMIT");
+  } catch (e) {
+    try {
+      await dbClient.execute("ROLLBACK");
+    } catch {}
+    throw e;
   }
   log(`migration applied: ${file}`);
 }
@@ -104,14 +135,26 @@ async function migrateIfNeeded() {
   const files = (await readdir(DRIZZLE_DIR))
     .filter((f) => f.endsWith(".sql"))
     .sort();
-  if (!(await tableExists("packages"))) {
-    // Fresh DB: run every migration in order (0001 creates the legacy
-    // `entries` table, 0002 replaces it with the real tables).
-    for (const f of files) await runMigrationFile(f);
-  } else {
-    log("migrations: schema already present, nothing to run");
+  const applied = await appliedMigrations();
+  if (applied.size === 0 && (await tableExists("packages"))) {
+    // Database created before migration tracking existed (v1 shipped
+    // 0001 and 0002): its schema already includes those two, so mark
+    // them applied and only run what came after.
+    for (const f of files) {
+      if (f < "0003") {
+        await dbClient.execute({
+          sql: "INSERT OR IGNORE INTO _migrations_applied (name, applied_at) VALUES (?, ?)",
+          args: [f, Date.now()],
+        });
+      }
+    }
+    log("migrations: bootstrapped tracking from existing v1 schema");
   }
-  for (const t of ["packages", "orders", "attempts", "settings"]) {
+  const appliedNow = await appliedMigrations();
+  for (const f of files) {
+    if (!appliedNow.has(f)) await runMigrationFile(f);
+  }
+  for (const t of ["packages", "orders", "attempts", "settings", "participants", "participant_sessions"]) {
     if (!(await tableExists(t))) {
       throw new Error(`migration incomplete: table ${t} missing`);
     }
