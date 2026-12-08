@@ -8673,7 +8673,7 @@ var SKB_BATCH3_EXAMS = {
   "skb-teknisi-elektromedis": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, ELEKTROMEDIS_UMUM), ...mk2(KHUSUS2, ELEKTROMEDIS_KHUSUS)] }
 };
 
-// src/questions-skb.ts
+// src/questions-skb-batch4.ts
 function shuffled3(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
@@ -8700,6 +8700,564 @@ var mk3 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => 
 });
 var UMUM3 = "Kemampuan Umum";
 var KHUSUS3 = "Kemampuan Khusus";
+var GURU_UMUM = [
+  ["Menurut Ausubel, belajar bermakna terjadi apabila pengetahuan baru \u2026", ["Dihubungkan dengan struktur pengetahuan yang sudah dimiliki murid", "Dihafalkan kata demi kata tanpa kaitan", "Disampaikan dengan ceramah yang panjang", "Diberikan hadiah setiap selesai", "Diulang-ulang sampai otomatis"], 0, "Ausubel: belajar bermakna = materi baru dikaitkan dengan konsep relevan yang sudah ada di struktur kognitif."],
+  ["Advance organizer dalam teori Ausubel berfungsi sebagai \u2026", ["Kerangka awal yang menjembatani pengetahuan lama dan materi baru", "Alat untuk menghukum murid yang terlambat", "Daftar hadir di awal pelajaran", "Soal latihan di akhir bab", "Media hiburan pembuka kelas"], 0, "Advance organizer disajikan sebelum materi untuk memberi kerangka pengait konsep."],
+  ["Menurut Piaget, anak usia sekitar 7\u201311 tahun berada pada tahap \u2026", ["Operasional konkret", "Sensorimotor", "Praoperasional", "Operasional formal", "Dewasa awal"], 0, "Operasional konkret (7\u201311 tahun): berpikir logis tentang objek konkret, memahami konservasi."],
+  ["Kemampuan memahami bahwa benda tetap ada walau tidak terlihat (object permanence) berkembang pada tahap \u2026", ["Sensorimotor", "Praoperasional", "Operasional konkret", "Operasional formal", "Remaja"], 0, "Object permanence adalah capaian tahap sensorimotor (0\u20132 tahun)."],
+  ["Egosentrisme, yaitu kesulitan melihat sudut pandang orang lain, khas pada tahap Piaget \u2026", ["Praoperasional", "Sensorimotor", "Operasional konkret", "Operasional formal", "Dewasa"], 0, "Anak praoperasional (2\u20137 tahun) masih egosentris dan berpikir intuitif."],
+  ["Berpikir abstrak dan hipotetis-deduktif menurut Piaget muncul pada tahap \u2026", ["Operasional formal", "Praoperasional", "Sensorimotor", "Operasional konkret", "Bayi"], 0, "Operasional formal (11 tahun ke atas): penalaran abstrak dan hipotetis."],
+  ["Zone of Proximal Development (ZPD) menurut Vygotsky adalah jarak antara \u2026", ["Kemampuan mandiri murid dan kemampuan dengan bantuan orang yang lebih ahli", "Nilai tertinggi dan terendah di kelas", "Usia kronologis dan usia mental", "Materi mudah dan materi sulit", "Sekolah dan rumah murid"], 0, "ZPD = wilayah tugas yang belum bisa mandiri tetapi bisa dengan bimbingan."],
+  ["Bantuan bertahap yang dikurangi sedikit demi sedikit seiring kemandirian murid disebut \u2026", ["Scaffolding", "Drilling", "Punishment", "Streaming", "Remedial"], 0, "Scaffolding: dukungan sementara yang dilepas bertahap."],
+  ["Dalam Taksonomi Bloom revisi (Anderson & Krathwohl), tingkatan kognitif tertinggi adalah \u2026", ["Mencipta (create)", "Mengingat (remember)", "Memahami (understand)", "Menerapkan (apply)", "Menganalisis (analyze)"], 0, "Urutan revisi: mengingat, memahami, menerapkan, menganalisis, mengevaluasi, mencipta."],
+  ["Ranah Bloom yang berkaitan dengan sikap, nilai, dan apresiasi adalah ranah \u2026", ["Afektif", "Kognitif", "Psikomotorik", "Kognitif tingkat tinggi", "Motorik kasar"], 0, "Afektif = sikap dan nilai; kognitif = pengetahuan; psikomotorik = keterampilan gerak."],
+  ["Keterampilan melakukan gerakan terampil dan terkoordinasi termasuk ranah \u2026", ["Psikomotorik", "Afektif", "Kognitif", "Afektif tingkat menerima", "Kognitif mengingat"], 0, "Psikomotorik berkaitan dengan keterampilan fisik/motorik."],
+  ["Menurut Gagne, peristiwa pembelajaran pertama untuk memulai pelajaran adalah \u2026", ["Menarik perhatian murid", "Memberikan tes akhir", "Memberikan umpan balik", "Menilai kinerja", "Meningkatkan retensi"], 0, "Sembilan peristiwa Gagne diawali gaining attention, lalu menyampaikan tujuan."],
+  ["Dalam teori Skinner, penguatan positif (positive reinforcement) adalah \u2026", ["Pemberian stimulus menyenangkan setelah perilaku agar perilaku berulang", "Penghilangan stimulus menyenangkan", "Pemberian hukuman fisik", "Pengabaian perilaku murid", "Ancaman sebelum perilaku terjadi"], 0, "Reinforcement positif menambah stimulus menyenangkan untuk memperkuat perilaku."],
+  ["Penguatan negatif (negative reinforcement) berbeda dari hukuman karena penguatan negatif \u2026", ["Menghilangkan stimulus tidak menyenangkan sehingga perilaku yang diinginkan menguat", "Memberikan stimulus tidak menyenangkan", "Bertujuan melemahkan perilaku", "Selalu berupa hukuman fisik", "Tidak berpengaruh pada perilaku"], 0, "Negative reinforcement menguatkan perilaku; punishment melemahkannya. Keduanya sering tertukar."],
+  ["Motivasi intrinsik ditandai oleh \u2026", ["Dorongan belajar dari minat dan kepuasan diri sendiri", "Belajar demi hadiah orang tua", "Belajar karena takut hukuman", "Belajar demi peringkat kelas", "Belajar karena disuruh guru"], 0, "Intrinsik berasal dari dalam diri; ekstrinsik dari imbalan/hukuman luar."],
+  ["Dalam hierarki kebutuhan Maslow, kebutuhan yang harus terpenuhi sebelum kebutuhan penghargaan adalah \u2026", ["Kebutuhan rasa aman dan kasih sayang/sosial", "Aktualisasi diri", "Kebutuhan estetika", "Kebutuhan kognitif", "Penghargaan diri"], 0, "Urutan Maslow: fisiologis, rasa aman, sosial/kasih sayang, penghargaan, aktualisasi diri."],
+  ["Krisis psikososial remaja menurut Erikson adalah \u2026", ["Identitas versus kebingungan peran", "Kepercayaan versus ketidakpercayaan", "Inisiatif versus rasa bersalah", "Integritas versus keputusasaan", "Otonomi versus malu"], 0, "Remaja menghadapi identity vs role confusion."],
+  ["Anak berkebutuhan khusus dalam pendidikan inklusif berhak \u2026", ["Belajar bersama murid lain dengan dukungan dan penyesuaian yang wajar", "Selalu dipisahkan dari kelas reguler", "Tidak mengikuti asesmen apa pun", "Hanya belajar keterampilan hidup", "Dibebaskan dari semua tujuan belajar"], 0, "Inklusi: belajar bersama dengan akomodasi dan dukungan sesuai kebutuhan."],
+  ["Rencana Pembelajaran Individual (IEP/RPI) disusun berdasarkan \u2026", ["Hasil asesmen kebutuhan dan kemampuan individual murid", "Keinginan orang tua semata", "Nilai rata-rata kelas", "Jadwal pelajaran sekolah", "Buku teks yang tersedia"], 0, "IEP berangkat dari asesmen individual murid berkebutuhan khusus."],
+  ["Komponen tujuan pembelajaran (learning objective) yang baik menurut format ABCD mencakup \u2026", ["Audience, Behavior, Condition, Degree", "Activity, Book, Class, Duration", "Aim, Background, Content, Design", "Assessment, Behavior, Curriculum, Degree", "Audience, Book, Condition, Design"], 0, "ABCD: siapa muridnya, perilaku teramati, kondisi, dan kriteria ketercapaian."],
+  ["Dimensi Profil Pelajar Indonesia 'bernalar kritis' tampak ketika murid \u2026", ["Menganalisis informasi dan mengevaluasi argumen sebelum mengambil keputusan", "Menghafal semua materi tanpa bertanya", "Selalu mengikuti pendapat mayoritas", "Menghindari soal yang sulit", "Menyalin jawaban teman"], 0, "Bernalar kritis: memproses informasi, menganalisis, dan mengevaluasi penalaran."],
+  ["Working memory (memori kerja) memiliki keterbatasan utama berupa \u2026", ["Kapasitas dan durasi penyimpanan yang terbatas", "Tidak bisa menyimpan gambar", "Hanya bekerja saat tidur", "Kapasitasnya tidak terbatas", "Hanya menyimpan emosi"], 0, "Memori kerja terbatas kapasitasnya; karena itu materi perlu dipecah (chunking)."],
+  ["Pengetahuan deklaratif adalah pengetahuan tentang \u2026", ["Fakta dan konsep (mengetahui bahwa)", "Cara melakukan keterampilan (mengetahui bagaimana)", "Gerakan otot otomatis", "Kebiasaan tanpa sadar", "Refleks tubuh"], 0, "Deklaratif = knowing that; prosedural = knowing how."],
+  ["Pengetahuan prosedural paling tepat dilatih melalui \u2026", ["Praktik berulang dengan umpan balik", "Membaca definisi saja", "Menghafal daftar istilah", "Mendengarkan ceramah tanpa latihan", "Menyalin catatan"], 0, "Keterampilan prosedural terbentuk lewat latihan dan umpan balik."],
+  ["Retrieval practice adalah strategi belajar dengan cara \u2026", ["Mengingat kembali materi dari memori, misalnya lewat kuis latihan", "Membaca ulang catatan berkali-kali", "Menandai teks dengan stabilo", "Menyalin buku teks", "Belajar sambil mendengarkan musik keras"], 0, "Mengambil kembali dari memori memperkuat retensi lebih dari sekadar membaca ulang."],
+  ["Spaced repetition berarti \u2026", ["Mengulang belajar dalam jeda waktu yang tersebar", "Belajar semalam suntuk sebelum ujian", "Mengulang soal yang sama 100 kali berturut-turut", "Belajar di banyak tempat sekaligus", "Menghafal tanpa jeda istirahat"], 0, "Pengulangan berjeda (spacing effect) lebih efektif daripada belajar maraton."],
+  ["Metakognisi adalah kemampuan murid untuk \u2026", ["Menyadari dan mengatur proses berpikir serta belajarnya sendiri", "Menghafal lebih cepat dari teman", "Berhitung tanpa alat bantu", "Membaca pikiran orang lain", "Menulis dengan sangat rapi"], 0, "Metakognisi: merencanakan, memantau, dan mengevaluasi belajar sendiri."],
+  ["Menurut Gardner, kecerdasan interpersonal tampak pada murid yang \u2026", ["Peka memahami perasaan dan bekerja sama dengan orang lain", "Unggul dalam berhitung", "Mahir menggambar peta", "Cepat menghafal nada musik", "Lincah dalam olahraga"], 0, "Interpersonal = memahami dan berinteraksi dengan orang lain."],
+  ["Konservasi dalam teori Piaget adalah pemahaman bahwa \u2026", ["Jumlah/isi benda tetap sama meski bentuk wadahnya berubah", "Benda hilang bila tidak terlihat", "Semua benda harus dihemat", "Anak harus meniru orang dewasa", "Waktu berjalan mundur"], 0, "Konservasi: kuantitas tetap walau tampilan berubah, capaian operasional konkret."],
+  ["Teori belajar sosial Bandura menekankan belajar melalui \u2026", ["Pengamatan dan peniruan model (observational learning)", "Hukuman yang konsisten", "Pengulangan mekanis", "Kematangan biologis saja", "Hadiah materi"], 0, "Bandura: belajar observasional/modeling dan self-efficacy."],
+  ["Self-efficacy menurut Bandura adalah \u2026", ["Keyakinan murid atas kemampuannya menyelesaikan tugas tertentu", "Harga diri secara umum", "Kemampuan menghafal rumus", "Kepercayaan guru kepada murid", "Nilai rapor murid"], 0, "Self-efficacy bersifat spesifik tugas dan memengaruhi usaha serta ketekunan."],
+  ["Murid yang mengatribusikan kegagalan pada kurangnya usaha (bukan kurang bakat) cenderung \u2026", ["Lebih tekun mencoba strategi lain", "Menyerah selamanya", "Menghindari semua tugas", "Menyalahkan guru", "Berhenti belajar"], 0, "Atribusi pada usaha yang dapat dikendalikan menumbuhkan ketekunan (teori atribusi Weiner)."],
+  ["Orientasi tujuan penguasaan (mastery goal) ditandai fokus pada \u2026", ["Memahami materi dan memperbaiki kemampuan diri", "Mengalahkan nilai teman", "Terlihat pintar di depan kelas", "Menghindari terlihat bodoh", "Mendapat hadiah terbesar"], 0, "Mastery goal berorientasi belajar; performance goal berorientasi penilaian orang lain."],
+  ["Keadaan flow dalam belajar terjadi ketika \u2026", ["Tantangan tugas seimbang dengan keterampilan murid", "Tugas jauh lebih mudah dari kemampuan", "Tugas mustahil dikerjakan", "Murid mengantuk di kelas", "Guru berbicara tanpa henti"], 0, "Flow (Csikszentmihalyi): tantangan dan keterampilan seimbang."],
+  ["Beban kognitif (cognitive load) yang berlebihan dapat dikurangi dengan \u2026", ["Memecah materi kompleks menjadi langkah-langkah kecil yang terstruktur", "Menambah banyak hiasan pada slide", "Memberi semua informasi sekaligus", "Menghilangkan contoh soal", "Mempercepat penjelasan"], 0, "Chunking dan urutan bertahap mengurangi beban memori kerja."],
+  ["Transfer belajar terjadi apabila \u2026", ["Pengetahuan dari satu situasi diterapkan pada situasi baru", "Murid pindah sekolah", "Guru bertukar kelas", "Nilai dipindahkan ke rapor", "Buku dipinjamkan ke teman"], 0, "Transfer = menerapkan hasil belajar pada konteks berbeda."],
+  ["Kesiapan belajar (readiness) murid dipengaruhi oleh \u2026", ["Kematangan, pengetahuan prasyarat, dan motivasi", "Warna dinding kelas saja", "Jumlah murid di sekolah", "Harga buku teks", "Jarak rumah ke sekolah"], 0, "Readiness mencakup kematangan dan prasyarat belajar."],
+  ["Prasyarat disiplin ilmu (prerequisite) penting karena \u2026", ["Konsep lanjutan sulit dipahami tanpa penguasaan konsep dasarnya", "Membuat pelajaran lebih lama", "Mengurangi peran guru", "Menggantikan asesmen", "Hanya formalitas kurikulum"], 0, "Hirarki konsep: konsep dasar menjadi fondasi konsep berikutnya."],
+  ["Active listening oleh guru ditunjukkan dengan \u2026", ["Memparafrasekan ucapan murid dan menanyakan klarifikasi", "Memotong pembicaraan murid", "Menjawab sambil melihat ponsel", "Langsung memberi nasihat tanpa mendengar", "Mengabaikan perasaan murid"], 0, "Mendengarkan aktif: perhatian penuh, parafrase, dan klarifikasi."],
+  ["Umpan balik yang efektif untuk belajar bersifat \u2026", ["Spesifik, tepat waktu, dan menunjukkan langkah perbaikan", "Umum seperti 'bagus' tanpa rincian", "Diberikan sebulan setelah tugas", "Hanya berupa nilai angka", "Membandingkan murid dengan temannya"], 0, "Feedback efektif spesifik dan dapat ditindaklanjuti."],
+  ["Kode etik guru menuntut guru menjaga \u2026", ["Kerahasiaan informasi pribadi murid", "Rahasia nilai semua murid dari orang tuanya", "Jarak dengan semua rekan kerja", "Buku teks dari murid", "Jadwal pulang sekolah"], 0, "Informasi pribadi murid bersifat rahasia dan hanya dibuka untuk kepentingan pendidikan."],
+  ["Empat kompetensi guru menurut UU Guru dan Dosen adalah \u2026", ["Pedagogik, kepribadian, sosial, dan profesional", "Kognitif, afektif, psikomotorik, dan sosial", "Mengajar, menilai, meneliti, dan mengabdi", "Akademik, manajerial, kewirausahaan, dan supervisi", "Pedagogik, akademik, fisik, dan mental"], 0, "UU 14/2005: kompetensi pedagogik, kepribadian, sosial, profesional."],
+  ["Sertifikat pendidik adalah bukti formal pengakuan guru sebagai \u2026", ["Tenaga profesional", "Pegawai tetap yayasan", "Kepala sekolah", "Pengawas sekolah", "Penulis buku teks"], 0, "Sertifikat pendidik mengakui guru sebagai tenaga profesional."],
+  ["Perkembangan bahasa anak usia dini paling efektif distimulasi melalui \u2026", ["Interaksi percakapan dan bermain yang kaya bahasa", "Hafalan kamus setiap hari", "Larangan berbicara di kelas", "Tes tertulis mingguan", "Menonton televisi seharian"], 0, "Bahasa berkembang lewat interaksi dan bermain bermakna."],
+  ["Karakteristik murid berkebutuhan khusus yang tepat adalah \u2026", ["Kebutuhannya beragam sehingga dukungan perlu disesuaikan per individu", "Semuanya memiliki kemampuan yang sama", "Tidak dapat belajar bersama murid lain", "Hanya membutuhkan belas kasihan", "Tidak memerlukan tujuan belajar"], 0, "ABK sangat beragam; dukungan bersifat individual."],
+  ["Diferensiasi pembelajaran dapat dilakukan pada aspek \u2026", ["Konten, proses, dan produk belajar", "Nilai akhir saja", "Seragam sekolah", "Jadwal istirahat", "Jumlah murid per kelas"], 0, "Differentiated learning menyesuaikan konten, proses, produk, dan lingkungan belajar."],
+  ["Motivasi murid dapat ditingkatkan guru dengan \u2026", ["Memberi pilihan, relevansi materi, dan tantangan yang terjangkau", "Mengancam nilai jelek setiap hari", "Membandingkan murid secara terbuka", "Memberi tugas mustahil", "Mengabaikan keberhasilan murid"], 0, "Otonomi, relevansi, dan keberhasilan bertahap menumbuhkan motivasi."],
+  ["Reward yang paling mendukung motivasi jangka panjang adalah \u2026", ["Pengakuan spesifik atas usaha dan kemajuan murid", "Hadiah uang untuk setiap nilai bagus", "Pujian kosong tanpa alasan", "Pembebasan dari semua tugas", "Hadiah hanya untuk murid terpandai"], 0, "Pengakuan atas usaha/proses lebih sehat daripada imbalan materi terus-menerus."],
+  ["Habit formation (pembentukan kebiasaan positif) di kelas dilakukan melalui \u2026", ["Rutinitas yang konsisten, teladan, dan penguatan", "Aturan yang berubah setiap hari", "Hukuman untuk semua kesalahan kecil", "Ceramah panjang tentang disiplin", "Membiarkan kelas tanpa aturan"], 0, "Kebiasaan terbentuk dari konsistensi, teladan, dan penguatan."],
+  ["Komunikasi guru yang baik dengan orang tua murid bertujuan \u2026", ["Menyelaraskan dukungan belajar anak di sekolah dan di rumah", "Melaporkan kesalahan anak saja", "Meminta sumbangan kelas", "Menggantikan peran orang tua", "Menghindari pertemuan tatap muka"], 0, "Kemitraan guru-orang tua mendukung belajar anak."]
+];
+var GURU_KHUSUS = [
+  ["Desain pembelajaran backward design dimulai dari \u2026", ["Menentukan tujuan/hasil belajar, lalu asesmen, kemudian aktivitas", "Memilih buku teks terlebih dahulu", "Menyusun jadwal piket", "Membuat soal ujian di akhir semester", "Menentukan seragam praktik"], 0, "Backward design: tujuan \u2192 bukti asesmen \u2192 kegiatan pembelajaran."],
+  ["Tujuan Pembelajaran (TP) diturunkan dari \u2026", ["Capaian Pembelajaran (CP)", "Nilai rapor semester lalu", "Buku paket yang tersedia", "Keinginan guru semata", "Jadwal ujian sekolah"], 0, "TP adalah turunan CP yang lebih spesifik dan terukur."],
+  ["Alur Tujuan Pembelajaran (ATP) berfungsi \u2026", ["Mengurutkan TP secara logis dalam satu fase/semester", "Mengatur jadwal piket guru", "Menentukan harga buku", "Menggantikan rapor", "Mengabsen murid"], 0, "ATP menyusun urutan TP agar pembelajaran berkesinambungan."],
+  ["Assessment for learning adalah asesmen yang bertujuan \u2026", ["Memberi informasi untuk memperbaiki pembelajaran yang sedang berlangsung", "Menentukan kelulusan akhir", "Memberi peringkat antar sekolah", "Mengisi rapor saja", "Menyeleksi murid baru"], 0, "Assessment for learning bersifat formatif selama proses."],
+  ["Assessment of learning umumnya berbentuk \u2026", ["Asesmen sumatif di akhir periode untuk menilai capaian", "Kuis refleksi harian", "Diskusi kelompok tanpa nilai", "Observasi sikap harian", "Jurnal belajar murid"], 0, "Assessment of learning menilai hasil akhir (sumatif)."],
+  ["Assessment as learning menekankan \u2026", ["Murid menilai dan merefleksikan belajarnya sendiri", "Guru memberi nilai akhir", "Orang tua menilai guru", "Tes standar nasional", "Ujian masuk sekolah"], 0, "Assessment as learning: murid aktif memantau belajarnya (metakognisi)."],
+  ["Rubrik analitik berbeda dari rubrik holistik karena rubrik analitik \u2026", ["Menilai setiap aspek/kriteria secara terpisah", "Memberi satu skor keseluruhan saja", "Tidak memerlukan kriteria", "Hanya untuk soal pilihan ganda", "Tidak bisa dipakai murid"], 0, "Analitik per aspek; holistik satu penilaian menyeluruh."],
+  ["Validitas sebuah tes menunjukkan \u2026", ["Sejauh mana tes mengukur apa yang seharusnya diukur", "Konsistensi hasil tes dari waktu ke waktu", "Kemudahan mengoreksi tes", "Jumlah soal dalam tes", "Keindahan tampilan tes"], 0, "Validitas = ketepatan mengukur konstruk yang dituju."],
+  ["Reliabilitas tes berkaitan dengan \u2026", ["Konsistensi hasil pengukuran", "Kesesuaian isi dengan kurikulum", "Jumlah pengecoh soal", "Waktu pengerjaan", "Tingkat kesulitan soal"], 0, "Reliabel = hasil konsisten bila diukur berulang dalam kondisi serupa."],
+  ["Soal dengan indeks kesukaran sangat rendah (hampir semua murid salah) sebaiknya \u2026", ["Ditinjau kembali kesesuaian materi dan redaksinya", "Dipertahankan apa adanya", "Diberi bobot terbesar", "Dipakai untuk semua kelas", "Dihapus dari bank soal tanpa analisis"], 0, "Soal terlalu sukar perlu dianalisis: materi belum diajarkan atau redaksi bermasalah."],
+  ["Daya beda soal yang baik berarti soal mampu \u2026", ["Membedakan murid berkemampuan tinggi dan rendah", "Membuat semua murid menjawab benar", "Mengecoh guru pengoreksi", "Dijawab dalam waktu singkat", "Memiliki banyak pilihan jawaban"], 0, "Daya beda membedakan kelompok atas dan bawah."],
+  ["Pengecoh (distractor) yang berfungsi baik adalah pengecoh yang \u2026", ["Dipilih oleh sebagian murid yang belum menguasai materi", "Tidak pernah dipilih siapa pun", "Jelas-jelas lucu dan mustahil", "Sama persis dengan kunci jawaban", "Lebih panjang dari semua pilihan"], 0, "Pengecoh efektif menarik murid yang belum paham."],
+  ["Remedial diberikan kepada murid yang \u2026", ["Belum mencapai ketuntasan, dengan pembelajaran dan penilaian ulang", "Sudah melampaui target", "Sering terlambat masuk", "Ingin nilai lebih tinggi tanpa belajar", "Tidak mengikuti ekstrakurikuler"], 0, "Remedial: pembelajaran ulang terarah bagi yang belum tuntas."],
+  ["Pengayaan (enrichment) tepat diberikan kepada murid yang \u2026", ["Sudah tuntas lebih cepat agar mendapat tantangan lebih dalam", "Belum memahami materi dasar", "Tidak mengerjakan tugas", "Baru pindah sekolah", "Memerlukan hukuman"], 0, "Pengayaan memperdalam/memluas bagi murid yang tuntas lebih awal."],
+  ["Pertanyaan tingkat menganalisis (C4) contohnya \u2026", ["Bandingkan penyebab dan akibat peristiwa tersebut berdasarkan bukti teks", "Sebutkan tahun peristiwa itu terjadi", "Hafalkan definisi berikut", "Tuliskan kembali kalimat pertama", "Siapa nama tokohnya"], 0, "C4 menganalisis hubungan antarunsur, bukan sekadar mengingat."],
+  ["Peran guru sebagai fasilitator (facilitating learning) berarti guru \u2026", ["Merancang pengalaman belajar dan membimbing murid menemukan pemahaman", "Berceramah sepanjang jam pelajaran", "Menyerahkan kelas sepenuhnya tanpa arahan", "Hanya memberi tugas dan nilai", "Menjawab semua pertanyaan sendiri"], 0, "Fasilitator membimbing proses, bukan satu-satunya sumber pengetahuan."],
+  ["Kesepakatan kelas yang efektif disusun dengan cara \u2026", ["Dibahas dan disepakati bersama murid di awal", "Ditentukan guru sepihak tanpa penjelasan", "Diubah setiap hari tanpa pemberitahuan", "Hanya berisi hukuman", "Tidak perlu disampaikan ke murid"], 0, "Kesepakatan bersama menumbuhkan kepemilikan dan tanggung jawab."],
+  ["Manajemen kelas yang preventif menekankan \u2026", ["Rutinitas jelas, hubungan positif, dan keterlibatan belajar murid", "Hukuman keras untuk pelanggaran pertama", "Mengusir murid yang ribut", "Menambah tugas sebagai hukuman", "Mengabaikan perilaku mengganggu"], 0, "Pencegahan melalui struktur dan hubungan lebih efektif daripada hukuman."],
+  ["School safety mencakup upaya sekolah untuk \u2026", ["Mencegah perundungan dan memastikan lingkungan aman secara fisik dan psikologis", "Memasang pagar setinggi mungkin saja", "Melarang semua kegiatan luar kelas", "Menggeledah tas murid setiap hari", "Menutup sekolah lebih awal"], 0, "Keamanan sekolah meliputi keselamatan fisik dan psikologis, termasuk anti-perundungan."],
+  ["Menghargai keberagaman (diversity) di kelas ditunjukkan guru dengan \u2026", ["Menggunakan contoh dan bahan ajar yang mewakili berbagai latar murid", "Menyeragamkan semua pendapat murid", "Menghindari murid dari budaya minoritas", "Hanya memakai satu contoh budaya", "Melarang bahasa daerah di sekolah"], 0, "Bahan ajar inklusif mewakili keberagaman murid."],
+  ["Refleksi guru setelah pembelajaran berguna untuk \u2026", ["Mengidentifikasi yang berhasil dan yang perlu diperbaiki pada pembelajaran berikutnya", "Mengisi administrasi semata", "Menyalahkan murid atas hasil belajar", "Menggantikan perencanaan", "Menentukan hukuman kelas"], 0, "Refleksi menjadi dasar perbaikan berkelanjutan."],
+  ["Perencanaan karir murid di sekolah didukung melalui \u2026", ["Layanan bimbingan konseling dan informasi studi lanjut/profesi", "Penentuan jurusan oleh guru tanpa diskusi", "Larangan memilih jurusan tertentu", "Tes IQ tunggal sebagai penentu", "Keputusan orang tua saja"], 0, "BK membantu murid mengenali minat, bakat, dan pilihan karir/studi."],
+  ["Asesmen diagnostik di awal pembelajaran bertujuan \u2026", ["Memetakan kemampuan awal dan kebutuhan belajar murid", "Menentukan nilai rapor", "Mengurutkan peringkat kelas", "Menyeleksi murid olimpiade", "Menggantikan ujian akhir"], 0, "Diagnostik awal menjadi dasar diferensiasi dan perencanaan."],
+  ["Exit ticket di akhir pelajaran adalah contoh asesmen \u2026", ["Formatif untuk mengecek pemahaman hari itu", "Sumatif akhir semester", "Diagnostik awal tahun", "Seleksi masuk", "Penilaian sikap tahunan"], 0, "Exit ticket memberi umpan balik cepat tentang pemahaman."],
+  ["Penilaian portofolio menilai \u2026", ["Kumpulan karya murid dari waktu ke waktu yang menunjukkan perkembangan", "Satu kali tes tertulis", "Kehadiran murid", "Kedisiplinan berpakaian", "Kecepatan menjawab soal"], 0, "Portofolio menunjukkan proses dan perkembangan belajar."],
+  ["Penilaian kinerja (performance assessment) paling tepat untuk mengukur \u2026", ["Keterampilan praktik seperti presentasi atau percobaan", "Hafalan definisi", "Kecepatan membaca", "Jumlah catatan murid", "Kerapian seragam"], 0, "Kinerja dinilai dari unjuk kerja nyata dengan rubrik."],
+  ["Kriteria ketercapaian tujuan pembelajaran digunakan untuk \u2026", ["Menentukan ketuntasan murid terhadap tujuan yang ditetapkan", "Mengurutkan murid dari terpandai", "Menentukan jumlah soal ujian", "Mengatur jadwal pelajaran", "Memilih ketua kelas"], 0, "Kriteria ketercapaian menjadi acuan tuntas/tidak tuntas."],
+  ["Analisis hasil asesmen yang baik ditindaklanjuti dengan \u2026", ["Perbaikan pembelajaran pada konsep yang banyak belum dikuasai", "Mengarsipkan nilai tanpa tindakan", "Mengumumkan murid terendah di kelas", "Mengulang tes yang sama persis", "Menambah hukuman tugas"], 0, "Hasil asesmen dipakai memperbaiki pengajaran, bukan sekadar dicatat."],
+  ["Pedoman penskoran soal uraian diperlukan agar \u2026", ["Penilaian antar pengoreksi konsisten dan adil", "Soal menjadi lebih sulit", "Murid menjawab lebih panjang", "Guru tidak perlu membaca jawaban", "Nilai semua murid sama"], 0, "Rubrik/pedoman menjaga konsistensi penskoran uraian."],
+  ["Kaidah penulisan soal pilihan ganda yang benar antara lain \u2026", ["Satu jawaban benar, pengecoh homogen dan masuk akal", "Kunci jawaban selalu pilihan terpanjang", "Semua pilihan diawali kata yang sama persis", "Menggunakan kata 'kecuali' tanpa penekanan", "Pengecoh yang jelas mustahil"], 0, "Soal PG yang baik: pokok soal jelas, satu kunci, pengecoh homogen."],
+  ["Berpikir kritis dalam pembelajaran dilatih dengan \u2026", ["Meminta murid mengevaluasi bukti dan argumen dari berbagai sumber", "Menghafal jawaban buku teks", "Menjawab soal secepat mungkin", "Menyalin kesimpulan guru", "Menghindari pertanyaan terbuka"], 0, "Berpikir kritis = menganalisis dan mengevaluasi bukti/argumen."],
+  ["Model Problem Based Learning (PBL) berangkat dari \u2026", ["Masalah autentik yang dipecahkan murid secara kolaboratif", "Ceramah guru yang panjang", "Hafalan rumus", "Latihan soal berulang", "Tugas individu tanpa diskusi"], 0, "PBL dimulai dari masalah nyata sebagai pemicu belajar."],
+  ["Project Based Learning ditandai oleh \u2026", ["Murid menghasilkan produk/karya melalui proyek dalam jangka waktu tertentu", "Tes harian setiap pertemuan", "Guru mendemonstrasikan semua langkah", "Murid menghafal proyek orang lain", "Tidak ada produk akhir"], 0, "PjBL berorientasi produk melalui proses proyek."],
+  ["Pembelajaran kooperatif yang efektif mensyaratkan \u2026", ["Tanggung jawab individu sekaligus ketergantungan positif antaranggota", "Satu murid mengerjakan semua tugas kelompok", "Nilai sama tanpa kontribusi", "Kelompok tanpa tujuan bersama", "Persaingan antaranggota kelompok"], 0, "Kooperatif: interdependensi positif + akuntabilitas individu."],
+  ["Teknik Jigsaw dalam pembelajaran kooperatif membuat setiap murid \u2026", ["Menjadi 'ahli' satu bagian materi lalu mengajarkannya ke kelompok asal", "Mengerjakan soal sendiri-sendiri", "Berlomba menjawab tercepat", "Hanya mendengarkan guru", "Menyalin pekerjaan teman"], 0, "Jigsaw: tiap anggota menguasai satu bagian dan saling mengajar."],
+  ["Think-Pair-Share memberi kesempatan murid untuk \u2026", ["Berpikir sendiri, berdiskusi berpasangan, lalu berbagi ke kelas", "Langsung menjawab tanpa berpikir", "Bekerja sendiri sepanjang pelajaran", "Menilai pekerjaan guru", "Menghafal secara berkelompok"], 0, "TPS: think (sendiri), pair (pasangan), share (kelas)."],
+  ["Pemilihan media/teknologi pembelajaran yang tepat didasarkan pada \u2026", ["Kesesuaian dengan tujuan, materi, dan karakteristik murid", "Kecanggihan alat semata", "Harga termahal", "Tren di media sosial", "Ketersediaan listrik saja"], 0, "Media dipilih karena mendukung tujuan belajar, bukan sekadar canggih."],
+  ["Literasi digital guru mencakup kemampuan \u2026", ["Menilai kredibilitas sumber informasi dan mengajarkannya ke murid", "Menggunakan semua aplikasi baru", "Membagikan data pribadi murid di media sosial", "Mengunduh materi berhak cipta tanpa izin", "Mengganti semua buku dengan video"], 0, "Literasi digital termasuk evaluasi sumber dan etika bermedia."],
+  ["Guru menerima hadiah berharga dari orang tua dengan harapan nilai anak dinaikkan. Sikap yang sesuai etika profesi adalah \u2026", ["Menolak dengan sopan karena menimbulkan konflik kepentingan", "Menerima dan menaikkan nilai", "Menerima diam-diam", "Meminta hadiah lebih besar", "Menerima lalu membaginya ke guru lain"], 0, "Hadiah terkait penilaian adalah konflik kepentingan dan melanggar etika."],
+  ["Interaksi guru-murid yang positif (rapport) berdampak pada \u2026", ["Meningkatnya keterlibatan dan keberanian murid bertanya", "Murid menjadi manja dan malas", "Guru kehilangan wibawa", "Kelas menjadi tidak teratur", "Nilai murid otomatis naik"], 0, "Hubungan positif mendukung keterlibatan belajar."],
+  ["Behavior modification di kelas yang etis menekankan \u2026", ["Penguatan perilaku positif yang diharapkan secara konsisten", "Hukuman fisik untuk perilaku buruk", "Mempermalukan murid di depan kelas", "Mengabaikan semua perilaku", "Ancaman terus-menerus"], 0, "Modifikasi perilaku menekankan penguatan perilaku positif."],
+  ["Token economy dalam pengelolaan kelas adalah sistem \u2026", ["Pemberian token atas perilaku positif yang dapat ditukar dengan penguat yang disepakati", "Jual beli nilai dengan uang", "Denda uang untuk pelanggaran", "Tabungan wajib murid", "Pembelian alat tulis bersama"], 0, "Token diberikan untuk perilaku positif dan ditukar penguat yang disepakati."],
+  ["Desain pembelajaran yang mengakomodasi murid berkebutuhan khusus sejak awal disebut \u2026", ["Universal Design for Learning (UDL)", "Pembelajaran remedial", "Kelas akselerasi", "Pembelajaran jarak jauh", "Sistem kredit semester"], 0, "UDL merancang akses belajar bagi semua sejak awal (representasi, aksi-ekspresi, keterlibatan)."],
+  ["IEP (Individualized Education Program) ditinjau kembali secara berkala untuk \u2026", ["Menyesuaikan tujuan dan dukungan dengan perkembangan murid", "Mengurangi hak murid", "Mengganti guru pendamping", "Menentukan biaya sekolah", "Mengarsipkan dokumen"], 0, "IEP dievaluasi dan disesuaikan mengikuti kemajuan murid."],
+  ["Asesmen kelas yang autentik menilai kemampuan murid melalui \u2026", ["Tugas yang menyerupai situasi nyata penggunaan pengetahuan", "Soal hafalan semata", "Tes kecepatan menulis", "Pilihan ganda tanpa konteks", "Kehadiran di kelas"], 0, "Asesmen autentik memakai tugas kontekstual/nyata."],
+  ["Umpan balik (feedback) paling bermanfaat bila diberikan \u2026", ["Segera setelah tugas dan sebelum tugas berikutnya yang sejenis", "Di akhir tahun ajaran", "Hanya kepada murid terpandai", "Tanpa penjelasan", "Lewat pengumuman di papan tulis"], 0, "Ketepatan waktu membuat feedback dapat ditindaklanjuti."],
+  ["Guru menemukan banyak murid salah konsep (miskonsepsi) pada materi pecahan. Langkah tepat adalah \u2026", ["Mengajarkan ulang dengan representasi konkret dan konfrontasi konsep", "Melanjutkan materi berikutnya saja", "Memberi nilai nol untuk semua", "Menyalahkan buku teks", "Mengurangi jumlah soal latihan"], 0, "Miskonsepsi ditangani dengan pengajaran ulang yang menargetkan konsep keliru."],
+  ["Hierarki konsep dalam disiplin ilmu berarti \u2026", ["Konsep tersusun dari yang dasar menuju yang lebih kompleks dan saling terkait", "Konsep tersulit diajarkan pertama", "Semua konsep berdiri sendiri", "Urutan materi tidak penting", "Konsep hanya untuk murid pandai"], 0, "Pembelajaran mengikuti keterkaitan dan prasyarat antar konsep."],
+  ["Keterkaitan antar konsep (interconnectedness) membantu murid \u2026", ["Membangun pemahaman utuh, bukan hafalan terpisah-pisah", "Menghafal lebih banyak istilah", "Menghindari latihan soal", "Belajar tanpa guru", "Menjawab soal lebih cepat saja"], 0, "Konsep yang terhubung membentuk struktur pengetahuan yang kuat."],
+  ["Pengembangan potensi murid dilakukan guru dengan \u2026", ["Memberi beragam kesempatan mencoba dan mengenali minat serta bakatnya", "Menentukan bakat murid dari satu tes", "Memaksa semua murid ikut lomba yang sama", "Hanya memperhatikan murid berprestasi", "Mengabaikan minat murid"], 0, "Potensi berkembang lewat eksplorasi dan dukungan beragam."]
+];
+var GURU_FREE = [
+  ["Teori belajar yang menekankan penguatan (reinforcement) adalah teori \u2026", ["Behaviorisme Skinner", "Konstruktivisme Piaget", "Humanisme Rogers", "Kognitif Ausubel", "Sosial Bandura"], 0, "Skinner: perilaku dibentuk oleh konsekuensi/penguatan."],
+  ["Menurut Piaget, anak 2\u20137 tahun berada pada tahap \u2026", ["Praoperasional", "Sensorimotor", "Operasional konkret", "Operasional formal", "Dewasa"], 0, "Praoperasional: bahasa berkembang, berpikir intuitif dan egosentris."],
+  ["ZPD adalah konsep dari tokoh \u2026", ["Vygotsky", "Skinner", "Maslow", "Bloom", "Gagne"], 0, "Zone of Proximal Development dikemukakan Vygotsky."],
+  ["Tingkatan Bloom 'menerapkan' (apply) contohnya murid \u2026", ["Menggunakan rumus luas untuk menghitung luas kebun sekolah", "Menyebutkan rumus luas persegi", "Menjelaskan arti luas", "Menilai dua cara penyelesaian", "Menciptakan soal baru"], 0, "Apply = menggunakan pengetahuan pada situasi baru."],
+  ["Motivasi ekstrinsik contohnya belajar karena \u2026", ["Ingin mendapat hadiah dari orang tua", "Penasaran pada materi", "Senang memecahkan soal", "Ingin memahami dunia", "Merasa puas setelah paham"], 0, "Ekstrinsik berasal dari imbalan di luar diri."],
+  ["Asesmen formatif dilakukan \u2026", ["Selama proses pembelajaran untuk perbaikan", "Hanya di akhir semester", "Saat penerimaan murid baru", "Untuk menentukan kelulusan saja", "Setahun sekali"], 0, "Formatif memantau dan memperbaiki proses belajar."],
+  ["Remedial bertujuan membantu murid yang \u2026", ["Belum tuntas mencapai tujuan pembelajaran", "Sudah tuntas lebih cepat", "Ingin ikut lomba", "Sering bertanya di kelas", "Baru masuk sekolah"], 0, "Remedial untuk yang belum tuntas."],
+  ["Diferensiasi proses berarti guru membedakan \u2026", ["Cara murid mempelajari materi", "Nilai akhir murid", "Seragam yang dipakai", "Jam masuk sekolah", "Jumlah murid per kelompok piket"], 0, "Proses = bagaimana murid belajar (misalnya lewat diskusi, praktik, membaca)."],
+  ["Kode etik guru melarang guru \u2026", ["Meminta imbalan untuk menaikkan nilai murid", "Mengajar dengan persiapan", "Menilai secara adil", "Membimbing murid berkebutuhan khusus", "Berkomunikasi dengan orang tua"], 0, "Meminta imbalan terkait nilai melanggar etika profesi."],
+  ["Kompetensi pedagogik guru berkaitan dengan \u2026", ["Kemampuan mengelola pembelajaran murid", "Kepribadian yang mantap", "Berkomunikasi dengan masyarakat", "Penguasaan materi bidang studi", "Kesehatan fisik guru"], 0, "Pedagogik = mengelola pembelajaran; profesional = penguasaan materi."],
+  ["Umpan balik yang baik contohnya \u2026", ["'Argumenmu kuat, tambahkan bukti data pada paragraf kedua'", "'Bagus sekali' tanpa rincian", "'Kamu memang tidak berbakat menulis'", "Nilai 60 tanpa komentar", "'Lihat pekerjaan temanmu yang benar'"], 0, "Feedback spesifik menunjukkan kekuatan dan langkah perbaikan."],
+  ["Kesepakatan kelas sebaiknya \u2026", ["Disusun bersama murid", "Ditentukan guru tanpa diskusi", "Berisi hukuman saja", "Dirahasiakan dari murid", "Diganti setiap hari"], 0, "Kesepakatan bersama menumbuhkan tanggung jawab."],
+  ["Perundungan (bullying) di sekolah harus ditangani dengan \u2026", ["Intervensi segera, perlindungan korban, dan pembinaan pelaku", "Membiarkan anak menyelesaikan sendiri", "Menghukum korban", "Mengumumkan pelaku di upacara", "Mengabaikan laporan murid"], 0, "Sekolah wajib melindungi korban dan membina pelaku."],
+  ["Rubrik penilaian digunakan untuk \u2026", ["Menilai kinerja murid berdasarkan kriteria yang jelas", "Mengabsen murid", "Menentukan jadwal ujian", "Memilih buku teks", "Mengatur tempat duduk"], 0, "Rubrik memuat kriteria dan tingkat capaian."],
+  ["Belajar bermakna menurut Ausubel terjadi bila materi baru \u2026", ["Dikaitkan dengan pengetahuan yang sudah dimiliki", "Dihafalkan tanpa pemahaman", "Disampaikan sangat cepat", "Diberi hadiah besar", "Diulang 100 kali"], 0, "Kaitan dengan struktur kognitif yang ada."],
+  ["Scaffolding yang baik akan \u2026", ["Dikurangi bertahap saat murid makin mandiri", "Diberikan selamanya", "Hanya untuk murid pandai", "Berupa jawaban langsung semua soal", "Menghilangkan tantangan belajar"], 0, "Dukungan dilepas bertahap menuju kemandirian."],
+  ["Pengetahuan prosedural contohnya \u2026", ["Cara melakukan percobaan sains langkah demi langkah", "Definisi fotosintesis", "Nama ibu kota provinsi", "Tahun kemerdekaan", "Rumus kimia air"], 0, "Prosedural = mengetahui bagaimana melakukan sesuatu."],
+  ["Exit ticket berguna bagi guru untuk \u2026", ["Mengetahui pemahaman murid hari itu dan merencanakan tindak lanjut", "Menentukan kelulusan", "Mengisi rapor", "Menyeleksi murid baru", "Menilai guru lain"], 0, "Asesmen formatif cepat di akhir pelajaran."],
+  ["Murid berkebutuhan khusus di kelas inklusif memerlukan \u2026", ["Penyesuaian dan dukungan sesuai kebutuhannya", "Perlakuan persis sama tanpa penyesuaian", "Pemisahan dari semua kegiatan", "Tugas yang selalu lebih mudah tanpa tujuan", "Pembebasan dari asesmen"], 0, "Inklusi dengan akomodasi yang wajar."],
+  ["Berpikir kritis ditunjukkan murid yang \u2026", ["Memeriksa bukti sebelum menyimpulkan", "Menerima semua informasi apa adanya", "Menghafal tanpa bertanya", "Menyalin pendapat teman", "Menghindari diskusi"], 0, "Berpikir kritis mengevaluasi bukti dan argumen."],
+  ["Tujuan pembelajaran yang terukur menggunakan kata kerja \u2026", ["Menjelaskan, menghitung, membandingkan", "Memahami, mengetahui, mengerti (tanpa indikator)", "Merasakan, menghayati saja", "Berharap, berdoa", "Menikmati, menyukai saja"], 0, "Kata kerja operasional yang teramati dan terukur."],
+  ["Pengayaan diberikan kepada murid yang \u2026", ["Tuntas lebih awal agar tertantang lebih dalam", "Belum tuntas", "Tidak mengerjakan tugas", "Sering terlambat", "Baru pindah"], 0, "Pengayaan memperdalam bagi yang tuntas cepat."],
+  ["Active listening guru tampak saat guru \u2026", ["Mengulang inti ucapan murid untuk memastikan pemahaman", "Memotong cerita murid", "Menjawab sambil menulis nilai", "Mengalihkan topik", "Memberi label pada murid"], 0, "Parafrase menunjukkan guru mendengarkan."],
+  ["Profil Pelajar Indonesia dimensi gotong royong tampak ketika murid \u2026", ["Berkolaborasi dan peduli membantu teman dalam kerja kelompok", "Bekerja sendiri dan menolak berbagi", "Menunggu perintah guru untuk semua hal", "Berlomba mengalahkan teman", "Menghindari tugas kelompok"], 0, "Gotong royong: kolaborasi, kepedulian, berbagi."]
+];
+var JAKSA_UMUM = [
+  ["Kriminologi mempelajari \u2026", ["Kejahatan, pelaku, korban, dan reaksi masyarakat terhadap kejahatan", "Cara membuat undang-undang", "Teknik beracara di pengadilan", "Sejarah kerajaan kuno", "Perhitungan pajak negara"], 0, "Kriminologi mengkaji kejahatan dan faktor-faktornya secara ilmiah."],
+  ["Teori asosiasi diferensial (Sutherland) menyatakan perilaku kriminal dipelajari melalui \u2026", ["Interaksi dengan kelompok yang mendukung pelanggaran hukum", "Faktor keturunan semata", "Gangguan jiwa bawaan", "Pengaruh iklim", "Kekurangan gizi"], 0, "Perilaku kriminal dipelajari dari pergaulan yang mendukungnya."],
+  ["Filsafat hukum membahas antara lain \u2026", ["Hakikat, tujuan, dan keadilan hukum", "Teknik menyidik perkara", "Cara menghitung kerugian negara", "Tata cara lelang barang sitaan", "Prosedur pembuatan paspor"], 0, "Filsafat hukum mengkaji dasar dan tujuan hukum secara mendasar."],
+  ["Menurut Gustav Radbruch, tiga nilai dasar hukum adalah \u2026", ["Keadilan, kemanfaatan, dan kepastian hukum", "Kekuasaan, kekayaan, dan kehormatan", "Kecepatan, ketepatan, dan kerahasiaan", "Tradisi, agama, dan adat", "Negara, pasar, dan masyarakat"], 0, "Triad Radbruch: Gerechtigkeit, Zweckm\xE4\xDFigkeit, Rechtssicherheit."],
+  ["Argumentasi hukum yang baik harus didukung oleh \u2026", ["Fakta, norma yang relevan, dan penalaran yang logis", "Emosi yang kuat", "Jumlah pendukung terbanyak", "Ancaman kepada lawan", "Kutipan tanpa sumber"], 0, "Argumentasi hukum memadukan fakta, aturan, dan logika."],
+  ["Silogisme dalam penalaran hukum menempatkan norma hukum sebagai \u2026", ["Premis mayor", "Premis minor", "Kesimpulan", "Bukti surat", "Saksi ahli"], 0, "Norma = premis mayor, fakta = premis minor, putusan/kesimpulan = konklusi."],
+  ["Metode penelitian hukum normatif terutama meneliti \u2026", ["Bahan hukum primer, sekunder, dan tersier (peraturan, putusan, literatur)", "Perilaku masyarakat di lapangan saja", "Statistik kriminal kepolisian", "Wawancara korban kejahatan", "Data ekonomi makro"], 0, "Penelitian normatif bersifat kepustakaan terhadap bahan hukum."],
+  ["Bahan hukum primer contohnya adalah \u2026", ["Undang-undang dan putusan pengadilan", "Buku teks hukum", "Artikel jurnal", "Kamus hukum", "Ensiklopedia"], 0, "Bahan primer bersifat mengikat: peraturan perundang-undangan dan putusan."],
+  ["Dalam statistik dasar, median adalah \u2026", ["Nilai tengah data yang telah diurutkan", "Nilai yang paling sering muncul", "Rata-rata seluruh data", "Selisih nilai terbesar dan terkecil", "Jumlah seluruh data"], 0, "Median = nilai tengah; modus = terbanyak; mean = rata-rata."],
+  ["Modus dalam sekumpulan data adalah \u2026", ["Nilai yang paling sering muncul", "Nilai tengah", "Rata-rata hitung", "Nilai terbesar", "Nilai terkecil"], 0, "Modus menunjukkan frekuensi tertinggi."],
+  ["Sosiologi hukum mempelajari \u2026", ["Hubungan timbal balik antara hukum dan masyarakat", "Teks undang-undang semata", "Teknik forensik digital", "Akuntansi perusahaan", "Geografi wilayah hukum"], 0, "Sosiologi hukum mengkaji hukum dalam kehidupan masyarakat."],
+  ["Budaya hukum (legal culture) menurut Friedman adalah \u2026", ["Sikap dan nilai masyarakat terhadap hukum dan sistem hukum", "Gedung pengadilan yang megah", "Jumlah undang-undang yang berlaku", "Seragam aparat penegak hukum", "Bahasa resmi peraturan"], 0, "Friedman: struktur, substansi, dan budaya hukum."],
+  ["Kesehatan dasar yang relevan bagi jaksa antara lain pemahaman tentang \u2026", ["Visum et repertum dan keterangan medis dalam pembuktian", "Teknik operasi bedah", "Peracikan obat", "Terapi radiasi", "Bedah plastik"], 0, "Jaksa perlu memahami dokumen medis forensik sebagai alat bukti surat/keterangan ahli."],
+  ["Visum et repertum dibuat oleh \u2026", ["Dokter atas permintaan penyidik untuk kepentingan peradilan", "Hakim ketua majelis", "Penuntut umum sendiri", "Keluarga korban", "Advokat terdakwa"], 0, "VeR dibuat dokter berdasarkan permintaan tertulis penyidik."],
+  ["Bahasa asing dalam profesi jaksa terutama berguna untuk \u2026", ["Menangani perkara berdimensi internasional dan membaca literatur hukum", "Menggantikan bahasa Indonesia di persidangan", "Membuat putusan pengadilan", "Menghindari kewajiban administrasi", "Menulis surat dakwaan dalam bahasa asing"], 0, "Perkara transnasional dan bantuan hukum timbal balik memerlukan bahasa asing."],
+  ["Penguasaan komputer bagi jaksa mendukung \u2026", ["Pengelolaan berkas elektronik dan penelusuran data perkara", "Penggantian peran hakim", "Pembuatan undang-undang", "Penyadapan tanpa izin", "Penghapusan arsip perkara"], 0, "Teknologi informasi mendukung administrasi dan analisis perkara."],
+  ["Asas legalitas dalam hukum pidana berarti \u2026", ["Tidak ada perbuatan dapat dipidana kecuali berdasarkan ketentuan pidana dalam peraturan yang telah ada sebelumnya", "Semua perbuatan tercela pasti dipidana", "Hakim bebas menciptakan tindak pidana baru", "Pidana berlaku surut untuk semua perkara", "Adat dapat menggantikan undang-undang pidana"], 0, "Nullum crimen, nulla poena sine lege praevia."],
+  ["Asas praduga tidak bersalah berarti terdakwa \u2026", ["Dianggap tidak bersalah sampai ada putusan berkekuatan hukum tetap", "Pasti dibebaskan", "Tidak boleh ditahan dalam keadaan apa pun", "Tidak perlu membuktikan apa pun di pengadilan perdata", "Bebas dari penyidikan"], 0, "Presumption of innocence melindungi hak terdakwa selama proses."],
+  ["Unsur kesalahan (schuld) dalam hukum pidana mencakup \u2026", ["Kesengajaan (dolus) dan kealpaan (culpa)", "Hanya kesengajaan", "Hanya akibat perbuatan", "Motif pelaku semata", "Status sosial pelaku"], 0, "Kesalahan berbentuk kesengajaan atau kealpaan."],
+  ["Alasan pembenar dalam hukum pidana berakibat \u2026", ["Perbuatan menjadi tidak melawan hukum sehingga tidak dipidana", "Pelaku tetap dipidana penuh", "Pidana ditambah sepertiga", "Perkara wajib dihentikan jaksa", "Korban wajib memaafkan"], 0, "Alasan pembenar menghapus sifat melawan hukum perbuatan (misalnya pembelaan terpaksa)."],
+  ["Alasan pemaaf berbeda dari alasan pembenar karena alasan pemaaf \u2026", ["Menghapus kesalahan pelaku, meski perbuatannya tetap melawan hukum", "Menghapus sifat melawan hukum perbuatan", "Menambah berat pidana", "Hanya berlaku untuk pejabat", "Menghapus hak korban"], 0, "Pemaaf menyangkut pribadi pelaku (misalnya daya paksa), pembenar menyangkut perbuatan."],
+  ["Percobaan tindak pidana pada prinsipnya dapat dipidana apabila \u2026", ["Niat telah nyata dengan permulaan pelaksanaan dan tidak selesainya bukan karena kehendak sendiri", "Baru sebatas niat dalam hati", "Pelaku membatalkan sendiri sebelum permulaan pelaksanaan", "Perbuatan selesai sempurna", "Tidak ada saksi mata"], 0, "Percobaan mensyaratkan permulaan pelaksanaan."],
+  ["Penyertaan (deelneming) mencakup antara lain \u2026", ["Pelaku, yang menyuruh melakukan, turut serta, dan penganjur", "Hanya pelaku tunggal", "Saksi dan ahli", "Korban dan keluarga", "Hakim dan panitera"], 0, "Bentuk penyertaan diatur dalam ketentuan umum KUHP."],
+  ["Restorative justice dalam penuntutan menekankan \u2026", ["Pemulihan keadaan dan perdamaian antara pelaku, korban, dan masyarakat", "Pidana seberat-beratnya", "Pengabaian hak korban", "Proses yang selalu tertutup", "Pembalasan terhadap pelaku"], 0, "Keadilan restoratif memulihkan hubungan dan kerugian, diatur antara lain Perja 15/2020."],
+  ["Dominus litis dalam sistem peradilan pidana Indonesia dipegang oleh \u2026", ["Jaksa sebagai penuntut umum yang mengendalikan penuntutan", "Penyidik kepolisian", "Hakim pemeriksa", "Advokat terdakwa", "Korban tindak pidana"], 0, "Jaksa adalah dominus litis: pengendali perkara pada tahap penuntutan."],
+  ["Asas oportunitas memberi kewenangan kepada Jaksa Agung untuk \u2026", ["Mengesampingkan perkara demi kepentingan umum (deponering)", "Membatalkan putusan pengadilan", "Membuat undang-undang pidana", "Menjatuhkan pidana tanpa pengadilan", "Mengangkat hakim agung"], 0, "Deponering adalah wujud asas oportunitas oleh Jaksa Agung."],
+  ["Undang-undang yang mengatur Kejaksaan Republik Indonesia saat ini adalah \u2026", ["UU 11/2021 tentang Perubahan atas UU 16/2004 tentang Kejaksaan", "UU 2/2002 tentang Kepolisian", "UU 48/2009 tentang Kekuasaan Kehakiman", "UU 18/2003 tentang Advokat", "UU 30/2002 tentang KPK"], 0, "UU 11/2021 memperbarui UU Kejaksaan 16/2004."],
+  ["Tugas dan wewenang kejaksaan di bidang pidana antara lain \u2026", ["Melakukan penuntutan dan melaksanakan putusan pengadilan yang berkekuatan hukum tetap", "Memutus perkara di pengadilan", "Membuat peraturan daerah", "Mengawasi pemilihan umum", "Menerbitkan paspor"], 0, "Kejaksaan menuntut dan mengeksekusi putusan pidana."],
+  ["Jaksa Pengacara Negara berperan dalam bidang \u2026", ["Perdata dan tata usaha negara mewakili negara/pemerintah", "Pidana khusus saja", "Militer", "Pemilihan umum", "Keimigrasian"], 0, "Di bidang Datun, jaksa bertindak sebagai pengacara negara."],
+  ["Surat dakwaan harus memuat antara lain \u2026", ["Identitas terdakwa serta uraian tindak pidana dengan waktu dan tempat kejadian", "Putusan yang diinginkan jaksa", "Nama saksi yang akan dihadirkan saja", "Riwayat hidup penuntut umum", "Daftar barang bukti tanpa uraian perbuatan"], 0, "Dakwaan memuat identitas dan uraian cermat, jelas, lengkap tentang tindak pidana."],
+  ["Dakwaan yang tidak memenuhi syarat materiil dapat dinyatakan \u2026", ["Batal demi hukum", "Sah tanpa syarat", "Diperbaiki hakim sendiri", "Berlaku sebagai putusan", "Diganti surat tuntutan"], 0, "Kekurangan syarat materiil dakwaan berakibat batal demi hukum."],
+  ["Alat bukti yang sah dalam hukum acara pidana meliputi \u2026", ["Keterangan saksi, keterangan ahli, surat, petunjuk, dan keterangan terdakwa", "Keyakinan hakim semata tanpa bukti", "Berita media sosial", "Rumor masyarakat", "Pengakuan di luar sidang tanpa alat bukti lain"], 0, "Lima alat bukti sah menurut KUHAP."],
+  ["Praperadilan berwenang menguji antara lain \u2026", ["Sah tidaknya penangkapan, penahanan, penghentian penyidikan/penuntutan", "Berat ringannya pidana terdakwa", "Ganti rugi perdata antar warga", "Sengketa tanah", "Pembatalan undang-undang"], 0, "Praperadilan menguji tindakan upaya paksa dan penghentian perkara."],
+  ["Penahanan hanya dapat dilakukan apabila \u2026", ["Ada dugaan keras berdasarkan bukti yang cukup dan kekhawatiran terdakwa melarikan diri/merusak barang bukti/mengulangi tindak pidana", "Terdakwa tidak punya pengacara", "Masyarakat menuntut", "Perkara menarik perhatian media", "Terdakwa berasal dari luar kota"], 0, "Penahanan mensyaratkan syarat objektif dan subjektif."],
+  ["Upaya hukum banding diajukan terhadap putusan pengadilan tingkat pertama ke \u2026", ["Pengadilan tinggi", "Mahkamah Agung langsung untuk semua perkara", "Pengadilan negeri lain", "Kejaksaan tinggi", "Komisi Yudisial"], 0, "Banding ke pengadilan tinggi; kasasi ke Mahkamah Agung."],
+  ["Kasasi pada prinsipnya memeriksa \u2026", ["Penerapan hukum oleh pengadilan di bawahnya (judex juris)", "Fakta baru di lapangan", "Saksi baru yang belum pernah dihadirkan", "Kembali mengadili seluruh fakta dari awal", "Sengketa administrasi negara"], 0, "Kasasi menilai penerapan hukum, bukan mengulang pemeriksaan fakta."],
+  ["Peninjauan kembali (PK) adalah upaya hukum luar biasa terhadap putusan yang \u2026", ["Telah berkekuatan hukum tetap, dengan alasan yang ditentukan undang-undang", "Belum dibacakan hakim", "Masih dalam tahap penyidikan", "Diajukan sebelum dakwaan dibacakan", "Berupa putusan sela"], 0, "PK diajukan atas putusan inkracht dengan novum/kekhilafan hakim dan alasan lain yang sah."],
+  ["Hukum perdata mengatur hubungan hukum antara \u2026", ["Subjek hukum yang satu dengan yang lain dalam kepentingan perseorangan", "Negara dan warga dalam pemidanaan", "Negara dengan negara lain", "Pemerintah dan DPR", "Aparat dan tersangka"], 0, "Hukum perdata bersifat privat antar subjek hukum."],
+  ["Perbuatan melawan hukum dalam KUHPerdata mewajibkan pelaku untuk \u2026", ["Mengganti kerugian yang ditimbulkannya", "Menjalani pidana penjara", "Membayar denda ke negara", "Meminta maaf di media", "Menyerahkan seluruh hartanya"], 0, "Pasal 1365 KUHPerdata: PMH menimbulkan kewajiban ganti rugi."],
+  ["Syarat sah perjanjian menurut KUHPerdata meliputi \u2026", ["Kesepakatan, kecakapan, hal tertentu, dan sebab yang halal", "Materai, saksi, dan notaris", "Izin pemerintah dan akta autentik", "Pembayaran lunas di muka", "Persetujuan keluarga kedua pihak"], 0, "Empat syarat Pasal 1320 KUHPerdata."],
+  ["Wanprestasi adalah \u2026", ["Tidak memenuhi prestasi sebagaimana diperjanjikan", "Perbuatan melawan hukum pidana", "Pembatalan perjanjian oleh hakim", "Perjanjian tanpa tertulis", "Keterlambatan membayar pajak"], 0, "Wanprestasi: tidak/tidak tepat memenuhi kewajiban kontraktual."],
+  ["Hukum waris perdata (BW) mengenal golongan ahli waris, yang pertama adalah \u2026", ["Suami/istri dan anak-anak beserta keturunannya", "Orang tua dan saudara kandung", "Kakek nenek", "Paman dan bibi", "Negara"], 0, "Golongan I BW: pasangan dan keturunan langsung."],
+  ["Hukum tata negara mengatur antara lain \u2026", ["Susunan dan kewenangan lembaga negara serta hubungan negara dengan warga", "Perjanjian jual beli", "Pidana pencurian", "Warisan keluarga", "Sengketa dagang internasional"], 0, "HTN mengatur organisasi dan kekuasaan negara."],
+  ["Pengujian undang-undang terhadap UUD 1945 dilakukan oleh \u2026", ["Mahkamah Konstitusi", "Mahkamah Agung", "DPR", "Presiden", "Komisi Yudisial"], 0, "Judicial review UU terhadap UUD adalah kewenangan MK."],
+  ["Pengujian peraturan di bawah undang-undang terhadap undang-undang dilakukan oleh \u2026", ["Mahkamah Agung", "Mahkamah Konstitusi", "Pengadilan tata usaha negara", "DPR", "Badan Pemeriksa Keuangan"], 0, "MA menguji peraturan di bawah UU terhadap UU."],
+  ["Sengketa tata usaha negara diselesaikan di \u2026", ["Pengadilan Tata Usaha Negara (PTUN)", "Pengadilan negeri pidana", "Pengadilan agama", "Pengadilan militer", "Mahkamah Konstitusi"], 0, "PTUN mengadili sengketa keputusan TUN."],
+  ["Hukum internasional publik mengatur hubungan antara \u2026", ["Negara dan subjek hukum internasional lainnya", "Dua perusahaan swasta dalam negeri", "Suami dan istri", "Pemerintah daerah dan warga", "Jaksa dan terdakwa"], 0, "Hukum internasional publik antarnegara/subjek internasional."],
+  ["Hak kekayaan intelektual (HKI) meliputi antara lain \u2026", ["Hak cipta, paten, dan merek", "Hak milik atas tanah saja", "Hak waris", "Hak memilih dalam pemilu", "Hak atas air bersih"], 0, "HKI melindungi ciptaan, invensi, dan tanda pembeda."],
+  ["Hukum ketenagakerjaan mengatur hubungan antara \u2026", ["Pekerja/buruh dan pengusaha, termasuk perlindungan dan perselisihan hubungan industrial", "Negara dan negara lain", "Ahli waris", "Penjual dan pembeli tanah", "Tersangka dan penyidik"], 0, "Ketenagakerjaan mengatur hubungan industrial dan perlindungan pekerja."],
+  ["Hukum agraria di Indonesia berlandaskan terutama pada \u2026", ["UUPA (UU 5/1960) tentang Peraturan Dasar Pokok-Pokok Agraria", "KUHPerdata buku II saja", "UU Kehutanan", "UU Penanaman Modal", "Peraturan daerah masing-masing"], 0, "UUPA adalah payung hukum agraria nasional."]
+];
+var JAKSA_KHUSUS = [
+  ["Tindak pidana korupsi merupakan tindak pidana khusus yang antara lain diatur dalam \u2026", ["UU 31/1999 jo. UU 20/2001 tentang Pemberantasan Tindak Pidana Korupsi", "KUHPerdata", "UU Lalu Lintas", "UU Keimigrasian", "UU Ketenagakerjaan"], 0, "Tipikor diatur UU 31/1999 yang diubah UU 20/2001."],
+  ["Kerugian keuangan negara dalam perkara korupsi pada prinsipnya harus \u2026", ["Nyata dan dapat dihitung (actual loss) berdasarkan audit yang berwenang", "Cukup diperkirakan jaksa", "Berdasarkan berita media", "Selalu sama dengan nilai proyek", "Tidak perlu dibuktikan"], 0, "Kerugian negara harus nyata dan pasti jumlahnya."],
+  ["Tindak pidana pencucian uang (TPPU) diatur dalam \u2026", ["UU 8/2010 tentang Pencegahan dan Pemberantasan TPPU", "UU 35/2009 tentang Narkotika", "UU 6/2011 tentang Keimigrasian", "UU 17/2023 tentang Kesehatan", "UU 20/2023 tentang ASN"], 0, "TPPU: UU 8/2010."],
+  ["Tindak pidana narkotika diatur terutama dalam \u2026", ["UU 35/2009 tentang Narkotika", "UU 5/1997 tentang Psikotropika saja", "KUHPerdata", "UU Kesehatan saja", "UU Perlindungan Konsumen"], 0, "Narkotika: UU 35/2009; psikotropika: UU 5/1997."],
+  ["Pelaku penyalahgunaan narkotika bagi diri sendiri dapat dikenai \u2026", ["Rehabilitasi medis dan sosial berdasarkan asesmen", "Pidana mati selalu", "Denda tanpa batas", "Pengasingan", "Kerja paksa"], 0, "Pecandu/penyalahguna dapat direhabilitasi melalui asesmen terpadu."],
+  ["Hukum pidana internasional membahas antara lain \u2026", ["Kejahatan internasional dan yurisdiksi pengadilan pidana internasional", "Perjanjian dagang antar perusahaan", "Sengketa waris lintas negara saja", "Pajak penghasilan ekspatriat", "Perizinan usaha asing"], 0, "HPI pidana: kejahatan internasional, ekstradisi, bantuan hukum timbal balik."],
+  ["Ekstradisi adalah \u2026", ["Penyerahan seseorang oleh suatu negara kepada negara lain yang meminta untuk diadili/dijatuhi pidana", "Pengusiran orang asing tanpa proses", "Pemulangan TKI", "Pertukaran tawanan perang", "Deportasi wisatawan"], 0, "Ekstradisi berdasarkan permintaan negara dan perjanjian/undang-undang."],
+  ["Bantuan hukum timbal balik (mutual legal assistance) berguna untuk \u2026", ["Memperoleh bukti dan bantuan penegakan hukum dari negara lain", "Menghindari proses pengadilan", "Membebaskan terdakwa asing", "Mengalihkan kewarganegaraan", "Menutup perkara korupsi"], 0, "MLA memfasilitasi bukti, penyitaan aset, dan pemanggilan lintas negara."],
+  ["Kemahiran litigasi jaksa tampak dalam kemampuan \u2026", ["Menyusun dakwaan, memeriksa saksi, dan menyampaikan tuntutan secara meyakinkan", "Memutus perkara sendiri", "Membela terdakwa", "Membuat undang-undang", "Mengatur jadwal sidang hakim"], 0, "Litigasi penuntut umum: dakwaan, pembuktian, tuntutan (requisitoir)."],
+  ["Requisitoir adalah \u2026", ["Surat tuntutan penuntut umum yang dibacakan setelah pemeriksaan selesai", "Surat dakwaan awal", "Putusan hakim", "Pembelaan terdakwa (pledoi)", "Berita acara pemeriksaan"], 0, "Requisitoir memuat tuntutan pidana penuntut umum."],
+  ["Pledoi adalah \u2026", ["Nota pembelaan terdakwa/penasihat hukum", "Tuntutan jaksa", "Putusan sela", "Dakwaan tambahan", "Keterangan ahli"], 0, "Pledoi disampaikan terdakwa/penasihat hukum menanggapi tuntutan."],
+  ["Hukum perjanjian internasional mengenal asas pacta sunt servanda yang berarti \u2026", ["Perjanjian yang sah mengikat dan harus dilaksanakan dengan itikad baik", "Perjanjian boleh dilanggar bila merugikan", "Negara besar boleh memaksa negara kecil", "Perjanjian lisan tidak pernah mengikat", "Perjanjian hanya berlaku setahun"], 0, "Pacta sunt servanda: perjanjian mengikat para pihak."],
+  ["Hukum dan HAM: hak yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights) meliputi \u2026", ["Hak hidup, hak tidak disiksa, dan hak kemerdekaan pikiran dan hati nurani", "Hak berkumpul", "Hak berserikat", "Hak memilih pekerjaan", "Hak bepergian"], 0, "Non-derogable rights dilindungi mutlak oleh UUD 1945 dan UU HAM."],
+  ["Komisi Nasional Hak Asasi Manusia (Komnas HAM) berwenang \u2026", ["Melakukan penyelidikan pelanggaran HAM yang berat", "Memutus perkara pidana", "Menjatuhkan pidana mati", "Membuat undang-undang HAM", "Menuntut terdakwa di pengadilan"], 0, "Komnas HAM menyelidiki dugaan pelanggaran HAM berat; penyidikan oleh Jaksa Agung."],
+  ["Hukum adat adalah \u2026", ["Hukum tidak tertulis yang hidup dan dipatuhi masyarakat adat setempat", "Undang-undang tertulis peninggalan Belanda", "Peraturan desa tentang retribusi", "Kebiasaan aparat penegak hukum", "Putusan pengadilan adat negara lain"], 0, "Hukum adat hidup dalam masyarakat (living law)."],
+  ["Ilmu negara mempelajari \u2026", ["Asal mula, sifat, dan bentuk negara serta pemerintahan", "Teknik bertani", "Sejarah seni rupa", "Perhitungan anggaran", "Geologi wilayah negara"], 0, "Ilmu negara (allgemeine Staatslehre) mengkaji negara secara teoritis."],
+  ["Pengantar ilmu hukum membahas antara lain \u2026", ["Pengertian, sumber, dan aliran-aliran pemikiran hukum", "Teknik menyidik korupsi", "Cara membuat akta notaris", "Prosedur lelang eksekusi", "Tata cara perkawinan"], 0, "PIH memberi fondasi konseptual ilmu hukum."],
+  ["Sumber hukum formal di Indonesia meliputi \u2026", ["Peraturan perundang-undangan, kebiasaan, yurisprudensi, traktat, dan doktrin", "Berita televisi", "Opini media sosial", "Kebiasaan pribadi hakim", "Iklan layanan masyarakat"], 0, "Sumber hukum formal: UU, kebiasaan, yurisprudensi, traktat, doktrin."],
+  ["Hukum perusahaan: perseroan terbatas adalah badan hukum yang \u2026", ["Modalnya terbagi dalam saham dan tanggung jawab pemegang saham terbatas pada sahamnya", "Dimiliki satu orang tanpa pemisahan harta", "Tidak memerlukan akta pendirian", "Selalu milik negara", "Tidak dapat memiliki utang"], 0, "PT diatur UU 40/2007; tanggung jawab terbatas."],
+  ["Organ perseroan terbatas terdiri atas \u2026", ["Rapat Umum Pemegang Saham, Direksi, dan Dewan Komisaris", "Presiden, DPR, dan MA", "Ketua, sekretaris, bendahara saja", "Direksi dan karyawan", "Pemegang saham dan kreditur"], 0, "Organ PT: RUPS, Direksi, Dewan Komisaris."],
+  ["Hukum bisnis mengenal kepailitan, yaitu \u2026", ["Sita umum atas seluruh kekayaan debitor yang dinyatakan pailit oleh pengadilan niaga", "Pembubaran perusahaan oleh pemilik", "Penurunan laba perusahaan", "Pemecatan karyawan massal", "Penutupan toko sementara"], 0, "Kepailitan dinyatakan pengadilan niaga dan dikelola kurator."],
+  ["Otonomi daerah memberikan kewenangan kepada daerah untuk \u2026", ["Mengatur dan mengurus urusan pemerintahan yang menjadi kewenangannya", "Membuat mata uang sendiri", "Menentukan kebijakan luar negeri", "Membentuk tentara daerah", "Mengabaikan undang-undang nasional"], 0, "Otonomi dalam kerangka NKRI menurut UUD 1945 dan UU Pemerintahan Daerah."],
+  ["Desa menurut UU Desa berwenang mengatur \u2026", ["Urusan pemerintahan dan kepentingan masyarakat setempat berdasarkan prakarsa dan hak asal usul", "Kebijakan moneter", "Pertahanan negara", "Peradilan pidana", "Hubungan diplomatik"], 0, "Desa memiliki kewenangan asal usul dan lokal berskala desa."],
+  ["Hukum laut internasional antara lain diatur dalam \u2026", ["Konvensi PBB tentang Hukum Laut (UNCLOS 1982)", "Konvensi Wina tentang Hubungan Diplomatik", "Piagam ASEAN saja", "Konvensi Jenewa tentang tawanan perang", "Statuta Roma"], 0, "UNCLOS 1982 mengatur laut teritorial, ZEE, landas kontinen, dll."],
+  ["Zona Ekonomi Eksklusif (ZEE) Indonesia membentang sejauh \u2026", ["200 mil laut dari garis pangkal", "12 mil laut", "24 mil laut", "350 mil laut untuk semua keperluan", "1.000 mil laut"], 0, "ZEE 200 mil laut; laut teritorial 12 mil laut."],
+  ["Hukum dan masyarakat: hukum yang efektif adalah hukum yang \u2026", ["Sesuai dengan nilai yang hidup dan dapat ditegakkan secara konsisten", "Paling banyak jumlah pasalnya", "Selalu disertai pidana berat", "Dibuat tanpa partisipasi publik", "Berubah setiap bulan"], 0, "Efektivitas hukum dipengaruhi kesesuaian sosial dan penegakan."],
+  ["Etika profesi jaksa menuntut jaksa untuk \u2026", ["Independen, jujur, dan tidak menerima gratifikasi terkait perkara", "Memenangkan perkara dengan cara apa pun", "Berpihak pada pihak yang memberi hadiah", "Membocorkan rahasia penyidikan", "Mengabaikan hak terdakwa"], 0, "Kode perilaku jaksa menekankan integritas dan independensi."],
+  ["Gratifikasi yang berhubungan dengan jabatan dan berlawanan dengan kewajiban wajib \u2026", ["Dilaporkan kepada KPK sesuai ketentuan", "Diterima diam-diam", "Dibagikan ke rekan kerja", "Disimpan sebagai dana operasional", "Dikembalikan setelah perkara selesai"], 0, "Gratifikasi terkait jabatan wajib dilaporkan; dapat dianggap suap bila tidak dilaporkan."],
+  ["Tindak pidana terorisme diatur dalam \u2026", ["UU 5/2018 tentang Perubahan UU 15/2003 tentang Pemberantasan Tindak Pidana Terorisme", "UU 35/2009", "KUHPerdata", "UU Keimigrasian", "UU Lalu Lintas"], 0, "Terorisme: UU 15/2003 diubah UU 5/2018."],
+  ["Tindak pidana perdagangan orang (TPPO) diatur dalam \u2026", ["UU 21/2007 tentang Pemberantasan TPPO", "UU 35/2014 tentang Perlindungan Anak saja", "UU Ketenagakerjaan saja", "KUHPerdata", "UU Imigrasi saja"], 0, "TPPO: UU 21/2007."],
+  ["Perlindungan saksi dan korban dikoordinasikan oleh \u2026", ["Lembaga Perlindungan Saksi dan Korban (LPSK)", "Komisi Yudisial", "Badan Pemeriksa Keuangan", "Ombudsman", "Komnas Perempuan saja"], 0, "LPSK memberikan perlindungan dan bantuan bagi saksi/korban."],
+  ["Justice collaborator adalah \u2026", ["Pelaku tindak pidana tertentu yang bekerja sama membantu penegak hukum mengungkap perkara", "Saksi yang tidak hadir di sidang", "Hakim yang membantu terdakwa", "Advokat yang dibayar negara", "Korban yang memaafkan pelaku"], 0, "JC membantu mengungkap tindak pidana terorganisasi/serius dan dapat memperoleh keringanan."],
+  ["Penyitaan barang bukti pada prinsipnya memerlukan \u2026", ["Izin ketua pengadilan negeri, kecuali keadaan mendesak yang diatur undang-undang", "Izin keluarga tersangka", "Persetujuan media", "Keputusan kepala desa", "Tanpa izin dalam semua keadaan"], 0, "Penyitaan memerlukan izin Ketua PN dengan pengecualian mendesak."],
+  ["Penggeledahan rumah pada prinsipnya memerlukan \u2026", ["Izin ketua pengadilan negeri", "Izin ketua RT saja", "Persetujuan tersangka selalu", "Surat perintah jaksa agung", "Tanpa izin apa pun"], 0, "Penggeledahan rumah memerlukan izin Ketua PN."],
+  ["Tersangka berhak didampingi penasihat hukum sejak \u2026", ["Tahap penyidikan", "Setelah putusan berkekuatan hukum tetap", "Hanya saat banding", "Setelah menjalani pidana", "Tidak pernah berhak"], 0, "Hak bantuan hukum berlaku sejak penyidikan."],
+  ["Bantuan hukum cuma-cuma bagi tersangka tidak mampu untuk perkara tertentu wajib diberikan karena \u2026", ["Diatur undang-undang demi keadilan dan hak asasi", "Kebijakan sukarela penyidik", "Permintaan keluarga", "Tradisi pengadilan", "Hanya untuk pejabat"], 0, "Penasihat hukum wajib ditunjuk bagi tersangka tidak mampu dalam perkara ancaman pidana tertentu."],
+  ["Putusan bebas (vrijspraak) dijatuhkan apabila \u2026", ["Terdakwa tidak terbukti secara sah dan meyakinkan melakukan tindak pidana yang didakwakan", "Perbuatan terbukti tetapi bukan tindak pidana", "Dakwaan batal demi hukum", "Terdakwa meninggal dunia", "Perkara daluwarsa"], 0, "Bebas = tidak terbukti; lepas dari tuntutan = terbukti tetapi bukan pidana."],
+  ["Putusan lepas dari segala tuntutan hukum (onslag) dijatuhkan apabila \u2026", ["Perbuatan terbukti tetapi tidak merupakan tindak pidana atau ada alasan pembenar/pemaaf", "Tidak ada alat bukti sama sekali", "Jaksa mencabut dakwaan", "Terdakwa melarikan diri", "Saksi tidak hadir"], 0, "Onslag: perbuatan terbukti namun tidak dapat dipidana."],
+  ["Daluwarsa penuntutan berarti \u2026", ["Kewenangan menuntut gugur karena lewat waktu yang ditentukan undang-undang", "Perkara otomatis dimenangkan terdakwa di sidang", "Hakim wajib membebaskan tanpa pemeriksaan", "Jaksa dapat menuntut kapan saja tanpa batas", "Korban kehilangan hak melapor selamanya dalam semua perkara"], 0, "Lewatnya tenggang daluwarsa menghapus kewenangan penuntutan."],
+  ["Ne bis in idem berarti seseorang \u2026", ["Tidak dapat dituntut dua kali untuk perbuatan yang sama yang telah diputus berkekuatan hukum tetap", "Boleh diadili berulang sampai dihukum", "Wajib membayar denda dua kali", "Tidak dapat menjadi saksi", "Bebas dari semua perkara lain"], 0, "Asas ne bis in idem melindungi dari penuntutan berulang atas perbuatan sama."],
+  ["Hukum acara perdata: gugatan diajukan oleh penggugat kepada \u2026", ["Pengadilan negeri yang berwenang", "Kejaksaan negeri", "Kepolisian", "Notaris", "Badan pertanahan"], 0, "Gugatan perdata diajukan ke pengadilan negeri."],
+  ["Mediasi dalam perkara perdata di pengadilan bertujuan \u2026", ["Menyelesaikan sengketa secara damai dengan bantuan mediator", "Mempercepat eksekusi paksa", "Menentukan pidana tergugat", "Menghindari pembayaran biaya perkara", "Menggantikan putusan hakim dalam semua perkara"], 0, "Mediasi wajib diupayakan dalam perkara perdata."],
+  ["Hukum acara TUN: objek sengketa adalah \u2026", ["Keputusan tata usaha negara yang konkret, individual, dan final", "Peraturan undang-undang", "Putusan pidana", "Perjanjian swasta", "Kebijakan lisan pejabat"], 0, "Objek sengketa TUN adalah KTUN."],
+  ["Waris menurut hukum Islam (KHI) mengenal ahli waris dzawil furudh, yaitu \u2026", ["Ahli waris yang bagiannya telah ditentukan kadarnya", "Ahli waris pengganti saja", "Negara sebagai ahli waris", "Anak angkat", "Suami/istri yang bercerai"], 0, "Dzawil furudh menerima bagian tertentu (1/2, 1/4, 1/8, 2/3, 1/3, 1/6)."],
+  ["Perjanjian yang dibuat secara sah berlaku sebagai \u2026", ["Undang-undang bagi para pihak yang membuatnya", "Peraturan pemerintah", "Putusan pengadilan", "Kebiasaan masyarakat", "Sumber hukum internasional"], 0, "Asas pacta sunt servanda dalam KUHPerdata Pasal 1338."],
+  ["Hak cipta timbul secara \u2026", ["Otomatis sejak ciptaan diwujudkan dalam bentuk nyata (deklaratif)", "Setelah didaftarkan dan diterbitkan sertifikat", "Setelah diumumkan di media", "Setelah pencipta meninggal", "Setelah membayar royalti"], 0, "Hak cipta bersifat deklaratif, pencatatan bukan syarat lahirnya hak."],
+  ["Paten diberikan untuk invensi yang \u2026", ["Baru, mengandung langkah inventif, dan dapat diterapkan dalam industri", "Sudah dikenal umum", "Berupa karya seni", "Berupa merek dagang", "Berupa program komputer semata tanpa invensi teknis"], 0, "Syarat paten: kebaruan, langkah inventif, penerapan industri."],
+  ["Perselisihan hubungan industrial dapat diselesaikan melalui \u2026", ["Bipartit, mediasi/konsiliasi/arbitrase, dan Pengadilan Hubungan Industrial", "Pengadilan pidana", "Mahkamah Konstitusi", "Kejaksaan", "Kepolisian"], 0, "Mekanisme PPHI diatur UU 2/2004."],
+  ["Tanah hak milik adalah hak atas tanah yang \u2026", ["Terkuat dan terpenuh, dapat dimiliki warga negara Indonesia", "Hanya untuk perusahaan asing", "Berjangka 5 tahun", "Tidak dapat diwariskan", "Hanya untuk keperluan pertanian"], 0, "Hak milik menurut UUPA adalah hak terkuat dan terpenuh."],
+  ["Analisis berkas perkara oleh jaksa sebelum penuntutan bertujuan memastikan \u2026", ["Berkas lengkap secara formil dan materiil untuk dilimpahkan ke pengadilan", "Terdakwa pasti dihukum maksimal", "Saksi tidak perlu dihadirkan", "Media mendukung penuntutan", "Biaya perkara minimal"], 0, "Penelitian berkas (P-19/P-21) memastikan kelengkapan formil-materiil."]
+];
+var JAKSA_FREE = [
+  ["Jaksa sebagai penuntut umum disebut juga \u2026", ["Dominus litis", "Judex facti", "Judex juris", "Amicus curiae", "Justice collaborator"], 0, "Dominus litis = pengendali penuntutan."],
+  ["Asas legalitas berarti tidak ada pidana tanpa \u2026", ["Peraturan pidana yang telah ada sebelumnya", "Persetujuan masyarakat", "Pengakuan pelaku", "Saksi mata", "Putusan adat"], 0, "Nullum crimen sine lege praevia."],
+  ["Alat bukti yang sah menurut KUHAP antara lain \u2026", ["Keterangan saksi dan keterangan ahli", "Berita viral", "Opini publik", "Rumor", "Keyakinan pribadi jaksa"], 0, "Keterangan saksi/ahli termasuk alat bukti sah."],
+  ["Praperadilan menguji sah tidaknya \u2026", ["Penahanan dan penghentian penyidikan", "Berat pidana", "Gugatan cerai", "Sengketa tanah", "Undang-undang"], 0, "Praperadilan menguji upaya paksa dan penghentian perkara."],
+  ["UU Kejaksaan yang berlaku saat ini adalah \u2026", ["UU 11/2021", "UU 2/2002", "UU 48/2009", "UU 18/2003", "UU 30/2002"], 0, "UU 11/2021 mengubah UU 16/2004 tentang Kejaksaan."],
+  ["Restorative justice menekankan \u2026", ["Pemulihan dan perdamaian para pihak", "Pidana maksimal", "Pembalasan", "Pengabaian korban", "Proses tertutup"], 0, "Keadilan restoratif memulihkan keadaan."],
+  ["Surat tuntutan jaksa disebut \u2026", ["Requisitoir", "Pledoi", "Dakwaan", "Putusan sela", "Berita acara"], 0, "Requisitoir dibacakan setelah pemeriksaan."],
+  ["Pembelaan terdakwa disebut \u2026", ["Pledoi", "Requisitoir", "Dakwaan", "Kasasi", "Banding"], 0, "Pledoi adalah nota pembelaan."],
+  ["Tindak pidana korupsi diatur dalam \u2026", ["UU 31/1999 jo. UU 20/2001", "UU 35/2009", "UU 8/2010", "UU 6/2011", "KUHPerdata"], 0, "UU Tipikor 31/1999 diubah 20/2001."],
+  ["TPPU diatur dalam \u2026", ["UU 8/2010", "UU 35/2009", "UU 21/2007", "UU 5/2018", "UU 17/2023"], 0, "UU 8/2010 tentang TPPU."],
+  ["Pengujian UU terhadap UUD dilakukan \u2026", ["Mahkamah Konstitusi", "Mahkamah Agung", "DPR", "Presiden", "PTUN"], 0, "Kewenangan MK."],
+  ["Sengketa keputusan TUN diadili di \u2026", ["PTUN", "Pengadilan negeri pidana", "Pengadilan agama", "MK", "Pengadilan militer"], 0, "PTUN mengadili sengketa TUN."],
+  ["Syarat sah perjanjian meliputi kesepakatan, kecakapan, hal tertentu, dan \u2026", ["Sebab yang halal", "Materai", "Saksi dua orang", "Akta notaris", "Izin pemerintah"], 0, "Pasal 1320 KUHPerdata."],
+  ["Perbuatan melawan hukum mewajibkan pelaku \u2026", ["Mengganti kerugian", "Dipenjara", "Membayar denda negara", "Meminta maaf di TV", "Menyerahkan hartanya"], 0, "Pasal 1365 KUHPerdata."],
+  ["Median adalah \u2026", ["Nilai tengah data terurut", "Nilai terbanyak", "Rata-rata", "Nilai terbesar", "Selisih data"], 0, "Median = nilai tengah."],
+  ["Kriminologi mempelajari \u2026", ["Kejahatan dan reaksi masyarakat terhadapnya", "Pembuatan UU", "Akuntansi", "Geografi", "Teknik forensik saja"], 0, "Kriminologi mengkaji kejahatan secara ilmiah."],
+  ["Visum et repertum dibuat oleh \u2026", ["Dokter atas permintaan penyidik", "Hakim", "Jaksa", "Advokat", "Keluarga korban"], 0, "VeR dibuat dokter untuk kepentingan peradilan."],
+  ["Deponering adalah kewenangan Jaksa Agung untuk \u2026", ["Mengesampingkan perkara demi kepentingan umum", "Membatalkan putusan", "Membuat UU", "Menjatuhkan pidana", "Mengangkat hakim"], 0, "Wujud asas oportunitas."],
+  ["Putusan bebas dijatuhkan bila terdakwa \u2026", ["Tidak terbukti secara sah dan meyakinkan", "Terbukti tetapi bukan pidana", "Meninggal dunia", "Melarikan diri", "Dakwaannya batal"], 0, "Bebas = tidak terbukti."],
+  ["Ne bis in idem melarang \u2026", ["Penuntutan dua kali atas perbuatan yang sama yang sudah diputus tetap", "Banding", "Kasasi", "PK", "Mediasi"], 0, "Perlindungan dari penuntutan berulang."],
+  ["Hak cipta lahir secara \u2026", ["Otomatis sejak ciptaan diwujudkan", "Setelah sertifikat terbit", "Setelah diumumkan", "Setelah pencipta wafat", "Setelah royalti dibayar"], 0, "Hak cipta deklaratif."],
+  ["ZEE Indonesia sejauh \u2026", ["200 mil laut", "12 mil laut", "24 mil laut", "500 mil laut", "50 mil laut"], 0, "ZEE 200 mil laut dari garis pangkal."],
+  ["Gratifikasi terkait jabatan wajib \u2026", ["Dilaporkan kepada KPK", "Diterima diam-diam", "Dibagikan ke rekan", "Disimpan", "Dikembalikan setelah perkara selesai"], 0, "Wajib lapor gratifikasi."],
+  ["Jaksa Pengacara Negara bertugas di bidang \u2026", ["Perdata dan tata usaha negara", "Pidana militer", "Pemilu", "Keimigrasian", "Kepabeanan"], 0, "Bidang Datun kejaksaan."]
+];
+var ANALIS_UMUM = [
+  ["Hierarki peraturan perundang-undangan Indonesia menurut UU Pembentukan Peraturan Perundang-undangan dimulai dari \u2026", ["UUD 1945, Ketetapan MPR, UU/Perppu, PP, Peraturan Presiden, Perda Provinsi, Perda Kabupaten/Kota", "UU, UUD 1945, PP, Perpres, Perda", "Perda, PP, UU, UUD 1945", "Keputusan Menteri, PP, UU, UUD 1945", "Perpres, UU, UUD 1945, Perda"], 0, "Hierarki Pasal 7 UU 12/2011 sebagaimana diubah."],
+  ["Asas lex superior derogat legi inferiori berarti \u2026", ["Peraturan yang lebih tinggi mengesampingkan peraturan yang lebih rendah", "Peraturan baru mengesampingkan yang lama", "Peraturan khusus mengesampingkan yang umum", "Peraturan daerah mengalahkan undang-undang", "Semua peraturan kedudukannya sama"], 0, "Lex superior: yang lebih tinggi menang atas yang lebih rendah."],
+  ["Asas lex specialis derogat legi generali berarti \u2026", ["Ketentuan khusus mengesampingkan ketentuan umum", "Ketentuan umum mengesampingkan yang khusus", "Undang-undang mengesampingkan UUD", "Peraturan lama mengesampingkan yang baru", "Adat mengesampingkan undang-undang"], 0, "Lex specialis berlaku untuk hal yang diatur khusus."],
+  ["Asas lex posterior derogat legi priori berarti \u2026", ["Peraturan yang baru mengesampingkan peraturan lama yang sederajat", "Peraturan lama selalu berlaku", "Peraturan khusus mengalahkan umum", "Perda mengalahkan PP", "Putusan hakim mengalahkan UU"], 0, "Lex posterior: yang terbaru mengesampingkan yang lama sederajat."],
+  ["Peraturan Pemerintah Pengganti Undang-Undang (Perppu) ditetapkan Presiden dalam hal \u2026", ["Kegentingan yang memaksa", "DPR sedang reses biasa", "Pemerintah ingin cepat tanpa alasan", "Permintaan pemerintah daerah", "Setiap awal tahun anggaran"], 0, "Perppu untuk keadaan kegentingan yang memaksa dan harus disetujui DPR."],
+  ["Pengujian formil undang-undang oleh Mahkamah Konstitusi menilai \u2026", ["Proses pembentukan undang-undang sesuai UUD 1945", "Isi pasal undang-undang", "Kinerja DPR", "Anggaran pembentukan UU", "Popularitas undang-undang"], 0, "Uji formil = prosedur pembentukan; uji materiil = substansi."],
+  ["Hukum pidana bersifat ultimum remedium berarti \u2026", ["Pidana adalah upaya terakhir setelah upaya lain tidak memadai", "Pidana harus selalu diutamakan", "Pidana hanya untuk pejabat", "Pidana berlaku tanpa undang-undang", "Pidana menggantikan ganti rugi"], 0, "Ultimum remedium: sanksi pidana sebagai jalan terakhir."],
+  ["Dalam hukum perdata, asas kebebasan berkontrak dibatasi oleh \u2026", ["Ketertiban umum, kesusilaan, dan undang-undang", "Keinginan salah satu pihak saja", "Harga pasar", "Kebiasaan dagang semata", "Tidak ada batasan apa pun"], 0, "Kebebasan berkontrak tidak boleh bertentangan dengan UU, ketertiban umum, kesusilaan."],
+  ["Hukum acara adalah hukum yang mengatur \u2026", ["Tata cara menegakkan hukum materiil melalui peradilan", "Isi hak dan kewajiban semata", "Pembuatan perjanjian", "Struktur organisasi negara", "Hubungan antarnegara"], 0, "Hukum acara/formil mengatur prosedur penegakan hukum materiil."],
+  ["Hukum tata negara berbeda dari hukum administrasi negara karena HTN mengatur \u2026", ["Organisasi dan kekuasaan negara secara umum, sedangkan HAN mengatur penyelenggaraan pemerintahan sehari-hari", "Perjanjian swasta", "Pidana dan pemidanaan", "Warisan", "Perdagangan internasional"], 0, "HTN = kerangka negara; HAN = administrasi pemerintahan."],
+  ["Asas-asas umum pemerintahan yang baik (AUPB) meliputi antara lain \u2026", ["Kepastian hukum, kemanfaatan, ketidakberpihakan, dan keterbukaan", "Kerahasiaan mutlak", "Kecepatan tanpa prosedur", "Keberpihakan pada penguasa", "Diskresi tanpa batas"], 0, "AUPB diatur UU 30/2014 tentang Administrasi Pemerintahan."],
+  ["Diskresi pejabat pemerintahan harus dilakukan untuk \u2026", ["Mengisi kekosongan aturan demi kelancaran pemerintahan, tidak bertentangan dengan peraturan dan AUPB", "Kepentingan pribadi pejabat", "Menghindari audit", "Membatalkan undang-undang", "Memberi keuntungan pihak tertentu"], 0, "Diskresi dibatasi tujuan, peraturan, dan AUPB (UU 30/2014)."],
+  ["Keputusan TUN yang dapat digugat di PTUN bersifat \u2026", ["Konkret, individual, dan final serta menimbulkan akibat hukum", "Umum dan abstrak", "Bersifat mengatur untuk semua orang", "Hanya berupa himbauan", "Belum menimbulkan akibat hukum"], 0, "KTUN: konkret, individual, final."],
+  ["Hukum internasional: traktat yang telah diratifikasi Indonesia menjadi \u2026", ["Bagian dari hukum nasional sesuai undang-undang pengesahannya", "Tidak berlaku sama sekali", "Hanya berlaku di negara lain", "Otomatis mengalahkan UUD 1945", "Berlaku tanpa pengesahan dalam semua hal"], 0, "Ratifikasi dengan UU/Perpres membuat traktat berlaku nasional."],
+  ["Hukum umum (general principles of law) sebagai sumber hukum internasional diakui dalam \u2026", ["Statuta Mahkamah Internasional (ICJ)", "Piagam ASEAN saja", "Konvensi Jenewa", "UNCLOS", "Statuta Roma saja"], 0, "Pasal 38 Statuta ICJ: traktat, kebiasaan internasional, asas umum, putusan/doktrin."],
+  ["Analis hukum dalam instansi pemerintah berperan antara lain \u2026", ["Menganalisis permasalahan hukum dan peraturan untuk bahan kebijakan pimpinan", "Memutus perkara pengadilan", "Menuntut terdakwa pidana", "Membuat undang-undang sendiri", "Mengawasi pemilu"], 0, "Analis hukum memberi analisis dan rekomendasi hukum bagi instansi."],
+  ["Pemantauan dan peninjauan peraturan perundang-undangan bertujuan \u2026", ["Menilai keberlakuan, efektivitas, dan kebutuhan perubahan peraturan", "Menambah jumlah peraturan", "Menghapus semua peraturan lama", "Menghindari evaluasi kebijakan", "Mempercepat pengundangan"], 0, "Monitoring-review menilai apakah peraturan masih relevan dan efektif."],
+  ["Analisis dan evaluasi peraturan (analisis-evaluasi hukum) menggunakan pendekatan antara lain \u2026", ["Kesesuaian dengan Pancasila/UUD, efektivitas, dan dampak sosial-ekonomi", "Jumlah halaman peraturan", "Popularitas di media sosial", "Usia peraturan semata", "Warna sampul dokumen"], 0, "Evaluasi hukum menilai substansi, implementasi, dan dampak."],
+  ["Pengharmonisasian rancangan peraturan bertujuan \u2026", ["Menyelaraskan substansi dengan peraturan lain dan teknik perancangan yang baik", "Mempercepat tanpa membaca isi", "Menghapus pasal yang sulit", "Menyeragamkan semua peraturan daerah", "Menghindari konsultasi publik"], 0, "Harmonisasi mencegah tumpang tindih dan konflik norma."],
+  ["Naskah akademik dalam pembentukan undang-undang berisi \u2026", ["Kajian ilmiah tentang urgensi, tujuan, dan materi muatan rancangan undang-undang", "Daftar hadir rapat", "Anggaran perjalanan dinas", "Sambutan pimpinan", "Berita acara pengundangan"], 0, "Naskah akademik menjadi landasan ilmiah RUU."],
+  ["Program Legislasi Nasional (Prolegnas) adalah \u2026", ["Instrumen perencanaan pembentukan undang-undang yang disusun secara terencana dan sistematis", "Daftar peraturan daerah", "Jadwal sidang pengadilan", "Program kerja tahunan kementerian", "Daftar putusan MK"], 0, "Prolegnas memuat prioritas RUU dalam jangka menengah/tahunan."],
+  ["Partisipasi masyarakat dalam pembentukan peraturan perundang-undangan dijamin melalui \u2026", ["Hak memberikan masukan lisan/tertulis dalam tahapan pembentukan", "Hak memveto undang-undang", "Hak membatalkan PP", "Hak mengangkat anggota DPR", "Hak menentukan putusan MK"], 0, "UU P3 menjamin partisipasi bermakna (meaningful participation)."],
+  ["Konsultasi publik dalam penyusunan rancangan peraturan bertujuan \u2026", ["Menjaring masukan pemangku kepentingan sebelum peraturan ditetapkan", "Memenuhi formalitas tanpa tindak lanjut", "Mengumumkan peraturan yang sudah berlaku", "Menggantikan pembahasan di DPR", "Menghindari kritik masyarakat"], 0, "Konsultasi publik memperkaya substansi dan legitimasi."],
+  ["Peraturan yang bertentangan dengan peraturan lebih tinggi dapat \u2026", ["Dibatalkan melalui pengujian di Mahkamah Agung (untuk peraturan di bawah UU) atau MK (UU terhadap UUD)", "Tetap berlaku selamanya", "Dibatalkan oleh kepala daerah", "Diabaikan tanpa proses", "Diubah oleh notaris"], 0, "Mekanisme judicial review menjaga hierarki norma."],
+  ["Omnibus law adalah metode pembentukan peraturan dengan cara \u2026", ["Mengubah banyak undang-undang sekaligus dalam satu undang-undang payung", "Membuat peraturan tanpa naskah akademik", "Menghapus hierarki peraturan", "Menggabungkan Perda menjadi UU", "Menetapkan Perppu setiap bulan"], 0, "Metode omnibus diatur dalam UU 13/2022 perubahan UU P3."],
+  ["Dokumen perjanjian kerja sama antarinstansi (PKS) pada umumnya memuat \u2026", ["Para pihak, ruang lingkup, hak-kewajiban, jangka waktu, dan penyelesaian perselisihan", "Putusan pengadilan", "Daftar hadir pegawai", "Anggaran pribadi pejabat", "Sanksi pidana"], 0, "PKS memuat kesepakatan kerja sama yang jelas dan terukur."],
+  ["Nota kesepahaman (MoU) berbeda dari perjanjian karena MoU \u2026", ["Berisi kesepahaman awal dan umumnya belum mengatur hak-kewajiban secara rinci mengikat", "Selalu lebih mengikat dari perjanjian", "Hanya untuk urusan pidana", "Tidak memerlukan tanda tangan", "Berlaku selamanya"], 0, "MoU adalah kesepahaman pendahuluan sebelum perjanjian rinci."],
+  ["Dalam penyusunan perjanjian, klausul penyelesaian perselisihan penting untuk \u2026", ["Menentukan forum dan cara menyelesaikan sengketa yang mungkin timbul", "Menambah halaman dokumen", "Menghindari tanda tangan", "Menentukan harga barang", "Mengatur cuti pegawai"], 0, "Klausul sengketa memberi kepastian forum (musyawarah, arbitrase, pengadilan)."],
+  ["Jaringan Dokumentasi dan Informasi Hukum (JDIH) bertujuan \u2026", ["Menyediakan akses informasi hukum yang lengkap, akurat, dan mudah dijangkau masyarakat", "Menyimpan rahasia negara", "Menggantikan pengadilan", "Menjual buku hukum", "Mengarsipkan surat pribadi pegawai"], 0, "JDIH diatur Perpres 33/2012."],
+  ["Pengelolaan informasi hukum yang baik mensyaratkan \u2026", ["Data peraturan yang mutakhir, terverifikasi, dan mudah ditelusuri status keberlakuannya", "Dokumen tanpa tanggal", "Arsip yang hanya disimpan satu orang", "Informasi tanpa sumber", "Peraturan yang sudah dicabut tetap ditampilkan sebagai berlaku"], 0, "Informasi hukum harus akurat dan mutakhir statusnya."],
+  ["Pelayanan hukum kepada masyarakat oleh instansi dapat berupa \u2026", ["Konsultasi dan bantuan hukum sesuai kewenangan instansi", "Memutus sengketa warga", "Memberi izin usaha tanpa prosedur", "Membebaskan pajak", "Mengeluarkan paspor"], 0, "Pelayanan hukum sesuai tugas dan kewenangan instansi."],
+  ["Perizinan berusaha berbasis risiko (OSS) mengelompokkan kegiatan usaha berdasarkan \u2026", ["Tingkat risiko dan skala usaha untuk menentukan jenis perizinan", "Modal semata", "Jumlah karyawan saja", "Lokasi usaha saja", "Bentuk badan hukum saja"], 0, "OSS-RBA: risiko rendah-cukup NIB, menengah, tinggi-izin."],
+  ["Nomor Induk Berusaha (NIB) berfungsi sebagai \u2026", ["Identitas pelaku usaha sekaligus perizinan dasar berusaha", "Nomor pokok wajib pajak pengganti", "Sertifikat tanah", "Izin mendirikan bangunan", "Paspor usaha"], 0, "NIB diterbitkan melalui OSS sebagai identitas dan legalitas dasar."],
+  ["Advokasi hukum litigasi dilakukan melalui \u2026", ["Proses peradilan untuk membela kepentingan hukum instansi/pihak", "Negosiasi di luar pengadilan saja", "Mediasi adat", "Konsultasi internal", "Penyuluhan hukum"], 0, "Litigasi = beracara di pengadilan."],
+  ["Advokasi nonlitigasi contohnya adalah \u2026", ["Negosiasi, mediasi, dan konsiliasi penyelesaian sengketa", "Gugatan ke pengadilan negeri", "Banding ke pengadilan tinggi", "Kasasi ke MA", "Eksekusi putusan"], 0, "Nonlitigasi menyelesaikan sengketa di luar pengadilan."],
+  ["Uji materiil peraturan daerah terhadap undang-undang diajukan ke \u2026", ["Mahkamah Agung", "Mahkamah Konstitusi", "PTUN", "DPRD", "Gubernur"], 0, "MA menguji peraturan di bawah UU, termasuk Perda."],
+  ["Arbitrase adalah penyelesaian sengketa perdata di luar pengadilan berdasarkan \u2026", ["Perjanjian arbitrase para pihak dengan putusan yang final dan mengikat", "Keputusan sepihak pemerintah", "Putusan adat", "Kesepakatan lisan tanpa tertulis dalam semua hal", "Perintah pengadilan"], 0, "UU 30/1999 tentang Arbitrase dan APS."],
+  ["Mediasi sebagai alternatif penyelesaian sengketa menghasilkan kesepakatan yang \u2026", ["Dibuat para pihak sendiri dengan bantuan mediator netral", "Diputus mediator secara sepihak", "Selalu berupa pidana", "Tidak dapat dituangkan tertulis", "Mengikat pihak ketiga yang tidak hadir"], 0, "Mediator memfasilitasi, para pihak yang memutuskan."],
+  ["Adjudikasi dalam konteks penyelesaian sengketa konstruksi adalah \u2026", ["Penyelesaian sengketa oleh adjudikator yang keputusannya mengikat sementara sampai ada putusan arbitrase/pengadilan", "Sidang pidana", "Musyawarah keluarga", "Penilaian kinerja pegawai", "Audit keuangan"], 0, "Adjudikasi dikenal dalam sengketa jasa konstruksi."],
+  ["Penyelesaian permasalahan hukum di instansi sebaiknya dimulai dengan \u2026", ["Identifikasi fakta, norma yang relevan, dan opsi penyelesaian beserta risikonya", "Langsung menggugat pihak lain", "Mengabaikan masalah", "Menyerahkan ke media", "Mengubah peraturan sepihak"], 0, "Analisis hukum sistematis: fakta-norma-opsi-risiko-rekomendasi."],
+  ["Pengawasan pelaksanaan peraturan bertujuan memastikan \u2026", ["Peraturan dilaksanakan sesuai tujuan dan tidak disalahgunakan", "Jumlah peraturan bertambah", "Aparat kebal hukum", "Masyarakat tidak mengetahui peraturan", "Peraturan tidak pernah dievaluasi"], 0, "Pengawasan menjaga implementasi dan mencegah penyimpangan."],
+  ["Sanksi administratif dalam peraturan dapat berupa \u2026", ["Teguran tertulis, denda administratif, pembekuan/pencabutan izin", "Pidana penjara", "Pidana mati", "Kerja sosial pidana", "Pengasingan"], 0, "Sanksi administratif bersifat pemerintahan, bukan pidana."],
+  ["Asas legalitas dalam hukum administrasi berarti tindakan pemerintah harus \u2026", ["Berdasarkan kewenangan yang diberikan peraturan perundang-undangan", "Sesuai keinginan pejabat", "Tanpa dasar hukum bila mendesak selalu", "Mengikuti kebiasaan kantor", "Berdasarkan perintah lisan atasan saja"], 0, "Wetmatigheid: setiap tindakan pemerintahan berdasar kewenangan sah."],
+  ["Penyalahgunaan wewenang (detournement de pouvoir) terjadi apabila pejabat \u2026", ["Menggunakan kewenangan untuk tujuan lain dari tujuan pemberian kewenangan itu", "Menjalankan tugas sesuai prosedur", "Menolak suap", "Mengumumkan keputusan secara terbuka", "Mengikuti AUPB"], 0, "Penyalahgunaan wewenang menyimpang dari tujuan kewenangan."],
+  ["Keterbukaan informasi publik dijamin UU 14/2008 dengan pengecualian antara lain \u2026", ["Informasi yang membahayakan pertahanan-keamanan negara dan rahasia pribadi", "Semua dokumen pemerintah", "Anggaran negara", "Peraturan perundang-undangan", "Profil pejabat publik"], 0, "KIP: terbuka sebagai asas, tertutup sebagai pengecualian terbatas."],
+  ["Badan publik wajib menyediakan informasi publik yang \u2026", ["Akurat, benar, dan tidak menyesatkan", "Hanya yang menguntungkan citra", "Tanpa tanggal dan sumber", "Dalam bahasa asing saja", "Setelah diminta pengadilan"], 0, "Informasi publik harus akurat dan dapat dipertanggungjawabkan."],
+  ["Analisis risiko hukum dalam kebijakan publik bertujuan \u2026", ["Mengantisipasi potensi sengketa, pembatalan, dan dampak hukum kebijakan", "Menghindari semua kebijakan baru", "Mempercepat tanpa kajian", "Mengalihkan tanggung jawab", "Menyembunyikan kelemahan kebijakan"], 0, "Kajian risiko hukum melindungi kebijakan dari gugatan dan pembatalan."],
+  ["Telaahan hukum (legal opinion) yang baik memuat \u2026", ["Fakta, isu hukum, analisis norma dan yurisprudensi, kesimpulan, serta rekomendasi", "Opini pribadi tanpa dasar", "Hanya kesimpulan akhir", "Kutipan berita", "Daftar peraturan tanpa analisis"], 0, "Legal opinion terstruktur dan berdasar norma serta fakta."],
+  ["Yurisprudensi adalah \u2026", ["Putusan pengadilan terdahulu yang dijadikan pedoman dalam perkara serupa", "Undang-undang baru", "Doktrin sarjana", "Kebiasaan masyarakat", "Peraturan pemerintah"], 0, "Yurisprudensi menjadi sumber hukum melalui putusan yang berkekuatan tetap."],
+  ["Doktrin dalam ilmu hukum adalah \u2026", ["Pendapat para ahli hukum yang dapat menjadi sumber hukum", "Perintah presiden", "Putusan pengadilan", "Peraturan daerah", "Traktat internasional"], 0, "Doktrin membantu penafsiran dan pembentukan hukum."]
+];
+var ANALIS_KHUSUS = [
+  ["Data dan bahan pemantauan peraturan dikumpulkan analis hukum untuk \u2026", ["Menilai apakah peraturan masih sesuai kebutuhan dan tidak bertentangan dengan peraturan lebih tinggi", "Mengisi arsip tanpa tujuan", "Menambah beban administrasi", "Menggantikan konsultasi publik", "Menghindari perubahan peraturan"], 0, "Pemantauan menjadi bahan peninjauan dan penyempurnaan peraturan."],
+  ["Indikator peraturan perlu diubah antara lain \u2026", ["Banyak ketentuan tidak dapat dilaksanakan dan menimbulkan multitafsir", "Peraturan sudah berumur lima tahun", "Ada pejabat baru", "Media memberitakannya", "Jumlah pasal terlalu sedikit"], 0, "Ketidakjelasan dan hambatan implementasi menandakan perlunya revisi."],
+  ["Analisis dan evaluasi permasalahan hukum di instansi menghasilkan \u2026", ["Rekomendasi penyelesaian dan/atau penyempurnaan kebijakan/peraturan", "Putusan pengadilan", "Sanksi pidana", "Izin usaha baru", "Peraturan daerah"], 0, "Hasil analisis-evaluasi berupa rekomendasi tindak lanjut."],
+  ["Penyelesaian permasalahan hukum melalui jalur nonlitigasi lebih tepat apabila \u2026", ["Para pihak masih dapat bermusyawarah dan hubungan kerja sama perlu dijaga", "Pihak lawan menolak semua komunikasi", "Perkara pidana berat", "Putusan pengadilan sudah tetap", "Sengketa menyangkut kewenangan MK"], 0, "Nonlitigasi menjaga hubungan dan lebih cepat/murah."],
+  ["Pengawasan pelaksanaan peraturan oleh analis hukum dilakukan antara lain dengan \u2026", ["Memantau kepatuhan unit kerja dan melaporkan penyimpangan untuk ditindaklanjuti", "Menjatuhkan pidana kepada pelanggar", "Membatalkan peraturan sendiri", "Mengabaikan laporan masyarakat", "Mengubah sanksi dalam peraturan"], 0, "Pengawasan internal memastikan kepatuhan pelaksanaan."],
+  ["Dalam penyusunan dokumen perjanjian, analis hukum wajib memeriksa \u2026", ["Kewenangan para pihak, kesesuaian dengan peraturan, dan keseimbangan hak-kewajiban", "Warna kertas perjanjian", "Jumlah halaman saja", "Bahasa asing yang digunakan", "Materai terbesar"], 0, "Pemeriksaan legalitas dan substansi perjanjian."],
+  ["Klausul force majeure dalam perjanjian mengatur \u2026", ["Keadaan kahar di luar kendali para pihak yang menghalangi pelaksanaan kewajiban", "Denda keterlambatan", "Harga barang", "Jangka waktu perjanjian", "Pilihan bahasa perjanjian"], 0, "Force majeure: bencana/keadaan memaksa di luar kendali."],
+  ["Evaluasi dokumen perjanjian yang telah berjalan bertujuan \u2026", ["Menilai kepatuhan para pihak dan kebutuhan adendum/perpanjangan/pengakhiran", "Membatalkan sepihak tanpa dasar", "Menambah kewajiban tanpa persetujuan", "Menghindari audit", "Mengganti para pihak"], 0, "Evaluasi perjanjian menilai pelaksanaan dan tindak lanjut."],
+  ["Adendum perjanjian adalah \u2026", ["Perubahan/penambahan ketentuan perjanjian yang disepakati para pihak", "Pembatalan perjanjian oleh hakim", "Perjanjian baru yang tidak terkait", "Lampiran daftar hadir", "Surat kuasa"], 0, "Adendum mengubah/melengkapi perjanjian pokok."],
+  ["Pengelolaan informasi hukum melalui JDIH instansi wajib memuat \u2026", ["Peraturan yang ditetapkan instansi beserta status keberlakuannya", "Surat pribadi pegawai", "Dokumen rahasia negara", "Berita hiburan", "Iklan komersial"], 0, "JDIH memuat produk hukum instansi yang terbuka."],
+  ["Pengembangan informasi hukum dapat dilakukan dengan \u2026", ["Digitalisasi, metadata yang baik, dan pemutakhiran berkala", "Menyimpan dokumen tanpa katalog", "Membatasi akses tanpa dasar", "Menghapus peraturan lama dari catatan sejarah", "Menampilkan peraturan cabutan sebagai berlaku"], 0, "Pengembangan JDIH: digital, terstruktur, mutakhir."],
+  ["Pelayanan hukum dan perizinan yang baik menerapkan asas \u2026", ["Cepat, mudah, transparan, dan akuntabel", "Berbelit agar selektif", "Diskriminatif berdasarkan kedekatan", "Tanpa standar waktu", "Rahasia dari pemohon"], 0, "Pelayanan publik berstandar dan transparan."],
+  ["Standar pelayanan perizinan memuat antara lain \u2026", ["Persyaratan, prosedur, jangka waktu, dan biaya layanan", "Nama keluarga petugas", "Jadwal cuti pimpinan", "Menu kantin kantor", "Daftar pegawai teladan"], 0, "Standar pelayanan memberi kepastian bagi pemohon."],
+  ["Advokasi hukum perdata oleh analis hukum instansi contohnya \u2026", ["Menyiapkan jawaban gugatan dan bukti dalam sengketa perdata instansi", "Menuntut terdakwa pidana", "Memutus gugatan", "Menjadi mediator wajib", "Mengeluarkan izin usaha"], 0, "Advokasi perdata membela kepentingan instansi di pengadilan."],
+  ["Advokasi hukum TUN dilakukan apabila instansi \u2026", ["Digugat atas keputusan tata usaha negara yang diterbitkannya", "Membuat peraturan daerah", "Mengadakan pengadaan barang", "Menerima pegawai baru", "Menyusun anggaran"], 0, "Gugatan KTUN dijawab dengan advokasi di PTUN."],
+  ["Dalam uji materiil di Mahkamah Agung, analis hukum menyiapkan \u2026", ["Keterangan dan bukti bahwa peraturan yang diuji tidak bertentangan dengan peraturan lebih tinggi", "Putusan pengadilan", "Saksi ahli pidana", "Anggaran perjalanan", "Surat dakwaan"], 0, "Pemerintah memberi keterangan dalam pengujian peraturan."],
+  ["Forum alternatif penyelesaian sengketa meliputi \u2026", ["Konsultasi, negosiasi, mediasi, konsiliasi, dan penilaian ahli", "Pengadilan negeri dan tinggi", "Banding dan kasasi", "Praperadilan", "Eksekusi paksa"], 0, "APS diatur UU 30/1999."],
+  ["Konsiliasi berbeda dari mediasi karena konsiliator \u2026", ["Dapat mengusulkan penyelesaian sengketa kepada para pihak", "Memutus sengketa secara final", "Tidak boleh berbicara dengan para pihak", "Selalu hakim aktif", "Mengeluarkan putusan pidana"], 0, "Konsiliator aktif mengusulkan solusi; mediator memfasilitasi."],
+  ["Negosiasi yang efektif dalam penyelesaian sengketa hukum menekankan \u2026", ["Kepentingan para pihak dan solusi yang saling menguntungkan (win-win)", "Kemenangan mutlak satu pihak", "Ancaman dan tekanan", "Menunda tanpa batas", "Mengabaikan norma hukum"], 0, "Negosiasi berbasis kepentingan menghasilkan kesepakatan berkelanjutan."],
+  ["Analis hukum menyusun bahan pemantauan peraturan dengan sumber data antara lain \u2026", ["Laporan pelaksanaan, pengaduan masyarakat, dan putusan pengadilan terkait", "Rumor media sosial semata", "Pendapat pribadi tanpa data", "Arsip yang sudah dimusnahkan", "Berita hiburan"], 0, "Data pemantauan harus valid dan dapat diverifikasi."],
+  ["Peninjauan peraturan (review) dapat berujung pada rekomendasi \u2026", ["Tetap berlaku, diubah, atau dicabut", "Selalu dicabut", "Selalu dipertahankan", "Dialihkan ke Perda", "Dijadikan putusan pengadilan"], 0, "Hasil review: pertahankan, ubah, atau cabut."],
+  ["Disharmoni peraturan terjadi apabila \u2026", ["Dua peraturan mengatur hal sama dengan ketentuan yang saling bertentangan", "Peraturan terlalu panjang", "Peraturan memakai bahasa baku", "Peraturan diundangkan tepat waktu", "Peraturan memiliki penjelasan"], 0, "Disharmoni menimbulkan ketidakpastian hukum."],
+  ["Tumpang tindih kewenangan antarinstansi diselesaikan antara lain melalui \u2026", ["Harmonisasi peraturan dan perjanjian kerja sama pembagian peran", "Membiarkan kedua instansi saling mengabaikan", "Perebutan anggaran", "Keputusan sepihak instansi terbesar", "Penghapusan salah satu instansi tanpa dasar"], 0, "Koordinasi dan harmonisasi menyelesaikan tumpang tindih."],
+  ["Dalam analisis permasalahan hukum, analis hukum harus membedakan \u2026", ["Fakta hukum yang relevan dan asumsi/opini", "Semua informasi dianggap fakta", "Berita dan putusan pengadilan disamakan", "Dokumen asli dan salinan tanpa verifikasi", "Norma dan kebiasaan kantor"], 0, "Ketepatan fakta menentukan ketepatan analisis."],
+  ["Rekomendasi hukum yang baik bersifat \u2026", ["Jelas, dapat dilaksanakan, dan menyebutkan dasar hukum serta risikonya", "Ambigu agar fleksibel", "Tanpa dasar hukum", "Hanya satu kalimat tanpa alasan", "Menyerahkan semua keputusan tanpa opsi"], 0, "Rekomendasi harus operasional dan berdasar."],
+  ["Penyusunan perjanjian kerja sama dengan pihak swasta oleh instansi pemerintah harus memperhatikan \u2026", ["Tidak ada konflik kepentingan dan sesuai kewenangan serta peraturan pengadaan/kerja sama", "Keuntungan pribadi pejabat", "Tanpa dokumen tertulis", "Jangka waktu tak terbatas", "Pengabaian audit"], 0, "Kerja sama pemerintah-swasta tunduk pada tata kelola dan peraturan."],
+  ["Pengelolaan dokumen hukum instansi yang baik mencakup \u2026", ["Pengarsipan sistematis, retensi, dan kemudahan penelusuran kembali", "Menumpuk dokumen tanpa katalog", "Membuang dokumen perjanjian aktif", "Menyimpan hanya di komputer pribadi", "Tanpa cadangan digital"], 0, "Arsip hukum harus tertib dan dapat ditelusuri."],
+  ["Pelayanan hukum berupa konsultasi kepada unit kerja internal bertujuan \u2026", ["Mencegah permasalahan hukum sebelum menjadi sengketa", "Menambah birokrasi", "Mengalihkan tanggung jawab unit kerja", "Menggantikan keputusan pimpinan", "Menghindari peraturan"], 0, "Konsultasi preventif mengurangi risiko sengketa."],
+  ["Perizinan yang diterbitkan tanpa kewenangan berakibat \u2026", ["Keputusan dapat dibatalkan karena cacat kewenangan", "Tetap sah selamanya", "Menjadi undang-undang", "Tidak dapat digugat", "Berlaku surut menguntungkan semua pihak"], 0, "Cacat kewenangan membuat KTUN dapat dibatalkan PTUN."],
+  ["Izin yang diperoleh dengan data palsu dapat \u2026", ["Dibatalkan dan pelakunya dikenai sanksi sesuai peraturan", "Dipertahankan karena sudah terbit", "Dialihkan ke orang lain", "Menjadi hak milik", "Tidak berpengaruh apa pun"], 0, "Pemalsuan data perizinan berakibat pembatalan dan sanksi."],
+  ["Advokasi litigasi memerlukan persiapan antara lain \u2026", ["Kronologi, alat bukti, dasar hukum, dan strategi beracara", "Opini publik semata", "Tekanan kepada hakim", "Hadiah untuk panitera", "Mengabaikan jadwal sidang"], 0, "Persiapan litigasi yang matang menentukan hasil."],
+  ["Upaya hukum terhadap putusan PTUN tingkat pertama adalah \u2026", ["Banding ke Pengadilan Tinggi TUN", "Kasasi langsung ke MK", "Gugatan baru ke pengadilan negeri", "Praperadilan", "Mediasi wajib"], 0, "Banding PTUN ke PTTUN, kasasi ke MA."],
+  ["Eksekusi putusan pengadilan yang berkekuatan hukum tetap wajib \u2026", ["Dilaksanakan para pihak; bila tidak, dapat dimohonkan eksekusi melalui pengadilan", "Diabaikan bila merugikan", "Dilaksanakan sebagian saja", "Menunggu persetujuan media", "Dibatalkan instansi"], 0, "Putusan inkracht wajib dilaksanakan."],
+  ["Analis hukum dalam forum APS berperan \u2026", ["Menyiapkan posisi hukum instansi dan opsi kesepakatan yang sah", "Memutus sengketa sepihak", "Menjadi pihak lawan", "Mengabaikan kepentingan instansi", "Menjatuhkan sanksi pidana"], 0, "Analis hukum mendukung negosiasi/mediasi instansi."],
+  ["Kesepakatan perdamaian dalam mediasi pengadilan dapat dikuatkan menjadi \u2026", ["Akta perdamaian yang berkekuatan eksekutorial", "Undang-undang", "Putusan pidana", "Peraturan pemerintah", "Keputusan TUN"], 0, "Akta perdamaian (akta van dading) dapat dieksekusi."],
+  ["Pengembangan informasi hukum berbasis teknologi harus menjaga \u2026", ["Keamanan data dan keaslian dokumen hukum", "Kerahasiaan semua peraturan", "Akses hanya untuk pejabat", "Dokumen tanpa metadata", "Peraturan tidak dapat diunduh masyarakat"], 0, "Digitalisasi JDIH menjaga integritas dan akses publik."],
+  ["Analisis evaluasi peraturan menggunakan dimensi Pancasila berarti menilai \u2026", ["Kesesuaian materi peraturan dengan nilai-nilai Pancasila", "Jumlah sila yang disebut dalam konsiderans", "Warna lambang negara pada dokumen", "Panjang pembukaan peraturan", "Bahasa yang digunakan"], 0, "Dimensi Pancasila menilai substansi nilai, bukan formalitas."],
+  ["Peraturan yang efektif ditandai oleh \u2026", ["Dipatuhi masyarakat dan mencapai tujuan pembentukannya", "Sanksi paling berat", "Jumlah pasal terbanyak", "Tidak pernah disosialisasikan", "Sering dilanggar tanpa akibat"], 0, "Efektivitas diukur dari kepatuhan dan capaian tujuan."],
+  ["Sosialisasi peraturan baru penting agar \u2026", ["Masyarakat dan aparat memahami ketentuan sebelum penegakan dilakukan", "Peraturan menjadi rahasia", "Sanksi dapat diterapkan tanpa pemberitahuan", "Anggaran habis", "Media tidak memberitakan"], 0, "Sosialisasi mendukung kepatuhan dan kepastian hukum."],
+  ["Ketentuan peralihan dalam peraturan berfungsi \u2026", ["Mengatur keberlakuan ketentuan lama terhadap peristiwa yang sedang berjalan", "Menghapus seluruh peraturan lama", "Menentukan sanksi pidana baru", "Mengatur struktur organisasi", "Menetapkan anggaran"], 0, "Ketentuan peralihan menjembatani rezim lama dan baru."],
+  ["Ketentuan penutup peraturan memuat antara lain \u2026", ["Pencabutan peraturan lama dan saat mulai berlaku", "Definisi istilah", "Ruang lingkup", "Sanksi administratif", "Tujuan peraturan"], 0, "Penutup: pencabutan, peralihan terkait, dan keberlakuan."],
+  ["Konsiderans menimbang dalam peraturan berisi \u2026", ["Pokok pikiran filosofis, sosiologis, dan yuridis pembentukan peraturan", "Daftar pasal", "Nama pejabat penandatangan", "Tanggal pengundangan", "Lampiran teknis"], 0, "Konsiderans memuat landasan pembentukan peraturan."],
+  ["Mengingat dalam peraturan berisi \u2026", ["Dasar hukum kewenangan pembentukan peraturan", "Alasan sosiologis", "Daftar isi", "Ketentuan sanksi", "Nama instansi pelaksana"], 0, "Mengingat memuat peraturan yang menjadi dasar kewenangan."],
+  ["Bahasa peraturan perundang-undangan harus \u2026", ["Jelas, lugas, baku, dan tidak multitafsir", "Puitis dan metaforis", "Menggunakan istilah asing tanpa definisi", "Singkat tanpa kejelasan", "Berbeda-beda istilah untuk hal sama"], 0, "Teknik perancangan menuntut bahasa hukum yang jelas dan konsisten."],
+  ["Definisi dalam ketentuan umum peraturan bertujuan \u2026", ["Memberi batasan pengertian istilah agar tidak multitafsir", "Menambah halaman", "Menggantikan pasal substantif", "Mengatur sanksi", "Menentukan pejabat pelaksana"], 0, "Ketentuan umum mendefinisikan istilah kunci."],
+  ["Analis hukum memeriksa rancangan keputusan pimpinan dari aspek \u2026", ["Kewenangan, prosedur, dan substansi sesuai peraturan serta AUPB", "Selera pimpinan semata", "Kecepatan tanda tangan", "Jumlah lampiran", "Warna kop surat"], 0, "Pemeriksaan legalitas keputusan: wewenang, prosedur, substansi."],
+  ["Keputusan yang cacat prosedur dapat berakibat \u2026", ["Dibatalkan atau dinyatakan tidak sah oleh pengadilan", "Otomatis menjadi undang-undang", "Tidak dapat digugat", "Berlaku lebih kuat", "Mengikat pengadilan"], 0, "Cacat prosedur adalah alasan pembatalan KTUN."],
+  ["Penyelesaian permasalahan hukum yang menyangkut banyak instansi memerlukan \u2026", ["Koordinasi dan kesepakatan pembagian tanggung jawab yang dituangkan tertulis", "Keputusan sepihak instansi pertama", "Mengabaikan instansi lain", "Menunggu sengketa membesar", "Menyerahkan ke media"], 0, "Koordinasi antarinstansi mencegah sengketa kewenangan."],
+  ["Evaluasi perjanjian kerja sama yang tidak dilaksanakan salah satu pihak dapat berujung \u2026", ["Teguran, renegosiasi, atau pengakhiran sesuai klausul perjanjian", "Pidana otomatis", "Pembatalan undang-undang", "Pengambilalihan instansi lawan", "Denda tanpa dasar perjanjian"], 0, "Wanprestasi perjanjian ditangani sesuai klausul yang disepakati."],
+  ["Dokumentasi hasil analisis hukum penting untuk \u2026", ["Akuntabilitas dan bahan pembelajaran penanganan perkara serupa", "Menghindari audit", "Menyembunyikan kesalahan", "Memenuhi rak arsip", "Menggantikan keputusan pimpinan"], 0, "Dokumentasi menjaga akuntabilitas dan kesinambungan."]
+];
+var ANALIS_FREE = [
+  ["Hierarki tertinggi peraturan perundang-undangan Indonesia adalah \u2026", ["UUD 1945", "Undang-undang", "Peraturan Pemerintah", "Peraturan Presiden", "Perda"], 0, "UUD 1945 adalah hukum dasar tertinggi."],
+  ["Lex superior derogat legi inferiori berarti peraturan lebih tinggi \u2026", ["Mengesampingkan yang lebih rendah", "Dikesampingkan yang lebih rendah", "Selalu lebih baru", "Hanya untuk daerah", "Tidak berlaku"], 0, "Yang lebih tinggi menang."],
+  ["Uji materiil undang-undang terhadap UUD dilakukan \u2026", ["Mahkamah Konstitusi", "Mahkamah Agung", "PTUN", "DPR", "Presiden"], 0, "Kewenangan MK."],
+  ["Perda yang bertentangan dengan UU diuji di \u2026", ["Mahkamah Agung", "Mahkamah Konstitusi", "PTUN", "DPRD", "Gubernur"], 0, "MA menguji peraturan di bawah UU."],
+  ["AUPB adalah singkatan dari \u2026", ["Asas-asas umum pemerintahan yang baik", "Aturan umum pegawai birokrasi", "Asosiasi usaha pemerintah bersama", "Anggaran umum pemerintahan bersama", "Arsip umum pemerintahan berkala"], 0, "AUPB diatur UU Administrasi Pemerintahan."],
+  ["KTUN bersifat konkret, individual, dan \u2026", ["Final", "Umum", "Abstrak", "Sementara selalu", "Rahasia"], 0, "KTUN konkret-individual-final."],
+  ["MoU adalah \u2026", ["Nota kesepahaman awal para pihak", "Putusan pengadilan", "Undang-undang", "Sanksi administratif", "Izin usaha"], 0, "MoU berisi kesepahaman pendahuluan."],
+  ["JDIH bertujuan menyediakan \u2026", ["Informasi hukum yang mudah diakses masyarakat", "Rahasia negara", "Izin usaha", "Putusan pidana", "Anggaran instansi"], 0, "JDIH untuk akses informasi hukum."],
+  ["NIB diterbitkan melalui \u2026", ["OSS (Online Single Submission)", "Pengadilan negeri", "Notaris saja", "Kantor pos", "Badan pertanahan"], 0, "NIB melalui sistem OSS."],
+  ["Mediasi dibantu oleh \u2026", ["Mediator netral", "Hakim pemutus perkara yang sama", "Jaksa penuntut", "Penyidik", "Panitera"], 0, "Mediator memfasilitasi kesepakatan."],
+  ["Arbitrase menghasilkan putusan yang \u2026", ["Final dan mengikat para pihak", "Dapat dibanding ke pengadilan tinggi", "Hanya berupa saran", "Berupa pidana", "Tidak tertulis"], 0, "Putusan arbitrase final dan mengikat."],
+  ["Naskah akademik RUU berisi \u2026", ["Kajian ilmiah urgensi dan materi muatan RUU", "Daftar hadir", "Anggaran rapat", "Sambutan", "Berita acara"], 0, "Landasan ilmiah pembentukan UU."],
+  ["Prolegnas adalah instrumen perencanaan \u2026", ["Pembentukan undang-undang", "Anggaran daerah", "Sidang pengadilan", "Pengadaan barang", "Rekrutmen ASN"], 0, "Prolegnas memuat prioritas RUU."],
+  ["Diskresi pejabat tidak boleh bertentangan dengan \u2026", ["Peraturan perundang-undangan dan AUPB", "Keinginan atasan saja", "Kebiasaan kantor", "Opini media", "Tradisi instansi"], 0, "Diskresi dibatasi hukum dan AUPB."],
+  ["Sanksi administratif contohnya \u2026", ["Pencabutan izin", "Pidana penjara", "Pidana mati", "Kerja paksa", "Pengasingan"], 0, "Sanksi administratif bersifat pemerintahan."],
+  ["Keterbukaan informasi publik diatur dalam \u2026", ["UU 14/2008", "UU 30/2014", "UU 12/2011", "UU 5/1960", "UU 40/2007"], 0, "UU Keterbukaan Informasi Publik."],
+  ["Legal opinion memuat fakta, isu, analisis, dan \u2026", ["Kesimpulan serta rekomendasi", "Putusan hakim", "Sanksi pidana", "Izin usaha", "Anggaran"], 0, "Struktur telaahan hukum."],
+  ["Yurisprudensi adalah \u2026", ["Putusan pengadilan terdahulu sebagai pedoman", "Pendapat ahli", "Kebiasaan masyarakat", "Traktat", "Peraturan pemerintah"], 0, "Yurisprudensi sumber hukum."],
+  ["Force majeure berarti \u2026", ["Keadaan kahar di luar kendali para pihak", "Denda keterlambatan", "Harga naik", "Perjanjian berakhir", "Pihak wanprestasi"], 0, "Keadaan memaksa."],
+  ["Adendum adalah \u2026", ["Perubahan perjanjian yang disepakati", "Pembatalan oleh hakim", "Perjanjian baru", "Surat kuasa", "Lampiran hadir"], 0, "Adendum mengubah perjanjian pokok."],
+  ["Harmonisasi peraturan bertujuan \u2026", ["Menyelaraskan substansi antarperaturan", "Memperbanyak peraturan", "Menghapus konsultasi publik", "Menyeragamkan Perda", "Menghindari DPR"], 0, "Mencegah konflik norma."],
+  ["Partisipasi masyarakat dalam pembentukan peraturan berupa hak \u2026", ["Memberikan masukan lisan/tertulis", "Memveto UU", "Membatalkan PP", "Mengangkat DPR", "Menentukan putusan MK"], 0, "Partisipasi bermakna dijamin UU P3."],
+  ["Advokasi nonlitigasi contohnya \u2026", ["Negosiasi dan mediasi", "Gugatan pengadilan", "Banding", "Kasasi", "Eksekusi"], 0, "Nonlitigasi di luar pengadilan."],
+  ["Ketentuan peralihan mengatur \u2026", ["Keberlakuan aturan lama pada peristiwa berjalan", "Sanksi baru", "Struktur organisasi", "Anggaran", "Definisi istilah"], 0, "Menjembatani rezim lama-baru."]
+];
+var IMIGRASI_UMUM = [
+  ["Undang-undang yang mengatur keimigrasian di Indonesia adalah \u2026", ["UU 6/2011 tentang Keimigrasian", "UU 12/2006 tentang Kewarganegaraan", "UU 23/2006 tentang Administrasi Kependudukan", "UU 1/2009 tentang Penerbangan", "UU 17/2008 tentang Pelayaran"], 0, "Keimigrasian diatur UU 6/2011."],
+  ["Keimigrasian menurut UU 6/2011 adalah hal ihwal lalu lintas orang yang \u2026", ["Masuk atau keluar wilayah Indonesia serta pengawasannya dalam rangka menjaga tegaknya kedaulatan negara", "Pindah antarprovinsi", "Bekerja di perusahaan asing", "Menempuh pendidikan di luar negeri saja", "Berwisata dalam negeri"], 0, "Definisi keimigrasian Pasal 1 UU 6/2011."],
+  ["Dokumen perjalanan Republik Indonesia yang diberikan kepada WNI untuk bepergian antarnegara adalah \u2026", ["Paspor Republik Indonesia", "Kartu tanda penduduk", "Surat izin mengemudi", "Kartu keluarga", "Akta kelahiran"], 0, "Paspor adalah dokumen perjalanan resmi WNI."],
+  ["Visa adalah \u2026", ["Keterangan tertulis dari pejabat berwenang yang memuat persetujuan bagi orang asing untuk masuk wilayah Indonesia", "Izin tinggal tetap selamanya", "Kartu identitas orang asing", "Surat keterangan domisili", "Izin kerja orang asing"], 0, "Visa adalah persetujuan masuk bagi orang asing."],
+  ["Orang asing adalah \u2026", ["Orang yang bukan warga negara Indonesia", "WNI yang tinggal di luar negeri", "Turis domestik", "Pegawai kedutaan Indonesia", "WNI keturunan asing"], 0, "Orang asing = bukan WNI."],
+  ["Tempat Pemeriksaan Imigrasi (TPI) berada di \u2026", ["Bandar udara, pelabuhan, atau pos lintas batas negara yang ditetapkan", "Setiap kantor kecamatan", "Rumah sakit", "Sekolah internasional", "Hotel berbintang"], 0, "TPI adalah pintu masuk/keluar resmi negara."],
+  ["Pejabat imigrasi yang bertugas memeriksa dokumen perjalanan di TPI disebut \u2026", ["Pemeriksa keimigrasian", "Penyidik kepolisian", "Petugas bea cukai", "Petugas karantina", "Pramugari"], 0, "Pemeriksa keimigrasian memeriksa lalu lintas orang di TPI."],
+  ["Pencegahan dalam keimigrasian adalah larangan \u2026", ["Keluar wilayah Indonesia terhadap orang tertentu berdasarkan alasan keimigrasian", "Masuk wilayah Indonesia bagi orang asing", "Bepergian antarprovinsi", "Memiliki paspor", "Bekerja di luar negeri selamanya"], 0, "Pencegahan = larangan keluar; penangkalan = larangan masuk."],
+  ["Penangkalan adalah larangan \u2026", ["Masuk wilayah Indonesia terhadap orang asing tertentu", "Keluar negeri bagi WNI", "Memiliki visa", "Tinggal di hotel", "Bekerja di Indonesia bagi WNI"], 0, "Penangkalan dikenakan kepada orang asing."],
+  ["Deportasi adalah tindakan \u2026", ["Memaksa orang asing keluar wilayah Indonesia", "Memulangkan WNI dari luar negeri", "Menahan paspor WNI", "Mengusir warga dari rumahnya", "Memindahkan tahanan antarlapas"], 0, "Deportasi adalah tindakan administratif keimigrasian."],
+  ["Izin tinggal kunjungan diberikan antara lain untuk keperluan \u2026", ["Wisata, kunjungan keluarga, dan tugas pemerintahan yang singkat", "Bekerja tetap bertahun-tahun", "Menetap selamanya", "Menjadi WNI", "Membuka perusahaan tanpa izin"], 0, "Izin tinggal kunjungan bersifat sementara jangka pendek."],
+  ["Izin Tinggal Terbatas (ITAS) diberikan antara lain kepada orang asing yang \u2026", ["Bekerja atau menempuh pendidikan di Indonesia dalam jangka waktu terbatas", "Berwisata seminggu", "Transit beberapa jam", "Menetap tanpa batas waktu", "Baru lahir di Indonesia dari orang tua WNI saja"], 0, "ITAS untuk tinggal terbatas, misalnya kerja/belajar/investasi."],
+  ["Izin Tinggal Tetap (ITAP) dapat diberikan kepada orang asing yang telah \u2026", ["Memegang ITAS dan memenuhi syarat serta jangka waktu yang ditentukan undang-undang", "Baru tiba pertama kali", "Berwisata satu bulan", "Tidak memiliki paspor", "Masuk tanpa pemeriksaan"], 0, "ITAP diberikan setelah memenuhi syarat dari ITAS."],
+  ["Penjamin (sponsor) orang asing bertanggung jawab atas \u2026", ["Keberadaan dan kegiatan orang asing yang dijaminnya selama di Indonesia", "Seluruh utang orang asing di negaranya", "Kesehatan keluarga orang asing", "Pendidikan anak penjamin", "Pajak negara asal orang asing"], 0, "Penjamin bertanggung jawab atas orang asing yang dijamin."],
+  ["Pancasila sebagai dasar negara tercantum dalam \u2026", ["Pembukaan UUD 1945 alinea keempat", "Batang tubuh UUD 1945 pasal 1", "Ketetapan MPR tentang GBHN", "UU 20/2023 tentang ASN", "Peraturan Presiden"], 0, "Rumusan Pancasila ada di Pembukaan UUD 1945."],
+  ["Sila kedua Pancasila berbunyi \u2026", ["Kemanusiaan yang adil dan beradab", "Ketuhanan Yang Maha Esa", "Persatuan Indonesia", "Keadilan sosial bagi seluruh rakyat Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan"], 0, "Sila ke-2: Kemanusiaan yang adil dan beradab."],
+  ["Indonesia adalah negara kepulauan yang terletak di antara dua benua, yaitu \u2026", ["Asia dan Australia", "Asia dan Eropa", "Amerika dan Asia", "Afrika dan Asia", "Eropa dan Afrika"], 0, "Indonesia di antara Asia-Australia dan Samudra Hindia-Pasifik."],
+  ["Ibu kota negara Indonesia yang ditetapkan undang-undang IKN adalah \u2026", ["Nusantara di Kalimantan Timur", "Jakarta selamanya tanpa perubahan", "Surabaya", "Makassar", "Medan"], 0, "UU 3/2022 menetapkan IKN Nusantara; pemindahan bertahap."],
+  ["ASEAN adalah organisasi regional negara-negara di kawasan \u2026", ["Asia Tenggara", "Asia Timur", "Eropa", "Timur Tengah", "Amerika Latin"], 0, "ASEAN beranggotakan negara Asia Tenggara, termasuk Indonesia."],
+  ["Bahasa resmi yang digunakan dalam dokumen keimigrasian Indonesia adalah \u2026", ["Bahasa Indonesia", "Bahasa Inggris saja", "Bahasa daerah setempat", "Bahasa Belanda", "Bahasa Arab"], 0, "Bahasa Indonesia adalah bahasa resmi negara."],
+  ["Setiap orang asing yang masuk wilayah Indonesia wajib \u2026", ["Memiliki dokumen perjalanan dan visa yang sah serta berlaku, kecuali yang dibebaskan", "Membawa uang tunai dalam jumlah besar", "Memiliki KTP Indonesia", "Berbahasa Indonesia lancar", "Memiliki penjamin WNI selalu tanpa kecuali"], 0, "Syarat masuk: paspor sah dan visa, kecuali bebas visa."],
+  ["Bebas visa kunjungan diberikan berdasarkan \u2026", ["Peraturan Presiden untuk negara tertentu dengan tujuan kunjungan singkat", "Keputusan petugas TPI setempat", "Permintaan maskapai", "Kebiasaan pelabuhan", "Surat keterangan hotel"], 0, "Bebas visa kunjungan diatur Perpres."],
+  ["Visa kunjungan saat kedatangan (visa on arrival) diajukan \u2026", ["Pada saat tiba di TPI tertentu yang ditetapkan", "Di kantor kecamatan", "Setelah tinggal sebulan", "Di kedutaan negara asal saja", "Melalui agen perjalanan wajib"], 0, "VoA diajukan di TPI yang ditetapkan."],
+  ["Paspor yang masa berlakunya habis harus \u2026", ["Diperpanjang/diganti melalui kantor imigrasi sesuai ketentuan", "Tetap dipakai bepergian", "Diperpanjang di kantor polisi", "Diganti dengan KTP", "Dibuang dan bepergian tanpa dokumen"], 0, "Penggantian paspor melalui kantor imigrasi."],
+  ["Pemeriksaan keimigrasian di TPI meliputi pemeriksaan \u2026", ["Dokumen perjalanan, visa/izin tinggal, dan daftar pencegahan/penangkalan", "Barang bawaan dan bea masuk", "Kesehatan hewan peliharaan", "Kelengkapan kendaraan", "Ijazah penumpang"], 0, "Pemeriksaan imigrasi fokus pada orang dan dokumennya; barang oleh bea cukai."],
+  ["Cap tanda masuk/keluar (stempel imigrasi) pada paspor berfungsi sebagai \u2026", ["Bukti pemeriksaan dan tanggal masuk/keluar wilayah Indonesia", "Hiasan paspor", "Izin kerja", "Bukti pembayaran pajak", "Pengganti visa"], 0, "Tanda masuk/keluar membuktikan pemeriksaan keimigrasian."],
+  ["Orang asing yang masa izin tinggalnya habis (overstay) dapat dikenai \u2026", ["Biaya beban dan/atau tindakan administratif keimigrasian", "Hadiah perpanjangan otomatis", "Kewarganegaraan Indonesia", "Izin tinggal tetap langsung", "Bebas dari semua sanksi"], 0, "Overstay dikenai biaya beban dan dapat dideportasi/ditangkal."],
+  ["Rumah Detensi Imigrasi berfungsi untuk \u2026", ["Menampung sementara orang asing yang dikenai tindakan administratif keimigrasian", "Memeriksa paspor wisatawan", "Menerbitkan visa", "Melatih petugas imigrasi", "Menampung WNI yang pulang"], 0, "Rudenim menampung deteni imigrasi."],
+  ["Penyidik Pegawai Negeri Sipil (PPNS) Keimigrasian berwenang \u2026", ["Menyidik tindak pidana keimigrasian sesuai UU 6/2011", "Memutus perkara di pengadilan", "Membuat undang-undang", "Mengeluarkan paspor diplomatik", "Menetapkan visa bebas"], 0, "PPNS imigrasi menyidik tindak pidana keimigrasian berkoordinasi dengan Polri."],
+  ["Intelijen keimigrasian bertugas antara lain \u2026", ["Mengumpulkan dan menganalisis informasi untuk pengawasan orang asing dan pencegahan ancaman", "Memeriksa barang bawaan", "Menerbitkan KTP", "Mengatur jadwal penerbangan", "Menjaga perbatasan darat sendirian"], 0, "Intelijen imigrasi mendukung pengawasan dan penindakan."],
+  ["Sistem informasi manajemen keimigrasian (SIMKIM) berguna untuk \u2026", ["Mengelola data lalu lintas orang, dokumen perjalanan, dan izin tinggal secara terpadu", "Mengatur lalu lintas kendaraan", "Mencatat nilai siswa", "Mengelola anggaran negara", "Memantau cuaca"], 0, "SIMKIM adalah sistem informasi keimigrasian terpadu."],
+  ["Autogate di bandara internasional berfungsi \u2026", ["Memeriksa dokumen perjalanan elektronik secara otomatis untuk mempercepat pemeriksaan", "Memeriksa barang bawaan", "Menimbang bagasi", "Menjual tiket", "Mengatur antrean taksi"], 0, "Autogate mempercepat pemeriksaan paspor elektronik."],
+  ["Paspor elektronik (e-paspor) dilengkapi \u2026", ["Chip berisi data biometrik pemegangnya", "Kartu kredit", "SIM card telepon", "Baterai cadangan", "GPS pelacak lokasi"], 0, "E-paspor menyimpan data biometrik dalam chip."],
+  ["Dokumen perjalanan selain paspor yang diakui antara lain \u2026", ["Surat perjalanan laksana paspor untuk keadaan tertentu", "Kartu pelajar", "Surat keterangan domisili", "Kartu anggota perpustakaan", "Tiket pesawat"], 0, "SPLP diberikan dalam keadaan tertentu sesuai UU Keimigrasian."],
+  ["WNI yang berada di luar negeri dan paspornya hilang harus \u2026", ["Melapor dan mengurus dokumen perjalanan melalui perwakilan RI setempat", "Pulang tanpa dokumen apa pun", "Membeli paspor negara setempat", "Menunggu sampai paspor ditemukan", "Meminjam paspor teman"], 0, "Perwakilan RI membantu penerbitan SPLP/paspor pengganti."],
+  ["Pengawasan keimigrasian terhadap orang asing dilakukan \u2026", ["Pada saat masuk, selama berada, dan saat keluar wilayah Indonesia", "Hanya saat tiba di bandara", "Hanya bila ada laporan media", "Setahun sekali", "Hanya di ibu kota"], 0, "Pengawasan meliputi masuk, keberadaan, dan keluar."],
+  ["Orang asing wajib melaporkan perubahan alamat/tempat tinggalnya kepada \u2026", ["Kantor imigrasi setempat sesuai ketentuan", "Ketua RT saja tanpa ke imigrasi", "Maskapai penerbangan", "Hotel tempat menginap pertama", "Kedutaan negaranya saja"], 0, "Perubahan data orang asing wajib dilaporkan ke imigrasi."],
+  ["Tindak pidana keimigrasian contohnya adalah \u2026", ["Memberikan data tidak sah untuk memperoleh dokumen perjalanan", "Terlambat membayar hotel", "Kehilangan tiket pesawat", "Tidak membawa uang tunai", "Berbicara bahasa asing di bandara"], 0, "Pemalsuan data dokumen perjalanan adalah tindak pidana keimigrasian."],
+  ["Penyelundupan manusia (people smuggling) berbeda dari perdagangan orang karena penyelundupan manusia menekankan \u2026", ["Pemindahan orang melintasi batas negara secara ilegal demi keuntungan", "Eksploitasi korban di tempat tujuan sebagai unsur utama", "Perpindahan dalam satu kota", "Wisata massal", "Migrasi legal tenaga kerja"], 0, "People smuggling: lintas batas ilegal; TPPO: eksploitasi."],
+  ["Kedaulatan negara dalam keimigrasian berarti negara berhak \u2026", ["Mengatur siapa yang boleh masuk, tinggal, dan keluar wilayahnya", "Melarang semua orang asing masuk selamanya", "Mengabaikan perjanjian internasional", "Menutup semua bandara", "Memeriksa warga negara lain di negaranya"], 0, "Kedaulatan mencakup pengaturan lalu lintas orang lintas batas."],
+  ["Prinsip selective policy dalam keimigrasian Indonesia berarti orang asing yang boleh masuk adalah yang \u2026", ["Memberikan manfaat dan tidak membahayakan keamanan serta ketertiban umum", "Membawa uang paling banyak", "Berasal dari negara kaya saja", "Berbicara bahasa Indonesia", "Memiliki keluarga di Indonesia saja"], 0, "Kebijakan selektif: bermanfaat dan tidak membahayakan."],
+  ["Pos lintas batas negara terdapat di wilayah perbatasan darat Indonesia dengan negara \u2026", ["Malaysia, Papua Nugini, dan Timor Leste", "Singapura dan Filipina saja", "Australia dan Selandia Baru", "Thailand dan Vietnam", "Jepang dan Korea"], 0, "Perbatasan darat RI: Malaysia, PNG, Timor Leste."],
+  ["Petugas imigrasi dalam melayani masyarakat wajib bersikap \u2026", ["Profesional, ramah, dan tidak diskriminatif serta menolak gratifikasi", "Meminta imbalan untuk mempercepat layanan", "Membedakan pelayanan berdasarkan kedekatan", "Mengabaikan antrean", "Menolak melayani tanpa alasan"], 0, "Integritas dan pelayanan prima adalah kewajiban ASN."],
+  ["Gratifikasi kepada petugas imigrasi terkait pelayanan wajib \u2026", ["Ditolak dan/atau dilaporkan sesuai ketentuan", "Diterima sebagai tanda terima kasih", "Dibagi dengan rekan satu regu", "Disimpan untuk operasional", "Diterima bila jumlahnya kecil"], 0, "Gratifikasi terkait jabatan dilarang dan wajib dilaporkan."],
+  ["Dokumen perjalanan yang rusak atau tidak sah dapat menyebabkan pemegangnya \u2026", ["Ditolak masuk/keluar dan dikenai pemeriksaan lebih lanjut", "Tetap dilayani seperti biasa", "Mendapat paspor baru di TPI", "Diberi visa gratis", "Dibebaskan dari pemeriksaan"], 0, "Dokumen tidak sah adalah dasar penolakan masuk."],
+  ["Anak WNI yang bepergian ke luar negeri memerlukan \u2026", ["Paspor sendiri sesuai ketentuan", "Cukup KTP orang tua", "Kartu pelajar saja", "Akta kelahiran saja tanpa paspor", "Surat izin sekolah saja"], 0, "Setiap WNI termasuk anak memerlukan paspor untuk bepergian antarnegara."],
+  ["Izin tinggal yang telah berakhir masa berlakunya dan tidak diperpanjang membuat orang asing \u2026", ["Berada secara tidak sah dan dapat dikenai tindakan administratif", "Otomatis menjadi WNI", "Berhak tinggal selamanya", "Bebas bekerja di mana saja", "Mendapat ITAP"], 0, "Overstay berakibat biaya beban, deportasi, dan penangkalan."],
+  ["Kerja sama keimigrasian antarnegara bermanfaat untuk \u2026", ["Pertukaran informasi dan penanganan kejahatan lintas negara", "Menghapus paspor semua negara", "Menyeragamkan bahasa", "Menutup perbatasan bersama", "Mengalihkan kewarganegaraan"], 0, "Kerja sama internasional mendukung pengawasan dan penegakan hukum."],
+  ["Pemeriksa keimigrasian yang menemukan dugaan paspor palsu harus \u2026", ["Melakukan pemeriksaan lanjutan dan melaporkan kepada atasan/penyidik sesuai prosedur", "Membiarkan pemegangnya lewat", "Merobek paspor tersebut", "Meminta uang damai", "Mengumumkan di media sosial"], 0, "Dugaan pemalsuan ditindaklanjuti sesuai prosedur pemeriksaan."],
+  ["Bahasa Inggris dasar penting bagi pemeriksa keimigrasian untuk \u2026", ["Berkomunikasi dengan penumpang asing saat pemeriksaan", "Menggantikan bahasa Indonesia dalam dokumen resmi", "Menulis undang-undang", "Menghindari kewajiban melayani WNI", "Membuat paspor asing"], 0, "Komunikasi dengan orang asing memerlukan bahasa Inggris dasar."]
+];
+var IMIGRASI_KHUSUS = [
+  ["Peraturan keimigrasian yang menjadi pedoman pemeriksaan di TPI antara lain mengatur \u2026", ["Tata cara pemeriksaan dokumen perjalanan dan pemberian tanda masuk/keluar", "Tarif bagasi maskapai", "Jadwal penerbangan", "Harga tiket", "Menu makanan pesawat"], 0, "Pemeriksaan di TPI mengikuti UU dan peraturan pelaksana keimigrasian."],
+  ["Orang asing yang ditolak masuk wilayah Indonesia karena alasan keimigrasian akan \u2026", ["Dikembalikan ke negara asal/tempat keberangkatan dengan pengangkutan yang membawanya", "Diberi izin tinggal kunjungan", "Ditampung selamanya di bandara", "Dijadikan WNI", "Diberi pekerjaan"], 0, "Penolakan masuk berakibat pengembalian oleh pengangkut."],
+  ["Pengangkut (maskapai/pelayaran) wajib memastikan penumpang yang dibawanya \u2026", ["Memiliki dokumen perjalanan dan visa yang sah", "Membawa oleh-oleh", "Berbahasa Indonesia", "Memiliki asuransi perjalanan", "Membawa uang tunai cukup"], 0, "Pengangkut bertanggung jawab memeriksa dokumen penumpang."],
+  ["Intelijen keimigrasian melakukan pengawasan terhadap orang asing yang diduga \u2026", ["Melakukan kegiatan yang membahayakan keamanan dan ketertiban umum", "Berwisata sesuai izin", "Belajar di universitas", "Bekerja sesuai izin", "Mengunjungi keluarga"], 0, "Pengawasan intelijen menyasar ancaman keamanan/ketertiban."],
+  ["Hasil intelijen keimigrasian digunakan untuk \u2026", ["Bahan pertimbangan pengawasan, pencegahan, penangkalan, dan penindakan", "Menentukan tarif visa", "Mengatur jadwal petugas", "Menilai kinerja maskapai", "Membuat paspor"], 0, "Produk intelijen mendukung keputusan keimigrasian."],
+  ["Izin tinggal kunjungan dapat diperpanjang sesuai ketentuan dengan syarat \u2026", ["Masih memenuhi maksud kunjungan dan tidak melanggar ketentuan", "Membayar denda berapa pun", "Memiliki KTP Indonesia", "Menikah dengan WNI otomatis", "Bekerja di perusahaan Indonesia"], 0, "Perpanjangan izin tinggal kunjungan sesuai maksud dan syaratnya."],
+  ["Orang asing pemegang ITAS yang akan bekerja wajib memiliki \u2026", ["Pengesahan rencana penggunaan tenaga kerja asing dan izin kerja sesuai ketentuan ketenagakerjaan", "KTP Indonesia", "Paspor Indonesia", "Kartu keluarga", "Ijazah Indonesia"], 0, "TKA memerlukan pengesahan RPTKA dan izin kerja."],
+  ["Alih status izin tinggal adalah perubahan \u2026", ["Status izin tinggal orang asing, misalnya dari kunjungan menjadi terbatas", "Kewarganegaraan orang asing", "Nama orang asing", "Alamat kantor imigrasi", "Jenis paspor WNI"], 0, "Alih status: kunjungan\u2192terbatas, terbatas\u2192tetap sesuai syarat."],
+  ["Izin masuk kembali (re-entry permit) diperlukan pemegang ITAS/ITAP yang \u2026", ["Akan keluar dan masuk kembali wilayah Indonesia selama izin tinggalnya berlaku", "Berwisata dalam negeri", "Pindah alamat kos", "Mengganti paspor", "Menikah"], 0, "Izin masuk kembali melekat pada ITAS/ITAP untuk perjalanan keluar-masuk."],
+  ["Kerja sama keimigrasian Indonesia dengan negara lain dapat berbentuk \u2026", ["Perjanjian bilateral, pertukaran data, dan pelatihan bersama", "Penghapusan visa untuk semua negara", "Penyatuan kantor imigrasi", "Penyeragaman paspor", "Pengalihan kedaulatan perbatasan"], 0, "Kerja sama bilateral/multilateral bidang keimigrasian."],
+  ["Lalu lintas keimigrasian di perbatasan darat diawasi melalui \u2026", ["Pos lintas batas negara dengan pemeriksaan dokumen perjalanan", "Pasar tradisional", "Terminal bus antarprovinsi", "Pelabuhan perikanan rakyat tanpa petugas", "Kantor desa"], 0, "PLBN menjadi pintu resmi perbatasan darat."],
+  ["Pas lintas batas diberikan kepada \u2026", ["Penduduk perbatasan untuk melintas secara terbatas sesuai perjanjian antarnegara", "Wisatawan asing umumnya", "Pekerja migran ke semua negara", "Pelajar asing", "Awak pesawat"], 0, "Pas lintas batas khusus penduduk wilayah perbatasan."],
+  ["Pengawasan dan penindakan keimigrasian terhadap orang asing yang menyalahgunakan izin tinggal dapat berupa \u2026", ["Pembatalan izin tinggal, deportasi, dan penangkalan", "Pemberian izin tinggal tetap", "Hadiah perpanjangan", "Pengangkatan jadi ASN", "Pembebasan biaya beban"], 0, "Penyalahgunaan izin tinggal dikenai tindakan administratif."],
+  ["Tindakan administratif keimigrasian meliputi antara lain \u2026", ["Pencegahan, penangkalan, pembatalan izin tinggal, deportasi, dan detensi", "Pidana penjara", "Denda pidana pengadilan", "Kerja sosial", "Pencabutan kewarganegaraan WNI"], 0, "TAK bersifat administratif, bukan pidana."],
+  ["Detensi imigrasi dilakukan terhadap orang asing yang \u2026", ["Berada di wilayah Indonesia tanpa izin tinggal sah atau menunggu deportasi", "Berwisata dengan visa sah", "Bekerja dengan ITAS sah", "Belajar dengan izin sah", "Transit dengan dokumen lengkap"], 0, "Detensi untuk orang asing ilegal/menunggu pemulangan."],
+  ["Sistem teknologi informasi keimigrasian mendukung pemeriksaan melalui \u2026", ["Pencocokan data biometrik dan daftar cekal secara elektronik", "Penggantian petugas sepenuhnya tanpa pengawasan", "Penghapusan paspor fisik untuk semua orang", "Penjualan tiket online", "Pemantauan cuaca penerbangan"], 0, "SIMKIM dan biometrik mempercepat dan mengamankan pemeriksaan."],
+  ["Data biometrik yang diambil dalam pemeriksaan keimigrasian antara lain \u2026", ["Foto wajah dan sidik jari", "Golongan darah saja", "Tinggi badan saja", "Warna rambut", "Ukuran sepatu"], 0, "Biometrik: foto wajah dan sidik jari."],
+  ["Daftar pencegahan dan penangkalan (cekal) dikelola untuk \u2026", ["Mencegah orang tertentu keluar/masuk wilayah Indonesia sesuai keputusan pejabat berwenang", "Mengatur antrean penumpang", "Menentukan harga visa", "Mencatat wisatawan terbanyak", "Mengawasi bagasi"], 0, "Cekal berdasarkan keputusan pejabat yang berwenang."],
+  ["Keputusan pencegahan terhadap WNI dapat diminta antara lain oleh \u2026", ["Menteri, Jaksa Agung, Kapolri, atau pimpinan instansi terkait sesuai alasan undang-undang", "Ketua RT", "Maskapai penerbangan", "Hotel", "Agen perjalanan"], 0, "Pencegahan diminta pejabat berwenang untuk alasan yang ditentukan UU."],
+  ["Orang asing yang melakukan tindak pidana di Indonesia dapat \u2026", ["Diproses hukum pidana dan setelahnya dapat dideportasi serta ditangkal", "Langsung dibebaskan karena asing", "Kebal hukum Indonesia", "Hanya dikenai teguran", "Diberi kewarganegaraan"], 0, "Orang asing tunduk pada hukum Indonesia."],
+  ["Pemeriksaan keimigrasian terhadap awak alat angkut (crew) dilakukan dengan memeriksa \u2026", ["Dokumen perjalanan dan daftar awak (crew list)", "Ijazah awak", "Kontrak kerja awak saja", "Bagasi awak saja", "Jadwal terbang saja"], 0, "Awak diperiksa dokumen dan daftar awaknya."],
+  ["Visa diplomatik dan visa dinas diberikan kepada \u2026", ["Pejabat asing dan keluarganya untuk tugas resmi kenegaraan", "Wisatawan umum", "Pekerja swasta", "Pelajar", "Pedagang"], 0, "Visa diplomatik/dinas untuk tugas resmi."],
+  ["Paspor diplomatik diberikan kepada \u2026", ["Pejabat negara tertentu untuk tugas diplomatik/kenegaraan", "Semua ASN", "Wisatawan kaya", "Pekerja migran", "Pelajar berprestasi"], 0, "Paspor diplomatik untuk pejabat tertentu sesuai ketentuan."],
+  ["Paspor dinas diberikan kepada \u2026", ["Pegawai negeri/pejabat yang bertugas resmi ke luar negeri bukan dalam misi diplomatik", "Semua warga negara", "Turis", "Pengusaha swasta", "Atlet"], 0, "Paspor dinas untuk tugas resmi non-diplomatik."],
+  ["Pengawasan orang asing di tempat penginapan dilakukan melalui \u2026", ["Kewajiban pengelola penginapan melaporkan orang asing yang menginap sesuai ketentuan", "Penggeledahan kamar setiap hari", "Larangan orang asing menginap", "Pemeriksaan paspor oleh resepsionis sebagai pejabat imigrasi", "Penahanan tamu asing"], 0, "Pengelola penginapan wajib melaporkan tamu asing."],
+  ["Orang asing yang kehilangan paspor di Indonesia harus \u2026", ["Melapor ke kantor imigrasi dan perwakilan negaranya untuk pengurusan dokumen pengganti", "Tinggal tanpa dokumen selamanya", "Membuat KTP Indonesia", "Meminjam paspor teman", "Keluar Indonesia tanpa dokumen"], 0, "Kehilangan paspor dilaporkan ke imigrasi dan kedutaan."],
+  ["Perpanjangan ITAS diajukan sebelum masa berlakunya habis kepada \u2026", ["Kantor imigrasi yang wilayah kerjanya meliputi tempat tinggal orang asing", "Kantor kecamatan", "Kedutaan negara asal", "Maskapai", "Hotel"], 0, "Perpanjangan izin tinggal melalui kantor imigrasi setempat."],
+  ["Biaya beban overstay dikenakan per hari keterlambatan sesuai \u2026", ["Peraturan pemerintah tentang tarif PNBP keimigrasian", "Keputusan petugas jaga", "Kesepakatan dengan orang asing", "Tarif hotel", "Harga tiket pesawat"], 0, "Biaya beban diatur tarif PNBP."],
+  ["Penindakan keimigrasian berupa operasi pengawasan orang asing (operasi gabungan) melibatkan \u2026", ["Imigrasi bersama instansi terkait seperti kepolisian dan pemerintah daerah", "Maskapai saja", "Agen perjalanan", "Pengelola hotel saja", "Media massa"], 0, "Operasi gabungan pengawasan orang asing lintas instansi."],
+  ["Intelijen keimigrasian menjaga kerahasiaan informasi karena \u2026", ["Berkaitan dengan keamanan negara dan keberhasilan pengawasan", "Agar masyarakat tidak tahu apa pun tentang imigrasi", "Menghindari audit", "Melindungi pelanggar", "Kebiasaan kantor"], 0, "Informasi intelijen bersifat rahasia."],
+  ["Izin tinggal kunjungan untuk wisata tidak boleh digunakan untuk \u2026", ["Bekerja menerima upah di Indonesia", "Mengunjungi tempat wisata", "Menginap di hotel", "Berbelanja oleh-oleh", "Mengunjungi teman"], 0, "Penyalahgunaan izin tinggal wisata untuk bekerja dilarang."],
+  ["Orang asing yang menikah dengan WNI dapat memperoleh izin tinggal melalui \u2026", ["Alih status menjadi ITAS/ITAP penyatuan keluarga sesuai syarat", "Otomatis menjadi WNI", "Visa wisata selamanya", "Paspor Indonesia langsung", "Tanpa dokumen apa pun"], 0, "Penyatuan keluarga: ITAS/ITAP bagi pasangan WNI."],
+  ["Anak hasil perkawinan campuran dapat memiliki kewarganegaraan ganda terbatas sampai \u2026", ["Usia 18 tahun atau sudah kawin, kemudian wajib memilih salah satu", "Seumur hidup tanpa batas", "Usia 5 tahun", "Tidak pernah boleh", "Usia 30 tahun"], 0, "UU Kewarganegaraan: dwikewarganegaraan terbatas anak perkawinan campuran."],
+  ["Kerja sama keimigrasian dalam ASEAN antara lain untuk \u2026", ["Memfasilitasi mobilitas warga ASEAN yang sah dan mencegah kejahatan lintas negara", "Menghapus semua perbatasan", "Menyeragamkan paspor ASEAN", "Menutup bandara internasional", "Mengalihkan kewenangan imigrasi ke ASEAN"], 0, "Kerja sama ASEAN mendukung mobilitas sah dan keamanan."],
+  ["Lalu lintas orang di pelabuhan internasional diperiksa oleh petugas imigrasi berdasarkan \u2026", ["Dokumen perjalanan dan daftar penumpang/awak kapal", "Muatan barang kapal saja", "Jadwal pasang surut", "Harga bahan bakar", "Cuaca laut"], 0, "Pemeriksaan orang di pelabuhan oleh imigrasi; barang oleh bea cukai."],
+  ["Pengawasan penindakan terhadap WNI yang memalsukan dokumen perjalanan dilakukan melalui \u2026", ["Penyidikan tindak pidana keimigrasian oleh PPNS berkoordinasi dengan Polri", "Teguran lisan saja", "Pembiaran", "Denda di tempat tanpa proses", "Pengumuman media sosial"], 0, "Pemalsuan dokumen adalah tindak pidana keimigrasian."],
+  ["Sistem informasi keimigrasian yang terintegrasi membantu mencegah \u2026", ["Penggunaan dokumen palsu dan lolosnya orang dalam daftar cekal", "Keterlambatan penerbangan", "Kehilangan bagasi", "Kenaikan harga tiket", "Cuaca buruk"], 0, "Integrasi data memperkuat keamanan pemeriksaan."],
+  ["Pemeriksa keimigrasian wajib menolak gratifikasi karena \u2026", ["Melanggar kode etik dan dapat dipidana sebagai suap/gratifikasi", "Jumlahnya selalu kecil", "Hanya dilarang saat audit", "Mengganggu antrean", "Tidak ada larangan sebenarnya"], 0, "Gratifikasi terkait jabatan adalah tindak pidana korupsi."],
+  ["Kesamaptaan petugas imigrasi penting karena tugas di TPI menuntut \u2026", ["Kesiapsiagaan fisik dan mental dalam pelayanan dan pengawasan", "Kemampuan berlari maraton saja", "Keterampilan memasak", "Kemampuan bernyanyi", "Penguasaan semua bahasa daerah"], 0, "Kesamaptaan mendukung kesiapan tugas lapangan."],
+  ["Pemeriksaan dokumen perjalanan meliputi keaslian \u2026", ["Foto, data diri, masa berlaku, dan tanda pengaman paspor", "Warna sampul saja", "Ketebalan paspor", "Harga paspor", "Jumlah halaman kosong saja"], 0, "Pemeriksaan keaslian dokumen perjalanan."],
+  ["Orang asing yang masuk melalui TPI tetapi tidak memiliki visa padahal wajib visa akan \u2026", ["Ditolak masuk wilayah Indonesia", "Diberi ITAP", "Diberi KTP", "Dibebaskan masuk", "Dijadikan penjamin"], 0, "Tanpa visa yang wajib dimiliki, orang asing ditolak masuk."],
+  ["Izin tinggal terbatas bagi investor diberikan untuk mendukung \u2026", ["Penanaman modal asing di Indonesia sesuai ketentuan", "Wisata massal", "Perdagangan ilegal", "Penghindaran pajak", "Monopoli usaha"], 0, "ITAS investor mendukung investasi."],
+  ["Pengawasan keimigrasian terhadap tenaga kerja asing dilakukan bersama \u2026", ["Instansi ketenagakerjaan dan instansi terkait", "Maskapai penerbangan", "Agen wisata", "Pengelola mal", "Media massa"], 0, "Pengawasan TKA lintas instansi."],
+  ["Data lalu lintas keimigrasian digunakan antara lain untuk \u2026", ["Statistik kunjungan wisatawan dan perumusan kebijakan", "Menentukan harga hotel", "Mengatur jadwal sekolah", "Menilai kinerja maskapai saja", "Membuat paspor asing"], 0, "Data imigrasi mendukung statistik dan kebijakan."],
+  ["Penangkalan terhadap orang asing dapat dilakukan apabila orang asing tersebut \u2026", ["Diduga membahayakan keamanan/ketertiban atau pernah dideportasi dan masih dalam masa penangkalan", "Berwisata dengan dokumen sah", "Bekerja dengan izin sah", "Belajar dengan izin sah", "Mengunjungi keluarga secara sah"], 0, "Penangkalan untuk ancaman keamanan/ketertiban dan bekas deportasi."],
+  ["Deportasi disertai penangkalan bertujuan \u2026", ["Mencegah orang asing yang dideportasi masuk kembali selama jangka waktu tertentu", "Memberi hadiah perjalanan", "Mempercepat wisata", "Menghapus catatan pelanggaran", "Memberi izin tinggal baru"], 0, "Deportasi umumnya diikuti penangkalan."],
+  ["Pemeriksa keimigrasian dalam bertugas berpedoman pada \u2026", ["UU Keimigrasian, peraturan pelaksana, dan standar operasional prosedur", "Kebiasaan petugas senior semata", "Permintaan penumpang", "Instruksi maskapai", "Opini media sosial"], 0, "Tugas berdasarkan peraturan dan SOP."],
+  ["Teknologi pengenalan wajah (face recognition) di TPI membantu \u2026", ["Memastikan wajah penumpang sesuai foto pada dokumen perjalanan", "Menentukan kewarganegaraan dari wajah", "Menghitung jumlah penumpang untuk maskapai", "Menilai kesehatan penumpang", "Menggantikan seluruh pemeriksaan dokumen"], 0, "Face recognition mencocokkan wajah dengan dokumen."],
+  ["Orang asing pemegang ITAP yang keluar Indonesia melebihi jangka waktu yang ditentukan tanpa izin dapat \u2026", ["Kehilangan izin tinggal tetapnya sesuai ketentuan", "Tetap berlaku selamanya", "Otomatis menjadi WNI", "Mendapat paspor Indonesia", "Bebas masuk kapan saja tanpa pemeriksaan"], 0, "ITAP dapat berakhir bila ditinggalkan melebihi batas tanpa izin."],
+  ["Pelayanan keimigrasian yang prima ditandai oleh \u2026", ["Kepastian prosedur, waktu, dan biaya serta sikap petugas yang ramah dan berintegritas", "Prosedur berubah-ubah", "Biaya tidak resmi", "Antrean tanpa kepastian", "Petugas meminta imbalan"], 0, "Pelayanan prima: pasti, transparan, berintegritas."]
+];
+var IMIGRASI_FREE = [
+  ["UU Keimigrasian Indonesia adalah \u2026", ["UU 6/2011", "UU 12/2006", "UU 23/2006", "UU 20/2023", "UU 17/2023"], 0, "UU 6/2011 tentang Keimigrasian."],
+  ["Paspor adalah dokumen perjalanan untuk \u2026", ["WNI bepergian antarnegara", "WNA tinggal di Indonesia", "Perjalanan antarprovinsi", "Identitas kependudukan", "Izin mengemudi"], 0, "Paspor RI untuk WNI ke luar negeri."],
+  ["Visa adalah persetujuan bagi orang asing untuk \u2026", ["Masuk wilayah Indonesia", "Menjadi WNI", "Bekerja selamanya", "Memiliki tanah", "Memilih dalam pemilu"], 0, "Visa = persetujuan masuk."],
+  ["TPI adalah singkatan dari \u2026", ["Tempat Pemeriksaan Imigrasi", "Terminal Penumpang Internasional", "Tempat Parkir Internasional", "Titik Perbatasan Indonesia", "Terminal Pelabuhan Indonesia"], 0, "Tempat Pemeriksaan Imigrasi."],
+  ["Pencegahan adalah larangan \u2026", ["Keluar wilayah Indonesia", "Masuk wilayah Indonesia", "Memiliki paspor", "Bekerja", "Berwisata"], 0, "Pencegahan = larangan keluar."],
+  ["Penangkalan adalah larangan \u2026", ["Masuk wilayah Indonesia bagi orang asing", "Keluar negeri bagi WNI", "Memiliki visa", "Menginap di hotel", "Bekerja bagi WNI"], 0, "Penangkalan = larangan masuk."],
+  ["Deportasi berarti \u2026", ["Memaksa orang asing keluar wilayah Indonesia", "Memulangkan WNI", "Menahan paspor WNI", "Mengusir warga dari rumah", "Memindahkan tahanan"], 0, "Tindakan administratif keimigrasian."],
+  ["ITAS adalah singkatan dari \u2026", ["Izin Tinggal Terbatas", "Izin Tinggal Tetap Selamanya", "Identitas Tenaga Asing Sementara", "Izin Transit Antarnegara", "Izin Tinggal Anak Sekolah"], 0, "Izin Tinggal Terbatas."],
+  ["ITAP adalah singkatan dari \u2026", ["Izin Tinggal Tetap", "Izin Transit Antar Pelabuhan", "Identitas Tamu Asing Permanen", "Izin Tinggal Anak Perbatasan", "Izin Terbatas Antarnegara"], 0, "Izin Tinggal Tetap."],
+  ["Overstay berarti orang asing \u2026", ["Tinggal melebihi masa izin tinggalnya", "Berwisata terlalu lama di hotel", "Kehilangan paspor", "Tidak membawa uang", "Terlambat naik pesawat"], 0, "Overstay dikenai biaya beban dan tindakan administratif."],
+  ["Rumah Detensi Imigrasi menampung \u2026", ["Orang asing yang dikenai tindakan administratif keimigrasian", "Wisatawan transit", "WNI yang pulang", "Petugas imigrasi", "Awak pesawat"], 0, "Rudenim untuk deteni imigrasi."],
+  ["SIMKIM adalah sistem informasi \u2026", ["Manajemen keimigrasian", "Lalu lintas kendaraan", "Kependudukan desa", "Anggaran negara", "Cuaca penerbangan"], 0, "Sistem Informasi Manajemen Keimigrasian."],
+  ["E-paspor dilengkapi chip berisi \u2026", ["Data biometrik pemegangnya", "Kartu kredit", "GPS", "Baterai", "SIM card"], 0, "Chip biometrik e-paspor."],
+  ["Orang asing adalah orang yang \u2026", ["Bukan warga negara Indonesia", "WNI di luar negeri", "Turis domestik", "Pegawai kedutaan RI", "WNI keturunan"], 0, "Bukan WNI."],
+  ["Pemeriksaan imigrasi di bandara memeriksa \u2026", ["Dokumen perjalanan dan izin masuk/tinggal", "Barang bawaan dan bea masuk", "Kendaraan penumpang", "Ijazah penumpang", "Hewan peliharaan saja"], 0, "Imigrasi memeriksa orang/dokumen; bea cukai memeriksa barang."],
+  ["Penjamin orang asing bertanggung jawab atas \u2026", ["Keberadaan dan kegiatan orang asing yang dijaminnya", "Utang orang asing di negaranya", "Keluarga penjamin", "Pajak negara asal", "Pendidikan penjamin"], 0, "Tanggung jawab penjamin/sponsor."],
+  ["Bebas visa kunjungan diatur dengan \u2026", ["Peraturan Presiden", "Keputusan petugas TPI", "Permintaan maskapai", "Kebiasaan pelabuhan", "Surat hotel"], 0, "Bebas visa kunjungan via Perpres."],
+  ["Visa on arrival diajukan \u2026", ["Saat tiba di TPI tertentu", "Di kecamatan", "Setelah sebulan tinggal", "Di hotel", "Melalui agen wajib"], 0, "VoA di TPI yang ditetapkan."],
+  ["Paspor hilang di luar negeri, WNI harus melapor ke \u2026", ["Perwakilan RI setempat", "Kantor polisi Indonesia", "Maskapai", "Hotel", "Agen perjalanan"], 0, "Perwakilan RI membantu dokumen pengganti."],
+  ["Prinsip selective policy berarti orang asing yang masuk harus \u2026", ["Bermanfaat dan tidak membahayakan keamanan/ketertiban", "Kaya raya", "Berbahasa Indonesia", "Punya keluarga di Indonesia", "Berasal dari negara tertentu saja"], 0, "Kebijakan selektif keimigrasian."],
+  ["Perbatasan darat Indonesia berbatasan dengan Malaysia, Papua Nugini, dan \u2026", ["Timor Leste", "Singapura", "Filipina", "Australia", "Thailand"], 0, "Tiga negara perbatasan darat RI."],
+  ["Petugas imigrasi wajib menolak \u2026", ["Gratifikasi terkait pelayanan", "Dokumen yang sah", "Antrean penumpang", "Pertanyaan penumpang", "Laporan masyarakat"], 0, "Integritas petugas imigrasi."],
+  ["Anak WNI ke luar negeri memerlukan \u2026", ["Paspor sendiri", "KTP orang tua", "Kartu pelajar", "Akta lahir saja", "Izin sekolah saja"], 0, "Setiap WNI perlu paspor."],
+  ["Autogate berfungsi memeriksa \u2026", ["Dokumen perjalanan elektronik secara otomatis", "Bagasi penumpang", "Tiket pesawat", "Barang belanjaan", "Kendaraan"], 0, "Autogate mempercepat pemeriksaan e-paspor."]
+];
+var SKB_BATCH4_EXAMS = {
+  "skb-guru-gratis": { track: "skb", durationMin: 25, questions: mk3(UMUM3, GURU_FREE) },
+  "skb-guru": { track: "skb", durationMin: 90, questions: [...mk3(UMUM3, GURU_UMUM), ...mk3(KHUSUS3, GURU_KHUSUS)] },
+  "skb-jaksa-gratis": { track: "skb", durationMin: 25, questions: mk3(UMUM3, JAKSA_FREE) },
+  "skb-jaksa": { track: "skb", durationMin: 90, questions: [...mk3(UMUM3, JAKSA_UMUM), ...mk3(KHUSUS3, JAKSA_KHUSUS)] },
+  "skb-analis-hukum-gratis": { track: "skb", durationMin: 25, questions: mk3(UMUM3, ANALIS_FREE) },
+  "skb-analis-hukum": { track: "skb", durationMin: 90, questions: [...mk3(UMUM3, ANALIS_UMUM), ...mk3(KHUSUS3, ANALIS_KHUSUS)] },
+  "skb-pemeriksa-keimigrasian-gratis": { track: "skb", durationMin: 25, questions: mk3(UMUM3, IMIGRASI_FREE) },
+  "skb-pemeriksa-keimigrasian": { track: "skb", durationMin: 90, questions: [...mk3(UMUM3, IMIGRASI_UMUM), ...mk3(KHUSUS3, IMIGRASI_KHUSUS)] }
+};
+
+// src/questions-skb.ts
+function shuffled4(stem, items, answer) {
+  let seed = 0;
+  for (let i = 0;i < stem.length; i++)
+    seed = seed * 31 + stem.charCodeAt(i) >>> 0;
+  const order = items.map((_, i) => i);
+  for (let i = order.length - 1;i > 0; i--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed = seed >>> 0;
+    const j = (seed >>> 8) % (i + 1);
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return {
+    items: order.map((i) => items[i]),
+    answer: order.indexOf(answer)
+  };
+}
+var mk4 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled4(stem, options, answer);
+  return { subtest, stem, options: s.items, answer: s.answer, explanation };
+});
+var UMUM4 = "Kemampuan Umum";
+var KHUSUS4 = "Kemampuan Khusus";
 var POLHUT_UMUM = [
   ["Tiga unsur yang harus ada agar api dapat menyala (segitiga api) adalah \u2026", ["Bahan bakar, oksigen, dan sumber panas", "Air, angin, dan bahan bakar", "Oksigen, karbon dioksida, dan panas", "Bahan bakar, air, dan tanah", "Panas, asap, dan bara"], 0, "Segitiga api terdiri atas bahan bakar, oksigen, dan sumber panas; memutus salah satu unsur akan memadamkan api."],
   ["Kebakaran yang membakar lapisan bahan organik di bawah permukaan tanah gambut disebut kebakaran \u2026", ["Tajuk", "Permukaan", "Bawah tanah", "Serasah", "Pohon berdiri"], 2, "Kebakaran bawah tanah membakar gambut/bahan organik di bawah permukaan dan sulit dipadamkan karena membara lama."],
@@ -9224,49 +9782,50 @@ var SKB_EXAMS = {
   "skb-polhut-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk3(UMUM3, POLHUT_FREE)
+    questions: mk4(UMUM4, POLHUT_FREE)
   },
   "skb-polhut": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk3(UMUM3, POLHUT_UMUM), ...mk3(KHUSUS3, POLHUT_KHUSUS)]
+    questions: [...mk4(UMUM4, POLHUT_UMUM), ...mk4(KHUSUS4, POLHUT_KHUSUS)]
   },
   "skb-perawat-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk3(UMUM3, PERAWAT_FREE)
+    questions: mk4(UMUM4, PERAWAT_FREE)
   },
   "skb-perawat": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk3(UMUM3, PERAWAT_UMUM), ...mk3(KHUSUS3, PERAWAT_KHUSUS)]
+    questions: [...mk4(UMUM4, PERAWAT_UMUM), ...mk4(KHUSUS4, PERAWAT_KHUSUS)]
   },
   "skb-apoteker-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk3(UMUM3, APOTEKER_FREE)
+    questions: mk4(UMUM4, APOTEKER_FREE)
   },
   "skb-apoteker": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk3(UMUM3, APOTEKER_UMUM), ...mk3(KHUSUS3, APOTEKER_KHUSUS)]
+    questions: [...mk4(UMUM4, APOTEKER_UMUM), ...mk4(KHUSUS4, APOTEKER_KHUSUS)]
   },
   "skb-dosen-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk3(KHUSUS3, DOSEN_FREE)
+    questions: mk4(KHUSUS4, DOSEN_FREE)
   },
   "skb-dosen": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk3(KHUSUS3, DOSEN_KHUSUS), ...mk3(UMUM3, DOSEN_UMUM)]
+    questions: [...mk4(KHUSUS4, DOSEN_KHUSUS), ...mk4(UMUM4, DOSEN_UMUM)]
   },
   ...SKB_BATCH2_EXAMS,
-  ...SKB_BATCH3_EXAMS
+  ...SKB_BATCH3_EXAMS,
+  ...SKB_BATCH4_EXAMS
 };
 
 // src/questions.ts
-function shuffled4(stem, items, answer) {
+function shuffled5(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
     seed = seed * 31 + stem.charCodeAt(i) >>> 0;
@@ -9287,12 +9846,12 @@ function shuffled4(stem, items, answer) {
     order
   };
 }
-var mk4 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled4(stem, options, answer);
+var mk5 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled5(stem, options, answer);
   return { subtest, stem, options: s.items, answer: s.answer, explanation };
 });
 var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled4(stem, options, answer);
+  const s = shuffled5(stem, options, answer);
   return {
     subtest,
     passage,
@@ -9305,7 +9864,7 @@ var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanat
 var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
   const weights = opts.map((o) => o[1]);
   const best = weights.indexOf(Math.max(...weights));
-  const s = shuffled4(stem, opts, best);
+  const s = shuffled5(stem, opts, best);
   return {
     subtest: "TKP",
     stem,
@@ -9315,7 +9874,7 @@ var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
     explanation
   };
 });
-var TWK = mk4("TWK", [
+var TWK = mk5("TWK", [
   [
     "Bunyi sila ketiga Pancasila adalah \u2026",
     ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia", "Ketuhanan Yang Maha Esa"],
@@ -9455,7 +10014,7 @@ var TWK = mk4("TWK", [
     "Indonesia Raya diperdengarkan secara instrumental pada Kongres Pemuda II, 28 Oktober 1928."
   ]
 ]);
-var TIU = mk4("TIU", [
+var TIU = mk5("TIU", [
   [
     "Sinonim kata \u201Cabsah\u201D adalah \u2026",
     ["Batal", "Sah", "Ragu", "Palsu", "Lama"],
@@ -9850,7 +10409,7 @@ var TKP = tkp([
     "Anti-radikalisme dan intoleransi: jangan menyebar hasutan, ingatkan, dan laporkan melalui jalur yang ada."
   ]
 ]);
-var PU = mk4("Penalaran Umum", [
+var PU = mk5("Penalaran Umum", [
   [
     "Pola bilangan: 4, 9, 16, 25, 36, \u2026 Bilangan berikutnya adalah \u2026",
     ["42", "45", "48", "49", "64"],
@@ -9990,7 +10549,7 @@ var PU = mk4("Penalaran Umum", [
     "Pola Fibonacci: tiap bilangan jumlah dua sebelumnya. 13 + 21 = 34."
   ]
 ]);
-var KUANTITATIF = mk4("Kuantitatif", [
+var KUANTITATIF = mk5("Kuantitatif", [
   [
     "Jika 3x + 7 = 25, nilai x adalah \u2026",
     ["4", "5", "6", "7", "8"],
@@ -10284,7 +10843,7 @@ var LITERASI = [
     ]
   ])
 ];
-var TWK_EXTRA = mk4("TWK", [
+var TWK_EXTRA = mk5("TWK", [
   [
     "Piagam Jakarta dirumuskan pada tanggal \u2026",
     ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "28 Oktober 1928"],
@@ -10376,7 +10935,7 @@ var TWK_EXTRA = mk4("TWK", [
     "Pasal 36A mengatur lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
   ]
 ]);
-var TIU_EXTRA = mk4("TIU", [
+var TIU_EXTRA = mk5("TIU", [
   [
     "Sinonim kata \u201Ceksklusif\u201D adalah \u2026",
     ["Umum", "Khusus", "Terbuka", "Biasa", "Murah"],
@@ -10830,7 +11389,7 @@ var TKP_EXTRA = tkp([
     "Anti-radikalisme: cegah penyebaran paham kekerasan melalui jalur resmi."
   ]
 ]);
-var PU_EXTRA = mk4("Penalaran Umum", [
+var PU_EXTRA = mk5("Penalaran Umum", [
   [
     "Pola: 3, 7, 15, 31, 63, \u2026 Berikutnya adalah \u2026",
     ["95", "111", "127", "128", "135"],
@@ -10982,7 +11541,7 @@ var PU_EXTRA = mk4("Penalaran Umum", [
     "Dadu 6 kemungkinan \xD7 koin 2 kemungkinan = 12 hasil."
   ]
 ]);
-var KUANTITATIF_EXTRA = mk4("Kuantitatif", [
+var KUANTITATIF_EXTRA = mk5("Kuantitatif", [
   [
     "Jika 2x \u2212 5 = 11, nilai x adalah \u2026",
     ["6", "7", "8", "9", "16"],
@@ -11327,7 +11886,7 @@ var EXAMS = {
       {
         track: "cpns",
         durationMin: 100,
-        questions: [...mk4("TWK", extra.twk), ...mk4("TIU", extra.tiu), ...tkp(extra.tkp)],
+        questions: [...mk5("TWK", extra.twk), ...mk5("TIU", extra.tiu), ...tkp(extra.tkp)],
         targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
       }
     ];
@@ -13063,8 +13622,251 @@ var SKB_BATCH3_BELAJAR_PAGES = [
   }
 ];
 
-// src/belajar-skb.ts
+// src/belajar-skb-batch4.ts
 var SUMBER3 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
+var LINKS3 = [
+  { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+  { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+];
+var INFO3 = (formasi) => [
+  { label: "Formasi 2026", value: formasi },
+  { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+  { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+  { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
+];
+var SKB_BATCH4_BELAJAR_PAGES = [
+  {
+    id: "skb-guru",
+    track: "skb",
+    title: "SKB Guru Ahli Pertama",
+    subtitle: "SKB \xB7 Pendidikan \xB7 B/5457/2024 no. 92",
+    info: INFO3("3.621 formasi (Kemendikdasmen 3.187 \xB7 SMA Unggul Garuda Baru 434)"),
+    intro: "Materi pokok Guru Ahli Pertama (B/5457/2024 no. 92): konsep dan materi disiplin ilmu yang relevan, hirarki konsep, prasyarat disiplin ilmu, dan keterkaitan antar konsep; teori belajar Ausubel, Gagne, dan Piaget; Taksonomi Bloom; karakteristik murid berkebutuhan khusus; tahapan perkembangan; Profil Pelajar Indonesia; learning objective; IEP dan differentiated learning; teori dasar komunikasi dan active listening; kesepakatan dan kebiasaan positif; motivasi; behavior modification dan habit formation; reward/punishment/reinforcement; desain pembelajaran; facilitating learning; berpikir kritis; teknik asesmen kelas; assessment as/of/for learning; pemanfaatan hasil asesmen dan feedback; remedial dan pengayaan; refleksi; procedural dan declarative knowledge; working memory dan long-term memory; kode etik guru; interaksi guru-murid; school safety; diversity; serta pengembangan potensi dan perencanaan karir. Metode SKB Guru Kemendikdasmen menurut sumber sekunder: CAT BKN + praktik mengajar + tes kemampuan bahasa Inggris \u2014 cek pengumuman resmi Kemendikdasmen untuk kepastiannya. Formasi guru Kemendikdasmen mensyaratkan sertifikat pendidik. " + SUMBER3,
+    tips: [
+      "Kuasai pasangan tokoh-teori: Ausubel (belajar bermakna, advance organizer), Piaget (tahap perkembangan kognitif), Gagne (peristiwa pembelajaran), Vygotsky (ZPD, scaffolding), Skinner (reinforcement).",
+      "Bedakan assessment as/for/of learning dan tindak lanjutnya: formatif untuk perbaikan, sumatif untuk capaian akhir, refleksi diri murid untuk metakognisi.",
+      "Latih soal kasus kelas: diferensiasi konten-proses-produk, IEP untuk murid berkebutuhan khusus, remedial vs pengayaan, dan feedback yang spesifik.",
+      "Ingat empat kompetensi guru (pedagogik, kepribadian, sosial, profesional) dan kode etik, termasuk menolak hadiah terkait nilai."
+    ],
+    topics: [
+      "Konsep Disiplin Ilmu, Hirarki Konsep, dan Prasyarat Belajar",
+      "Teori Belajar Ausubel, Gagne, dan Piaget",
+      "Taksonomi Bloom (Kognitif, Afektif, Psikomotorik)",
+      "Tahapan Perkembangan dan Karakteristik Murid Berkebutuhan Khusus",
+      "Profil Pelajar Indonesia dan Learning Objective",
+      "IEP dan Differentiated Learning",
+      "Komunikasi, Active Listening, dan Interaksi Guru-Murid",
+      "Motivasi, Reinforcement, Behavior Modification, dan Habit Formation",
+      "Desain Pembelajaran dan Facilitating Learning",
+      "Asesmen Kelas: Assessment As/Of/For Learning dan Feedback",
+      "Remedial, Pengayaan, dan Refleksi Pembelajaran",
+      "Kode Etik Guru, School Safety, Diversity, dan Perencanaan Karir"
+    ],
+    videos: [],
+    links: LINKS3,
+    syncNote: "Tryout SKB Guru Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 92, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Teori belajar dan perkembangan murid",
+        body: "Ausubel menekankan belajar bermakna: materi baru dikaitkan dengan struktur pengetahuan yang sudah dimiliki, dibantu advance organizer sebagai kerangka awal. Piaget membagi perkembangan kognitif menjadi sensorimotor (0\u20132 tahun, object permanence), praoperasional (2\u20137 tahun, egosentris), operasional konkret (7\u201311 tahun, konservasi), dan operasional formal (11 tahun ke atas, berpikir abstrak-hipotetis). Gagne menyusun peristiwa pembelajaran dari menarik perhatian, menyampaikan tujuan, mengingatkan prasyarat, menyajikan materi, memberi bimbingan, memancing kinerja, memberi umpan balik, menilai, hingga meningkatkan retensi dan transfer. Vygotsky menambahkan ZPD dan scaffolding: bantuan bertahap yang dilepas seiring kemandirian. Taksonomi Bloom revisi mengurutkan kognitif dari mengingat sampai mencipta, di samping ranah afektif (sikap) dan psikomotorik (keterampilan).",
+        points: ["Ausubel: advance organizer dan belajar bermakna.", "Piaget: konkret 7\u201311 tahun, formal mulai 11 tahun.", "Scaffolding dilepas bertahap menuju kemandirian."],
+        sync: "Soal tryout menguji pasangan tokoh-teori, tahap Piaget, dan tingkatan Bloom lewat kasus kelas.",
+        examples: [{ question: "Guru memberi kerangka konsep umum sebelum masuk ke materi rinci agar murid dapat mengaitkannya dengan pengetahuan lama. Ini penerapan teori \u2026", options: ["Ausubel (advance organizer)", "Skinner (reinforcement)", "Maslow (hierarki kebutuhan)", "Bandura (modeling)"], answerIndex: 0, explanation: "Advance organizer Ausubel menjembatani pengetahuan lama dan materi baru." }]
+      },
+      {
+        heading: "Desain pembelajaran, diferensiasi, dan IEP",
+        body: "Desain pembelajaran yang baik berangkat dari tujuan (learning objective yang terukur, misalnya format ABCD: audience, behavior, condition, degree), lalu asesmen, kemudian aktivitas (backward design). Tujuan Pembelajaran diturunkan dari Capaian Pembelajaran dan diurutkan dalam Alur Tujuan Pembelajaran. Differentiated learning menyesuaikan konten, proses, dan produk berdasarkan kesiapan, minat, dan profil belajar murid \u2014 bukan menurunkan tujuan. Untuk murid berkebutuhan khusus, IEP/RPI disusun dari hasil asesmen individual dan ditinjau berkala. Universal Design for Learning merancang akses bagi semua sejak awal melalui beragam cara representasi, aksi-ekspresi, dan keterlibatan. Guru berperan sebagai fasilitator yang merancang pengalaman belajar, bukan satu-satunya sumber pengetahuan.",
+        points: ["Backward design: tujuan \u2192 asesmen \u2192 aktivitas.", "Diferensiasi: konten, proses, produk.", "IEP berangkat dari asesmen individual."],
+        sync: "Soal tryout berbentuk kasus diferensiasi, IEP, dan penyusunan tujuan pembelajaran."
+      },
+      {
+        heading: "Asesmen kelas, feedback, remedial, dan pengayaan",
+        body: "Assessment for learning bersifat formatif selama proses (misalnya exit ticket) untuk memperbaiki pembelajaran; assessment of learning bersifat sumatif di akhir periode; assessment as learning melatih murid menilai dan merefleksikan belajarnya sendiri. Instrumen yang baik valid (mengukur yang seharusnya diukur) dan reliabel (konsisten), dengan soal yang daya bedanya baik dan pengecoh yang berfungsi. Feedback efektif bersifat spesifik, tepat waktu, dan menunjukkan langkah perbaikan. Hasil asesmen ditindaklanjuti: remedial bagi yang belum tuntas dengan pembelajaran dan penilaian ulang, pengayaan bagi yang tuntas lebih cepat dengan tantangan lebih dalam. Rubrik analitik menilai tiap aspek terpisah, rubrik holistik memberi satu penilaian menyeluruh.",
+        points: ["Formatif = perbaikan proses; sumatif = capaian akhir.", "Validitas \u2260 reliabilitas.", "Remedial untuk belum tuntas, pengayaan untuk tuntas cepat."],
+        sync: "Soal tryout menguji jenis asesmen, validitas-reliabilitas, analisis butir soal, dan tindak lanjut hasil asesmen."
+      },
+      {
+        heading: "Motivasi, pengelolaan kelas, etika, dan keamanan sekolah",
+        body: "Motivasi intrinsik tumbuh dari minat, otonomi, relevansi, dan tantangan yang terjangkau; pengakuan spesifik atas usaha lebih sehat daripada hadiah materi terus-menerus. Reinforcement positif menambah stimulus menyenangkan, reinforcement negatif menghilangkan stimulus tidak menyenangkan \u2014 keduanya menguatkan perilaku, berbeda dari punishment yang melemahkannya. Kesepakatan kelas disusun bersama murid, kebiasaan positif dibentuk lewat rutinitas konsisten dan teladan, dan manajemen kelas preventif menekankan hubungan positif serta keterlibatan belajar. Kode etik guru menuntut kerahasiaan informasi murid dan penolakan hadiah terkait nilai. School safety mencakup pencegahan perundungan serta keamanan fisik dan psikologis, dan keberagaman (diversity) dihargai lewat bahan ajar yang mewakili latar murid.",
+        points: ["Negative reinforcement menguatkan, punishment melemahkan.", "Kesepakatan kelas disusun bersama murid.", "Hadiah terkait nilai = konflik kepentingan."],
+        sync: "Soal tryout menguji motivasi, reinforcement, kesepakatan kelas, kode etik, dan school safety."
+      }
+    ]
+  },
+  {
+    id: "skb-jaksa",
+    track: "skb",
+    title: "SKB Jaksa Ahli Pertama",
+    subtitle: "SKB \xB7 Hukum \xB7 B/5457/2024 no. 103 \xB7 Kejaksaan",
+    info: INFO3("600 formasi Jaksa di Kejaksaan"),
+    intro: "Materi pokok Jaksa Ahli Pertama (B/5457/2024 no. 103): Kemampuan Khusus meliputi asas-asas hukum pidana, hukum pidana, hukum acara pidana, hukum pidana khusus, hukum pidana internasional, kemahiran litigasi, hukum perjanjian internasional, hukum dan HAM, hukum perdata, hukum waris perdata, hukum perjanjian, hukum acara perdata, hukum acara TUN, hukum tata negara, hukum adat, ilmu negara, pengantar ilmu hukum, hukum HKI, hukum ketenagakerjaan, hukum otonomi daerah dan desa, hukum perusahaan, hukum agraria, hukum internasional, hukum dan masyarakat, hukum laut internasional, hukum bisnis, serta etika dan tanggung jawab profesi. Pengetahuan Umum meliputi sosiologi dan budaya dasar, kriminologi, filsafat hukum, argumentasi hukum, metode penelitian dan penulisan hukum, statistik dasar, kesehatan dasar, penggunaan bahasa asing, dan penguasaan komputer. Metode SKB Kejaksaan menurut sumber sekunder yang mengutip pengumuman Kejaksaan: CAT 50% + tes praktik kerja 40% + wawancara 10%, dengan tes kesehatan (jasmani, jiwa, psikotes) yang menggugurkan; praktik kerja Jaksa berupa simulasi analisis berkas perkara menjadi telaah berisi analisis hukum, pertimbangan, dan rekomendasi. Syarat menurut sumber yang sama antara lain usia maks 24 tahun, belum menikah, IPK min 3,00, tinggi badan min 160 cm (pria)/155 cm (wanita), dan sertifikat bahasa Inggris \u2014 cek pengumuman resmi Kejaksaan untuk kepastiannya. " + SUMBER3,
+    tips: [
+      "Kuasai peran jaksa: dominus litis, asas oportunitas/deponering oleh Jaksa Agung, dakwaan, requisitoir, dan eksekusi putusan.",
+      "Bedakan alasan pembenar vs pemaaf, putusan bebas vs lepas, banding vs kasasi vs peninjauan kembali, dan ne bis in idem.",
+      "Hafalkan pasangan undang-undang khusus: Tipikor UU 31/1999 jo. 20/2001, TPPU UU 8/2010, Narkotika UU 35/2009, Terorisme UU 5/2018, TPPO UU 21/2007, Kejaksaan UU 11/2021.",
+      "Latih analisis berkas perkara: unsur tindak pidana, alat bukti, dan rekomendasi penuntutan \u2014 sesuai praktik kerja SKB Kejaksaan."
+    ],
+    topics: [
+      "Umum: Sosiologi, Budaya Dasar, dan Kriminologi",
+      "Umum: Filsafat Hukum dan Argumentasi Hukum",
+      "Umum: Metode Penelitian & Penulisan Hukum, Statistik Dasar",
+      "Umum: Kesehatan Dasar, Bahasa Asing, dan Komputer",
+      "Khusus: Asas Hukum Pidana, Hukum Pidana, dan Hukum Acara Pidana",
+      "Khusus: Hukum Pidana Khusus dan Hukum Pidana Internasional",
+      "Khusus: Kemahiran Litigasi dan Etika Profesi Jaksa",
+      "Khusus: Hukum Perdata, Waris, Perjanjian, dan Acara Perdata",
+      "Khusus: Hukum Tata Negara, Acara TUN, Adat, dan Ilmu Negara",
+      "Khusus: HKI, Ketenagakerjaan, Perusahaan, Agraria, dan Bisnis",
+      "Khusus: Hukum Internasional, Perjanjian Internasional, dan Hukum Laut",
+      "Khusus: Hukum & HAM, Hukum & Masyarakat, Otonomi Daerah & Desa"
+    ],
+    videos: [],
+    links: LINKS3,
+    syncNote: "Tryout SKB Jaksa Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 103, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Peran jaksa dan hukum acara pidana",
+        body: "Jaksa adalah dominus litis, pengendali penuntutan: meneliti berkas penyidikan, menyusun surat dakwaan yang memuat identitas terdakwa serta uraian cermat-jelas-lengkap tindak pidana, membuktikan di persidangan, menyampaikan requisitoir (tuntutan), dan mengeksekusi putusan berkekuatan hukum tetap. Asas oportunitas memberi Jaksa Agung kewenangan mengesampingkan perkara demi kepentingan umum (deponering). Alat bukti sah meliputi keterangan saksi, keterangan ahli, surat, petunjuk, dan keterangan terdakwa. Praperadilan menguji sah tidaknya penangkapan, penahanan, dan penghentian penyidikan/penuntutan. Banding memeriksa ulang perkara di pengadilan tinggi, kasasi menilai penerapan hukum, dan peninjauan kembali adalah upaya luar biasa atas putusan inkracht. UU Kejaksaan yang berlaku adalah UU 11/2021.",
+        points: ["Dominus litis = jaksa pengendali penuntutan.", "Deponering hanya oleh Jaksa Agung demi kepentingan umum.", "Banding = fakta+hukum, kasasi = penerapan hukum."],
+        sync: "Soal tryout menguji dakwaan, alat bukti, praperadilan, dan upaya hukum.",
+        examples: [{ question: "Kewenangan mengesampingkan perkara demi kepentingan umum (deponering) dimiliki oleh \u2026", options: ["Jaksa Agung", "Kepala Kejaksaan Negeri", "Penyidik Polri", "Hakim ketua majelis"], answerIndex: 0, explanation: "Deponering adalah wujud asas oportunitas oleh Jaksa Agung." }]
+      },
+      {
+        heading: "Hukum pidana materiil dan pidana khusus",
+        body: "Asas legalitas melarang pemidanaan tanpa peraturan pidana yang telah ada sebelumnya. Kesalahan berbentuk kesengajaan atau kealpaan; alasan pembenar menghapus sifat melawan hukum perbuatan, alasan pemaaf menghapus kesalahan pelaku. Percobaan dipidana bila niat telah nyata dengan permulaan pelaksanaan. Tindak pidana khusus yang wajib dikuasai: korupsi (UU 31/1999 jo. UU 20/2001, kerugian negara harus nyata dan dapat dihitung), pencucian uang (UU 8/2010), narkotika (UU 35/2009, rehabilitasi bagi penyalahguna), terorisme (UU 5/2018), dan perdagangan orang (UU 21/2007). Restorative justice menekankan pemulihan dan perdamaian, diatur antara lain dalam Perja 15/2020. Putusan bebas dijatuhkan bila tidak terbukti, putusan lepas bila perbuatan terbukti tetapi bukan tindak pidana.",
+        points: ["Pembenar menyangkut perbuatan, pemaaf menyangkut pelaku.", "Kerugian negara harus actual loss.", "Bebas \u2260 lepas dari tuntutan."],
+        sync: "Soal tryout menguji asas pidana, unsur kesalahan, dan pasangan undang-undang pidana khusus."
+      },
+      {
+        heading: "Hukum perdata, tata negara, dan bidang khusus lain",
+        body: "Syarat sah perjanjian (Pasal 1320 KUHPerdata): kesepakatan, kecakapan, hal tertentu, sebab yang halal; wanprestasi adalah tidak memenuhi prestasi, perbuatan melawan hukum (Pasal 1365) mewajibkan ganti rugi. Ahli waris golongan I BW adalah pasangan dan keturunan. Mahkamah Konstitusi menguji UU terhadap UUD 1945, Mahkamah Agung menguji peraturan di bawah UU, dan PTUN mengadili sengketa keputusan TUN. HKI meliputi hak cipta (lahir deklaratif), paten (baru, langkah inventif, penerapan industri), dan merek. PT adalah badan hukum bermodal saham dengan organ RUPS, Direksi, dan Dewan Komisaris. Hukum agraria berlandaskan UUPA UU 5/1960, dan ZEE Indonesia membentang 200 mil laut menurut UNCLOS 1982.",
+        points: ["Pasal 1320: empat syarat sah perjanjian.", "MK uji UU, MA uji peraturan di bawah UU.", "Hak cipta deklaratif, paten konstitutif."],
+        sync: "Soal tryout menguji perdata, waris, HTN, HKI, perusahaan, agraria, dan hukum laut."
+      },
+      {
+        heading: "Pengetahuan umum: kriminologi, filsafat, dan argumentasi",
+        body: "Kriminologi mengkaji kejahatan, pelaku, korban, dan reaksi masyarakat; teori asosiasi diferensial Sutherland menyatakan perilaku kriminal dipelajari dari pergaulan. Filsafat hukum membahas hakikat dan tujuan hukum \u2014 Radbruch menyebut keadilan, kemanfaatan, dan kepastian hukum. Argumentasi hukum memadukan fakta, norma, dan penalaran logis; dalam silogisme, norma adalah premis mayor dan fakta premis minor. Penelitian hukum normatif meneliti bahan hukum primer (peraturan, putusan), sekunder, dan tersier. Statistik dasar: median nilai tengah, modus terbanyak, mean rata-rata. Kesehatan dasar bagi jaksa terutama memahami visum et repertum yang dibuat dokter atas permintaan penyidik.",
+        points: ["Radbruch: keadilan, kemanfaatan, kepastian.", "Norma = premis mayor, fakta = premis minor.", "VeR dibuat dokter atas permintaan penyidik."],
+        sync: "Soal tryout menguji kriminologi, filsafat hukum, argumentasi, metpen, dan statistik dasar."
+      }
+    ]
+  },
+  {
+    id: "skb-analis-hukum",
+    track: "skb",
+    title: "SKB Analis Hukum Ahli Pertama",
+    subtitle: "SKB \xB7 Hukum \xB7 B/5457/2024 no. 7",
+    info: INFO3("Bagian dari 19.016 formasi bidang Hukum, HAM, peradilan & pemasyarakatan \u2014 rincian per jabatan lihat daftar formasi SSCASN"),
+    intro: "Materi pokok Analis Hukum Ahli Pertama (B/5457/2024 no. 7): Kemampuan Umum meliputi hukum pidana, hukum perdata, hukum acara, hukum tata negara, hukum internasional, hukum administrasi negara, dan hukum umum. Kemampuan Khusus meliputi data/bahan pemantauan dan peninjauan serta analisis dan evaluasi permasalahan hukum dan peraturan; penyelesaian permasalahan hukum dan pengawasan pelaksanaan peraturan; penyusunan/evaluasi dokumen perjanjian; pengelolaan dan pengembangan informasi hukum; pelayanan hukum dan perizinan; serta advokasi hukum (perdata, TUN, uji materiil; nonlitigasi; adjudikasi; forum alternatif penyelesaian sengketa). " + SUMBER3,
+    tips: [
+      "Kuasai hierarki peraturan dan asas lex superior, lex specialis, lex posterior beserta contoh penerapannya.",
+      "Pahami alur kerja analis hukum: pemantauan-peninjauan peraturan, analisis-evaluasi, telaahan hukum, lalu rekomendasi yang dapat dilaksanakan.",
+      "Bedakan advokasi litigasi (perdata, TUN, uji materiil) dan nonlitigasi (negosiasi, mediasi, konsiliasi, arbitrase, adjudikasi).",
+      "Ingat pasangan aturan: pembentukan peraturan UU 12/2011 jo. UU 13/2022, administrasi pemerintahan UU 30/2014, keterbukaan informasi UU 14/2008, arbitrase UU 30/1999, JDIH Perpres 33/2012."
+    ],
+    topics: [
+      "Umum: Hukum Pidana dan Hukum Perdata",
+      "Umum: Hukum Acara dan Hukum Tata Negara",
+      "Umum: Hukum Internasional dan Hukum Administrasi Negara",
+      "Umum: Hukum Umum dan Pembentukan Peraturan Perundang-undangan",
+      "Khusus: Pemantauan & Peninjauan Peraturan",
+      "Khusus: Analisis & Evaluasi Permasalahan Hukum dan Peraturan",
+      "Khusus: Penyelesaian Permasalahan Hukum & Pengawasan Pelaksanaan Peraturan",
+      "Khusus: Penyusunan dan Evaluasi Dokumen Perjanjian",
+      "Khusus: Pengelolaan & Pengembangan Informasi Hukum (JDIH)",
+      "Khusus: Pelayanan Hukum dan Perizinan",
+      "Khusus: Advokasi Litigasi (Perdata, TUN, Uji Materiil)",
+      "Khusus: Advokasi Nonlitigasi, Adjudikasi, dan APS"
+    ],
+    videos: [],
+    links: LINKS3,
+    syncNote: "Tryout SKB Analis Hukum Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 7, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Pembentukan peraturan dan hierarki norma",
+        body: "Hierarki peraturan perundang-undangan: UUD 1945, Ketetapan MPR, UU/Perppu, PP, Peraturan Presiden, Perda Provinsi, Perda Kabupaten/Kota. Asas lex superior: peraturan lebih tinggi mengesampingkan yang lebih rendah; lex specialis: ketentuan khusus mengesampingkan yang umum; lex posterior: peraturan baru mengesampingkan yang lama sederajat. Perppu ditetapkan Presiden dalam kegentingan yang memaksa dan harus disetujui DPR. Naskah akademik memuat kajian ilmiah urgensi RUU, Prolegnas adalah instrumen perencanaan pembentukan UU, dan partisipasi masyarakat dijamin melalui masukan lisan/tertulis. Pengharmonisasian menyelaraskan substansi antarperaturan dan teknik perancangan agar tidak terjadi disharmoni. Metode omnibus mengubah banyak UU sekaligus dalam satu UU payung.",
+        points: ["Hierarki: UUD 1945 sampai Perda kab/kota.", "Lex superior, specialis, posterior \u2014 jangan tertukar.", "Perppu hanya untuk kegentingan yang memaksa."],
+        sync: "Soal tryout menguji hierarki, asas konflik norma, naskah akademik, dan harmonisasi.",
+        examples: [{ question: "Peraturan daerah yang bertentangan dengan undang-undang diuji melalui \u2026", options: ["Mahkamah Agung (uji materiil peraturan di bawah UU)", "Mahkamah Konstitusi", "PTUN", "DPRD"], answerIndex: 0, explanation: "MA menguji peraturan di bawah UU terhadap UU; MK menguji UU terhadap UUD." }]
+      },
+      {
+        heading: "Pemantauan, peninjauan, dan analisis-evaluasi peraturan",
+        body: "Analis hukum mengumpulkan data/bahan pemantauan dari laporan pelaksanaan, pengaduan masyarakat, dan putusan pengadilan untuk menilai keberlakuan dan efektivitas peraturan. Peninjauan (review) dapat berujung rekomendasi peraturan tetap berlaku, diubah, atau dicabut \u2014 misalnya bila banyak ketentuan tidak dapat dilaksanakan atau multitafsir. Analisis dan evaluasi menilai kesesuaian dengan Pancasila/UUD, efektivitas, serta dampak sosial-ekonomi. Telaahan hukum (legal opinion) yang baik memuat fakta, isu hukum, analisis norma dan yurisprudensi, kesimpulan, serta rekomendasi yang jelas, dapat dilaksanakan, dan menyebutkan dasar hukum beserta risikonya. Pengawasan pelaksanaan peraturan memastikan peraturan dilaksanakan sesuai tujuan dan tidak disalahgunakan.",
+        points: ["Review: pertahankan, ubah, atau cabut.", "Telaahan: fakta-isu-analisis-kesimpulan-rekomendasi.", "Data pemantauan harus valid dan terverifikasi."],
+        sync: "Soal tryout menguji indikator revisi peraturan, disharmoni, dan struktur telaahan hukum."
+      },
+      {
+        heading: "Perjanjian, informasi hukum, dan perizinan",
+        body: "MoU berisi kesepahaman awal, sedangkan perjanjian kerja sama (PKS) mengatur para pihak, ruang lingkup, hak-kewajiban, jangka waktu, dan penyelesaian perselisihan secara rinci; adendum mengubah/melengkapi perjanjian pokok, dan klausul force majeure mengatur keadaan kahar. Analis hukum memeriksa kewenangan para pihak, kesesuaian dengan peraturan, dan keseimbangan hak-kewajiban. JDIH (Perpres 33/2012) menyediakan akses informasi hukum yang lengkap, akurat, mutakhir status keberlakuannya, dan mudah ditelusuri. Perizinan berusaha berbasis risiko melalui OSS mengelompokkan usaha menurut tingkat risiko; NIB adalah identitas sekaligus perizinan dasar. Izin tanpa kewenangan atau diperoleh dengan data palsu dapat dibatalkan.",
+        points: ["MoU pendahuluan, PKS rinci mengikat.", "JDIH: akurat dan mutakhir statusnya.", "NIB = identitas + perizinan dasar OSS."],
+        sync: "Soal tryout menguji MoU vs PKS, adendum, JDIH, dan perizinan berbasis risiko."
+      },
+      {
+        heading: "Advokasi litigasi dan alternatif penyelesaian sengketa",
+        body: "Advokasi litigasi membela kepentingan instansi di pengadilan: perdata (jawaban gugatan dan bukti), TUN (menjawab gugatan atas KTUN yang konkret-individual-final), dan uji materiil (memberi keterangan bahwa peraturan tidak bertentangan dengan peraturan lebih tinggi). Advokasi nonlitigasi menyelesaikan sengketa di luar pengadilan melalui konsultasi, negosiasi, mediasi (mediator memfasilitasi), konsiliasi (konsiliator dapat mengusulkan solusi), penilaian ahli, arbitrase (putusan final dan mengikat berdasarkan perjanjian arbitrase, UU 30/1999), dan adjudikasi dalam sengketa konstruksi. Kesepakatan mediasi pengadilan dapat dikuatkan menjadi akta perdamaian yang berkekuatan eksekutorial. Putusan inkracht wajib dilaksanakan para pihak.",
+        points: ["KTUN: konkret, individual, final.", "Mediasi memfasilitasi, konsiliasi mengusulkan, arbitrase memutus.", "Akta perdamaian berkekuatan eksekutorial."],
+        sync: "Soal tryout menguji advokasi perdata/TUN/uji materiil dan perbedaan forum APS."
+      }
+    ]
+  },
+  {
+    id: "skb-pemeriksa-keimigrasian",
+    track: "skb",
+    title: "SKB Pemeriksa Keimigrasian Pemula",
+    subtitle: "SKB \xB7 Hukum & Keimigrasian \xB7 B/5457/2024 no. 197 \xB7 Kemenimipas",
+    info: INFO3("869 formasi Pemeriksa Keimigrasian Pemula (SLTA) di Kemenimipas"),
+    intro: "Materi pokok Pemeriksa Keimigrasian Pemula (B/5457/2024 no. 197): Kemampuan Umum meliputi pengetahuan umum dan peraturan keimigrasian. Kemampuan Khusus meliputi pengetahuan umum, peraturan keimigrasian, intelijen keimigrasian, izin tinggal keimigrasian, kerja sama keimigrasian, lalu lintas keimigrasian, pengawasan dan penindakan keimigrasian, serta sistem dan teknologi informasi keimigrasian. Metode SKB Kemenimipas untuk Pemeriksa Keimigrasian Pemula menurut sumber sekunder yang mengutip pengumuman Kemenimipas: CAT substansi jabatan 50% + kesamaptaan 30% (menggugurkan) + kesehatan 10% (menggugurkan) + wawancara 10% \u2014 cek pengumuman resmi Kemenimipas untuk kepastiannya. " + SUMBER3,
+    tips: [
+      "Kuasai UU 6/2011: definisi keimigrasian, paspor, visa, izin tinggal kunjungan/ITAS/ITAP, pencegahan vs penangkalan, deportasi, dan detensi.",
+      "Bedakan pencegahan (larangan keluar) dan penangkalan (larangan masuk), serta tindakan administratif keimigrasian vs tindak pidana keimigrasian.",
+      "Pahami alur pemeriksaan di TPI: dokumen perjalanan, visa/izin tinggal, daftar cekal, biometrik, autogate, dan SIMKIM.",
+      "Ingat prinsip selective policy: orang asing yang masuk harus bermanfaat dan tidak membahayakan keamanan serta ketertiban umum."
+    ],
+    topics: [
+      "Umum: Pengetahuan Umum (Pancasila, UUD 1945, Geografi, ASEAN)",
+      "Umum: Peraturan Keimigrasian (UU 6/2011)",
+      "Khusus: Intelijen Keimigrasian",
+      "Khusus: Izin Tinggal Keimigrasian (Kunjungan, ITAS, ITAP)",
+      "Khusus: Kerja Sama Keimigrasian",
+      "Khusus: Lalu Lintas Keimigrasian dan TPI",
+      "Khusus: Pengawasan dan Penindakan Keimigrasian",
+      "Khusus: Sistem dan Teknologi Informasi Keimigrasian (SIMKIM)"
+    ],
+    videos: [],
+    links: LINKS3,
+    syncNote: "Tryout SKB Pemeriksa Keimigrasian Pemula berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 197, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Peraturan keimigrasian dan dokumen perjalanan",
+        body: "UU 6/2011 mengatur lalu lintas orang masuk/keluar wilayah Indonesia serta pengawasannya demi kedaulatan negara, dengan prinsip selective policy: orang asing yang boleh masuk adalah yang bermanfaat dan tidak membahayakan keamanan serta ketertiban umum. Paspor RI adalah dokumen perjalanan WNI (e-paspor dilengkapi chip biometrik), visa adalah persetujuan masuk bagi orang asing, dan bebas visa kunjungan diatur Peraturan Presiden untuk negara tertentu. Pemeriksaan di Tempat Pemeriksaan Imigrasi (bandara, pelabuhan, pos lintas batas) meliputi dokumen perjalanan, visa/izin tinggal, dan daftar pencegahan/penangkalan. Pengangkut wajib memastikan penumpangnya berdokumen sah; orang asing yang ditolak masuk dikembalikan dengan pengangkutan yang membawanya.",
+        points: ["Selective policy: bermanfaat + tidak membahayakan.", "TPI: bandara, pelabuhan, pos lintas batas.", "Pengangkut wajib memeriksa dokumen penumpang."],
+        sync: "Soal tryout menguji definisi UU 6/2011, paspor, visa, dan pemeriksaan TPI.",
+        examples: [{ question: "Larangan masuk wilayah Indonesia terhadap orang asing tertentu disebut \u2026", options: ["Penangkalan", "Pencegahan", "Deportasi", "Detensi"], answerIndex: 0, explanation: "Penangkalan = larangan masuk; pencegahan = larangan keluar." }]
+      },
+      {
+        heading: "Izin tinggal keimigrasian",
+        body: "Izin tinggal kunjungan untuk kunjungan singkat (wisata, keluarga, tugas pemerintahan) dan tidak boleh dipakai bekerja menerima upah. Izin Tinggal Terbatas (ITAS) untuk tinggal terbatas, misalnya bekerja (dengan pengesahan RPTKA dan izin kerja), belajar, investasi, atau penyatuan keluarga. Izin Tinggal Tetap (ITAP) diberikan setelah memenuhi syarat dari ITAS. Alih status mengubah status izin tinggal (kunjungan menjadi terbatas, terbatas menjadi tetap), dan izin masuk kembali melekat pada ITAS/ITAP untuk perjalanan keluar-masuk. Penjamin/sponsor bertanggung jawab atas keberadaan dan kegiatan orang asing yang dijaminnya. Overstay dikenai biaya beban per hari sesuai tarif PNBP dan dapat berujung deportasi serta penangkalan.",
+        points: ["Kunjungan \u2260 izin bekerja.", "ITAS kerja perlu RPTKA + izin kerja.", "Overstay: biaya beban, deportasi, penangkalan."],
+        sync: "Soal tryout menguji jenis izin tinggal, alih status, penjamin, dan overstay."
+      },
+      {
+        heading: "Pengawasan, penindakan, dan intelijen keimigrasian",
+        body: "Pengawasan keimigrasian dilakukan saat orang asing masuk, selama berada, dan saat keluar wilayah Indonesia, termasuk kewajiban pengelola penginapan melaporkan tamu asing dan kewajiban orang asing melaporkan perubahan alamat. Tindakan administratif keimigrasian meliputi pencegahan, penangkalan, pembatalan izin tinggal, deportasi, dan detensi di Rumah Detensi Imigrasi \u2014 bersifat administratif, bukan pidana. Tindak pidana keimigrasian, misalnya pemalsuan data dokumen perjalanan dan penyelundupan manusia, disidik PPNS Keimigrasian berkoordinasi dengan Polri. Intelijen keimigrasian mengumpulkan dan menganalisis informasi untuk pengawasan, pencegahan, penangkalan, dan penindakan terhadap ancaman keamanan dan ketertiban.",
+        points: ["TAK bersifat administratif, bukan pidana.", "PPNS imigrasi menyidik tindak pidana keimigrasian.", "Pengawasan: masuk, berada, keluar."],
+        sync: "Soal tryout menguji TAK, detensi, PPNS, dan intelijen keimigrasian."
+      },
+      {
+        heading: "Lalu lintas, kerja sama, dan teknologi informasi keimigrasian",
+        body: "Lalu lintas keimigrasian melewati TPI di bandara dan pelabuhan internasional serta pos lintas batas negara di perbatasan darat dengan Malaysia, Papua Nugini, dan Timor Leste; penduduk perbatasan dapat memakai pas lintas batas sesuai perjanjian antarnegara. Kerja sama keimigrasian bilateral/multilateral mendukung pertukaran informasi dan penanganan kejahatan lintas negara, termasuk dalam ASEAN. Sistem informasi manajemen keimigrasian (SIMKIM) mengelola data lalu lintas orang, dokumen perjalanan, dan izin tinggal secara terpadu; autogate dan pengenalan wajah mempercepat pemeriksaan paspor elektronik, dan data biometrik (foto wajah, sidik jari) memastikan identitas pemegang dokumen. Petugas wajib berintegritas dan menolak gratifikasi terkait pelayanan.",
+        points: ["Perbatasan darat: Malaysia, PNG, Timor Leste.", "SIMKIM terpadu + biometrik + autogate.", "Gratifikasi pelayanan wajib ditolak/dilaporkan."],
+        sync: "Soal tryout menguji PLBN, pas lintas batas, kerja sama, SIMKIM, dan biometrik."
+      }
+    ]
+  }
+];
+
+// src/belajar-skb.ts
+var SUMBER4 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
 var SKB_BELAJAR_PAGES = [
   {
     id: "skb-polhut",
@@ -13077,7 +13879,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
     ],
-    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER3,
+    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER4,
     tips: [
       "Kuasai peraturan inti: UU 41/1999 Kehutanan, UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan, UU 5/1990 Konservasi, PP 23/2021 Penyelenggaraan Kehutanan.",
       "Latih soal studi kasus: penindakan di tempat kejadian, dokumen angkutan hasil hutan (SKSHH), dan prosedur yustisi.",
@@ -13199,7 +14001,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Catatan angka formasi", value: "Angka rincian per instansi; sumber lain menyebut headline berbeda \u2014 pakai rincian ini dengan catatan selisih sumber" }
     ],
-    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER3,
+    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER4,
     tips: [
       "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
       "Hafalkan prinsip etik: otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan, veracity, fidelity.",
@@ -13332,7 +14134,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
       { label: "Catatan jumlah soal", value: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin bila sudah terkonfirmasi" }
     ],
-    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER3,
+    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER4,
     tips: [
       "Kuasai regulasi inti: UU 17/2023, PP 28/2024 (termasuk pengecualian obat keras tertentu Pasal 922), Permenkes 72/2016 dan 74/2016.",
       "Latih perhitungan farmasi: dosis mg/kgBB, konversi sirup mg/5 ml, pengenceran C1V1=C2V2, jumlah obat.",
@@ -13462,7 +14264,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Metode Kemendiktisaintek", value: "CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5)" },
       { label: "Metode Kemenag", value: "CAT 50% + Praktik & Sikap Kerja Berwawasan Moderasi Beragama 40% + Wawancara Moderasi Beragama 10%" }
     ],
-    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER3,
+    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER4,
     tips: [
       "Kuasai Tri Dharma dan etika akademik: plagiarisme, integritas, konflik kepentingan, penilaian objektif.",
       "Latih penalaran: silogisme, deret, persentase, korelasi vs kausalitas, berpikir kritis-kreatif-strategis.",
@@ -13577,6 +14379,7 @@ var SKB_BELAJAR_PAGES = [
 ];
 SKB_BELAJAR_PAGES.push(...SKB_BATCH2_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH3_BELAJAR_PAGES);
+SKB_BELAJAR_PAGES.push(...SKB_BATCH4_BELAJAR_PAGES);
 
 // src/belajar.ts
 var BELAJAR_AI_VIDEOS = {
@@ -15697,6 +16500,94 @@ var DEFAULT_PACKAGES = [
     isFree: 0,
     active: 1,
     sort: 46
+  },
+  {
+    slug: "skb-guru-gratis",
+    track: "skb",
+    title: "SKB Guru Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 92 (teori belajar, Taksonomi Bloom, asesmen, diferensiasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 47
+  },
+  {
+    slug: "skb-guru",
+    track: "skb",
+    title: "SKB Guru Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 92 (teori belajar Ausubel/Gagne/Piaget, desain pembelajaran, asesmen kelas, kode etik guru), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 48
+  },
+  {
+    slug: "skb-jaksa-gratis",
+    track: "skb",
+    title: "SKB Jaksa Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 103 (hukum pidana, acara pidana, perdata, kriminologi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 49
+  },
+  {
+    slug: "skb-jaksa",
+    track: "skb",
+    title: "SKB Jaksa Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 103 (pidana, acara pidana, pidana khusus, litigasi, perdata, TUN, HKI, agraria), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 50
+  },
+  {
+    slug: "skb-analis-hukum-gratis",
+    track: "skb",
+    title: "SKB Analis Hukum Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 7 (pembentukan peraturan, advokasi, perjanjian, JDIH) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 51
+  },
+  {
+    slug: "skb-analis-hukum",
+    track: "skb",
+    title: "SKB Analis Hukum Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 7 (analisis-evaluasi peraturan, perjanjian, informasi hukum, perizinan, advokasi litigasi dan nonlitigasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 52
+  },
+  {
+    slug: "skb-pemeriksa-keimigrasian-gratis",
+    track: "skb",
+    title: "SKB Pemeriksa Keimigrasian Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 197 (UU Keimigrasian, paspor, visa, izin tinggal) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 53
+  },
+  {
+    slug: "skb-pemeriksa-keimigrasian",
+    track: "skb",
+    title: "SKB Pemeriksa Keimigrasian Pemula",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 197 (peraturan keimigrasian, intelijen, izin tinggal, lalu lintas, pengawasan-penindakan, SIMKIM), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 54
   }
 ];
 var DEFAULT_SETTINGS = {
@@ -15996,7 +16887,11 @@ function unlocksFor(packageSlug) {
       "skb-asisten-apoteker",
       "skb-pranata-lab",
       "skb-penata-anestesi",
-      "skb-teknisi-elektromedis"
+      "skb-teknisi-elektromedis",
+      "skb-guru",
+      "skb-jaksa",
+      "skb-analis-hukum",
+      "skb-pemeriksa-keimigrasian"
     ];
   return [packageSlug];
 }
@@ -16778,7 +17673,14 @@ var Actions = {
         "skb-asisten-apoteker": ["skb-asisten-apoteker-gratis", "skb-asisten-apoteker"],
         "skb-pranata-lab": ["skb-pranata-lab-gratis", "skb-pranata-lab"],
         "skb-penata-anestesi": ["skb-penata-anestesi-gratis", "skb-penata-anestesi"],
-        "skb-teknisi-elektromedis": ["skb-teknisi-elektromedis-gratis", "skb-teknisi-elektromedis"]
+        "skb-teknisi-elektromedis": ["skb-teknisi-elektromedis-gratis", "skb-teknisi-elektromedis"],
+        "skb-guru": ["skb-guru-gratis", "skb-guru"],
+        "skb-jaksa": ["skb-jaksa-gratis", "skb-jaksa"],
+        "skb-analis-hukum": ["skb-analis-hukum-gratis", "skb-analis-hukum"],
+        "skb-pemeriksa-keimigrasian": [
+          "skb-pemeriksa-keimigrasian-gratis",
+          "skb-pemeriksa-keimigrasian"
+        ]
       };
       const relatedFor = (pageId, track) => {
         if (track === "skb") {

@@ -84,6 +84,8 @@ type Session = ExamStart & {
   answers: (number | null)[];
   flags: boolean[];
   deadline: number;
+  /** Kapan peserta menekan "Simpan & Keluar" (timer tetap berjalan). */
+  savedAt?: number;
 };
 
 type HistoryEntry = {
@@ -269,9 +271,14 @@ export function App() {
   const [history, setHistory] = useState<HistoryEntry[]>(() =>
     load("tl_history", []),
   );
-  const [session, setSession] = useState<Session | null>(() =>
+  // Tryout yang sedang berjalan/tersimpan. TIDAK otomatis dibuka saat
+  // aplikasi dimuat atau berpindah menu: peserta melanjutkan sendiri dari
+  // kartu "Lanjutkan Tryout" di Dashboard/menu Peserta. Timer terus
+  // berjalan selama ditinggal, seperti CAT asli.
+  const [savedSession, setSavedSession] = useState<Session | null>(() =>
     load<Session | null>("tl_session", null),
   );
+  const [inExam, setInExam] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [resultToken, setResultToken] = useState("");
   const [startPkg, setStartPkg] = useState<Pkg | null>(null);
@@ -369,8 +376,19 @@ export function App() {
     });
   };
 
+  const resumeSaved = () => {
+    setInExam(true);
+    window.scrollTo({ top: 0 });
+  };
+  const discardSaved = () => {
+    setSavedSession(null);
+    setInExam(false);
+    save("tl_session", null);
+  };
+
   const finishResult = (res: Result, packageTitle: string, token: string) => {
-    setSession(null);
+    setSavedSession(null);
+    setInExam(false);
     save("tl_session", null);
     setResult(res);
     setResultToken(token);
@@ -417,15 +435,25 @@ export function App() {
     );
   }
 
-  if (session) {
+  if (inExam && savedSession) {
     return (
       <ExamView
-        session={session}
+        session={savedSession}
         onChange={(s) => {
-          setSession(s);
+          setSavedSession(s);
           save("tl_session", s);
         }}
-        onFinish={(res) => finishResult(res, session.packageTitle, session.resultToken ?? "")}
+        onSaveExit={() => {
+          const s = { ...savedSession, savedAt: Date.now() };
+          setSavedSession(s);
+          save("tl_session", s);
+          setInExam(false);
+          setTab("home");
+          window.scrollTo({ top: 0 });
+        }}
+        onFinish={(res) =>
+          finishResult(res, savedSession.packageTitle, savedSession.resultToken ?? "")
+        }
       />
     );
   }
@@ -654,6 +682,9 @@ export function App() {
               setTab("ranking");
             }}
             onGoBelajar={() => goBelajar("cpns")}
+            savedSession={savedSession}
+            onResumeSaved={resumeSaved}
+            onDiscardSaved={discardSaved}
           />
         )}
         {tab === "belajar" && (
@@ -760,6 +791,9 @@ export function App() {
                 setResult(res);
                 setResultToken("");
               }}
+              savedSession={savedSession}
+              onResumeSaved={resumeSaved}
+              onDiscardSaved={discardSaved}
             />
           </div>
         )}
@@ -772,13 +806,15 @@ export function App() {
           name={participant?.name ?? name}
           participantToken={participantToken}
           accessCode={codeFor(startPkg.slug)}
+          savedTitle={savedSession?.packageTitle}
           onClose={() => setStartPkg(null)}
           onStarted={(s) => {
             setName(s.name);
             save("tl_name", s.name);
             setStartPkg(null);
-            setSession(s);
+            setSavedSession(s);
             save("tl_session", s);
+            setInExam(true);
             window.scrollTo({ top: 0 });
           }}
         />
@@ -909,6 +945,94 @@ function MiniCalendar(props: { marked: Set<string> }) {
   );
 }
 
+/** Kartu tryout tersimpan ("Simpan & Keluar"): lanjutkan atau hapus. */
+function SavedAttemptCard(props: {
+  session: Session;
+  onResume: () => void;
+  onDiscard: () => void;
+}) {
+  const { session } = props;
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const [remaining, setRemaining] = useState(
+    Math.max(0, Math.round((session.deadline - Date.now()) / 1000)),
+  );
+  useEffect(() => {
+    const tick = () =>
+      setRemaining(Math.max(0, Math.round((session.deadline - Date.now()) / 1000)));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [session.deadline]);
+  const answered = session.answers.filter((a) => a !== null).length;
+  const total = session.questions.length;
+  const expired = remaining <= 0;
+  return (
+    <section
+      aria-label="Lanjutkan Tryout"
+      className="mt-4 rounded-3xl border-2 border-[#1d6ff2] bg-[var(--surface)] p-5 shadow-soft"
+    >
+      <h2 className="flex items-center gap-2 font-extrabold">
+        <Play size={19} className="text-[#1d6ff2]" /> Lanjutkan Tryout
+      </h2>
+      <p className="mt-1.5 font-bold">{session.packageTitle}</p>
+      <p className="tnum mt-0.5 text-sm font-semibold text-[var(--dim)]">
+        Terjawab {answered} dari {total} soal ·{" "}
+        {expired ? (
+          <span className="text-[var(--red)]">waktu sudah habis</span>
+        ) : (
+          <>sisa waktu {fmtClock(remaining)}</>
+        )}
+      </p>
+      <p className="mt-1 text-xs font-semibold leading-relaxed text-[var(--dim)]">
+        {expired
+          ? "Lanjutkan untuk mengirim jawaban yang sudah tersimpan dan melihat hasil serta pembahasannya."
+          : "Jawabanmu tersimpan. Timer terus berjalan selama tryout ditinggal, seperti CAT asli — lanjutkan sebelum waktunya habis."}
+      </p>
+      {confirmDiscard ? (
+        <div className="mt-3.5 flex flex-wrap items-center gap-2">
+          <span className="text-sm font-bold text-[var(--red)]">
+            Hapus tryout tersimpan ini? Jawaban yang belum dikirim hilang.
+          </span>
+          <button
+            type="button"
+            onClick={props.onDiscard}
+            aria-label={`Ya, hapus tryout tersimpan ${session.packageTitle}`}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--red)] px-4 text-sm font-extrabold text-white"
+          >
+            <Trash2 size={15} /> Ya, Hapus
+          </button>
+          <button
+            type="button"
+            onClick={() => setConfirmDiscard(false)}
+            className="inline-flex min-h-11 items-center rounded-full border-2 border-[var(--border)] px-4 text-sm font-extrabold"
+          >
+            Batal
+          </button>
+        </div>
+      ) : (
+        <div className="mt-3.5 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={props.onResume}
+            aria-label={`Lanjutkan tryout ${session.packageTitle}`}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#1d6ff2] px-5 text-sm font-extrabold text-white"
+          >
+            <Play size={16} /> Lanjutkan Tryout
+          </button>
+          <button
+            type="button"
+            onClick={() => setConfirmDiscard(true)}
+            aria-label={`Hapus tryout tersimpan ${session.packageTitle}`}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-[var(--border)] px-4 text-sm font-extrabold text-[var(--dim)]"
+          >
+            <Trash2 size={15} /> Hapus
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
 // ------------------------------------------------------------------ Home
 function HomeView(props: {
   home: ReturnType<typeof useQuery<HomeData>>;
@@ -926,6 +1050,9 @@ function HomeView(props: {
   onAddCode: (code: string) => void;
   onSeeRanking: (slug: string) => void;
   onGoBelajar: () => void;
+  savedSession: Session | null;
+  onResumeSaved: () => void;
+  onDiscardSaved: () => void;
 }) {
   const { home } = props;
   const [codeInput, setCodeInput] = useState("");
@@ -1013,6 +1140,13 @@ function HomeView(props: {
     <div className="grid items-start gap-5 pt-5 xl:grid-cols-[minmax(0,1fr)_330px]">
     <div className="min-w-0">
       <h1 className="text-xl font-extrabold">Dashboard CPNS</h1>
+      {props.savedSession && (
+        <SavedAttemptCard
+          session={props.savedSession}
+          onResume={props.onResumeSaved}
+          onDiscard={props.onDiscardSaved}
+        />
+      )}
       {data.announcement && (
         <div className="mt-4 flex items-start gap-2 rounded-2xl bg-[var(--amber-soft)] px-4 py-3 text-sm font-semibold">
           <Sparkles size={18} className="mt-0.5 shrink-0 text-[var(--amber)]" />
@@ -1570,6 +1704,7 @@ function StartModal(props: {
   name: string;
   participantToken: string;
   accessCode: string;
+  savedTitle?: string;
   onClose: () => void;
   onStarted: (s: Session) => void;
 }) {
@@ -1611,9 +1746,18 @@ function StartModal(props: {
       <ul className="mt-4 space-y-1.5 text-sm text-[var(--dim)]">
         <li>• Timer mulai berjalan begitu kamu menekan tombol mulai.</li>
         <li>• Tandai soal yang ragu-ragu untuk kembali lagi nanti.</li>
+        <li>• Bisa berhenti di tengah lewat tombol Simpan &amp; Keluar, lalu lanjutkan dari Dashboard (timer terus berjalan).</li>
         <li>• Jawaban terkirim otomatis saat waktu habis.</li>
         <li>• Skor, ranking, dan pembahasan langsung keluar setelah selesai.</li>
       </ul>
+      {props.savedTitle && (
+        <p className="mt-3 rounded-2xl bg-[var(--red-soft)] px-4 py-3 text-sm font-semibold leading-relaxed text-[var(--red)]">
+          Kamu masih punya tryout tersimpan: {props.savedTitle}. Memulai
+          tryout baru akan menggantinya dan jawaban tersimpan itu hilang.
+          Lanjutkan dulu dari kartu “Lanjutkan Tryout” di Dashboard bila
+          masih ingin menyelesaikannya.
+        </p>
+      )}
       <label htmlFor="start-name" className="mt-5 block text-sm font-bold">
         Nama peserta (tampil di ranking)
       </label>
@@ -1926,6 +2070,7 @@ function OrderModal(props: {
 function ExamView(props: {
   session: Session;
   onChange: (s: Session) => void;
+  onSaveExit: () => void;
   onFinish: (res: Result) => void;
 }) {
   const { session } = props;
@@ -1992,8 +2137,8 @@ function ExamView(props: {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <SafeAreaTopScrim backgroundColor="var(--bg)" />
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)] pt-safe">
-        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
-          <div className="min-w-0 flex-1">
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+          <div className="min-w-[150px] flex-1">
             <p className="truncate text-sm font-extrabold">
               {session.packageTitle}
             </p>
@@ -2011,6 +2156,14 @@ function ExamView(props: {
           >
             <Timer size={17} /> {fmtClock(remaining)}
           </div>
+          <button
+            type="button"
+            onClick={props.onSaveExit}
+            aria-label="Simpan progres dan keluar dari tryout"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-extrabold"
+          >
+            <LogOut size={16} /> Simpan &amp; Keluar
+          </button>
           <button
             type="button"
             onClick={() => setConfirming(true)}
@@ -2207,6 +2360,18 @@ function ExamView(props: {
           >
             {submit.isPending ? "Mengirim & menghitung skor…" : "Ya, Kirim Jawaban"}
           </button>
+          <button
+            type="button"
+            onClick={props.onSaveExit}
+            aria-label="Simpan progres dan keluar, lanjutkan nanti"
+            className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full border-2 border-[#1d6ff2] py-3 font-extrabold text-[#1d6ff2]"
+          >
+            <LogOut size={16} /> Simpan &amp; Keluar (lanjutkan nanti)
+          </button>
+          <p className="mt-1.5 text-center text-xs font-semibold text-[var(--dim)]">
+            Jawaban tersimpan dan bisa dilanjutkan dari Dashboard. Timer terus
+            berjalan selama ditinggal, seperti CAT asli.
+          </p>
           <button
             type="button"
             onClick={() => setConfirming(false)}
@@ -2588,7 +2753,7 @@ function ResultView(props: {
                       return (
                         <li
                           key={i}
-                          className={`flex items-start gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold ${
+                          className={`flex flex-wrap items-start gap-x-2.5 gap-y-1 rounded-xl px-3 py-2.5 text-sm font-semibold ${
                             isKey
                               ? "bg-[var(--green-soft)]"
                               : isMine
@@ -2597,7 +2762,7 @@ function ResultView(props: {
                           }`}
                         >
                           <span className="font-extrabold">{LETTERS[i]}.</span>
-                          <span className="flex-1 leading-relaxed">{opt}</span>
+                          <span className="min-w-0 flex-1 leading-relaxed">{opt}</span>
                           {r.weights && (
                             <span className="tnum shrink-0 rounded-full bg-[var(--surface)] px-2 py-0.5 text-xs font-extrabold">
                               bobot {r.weights[i]}
@@ -3923,6 +4088,45 @@ const SKB_JOBS: {
     freeSlug: "skb-dosen-gratis",
     fullSlug: "skb-dosen",
   },
+  {
+    pageId: "skb-guru",
+    bidang: "Pendidikan",
+    jabatan: "Guru Ahli Pertama",
+    formasi: "3.621 formasi (Kemendikdasmen 3.187, wajib sertifikat pendidik · SMA Unggul Garuda Baru 434)",
+    metode: "Metode SKB Kemendikdasmen menurut sumber sekunder: CAT BKN + praktik mengajar + tes kemampuan bahasa Inggris. Materi pokok B/5457/2024 no. 92: teori belajar Ausubel/Gagne/Piaget, Taksonomi Bloom, diferensiasi, asesmen kelas, kode etik guru.",
+    freeSlug: "skb-guru-gratis",
+    fullSlug: "skb-guru",
+    note: "Metode SKB Guru Kemendikdasmen (CAT + praktik mengajar + tes bahasa Inggris) bersumber sekunder — cek pengumuman resmi Kemendikdasmen untuk kepastiannya.",
+  },
+  {
+    pageId: "skb-jaksa",
+    bidang: "Hukum",
+    jabatan: "Jaksa Ahli Pertama",
+    formasi: "600 formasi di Kejaksaan",
+    metode: "Metode SKB Kejaksaan menurut sumber sekunder yang mengutip pengumuman Kejaksaan: CAT 50% + praktik kerja 40% (simulasi analisis berkas perkara) + wawancara 10%; tes kesehatan menggugurkan. Materi pokok B/5457/2024 no. 103: pidana, acara pidana, pidana khusus, litigasi, perdata, TUN, HKI, agraria.",
+    freeSlug: "skb-jaksa-gratis",
+    fullSlug: "skb-jaksa",
+    note: "Metode dan syarat Jaksa (usia maks 24 tahun, belum menikah, IPK min 3,00, tinggi badan, sertifikat bahasa Inggris) bersumber sekunder — cek pengumuman resmi Kejaksaan untuk kepastiannya.",
+  },
+  {
+    pageId: "skb-analis-hukum",
+    bidang: "Hukum",
+    jabatan: "Analis Hukum Ahli Pertama",
+    formasi: "Bagian dari 19.016 formasi bidang Hukum, HAM, peradilan & pemasyarakatan — rincian per jabatan lihat daftar formasi SSCASN",
+    metode: "Materi pokok B/5457/2024 no. 7: analisis dan evaluasi peraturan, penyelesaian permasalahan hukum, dokumen perjanjian, informasi hukum, pelayanan hukum dan perizinan, advokasi litigasi dan nonlitigasi.",
+    freeSlug: "skb-analis-hukum-gratis",
+    fullSlug: "skb-analis-hukum",
+  },
+  {
+    pageId: "skb-pemeriksa-keimigrasian",
+    bidang: "Hukum",
+    jabatan: "Pemeriksa Keimigrasian Pemula",
+    formasi: "869 formasi (SLTA) di Kemenimipas",
+    metode: "Metode SKB Kemenimipas menurut sumber sekunder yang mengutip pengumuman Kemenimipas: CAT substansi jabatan 50% + kesamaptaan 30% (menggugurkan) + kesehatan 10% (menggugurkan) + wawancara 10%. Materi pokok B/5457/2024 no. 197: peraturan keimigrasian, intelijen, izin tinggal, lalu lintas, pengawasan-penindakan, SIMKIM.",
+    freeSlug: "skb-pemeriksa-keimigrasian-gratis",
+    fullSlug: "skb-pemeriksa-keimigrasian",
+    note: "Metode SKB Kemenimipas bersumber sekunder — cek pengumuman resmi Kemenimipas untuk kepastiannya.",
+  },
 ];
 
 function SkbView(props: {
@@ -4227,6 +4431,9 @@ function ParticipantView(props: {
   onOrder: (p: Pkg) => void;
   onNavigate: (tab: Tab) => void;
   onOpenResult: (res: Result) => void;
+  savedSession: Session | null;
+  onResumeSaved: () => void;
+  onDiscardSaved: () => void;
 }) {
   const queryClient = useQueryClient();
   const accessPkg = props.packages.find((p) => p.slug === "akses-semua");
@@ -4239,13 +4446,22 @@ function ParticipantView(props: {
 
   if (!props.participant) {
     return (
-      <ParticipantAuth
-        accessPrice={accessPkg?.price ?? 50000}
-        onToken={(token) => {
-          props.onToken(token);
-          refreshParticipant();
-        }}
-      />
+      <div>
+        {props.savedSession && (
+          <SavedAttemptCard
+            session={props.savedSession}
+            onResume={props.onResumeSaved}
+            onDiscard={props.onDiscardSaved}
+          />
+        )}
+        <ParticipantAuth
+          accessPrice={accessPkg?.price ?? 50000}
+          onToken={(token) => {
+            props.onToken(token);
+            refreshParticipant();
+          }}
+        />
+      </div>
     );
   }
 
@@ -4264,6 +4480,14 @@ function ParticipantView(props: {
       <h1 className="flex items-center gap-2 text-2xl font-extrabold">
         <UserRound size={26} className="text-[var(--amber)]" /> Menu Peserta
       </h1>
+
+      {props.savedSession && (
+        <SavedAttemptCard
+          session={props.savedSession}
+          onResume={props.onResumeSaved}
+          onDiscard={props.onDiscardSaved}
+        />
+      )}
 
       <ParticipantProfile
         participant={participant}
@@ -4297,7 +4521,7 @@ function ParticipantView(props: {
           {[
             "5 paket Tryout CPNS Lengkap — total 550 soal (110 soal per paket)",
             "Menu Belajar CPNS: materi + video TWK, TIU, TKP",
-            "SKB per jabatan: paket lengkap + materi (Polhut, Perawat, Apoteker, Dosen)",
+            "SKB per jabatan: paket lengkap + materi untuk 22 jabatan (Kehutanan, Kesehatan, Pendidikan, Hukum)",
             "Pembahasan lengkap, skor, dan ranking",
             "SNBT di tab terpisah dengan akses yang sama",
           ].map((item) => (

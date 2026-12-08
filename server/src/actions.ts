@@ -521,6 +521,103 @@ const DEFAULT_PACKAGES = [
     active: 1,
     sort: 46,
   },
+  // SKB Batch 4 — Guru + Hukum (materi pokok B/5457/2024).
+  {
+    slug: "skb-guru-gratis",
+    track: "skb" as const,
+    title: "SKB Guru Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 92 (teori belajar, Taksonomi Bloom, asesmen, diferensiasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 47,
+  },
+  {
+    slug: "skb-guru",
+    track: "skb" as const,
+    title: "SKB Guru Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 92 (teori belajar Ausubel/Gagne/Piaget, desain pembelajaran, asesmen kelas, kode etik guru), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 48,
+  },
+  {
+    slug: "skb-jaksa-gratis",
+    track: "skb" as const,
+    title: "SKB Jaksa Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 103 (hukum pidana, acara pidana, perdata, kriminologi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 49,
+  },
+  {
+    slug: "skb-jaksa",
+    track: "skb" as const,
+    title: "SKB Jaksa Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 103 (pidana, acara pidana, pidana khusus, litigasi, perdata, TUN, HKI, agraria), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 50,
+  },
+  {
+    slug: "skb-analis-hukum-gratis",
+    track: "skb" as const,
+    title: "SKB Analis Hukum Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 7 (pembentukan peraturan, advokasi, perjanjian, JDIH) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 51,
+  },
+  {
+    slug: "skb-analis-hukum",
+    track: "skb" as const,
+    title: "SKB Analis Hukum Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 7 (analisis-evaluasi peraturan, perjanjian, informasi hukum, perizinan, advokasi litigasi dan nonlitigasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 52,
+  },
+  {
+    slug: "skb-pemeriksa-keimigrasian-gratis",
+    track: "skb" as const,
+    title: "SKB Pemeriksa Keimigrasian Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 197 (UU Keimigrasian, paspor, visa, izin tinggal) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 53,
+  },
+  {
+    slug: "skb-pemeriksa-keimigrasian",
+    track: "skb" as const,
+    title: "SKB Pemeriksa Keimigrasian Pemula",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 197 (peraturan keimigrasian, intelijen, izin tinggal, lalu lintas, pengawasan-penindakan, SIMKIM), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 54,
+  },
 ];
 
 const DEFAULT_SETTINGS: Record<string, string> = {
@@ -894,6 +991,10 @@ function unlocksFor(packageSlug: string): string[] {
       "skb-pranata-lab",
       "skb-penata-anestesi",
       "skb-teknisi-elektromedis",
+      "skb-guru",
+      "skb-jaksa",
+      "skb-analis-hukum",
+      "skb-pemeriksa-keimigrasian",
     ];
   return [packageSlug];
 }
@@ -1915,6 +2016,13 @@ export const Actions = {
         "skb-pranata-lab": ["skb-pranata-lab-gratis", "skb-pranata-lab"],
         "skb-penata-anestesi": ["skb-penata-anestesi-gratis", "skb-penata-anestesi"],
         "skb-teknisi-elektromedis": ["skb-teknisi-elektromedis-gratis", "skb-teknisi-elektromedis"],
+        "skb-guru": ["skb-guru-gratis", "skb-guru"],
+        "skb-jaksa": ["skb-jaksa-gratis", "skb-jaksa"],
+        "skb-analis-hukum": ["skb-analis-hukum-gratis", "skb-analis-hukum"],
+        "skb-pemeriksa-keimigrasian": [
+          "skb-pemeriksa-keimigrasian-gratis",
+          "skb-pemeriksa-keimigrasian",
+        ],
       };
       const relatedFor = (pageId: string, track: string) => {
         if (track === "skb") {
