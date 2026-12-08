@@ -1,0 +1,9 @@
+{
+  "description": "Tryout Lulus — platform tryout online CPNS (TWK, TIU, TKP) dan SNBT (Penalaran Umum, Kuantitatif, Literasi) dengan timer, pembahasan soal, skor dan ranking, serta paket berbayar.",
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [],
+  "name": "Tryout Lulus",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "tryout-lulus"
+}
