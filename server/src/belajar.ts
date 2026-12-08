@@ -2,6 +2,16 @@
 // SNBT 2026 (SNPMB), video pembelajaran YouTube terverifikasi, dan tautan
 // sumber resmi. Disusun dari riset 2026-12-08; URL ditulis persis dari hasil
 // verifikasi, nama channel yang belum terkonfirmasi ditandai apa adanya.
+// Perluasan materi CPNS v8 (bagian tambahan TWK/TIU/TKP + halaman Strategi
+// Lolos CPNS) ada di belajar-cpns.ts dan digabungkan di akhir berkas ini.
+
+import {
+  CPNS_EXTRA_INTRO,
+  CPNS_EXTRA_SECTIONS,
+  CPNS_EXTRA_TIPS,
+  CPNS_EXTRA_TOPICS,
+  STRATEGI_PAGE,
+} from "./belajar-cpns";
 
 export type BelajarVideo = {
   title: string;
@@ -12,12 +22,24 @@ export type BelajarVideo = {
   note?: string;
 };
 
+/** Contoh soal orisinal di dalam materi; peserta menjawab dulu di UI. */
+export type BelajarExample = {
+  question: string;
+  options: string[];
+  answerIndex: number;
+  explanation: string;
+};
+
 export type BelajarSection = {
   heading: string;
   body: string;
   points: string[];
   /** Kaitan materi ini dengan tipe soal di tryout Tryout Lulus. */
   sync: string;
+  /** Jebakan umum pada topik ini (perluasan materi CPNS v8). */
+  traps?: string[];
+  /** Contoh soal orisinal dengan pembahasan langkah demi langkah. */
+  examples?: BelajarExample[];
 };
 
 export type BelajarPage = {
@@ -44,6 +66,8 @@ export type BelajarPage = {
  * dan materi mendalam. Kunci klip dipetakan klien ke berkas asetnya.
  */
 export type BelajarAiVideo = {
+  /** Judul bagian di UI, misalnya "Video Pembelajaran AI" atau "Video Animasi". */
+  sectionTitle: string;
   title: string;
   description: string;
   clips: { key: string; label: string }[];
@@ -51,6 +75,7 @@ export type BelajarAiVideo = {
 
 export const BELAJAR_AI_VIDEOS: Record<string, BelajarAiVideo> = {
   tiu: {
+    sectionTitle: "Video Pembelajaran AI",
     title: "TIU — Deret Angka",
     description:
       "Video pembelajaran AI Tryout Lulus: tutor menjelaskan cara membaca pola deret angka dengan gaya cerita santai. Putar Klip 1–6 berurutan (total ±1 menit).",
@@ -60,11 +85,22 @@ export const BELAJAR_AI_VIDEOS: Record<string, BelajarAiVideo> = {
     })),
   },
   twk: {
+    sectionTitle: "Video Pembelajaran AI",
     title: "TWK — Pancasila & UUD 1945",
     description:
       "Video pembelajaran AI Tryout Lulus: tutor menjelaskan Pancasila dan UUD 1945 dengan gaya cerita santai. Putar Klip 1–6 berurutan (total ±1 menit).",
     clips: [1, 2, 3, 4, 5, 6].map((n) => ({
       key: `twk-pancasila-klip-${n}`,
+      label: `Klip ${n}`,
+    })),
+  },
+  tkp: {
+    sectionTitle: "Video Animasi",
+    title: "TKP — Animasi Tes Karakteristik Pribadi",
+    description:
+      "Video animasi Tryout Lulus: Klip 1 pengantar TKP 45 soal dan passing grade 166, Klip 2 pelayanan publik, Klip 3 integritas & profesionalisme, Klip 4 kerja sama & komunikasi, Klip 5 tips memilih jawaban berbobot tertinggi (nilai 1–5), Klip 6 penutup. Putar Klip 1–6 berurutan.",
+    clips: [1, 2, 3, 4, 5, 6].map((n) => ({
+      key: `tkp-animasi-klip-${n}`,
       label: `Klip ${n}`,
     })),
   },
@@ -1263,8 +1299,19 @@ const EXTRA_PAGES: BelajarPage[] = [
 for (const page of BELAJAR_PAGES) {
   const extra = EXTRA_VIDEOS[page.id];
   if (extra) page.videos = [...page.videos, ...extra];
-  page.sections = SECTIONS[page.id] ?? [];
+  page.sections = [
+    ...(SECTIONS[page.id] ?? []),
+    ...(CPNS_EXTRA_SECTIONS[page.id] ?? []),
+  ];
   page.syncNote = SYNC_NOTES[page.id] ?? "";
+  // Perluasan CPNS v8: topik/tips ditambahkan di akhir agar indeks checklist
+  // kemajuan belajar peserta yang sudah tersimpan tidak bergeser.
+  const extraTopics = CPNS_EXTRA_TOPICS[page.id];
+  if (extraTopics) page.topics = [...page.topics, ...extraTopics];
+  const extraTips = CPNS_EXTRA_TIPS[page.id];
+  if (extraTips) page.tips = [...page.tips, ...extraTips];
+  const extraIntro = CPNS_EXTRA_INTRO[page.id];
+  if (extraIntro) page.intro = `${page.intro} ${extraIntro}`;
 }
 for (const page of EXTRA_PAGES) {
   page.sections = SECTIONS[page.id] ?? [];
@@ -1272,4 +1319,10 @@ for (const page of EXTRA_PAGES) {
   const idx = BELAJAR_PAGES.findIndex((p) => p.id === "sumber-resmi");
   if (idx >= 0) BELAJAR_PAGES.splice(idx, 0, page);
   else BELAJAR_PAGES.push(page);
+}
+// Halaman Strategi Lolos CPNS tampil setelah TKP di menu Belajar CPNS.
+{
+  const tkpIdx = BELAJAR_PAGES.findIndex((p) => p.id === "tkp");
+  if (tkpIdx >= 0) BELAJAR_PAGES.splice(tkpIdx + 1, 0, STRATEGI_PAGE);
+  else BELAJAR_PAGES.push(STRATEGI_PAGE);
 }

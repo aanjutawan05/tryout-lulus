@@ -77,6 +77,12 @@ import twkKlip3 from "./assets/videos/twk-pancasila-klip-3.mp4";
 import twkKlip4 from "./assets/videos/twk-pancasila-klip-4.mp4";
 import twkKlip5 from "./assets/videos/twk-pancasila-klip-5.mp4";
 import twkKlip6 from "./assets/videos/twk-pancasila-klip-6.mp4";
+import tkpKlip1 from "./assets/videos/tkp-animasi-klip-1.mp4";
+import tkpKlip2 from "./assets/videos/tkp-animasi-klip-2.mp4";
+import tkpKlip3 from "./assets/videos/tkp-animasi-klip-3.mp4";
+import tkpKlip4 from "./assets/videos/tkp-animasi-klip-4.mp4";
+import tkpKlip5 from "./assets/videos/tkp-animasi-klip-5.mp4";
+import tkpKlip6 from "./assets/videos/tkp-animasi-klip-6.mp4";
 
 /** Berkas video pembelajaran AI; kunci klip datang dari server (member saja). */
 const AI_VIDEO_FILES: Record<string, string> = {
@@ -92,6 +98,12 @@ const AI_VIDEO_FILES: Record<string, string> = {
   "twk-pancasila-klip-4": twkKlip4,
   "twk-pancasila-klip-5": twkKlip5,
   "twk-pancasila-klip-6": twkKlip6,
+  "tkp-animasi-klip-1": tkpKlip1,
+  "tkp-animasi-klip-2": tkpKlip2,
+  "tkp-animasi-klip-3": tkpKlip3,
+  "tkp-animasi-klip-4": tkpKlip4,
+  "tkp-animasi-klip-5": tkpKlip5,
+  "tkp-animasi-klip-6": tkpKlip6,
 };
 import { FormasiView } from "./Formasi";
 
@@ -2370,6 +2382,19 @@ function ResultView(props: {
             PDF berisi skor per subtes, jawabanmu, kunci jawaban, dan
             pembahasan semua soal — simpan sebagai bahan belajar di rumah.
           </p>
+          <button
+            type="button"
+            onClick={() =>
+              document
+                .getElementById("rincian-jawaban")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }
+            aria-label={`Lihat rincian jawaban per soal, ${result.review.length} soal lengkap dengan jawabanmu, kunci jawaban, dan pembahasan`}
+            className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-[#1d6ff2] px-4 font-extrabold text-[#1d6ff2]"
+          >
+            <ListChecks size={18} /> Lihat Rincian Jawaban per Soal (
+            {result.review.length} soal)
+          </button>
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-2">
@@ -2396,12 +2421,18 @@ function ResultView(props: {
           </button>
         </div>
 
-        {/* Pembahasan */}
-        <section className="mt-6">
+        {/* Rincian jawaban per soal */}
+        <section id="rincian-jawaban" className="mt-6 scroll-mt-4">
           <h2 className="flex items-center gap-2 text-lg font-extrabold">
             <BookOpenCheck size={20} className="text-[var(--amber)]" />
-            Pembahasan soal
+            Rincian Jawaban per Soal
           </h2>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+            Setiap soal menampilkan jawabanmu, kunci jawaban, skor yang kamu
+            dapat dari soal itu, dan pembahasannya — sama lengkapnya dengan
+            PDF unduhan hasil. Gunakan filter di bawah untuk fokus ke soal
+            yang salah atau kosong.
+          </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {(
               [
@@ -2435,6 +2466,18 @@ function ResultView(props: {
           <div className="mt-4 space-y-4">
             {review.map((r) => {
               const isCorrect = r.userAnswer === r.correctAnswer;
+              const maxPerQuestion = isCpns ? 5 : 1;
+              const gained =
+                r.userAnswer === null
+                  ? 0
+                  : r.weights
+                    ? (r.weights[r.userAnswer] ?? 0)
+                    : isCorrect
+                      ? maxPerQuestion
+                      : 0;
+              const keyLabel = r.weights
+                ? "Jawaban berbobot tertinggi"
+                : "Kunci jawaban";
               return (
                 <article
                   key={r.no}
@@ -2446,15 +2489,25 @@ function ResultView(props: {
                     </span>
                     {r.userAnswer === null ? (
                       <span className="rounded-full bg-[var(--surface-2)] px-2.5 py-1 text-xs font-extrabold text-[var(--dim)]">
-                        KOSONG
+                        KOSONG · +0 poin
+                      </span>
+                    ) : r.weights ? (
+                      <span
+                        className={`tnum inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold ${
+                          gained >= 4
+                            ? "bg-[var(--green-soft)] text-[var(--green)]"
+                            : "bg-[var(--red-soft)] text-[var(--red)]"
+                        }`}
+                      >
+                        BOBOT {gained}/5 · +{gained} poin
                       </span>
                     ) : isCorrect ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--green-soft)] px-2.5 py-1 text-xs font-extrabold text-[var(--green)]">
-                        <Check size={13} /> BENAR
+                      <span className="tnum inline-flex items-center gap-1 rounded-full bg-[var(--green-soft)] px-2.5 py-1 text-xs font-extrabold text-[var(--green)]">
+                        <Check size={13} /> BENAR · +{gained} poin
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--red-soft)] px-2.5 py-1 text-xs font-extrabold text-[var(--red)]">
-                        <X size={13} /> SALAH
+                      <span className="tnum inline-flex items-center gap-1 rounded-full bg-[var(--red-soft)] px-2.5 py-1 text-xs font-extrabold text-[var(--red)]">
+                        <X size={13} /> SALAH · +0 poin
                       </span>
                     )}
                   </div>
@@ -2464,7 +2517,39 @@ function ResultView(props: {
                     </p>
                   )}
                   <p className="mt-3 font-bold leading-relaxed">{r.stem}</p>
-                  <ul className="mt-3 space-y-1.5">
+                  <dl className="mt-3 grid gap-2 rounded-2xl bg-[var(--surface-2)] p-3.5 text-sm sm:grid-cols-3">
+                    <div>
+                      <dt className="text-xs font-extrabold uppercase tracking-wide text-[var(--dim)]">
+                        Jawabanmu
+                      </dt>
+                      <dd className="mt-0.5 font-bold leading-relaxed">
+                        {r.userAnswer === null
+                          ? "Tidak dijawab (kosong)"
+                          : `${LETTERS[r.userAnswer]}. ${r.options[r.userAnswer] ?? ""}`}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-extrabold uppercase tracking-wide text-[var(--dim)]">
+                        {keyLabel}
+                      </dt>
+                      <dd className="mt-0.5 font-bold leading-relaxed">
+                        {LETTERS[r.correctAnswer]}.{" "}
+                        {r.options[r.correctAnswer] ?? ""}
+                        {r.weights
+                          ? ` (bobot ${r.weights[r.correctAnswer] ?? 5})`
+                          : ""}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-extrabold uppercase tracking-wide text-[var(--dim)]">
+                        Skor soal ini
+                      </dt>
+                      <dd className="tnum mt-0.5 font-bold leading-relaxed">
+                        +{gained} dari {maxPerQuestion} poin
+                      </dd>
+                    </div>
+                  </dl>
+                  <ul className="mt-3 space-y-1.5" aria-label={`Semua pilihan jawaban soal ${r.no}`}>
                     {r.options.map((opt, i) => {
                       const isKey = i === r.correctAnswer;
                       const isMine = i === r.userAnswer;
@@ -2487,13 +2572,19 @@ function ResultView(props: {
                             </span>
                           )}
                           {isKey && (
-                            <CheckCircle2
-                              size={17}
-                              className="mt-0.5 shrink-0 text-[var(--green)]"
-                            />
+                            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-[var(--green)]">
+                              <CheckCircle2 size={15} />
+                              {r.weights ? "bobot tertinggi" : "kunci jawaban"}
+                            </span>
                           )}
-                          {isMine && !isKey && (
-                            <span className="shrink-0 text-xs font-extrabold text-[var(--red)]">
+                          {isMine && (
+                            <span
+                              className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-extrabold ${
+                                isKey
+                                  ? "bg-[var(--green-soft)] text-[var(--green)]"
+                                  : "bg-[var(--red-soft)] text-[var(--red)]"
+                              }`}
+                            >
                               jawabanmu
                             </span>
                           )}
@@ -2505,7 +2596,7 @@ function ResultView(props: {
                     <span className="font-extrabold">Pembahasan: </span>
                     {r.explanation}
                   </div>
-                  {!isCorrect && (
+                  {(SUBTEST_BELAJAR[r.subtest] ?? []).length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {(SUBTEST_BELAJAR[r.subtest] ?? []).map((b) => (
                         <button
@@ -2914,13 +3005,25 @@ function BelajarView(props: {
                 className="flex w-full items-center gap-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-soft p-4 text-left"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface-2)]">
-                  {subtestIcon(p.title.split(" ")[0] ?? "")}
+                  {p.id === "strategi-lolos" ? (
+                    <Target size={20} className="text-[#1d6ff2]" />
+                  ) : p.id === "sumber-resmi" ? (
+                    <ExternalLink size={20} className="text-[#1d6ff2]" />
+                  ) : (
+                    subtestIcon(p.title.split(" ")[0] ?? "")
+                  )}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-extrabold leading-snug">{p.title}</span>
                   <span className="mt-0.5 block text-xs font-semibold text-[var(--dim)]">
                     {p.info.map((i) => i.value).slice(0, 2).join(" · ")} ·{" "}
                     {p.topics.length} topik
+                    {p.sectionCount > 0
+                      ? ` · ${p.sectionCount} bagian materi`
+                      : ""}
+                    {p.exampleCount > 0
+                      ? ` · ${p.exampleCount} contoh soal`
+                      : ""}
                     {p.videoCount > 0
                       ? ` · ${p.videoCount} video${data.member || p.id === "sumber-resmi" ? "" : " (member)"}`
                       : ""}
@@ -3025,7 +3128,7 @@ function AiVideoSection(props: {
   return (
     <section className="mt-5">
       <h2 className="flex items-center gap-2 text-lg font-extrabold">
-        <Sparkles size={20} className="text-[var(--amber)]" /> Video Pembelajaran AI
+        <Sparkles size={20} className="text-[var(--amber)]" /> {aiVideo.sectionTitle}
       </h2>
       <article className="mt-3 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-soft">
         <div className="p-4 pb-3">
@@ -3038,7 +3141,7 @@ function AiVideoSection(props: {
           <p className="mx-4 mb-4 flex items-start gap-2 rounded-xl bg-[var(--amber-soft)] px-3.5 py-3 text-sm font-semibold leading-relaxed">
             <Lock size={16} className="mt-0.5 shrink-0 text-[var(--amber)]" />
             <span>
-              Video AI ini khusus peserta Akses Semua. Aktifkan akses di bawah
+              Video ini khusus peserta Akses Semua. Aktifkan akses di bawah
               untuk memutar Klip 1–6.
             </span>
           </p>
@@ -3101,6 +3204,83 @@ function AiVideoSection(props: {
         )}
       </article>
     </section>
+  );
+}
+
+/** Contoh soal materi: peserta menjawab dulu, pembahasan muncul setelahnya. */
+function ContohSoalBelajar(props: {
+  example: BelajarPage["sections"][number]["examples"][number];
+  index: number;
+}) {
+  const { example } = props;
+  const [picked, setPicked] = useState<number | null>(null);
+  const answered = picked !== null;
+  const isCorrect = picked === example.answerIndex;
+  return (
+    <div className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+      <p className="flex items-center gap-2 text-sm font-extrabold">
+        <Pencil size={15} className="shrink-0 text-[#1d6ff2]" />
+        Contoh soal {props.index + 1} — coba jawab dulu
+      </p>
+      <p className="mt-2 text-sm font-bold leading-relaxed">{example.question}</p>
+      <div className="mt-3 space-y-1.5" role="group" aria-label={`Pilihan jawaban contoh soal ${props.index + 1}`}>
+        {example.options.map((opt, i) => {
+          const isKey = i === example.answerIndex;
+          const isMine = i === picked;
+          return (
+            <button
+              key={i}
+              type="button"
+              disabled={answered}
+              onClick={() => setPicked(i)}
+              aria-pressed={isMine}
+              aria-label={`Jawab ${LETTERS[i]}: ${opt}`}
+              className={`flex min-h-11 w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${
+                answered && isKey
+                  ? "bg-[var(--green-soft)]"
+                  : answered && isMine
+                    ? "bg-[var(--red-soft)]"
+                    : "bg-[var(--surface)]"
+              } ${answered ? "" : "hover:outline hover:outline-2 hover:outline-[#1d6ff2]"}`}
+            >
+              <span className="font-extrabold">{LETTERS[i]}.</span>
+              <span className="flex-1 leading-relaxed">{opt}</span>
+              {answered && isKey && (
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-[var(--green)]">
+                  <CheckCircle2 size={15} /> kunci jawaban
+                </span>
+              )}
+              {answered && isMine && !isKey && (
+                <span className="shrink-0 text-xs font-extrabold text-[var(--red)]">
+                  jawabanmu
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {answered ? (
+        <div className="mt-3 rounded-xl bg-[var(--amber-soft)] px-3.5 py-3 text-sm leading-relaxed">
+          <p className="font-extrabold">
+            {isCorrect ? "Benar! " : `Belum tepat — kunci jawabannya ${LETTERS[example.answerIndex]}. `}
+            Pembahasan langkah demi langkah:
+          </p>
+          <p className="mt-1">{example.explanation}</p>
+          <button
+            type="button"
+            onClick={() => setPicked(null)}
+            aria-label={`Coba lagi contoh soal ${props.index + 1}`}
+            className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--surface)] px-3.5 text-xs font-extrabold"
+          >
+            <RotateCcw size={13} /> Coba lagi
+          </button>
+        </div>
+      ) : (
+        <p className="mt-2 text-xs font-semibold text-[var(--dim)]">
+          Ketuk jawabanmu untuk melihat kunci dan pembahasannya.
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -3220,13 +3400,20 @@ function BelajarDetail(props: {
         <section className="mt-5 space-y-4">
           <h2 className="flex items-center gap-2 text-lg font-extrabold">
             <BookOpenCheck size={20} className="text-[var(--amber)]" /> Materi mendalam
+            <span className="tnum text-sm font-bold text-[var(--dim)]">
+              {page.sectionCount} bagian
+              {page.exampleCount > 0 ? ` · ${page.exampleCount} contoh soal` : ""}
+            </span>
           </h2>
-          {page.sections.map((sec) => (
+          {page.sections.map((sec, secIdx) => (
             <article
               key={sec.heading}
               className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-soft p-5"
             >
-              <h3 className="font-extrabold leading-snug">{sec.heading}</h3>
+              <p className="tnum text-xs font-extrabold uppercase tracking-wide text-[var(--dim)]">
+                Bagian {secIdx + 1} dari {page.sections.length}
+              </p>
+              <h3 className="mt-1 font-extrabold leading-snug">{sec.heading}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">{sec.body}</p>
               <ul className="mt-3 space-y-1.5 text-sm leading-relaxed">
                 {sec.points.map((point) => (
@@ -3236,6 +3423,28 @@ function BelajarDetail(props: {
                   </li>
                 ))}
               </ul>
+              {sec.traps.length > 0 && (
+                <div className="mt-4 rounded-2xl bg-[var(--red-soft)] p-4">
+                  <h4 className="flex items-center gap-2 text-sm font-extrabold">
+                    <Flag size={15} className="shrink-0 text-[var(--red)]" /> Jebakan umum
+                  </h4>
+                  <ul className="mt-2 space-y-1.5 text-sm leading-relaxed">
+                    {sec.traps.map((trap) => (
+                      <li key={trap} className="flex gap-2">
+                        <XCircle size={15} className="mt-0.5 shrink-0 text-[var(--red)]" />
+                        <span>{trap}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {sec.examples.map((example, exIdx) => (
+                <ContohSoalBelajar
+                  key={example.question}
+                  example={example}
+                  index={exIdx}
+                />
+              ))}
               <p className="mt-3 rounded-xl bg-[var(--amber-soft)] px-3.5 py-2.5 text-sm font-semibold leading-relaxed">
                 Di soal tryout: {sec.sync}
               </p>
@@ -3364,6 +3573,22 @@ function BelajarDetail(props: {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {!open && page.sectionCount > 0 && (
+        <section className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-soft p-5">
+          <h2 className="flex items-center gap-2 font-extrabold">
+            <BookOpenCheck size={19} className="text-[var(--amber)]" /> Materi mendalam
+            khusus Akses Semua
+          </h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-[var(--dim)]">
+            Halaman ini berisi {page.sectionCount} bagian materi mendalam
+            {page.exampleCount > 0
+              ? `, ${page.exampleCount} contoh soal dengan pembahasan langkah demi langkah, jebakan umum,`
+              : ""}{" "}
+            dan strategi mengerjakan. Aktifkan Akses Semua untuk membukanya.
+          </p>
         </section>
       )}
 

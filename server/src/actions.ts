@@ -1302,9 +1302,20 @@ export const Actions = {
               body: z.string(),
               points: z.array(z.string()),
               sync: z.string(),
+              traps: z.array(z.string()),
+              examples: z.array(
+                z.object({
+                  question: z.string(),
+                  options: z.array(z.string()),
+                  answerIndex: z.number(),
+                  explanation: z.string(),
+                }),
+              ),
             }),
           ),
           syncNote: z.string(),
+          sectionCount: z.number(),
+          exampleCount: z.number(),
           videoCount: z.number(),
           related: z.array(
             z.object({
@@ -1326,6 +1337,7 @@ export const Actions = {
           links: z.array(z.object({ label: z.string(), url: z.string() })),
           aiVideo: z
             .object({
+              sectionTitle: z.string(),
               title: z.string(),
               description: z.string(),
               clips: z.array(
@@ -1392,8 +1404,24 @@ export const Actions = {
             intro: open ? page.intro : "",
             tips: open ? page.tips : [],
             topics: page.topics,
-            sections: open ? (page.sections ?? []) : [],
+            // Materi mendalam (termasuk contoh soal & jebakan) hanya untuk
+            // member; non-member hanya melihat jumlah bagian/contohnya.
+            sections: open
+              ? (page.sections ?? []).map((sec) => ({
+                  heading: sec.heading,
+                  body: sec.body,
+                  points: sec.points,
+                  sync: sec.sync,
+                  traps: sec.traps ?? [],
+                  examples: sec.examples ?? [],
+                }))
+              : [],
             syncNote: page.syncNote ?? "",
+            sectionCount: (page.sections ?? []).length,
+            exampleCount: (page.sections ?? []).reduce(
+              (n, sec) => n + (sec.examples?.length ?? 0),
+              0,
+            ),
             videoCount: page.videos.length,
             related: relatedFor(page.id, page.track),
             videos: open
@@ -1404,6 +1432,7 @@ export const Actions = {
             // untuk member — pola kunci yang sama dengan video YouTube.
             aiVideo: aiVideo
               ? {
+                  sectionTitle: aiVideo.sectionTitle,
                   title: aiVideo.title,
                   description: aiVideo.description,
                   clips: open ? aiVideo.clips : [],
