@@ -61,9 +61,10 @@ export type BelajarPage = {
 
 /**
  * Video pembelajaran AI buatan Tryout Lulus (tutor AI, 6 klip ±10 detik per
- * video). Berkas MP4-nya aset klien (client/src/assets/videos/); daftar klip
- * hanya dikirim server ke peserta Akses Semua, sama seperti video YouTube
- * dan materi mendalam. Kunci klip dipetakan klien ke berkas asetnya.
+ * video). Berkas MP4-nya disematkan di server (server/src/ai-videos/), bukan
+ * aset klien publik; daftar klip hanya dikirim server ke peserta Akses
+ * Semua, dan berkas klipnya sendiri hanya diberikan aksi getAiVideoClip
+ * setelah memeriksa keanggotaan yang sama.
  */
 export type BelajarAiVideo = {
   /** Judul bagian di UI, misalnya "Video Pembelajaran AI" atau "Video Animasi". */

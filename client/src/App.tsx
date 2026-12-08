@@ -65,46 +65,7 @@ import type { Actions } from "../../server/src/actions";
 import { api, type ApiResponse } from "./api";
 import heroTutor from "./assets/hero-tutor.webp";
 import qrisPoster from "./assets/qris-pembayaran.png";
-import tiuKlip1 from "./assets/videos/tiu-deret-angka-klip-1.mp4";
-import tiuKlip2 from "./assets/videos/tiu-deret-angka-klip-2.mp4";
-import tiuKlip3 from "./assets/videos/tiu-deret-angka-klip-3.mp4";
-import tiuKlip4 from "./assets/videos/tiu-deret-angka-klip-4.mp4";
-import tiuKlip5 from "./assets/videos/tiu-deret-angka-klip-5.mp4";
-import tiuKlip6 from "./assets/videos/tiu-deret-angka-klip-6.mp4";
-import twkKlip1 from "./assets/videos/twk-pancasila-klip-1.mp4";
-import twkKlip2 from "./assets/videos/twk-pancasila-klip-2.mp4";
-import twkKlip3 from "./assets/videos/twk-pancasila-klip-3.mp4";
-import twkKlip4 from "./assets/videos/twk-pancasila-klip-4.mp4";
-import twkKlip5 from "./assets/videos/twk-pancasila-klip-5.mp4";
-import twkKlip6 from "./assets/videos/twk-pancasila-klip-6.mp4";
-import tkpKlip1 from "./assets/videos/tkp-animasi-klip-1.mp4";
-import tkpKlip2 from "./assets/videos/tkp-animasi-klip-2.mp4";
-import tkpKlip3 from "./assets/videos/tkp-animasi-klip-3.mp4";
-import tkpKlip4 from "./assets/videos/tkp-animasi-klip-4.mp4";
-import tkpKlip5 from "./assets/videos/tkp-animasi-klip-5.mp4";
-import tkpKlip6 from "./assets/videos/tkp-animasi-klip-6.mp4";
 
-/** Berkas video pembelajaran AI; kunci klip datang dari server (member saja). */
-const AI_VIDEO_FILES: Record<string, string> = {
-  "tiu-deret-angka-klip-1": tiuKlip1,
-  "tiu-deret-angka-klip-2": tiuKlip2,
-  "tiu-deret-angka-klip-3": tiuKlip3,
-  "tiu-deret-angka-klip-4": tiuKlip4,
-  "tiu-deret-angka-klip-5": tiuKlip5,
-  "tiu-deret-angka-klip-6": tiuKlip6,
-  "twk-pancasila-klip-1": twkKlip1,
-  "twk-pancasila-klip-2": twkKlip2,
-  "twk-pancasila-klip-3": twkKlip3,
-  "twk-pancasila-klip-4": twkKlip4,
-  "twk-pancasila-klip-5": twkKlip5,
-  "twk-pancasila-klip-6": twkKlip6,
-  "tkp-animasi-klip-1": tkpKlip1,
-  "tkp-animasi-klip-2": tkpKlip2,
-  "tkp-animasi-klip-3": tkpKlip3,
-  "tkp-animasi-klip-4": tkpKlip4,
-  "tkp-animasi-klip-5": tkpKlip5,
-  "tkp-animasi-klip-6": tkpKlip6,
-};
 import { FormasiView } from "./Formasi";
 
 const FIELDS = actionFields<typeof Actions>();
@@ -3043,7 +3004,8 @@ function BelajarView(props: {
         {props.track === "cpns"
           ? "Kisi-kisi CPNS mengacu KepmenPANRB No. 674 Tahun 2026 (SKD 110 soal, 100 menit)."
           : "Kisi-kisi SNBT mengacu framework resmi SNPMB (7 subtes, 160 soal, 195 menit)."}{" "}
-        Video pembelajaran berasal dari channel YouTube masing-masing pembuatnya.
+        Video YouTube berasal dari channel masing-masing pembuatnya; video
+        AI/animasi adalah buatan Tryout Lulus khusus peserta Akses Semua.
       </p>
     </div>
   );
@@ -3117,14 +3079,74 @@ function BelajarLockCard(props: {
   );
 }
 
+/**
+ * Klip video AI/animasi tidak lagi aset publik: berkasnya diambil dari
+ * server (aksi getAiVideoClip) yang memeriksa keanggotaan Akses Semua,
+ * lalu diputar dari blob URL di perangkat peserta. Klip yang sudah
+ * diambil disimpan di memori selama halaman terbuka.
+ */
+const aiClipUrlCache = new Map<string, Promise<string>>();
+
+function loadAiClipUrl(
+  key: string,
+  codes: string[],
+  participantToken: string,
+): Promise<string> {
+  const cached = aiClipUrlCache.get(key);
+  if (cached) return cached;
+  const promise = api
+    .getAiVideoClip({ key, codes, participantToken })
+    .then((res) => {
+      const binary = atob(res.dataBase64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return URL.createObjectURL(new Blob([bytes], { type: res.mimeType }));
+    })
+    .catch((e: unknown) => {
+      aiClipUrlCache.delete(key);
+      throw e;
+    });
+  aiClipUrlCache.set(key, promise);
+  return promise;
+}
+
 function AiVideoSection(props: {
   aiVideo: NonNullable<BelajarPage["aiVideo"]>;
+  codes: string[];
+  participantToken: string;
 }) {
   const { aiVideo } = props;
   const [active, setActive] = useState(0);
   const [started, setStarted] = useState(false);
+  const [loaded, setLoaded] = useState<{ key: string; url: string } | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const clip = aiVideo.clips[active];
-  const src = clip ? AI_VIDEO_FILES[clip.key] : undefined;
+
+  const playClip = (idx: number) => {
+    const target = aiVideo.clips[idx];
+    if (!target) return;
+    setActive(idx);
+    setStarted(true);
+    setError("");
+    setLoading(true);
+    loadAiClipUrl(target.key, props.codes, props.participantToken)
+      .then((url) => {
+        setLoaded({ key: target.key, url });
+        setLoading(false);
+      })
+      .catch((e: unknown) => {
+        setLoading(false);
+        setError(
+          e instanceof Error
+            ? e.message
+            : "Video gagal dimuat. Periksa koneksimu lalu coba lagi.",
+        );
+      });
+  };
+
   return (
     <section className="mt-5">
       <h2 className="flex items-center gap-2 text-lg font-extrabold">
@@ -3148,29 +3170,67 @@ function AiVideoSection(props: {
         ) : (
           <>
             <div className="mx-auto w-full max-w-[340px] px-4">
-              <div className="aspect-[9/16] w-full overflow-hidden rounded-2xl bg-black">
-                {src && clip && (
+              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-black">
+                {loaded && clip && loaded.key === clip.key ? (
                   <video
                     key={clip.key}
-                    src={src}
+                    src={loaded.url}
                     controls
                     playsInline
-                    preload="metadata"
                     autoPlay={started}
                     aria-label={`${aiVideo.title} — ${clip.label}`}
                     onPlay={() => setStarted(true)}
                     onEnded={() => {
                       if (active < aiVideo.clips.length - 1) {
-                        setActive(active + 1);
+                        playClip(active + 1);
                       } else {
                         setStarted(false);
                       }
                     }}
                     className="h-full w-full object-cover"
                   />
+                ) : (
+                  <button
+                    type="button"
+                    disabled={loading}
+                    onClick={() => playClip(active)}
+                    aria-label={`Putar ${clip?.label ?? "Klip 1"} ${aiVideo.title}`}
+                    className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center text-white disabled:opacity-80"
+                  >
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--accent)]">
+                      <Play size={30} />
+                    </span>
+                    <span className="text-sm font-extrabold">
+                      {loading
+                        ? "Memuat video…"
+                        : `Putar ${clip?.label ?? "Klip 1"}`}
+                    </span>
+                    {!loading && (
+                      <span className="text-xs font-semibold text-white/70">
+                        Video dimuat dari server khusus peserta Akses Semua
+                      </span>
+                    )}
+                  </button>
+                )}
+                {loading && loaded && (
+                  <p className="absolute inset-x-0 bottom-0 bg-black/70 px-3 py-2 text-center text-xs font-extrabold text-white">
+                    Memuat {clip?.label}…
+                  </p>
                 )}
               </div>
             </div>
+            {error && (
+              <p className="mx-4 mt-3 rounded-xl bg-[var(--red-soft)] px-3.5 py-3 text-sm font-semibold leading-relaxed text-[var(--red)]">
+                {error}{" "}
+                <button
+                  type="button"
+                  onClick={() => playClip(active)}
+                  className="font-extrabold underline"
+                >
+                  Coba lagi
+                </button>
+              </p>
+            )}
             <div
               className="flex flex-wrap justify-center gap-2 p-4"
               role="group"
@@ -3180,10 +3240,7 @@ function AiVideoSection(props: {
                 <button
                   key={c.key}
                   type="button"
-                  onClick={() => {
-                    setActive(idx);
-                    setStarted(true);
-                  }}
+                  onClick={() => playClip(idx)}
                   aria-label={`Putar ${c.label} ${aiVideo.title}`}
                   aria-pressed={idx === active}
                   className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-extrabold ${
@@ -3504,7 +3561,14 @@ function BelajarDetail(props: {
         )}
       </section>
 
-      {page.aiVideo && <AiVideoSection key={page.id} aiVideo={page.aiVideo} />}
+      {page.aiVideo && (
+        <AiVideoSection
+          key={page.id}
+          aiVideo={page.aiVideo}
+          codes={props.codes}
+          participantToken={props.participantToken}
+        />
+      )}
 
       {open && page.videos.length > 0 && (
         <section className="mt-5">

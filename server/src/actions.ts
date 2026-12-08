@@ -9,6 +9,7 @@ import * as schema from "./schema";
 import { EXAMS, type ExamDef } from "./questions";
 import { BELAJAR_AI_VIDEOS, BELAJAR_PAGES } from "./belajar";
 import { MATERI_PDF_BASE64, MATERI_PDF_FILENAME } from "./materi-pdf";
+import { AI_VIDEO_CLIP_DATA } from "./ai-videos/index";
 import { buildResultPdfBase64 } from "./result-pdf";
 
 // ------------------------------------------------------------------ seeding
@@ -1422,7 +1423,9 @@ export const Actions = {
               (n, sec) => n + (sec.examples?.length ?? 0),
               0,
             ),
-            videoCount: page.videos.length,
+            // Total video pembelajaran: video YouTube + klip video
+            // AI/animasi buatan Tryout Lulus di halaman ini.
+            videoCount: page.videos.length + (aiVideo?.clips.length ?? 0),
             related: relatedFor(page.id, page.track),
             videos: open
               ? page.videos.map((v) => ({ ...v, note: v.note ?? null }))
@@ -1471,6 +1474,39 @@ export const Actions = {
         filename: MATERI_PDF_FILENAME,
         dataBase64: MATERI_PDF_BASE64,
       };
+    },
+  }),
+
+  getAiVideoClip: defineAction({
+    description:
+      "Mengambil satu klip video pembelajaran AI/animasi Tryout Lulus untuk peserta Akses Semua yang terkonfirmasi; berkasnya tidak tersedia sebagai aset publik.",
+    request: z.object({
+      key: z.string().trim().min(1).max(60),
+      codes: z.array(z.string().trim().max(30)).max(10).default([]),
+      participantToken: z.string().max(200).default(""),
+    }),
+    response: z.object({
+      key: z.string(),
+      mimeType: z.string(),
+      dataBase64: z.string(),
+    }),
+    async handler(ctx, args) {
+      await ensureSeed(ctx);
+      const member = await isBelajarMember(
+        ctx,
+        args.codes,
+        args.participantToken,
+      );
+      if (!member) {
+        throw new Error(
+          "Video ini khusus peserta Akses Semua. Aktifkan akses dulu untuk memutarnya.",
+        );
+      }
+      const dataBase64 = AI_VIDEO_CLIP_DATA[args.key];
+      if (!dataBase64) {
+        throw new Error("Klip video tidak ditemukan.");
+      }
+      return { key: args.key, mimeType: "video/mp4", dataBase64 };
     },
   }),
 
