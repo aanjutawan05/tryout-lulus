@@ -4387,6 +4387,57 @@ const SKB_JOBS: {
   },
 ];
 
+/**
+ * Singkatan/alias pencarian SKB per jabatan (kunci: pageId). Nama jabatan
+ * resmi tidak selalu memuat singkatan yang dipakai peserta — misalnya
+ * "Penyuluh Keluarga Berencana Ahli Pertama" dicari sebagai "Penyuluh KB".
+ * Singkatan yang sudah ada di nama jabatan (PEH, OPT, BPK, APBN) ikut
+ * tercocokkan lewat pencocokan per kata di bawah.
+ */
+const SKB_SEARCH_ALIASES: Record<string, string> = {
+  "skb-penyuluh-kb": "kb bkkbn kemendukbangga bangga kencana",
+  "skb-polhut": "polhut",
+  "skb-polhut-pemula": "polhut",
+  "skb-polhut-terampil": "polhut",
+  "skb-manggala-agni": "karhutla",
+  "skb-pranata-lab": "labkes pranata lab",
+  "skb-administrator-kesehatan": "adminkes",
+  "skb-pranata-komputer": "prakom",
+  "skb-auditor": "bpkp",
+  "skb-statistisi": "bps",
+  "skb-asisten-statistisi": "bps",
+  "skb-diplomat": "kemlu",
+  "skb-pranata-informasi-diplomatik": "kemlu",
+};
+
+/**
+ * Pencocokan pencarian SKB per kata: setiap kata kunci harus muncul di
+ * nama jabatan, bidang, atau aliasnya. Dengan begitu "Penyuluh KB"
+ * menemukan Penyuluh Keluarga Berencana, sedangkan "Penyuluh" saja
+ * tetap menyaring ketiga jabatan Penyuluh.
+ */
+function skbJobMatches(
+  job: (typeof SKB_JOBS)[number],
+  queryTokens: string[],
+): boolean {
+  const words =
+    `${job.jabatan} ${job.bidang} ${SKB_SEARCH_ALIASES[job.pageId] ?? ""}`
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter(Boolean);
+  // Singkatan pendek (KB, PEH, OPT, BPK) harus persis satu kata supaya
+  // "BPK" tidak ikut menarik Auditor (BPKP); kata yang lebih panjang
+  // boleh berupa awalan kata, misalnya "penyu" untuk "Penyuluh".
+  return queryTokens.every((token) =>
+    words.some(
+      (word) =>
+        word === token ||
+        (token.length >= 4 && word.startsWith(token)) ||
+        (token.length >= 5 && word.includes(token)),
+    ),
+  );
+}
+
 function SkbView(props: {
   packages: Pkg[];
   unlocked: Set<string>;
@@ -4416,14 +4467,10 @@ function SkbView(props: {
   const page = skbPages.find((pg) => pg.id === pageId) ?? null;
 
   const q = query.trim().toLowerCase();
+  const queryTokens = q.split(/[^a-z0-9]+/).filter(Boolean);
   const groups: { bidang: string; jobs: typeof SKB_JOBS }[] = [];
   for (const job of SKB_JOBS) {
-    if (
-      q &&
-      !job.jabatan.toLowerCase().includes(q) &&
-      !job.bidang.toLowerCase().includes(q)
-    )
-      continue;
+    if (queryTokens.length > 0 && !skbJobMatches(job, queryTokens)) continue;
     const g = groups.find((x) => x.bidang === job.bidang);
     if (g) g.jobs.push(job);
     else groups.push({ bidang: job.bidang, jobs: [job] });

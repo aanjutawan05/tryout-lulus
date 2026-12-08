@@ -2724,6 +2724,21 @@ export const Actions = {
         "skb-manggala-informatika": ["skb-manggala-informatika-gratis", "skb-manggala-informatika"],
         "skb-diplomat": ["skb-diplomat-gratis", "skb-diplomat"],
         "skb-pranata-informasi-diplomatik": ["skb-pranata-informasi-diplomatik-gratis", "skb-pranata-informasi-diplomatik"],
+        "skb-analis-akuakultur": ["skb-analis-akuakultur-gratis", "skb-analis-akuakultur"],
+        "skb-teknisi-akuakultur": ["skb-teknisi-akuakultur-gratis", "skb-teknisi-akuakultur"],
+        "skb-teknisi-kesehatan-ikan": [
+          "skb-teknisi-kesehatan-ikan-gratis",
+          "skb-teknisi-kesehatan-ikan",
+        ],
+        "skb-pengendali-hama-penyakit-ikan": [
+          "skb-pengendali-hama-penyakit-ikan-gratis",
+          "skb-pengendali-hama-penyakit-ikan",
+        ],
+        "skb-penyuluh-pertanian": ["skb-penyuluh-pertanian-gratis", "skb-penyuluh-pertanian"],
+        "skb-medik-veteriner": ["skb-medik-veteriner-gratis", "skb-medik-veteriner"],
+        "skb-pengendali-opt": ["skb-pengendali-opt-gratis", "skb-pengendali-opt"],
+        "skb-pengawas-koperasi": ["skb-pengawas-koperasi-gratis", "skb-pengawas-koperasi"],
+        "skb-penyuluh-kb": ["skb-penyuluh-kb-gratis", "skb-penyuluh-kb"],
       };
       const relatedFor = (pageId: string, track: string) => {
         if (track === "skb") {
