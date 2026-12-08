@@ -3,7 +3,7 @@ import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 export const packages = sqliteTable("packages", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   slug: text("slug").notNull().unique(),
-  track: text("track", { enum: ["cpns", "snbt", "bundle"] }).notNull(),
+  track: text("track", { enum: ["cpns", "snbt", "bundle", "skb"] }).notNull(),
   title: text("title").notNull(),
   description: text("description").notNull(),
   price: integer("price").notNull().default(0),

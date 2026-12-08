@@ -12,6 +12,7 @@ import {
   CPNS_EXTRA_TOPICS,
   STRATEGI_PAGE,
 } from "./belajar-cpns";
+import { SKB_BELAJAR_PAGES } from "./belajar-skb";
 
 export type BelajarVideo = {
   title: string;
@@ -44,7 +45,7 @@ export type BelajarSection = {
 
 export type BelajarPage = {
   id: string;
-  track: "cpns" | "snbt" | "umum";
+  track: "cpns" | "snbt" | "umum" | "skb";
   title: string;
   subtitle: string;
   info: { label: string; value: string }[];
@@ -1327,3 +1328,6 @@ for (const page of EXTRA_PAGES) {
   if (tkpIdx >= 0) BELAJAR_PAGES.splice(tkpIdx + 1, 0, STRATEGI_PAGE);
   else BELAJAR_PAGES.push(STRATEGI_PAGE);
 }
+
+// Halaman materi SKB per jabatan (Batch 1) tampil di menu SKB.
+BELAJAR_PAGES.push(...SKB_BELAJAR_PAGES);

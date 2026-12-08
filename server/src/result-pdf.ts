@@ -205,6 +205,7 @@ function fmtDate(iso: string | null): string {
 function buildLines(data: ResultPdfData): PdfLine[] {
   const lines: PdfLine[] = [];
   const isCpns = data.track === "cpns";
+  const isSkb = data.track === "skb";
   const pct = data.maxScore
     ? Math.round((data.score / data.maxScore) * 100)
     : 0;
@@ -234,8 +235,8 @@ function buildLines(data: ResultPdfData): PdfLine[] {
   addWrapped(lines, `Durasi pengerjaan: ${fmtDuration(data.durationUsedSec)}`);
   addWrapped(
     lines,
-    isCpns
-      ? `Skor total: ${data.score} dari ${data.maxScore} (${pct}% dari nilai maksimal)`
+    isCpns || isSkb
+      ? `Skor total${isSkb ? " SKB" : ""}: ${data.score} dari ${data.maxScore} (${pct}% dari nilai maksimal)`
       : `Estimasi skor SNBT: ${snbtEstimate} (skala 200-1000) · benar ${data.score} dari ${data.maxScore} soal`,
     { font: "bold", size: 12, spaceBefore: 8 },
   );

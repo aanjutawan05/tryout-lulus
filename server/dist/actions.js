@@ -6070,7 +6070,7 @@ var sqliteTable = (name, columns, extraConfig) => {
 var packages = sqliteTable("packages", {
   id: integer2("id").primaryKey({ autoIncrement: true }),
   slug: text("slug").notNull().unique(),
-  track: text("track", { enum: ["cpns", "snbt", "bundle"] }).notNull(),
+  track: text("track", { enum: ["cpns", "snbt", "bundle", "skb"] }).notNull(),
   title: text("title").notNull(),
   description: text("description").notNull(),
   price: integer2("price").notNull().default(0),
@@ -6765,8 +6765,598 @@ function cpnsExtraRaws(paket) {
   return { twk: twkExtra(paket), tiu: tiuExtra(paket), tkp: tkpExtra(paket) };
 }
 
-// src/questions.ts
+// src/questions-skb.ts
 function shuffled(stem, items, answer) {
+  let seed = 0;
+  for (let i = 0;i < stem.length; i++)
+    seed = seed * 31 + stem.charCodeAt(i) >>> 0;
+  const order = items.map((_, i) => i);
+  for (let i = order.length - 1;i > 0; i--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed = seed >>> 0;
+    const j = (seed >>> 8) % (i + 1);
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return {
+    items: order.map((i) => items[i]),
+    answer: order.indexOf(answer)
+  };
+}
+var mk = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled(stem, options, answer);
+  return { subtest, stem, options: s.items, answer: s.answer, explanation };
+});
+var UMUM = "Kemampuan Umum";
+var KHUSUS = "Kemampuan Khusus";
+var POLHUT_UMUM = [
+  ["Tiga unsur yang harus ada agar api dapat menyala (segitiga api) adalah \u2026", ["Bahan bakar, oksigen, dan sumber panas", "Air, angin, dan bahan bakar", "Oksigen, karbon dioksida, dan panas", "Bahan bakar, air, dan tanah", "Panas, asap, dan bara"], 0, "Segitiga api terdiri atas bahan bakar, oksigen, dan sumber panas; memutus salah satu unsur akan memadamkan api."],
+  ["Kebakaran yang membakar lapisan bahan organik di bawah permukaan tanah gambut disebut kebakaran \u2026", ["Tajuk", "Permukaan", "Bawah tanah", "Serasah", "Pohon berdiri"], 2, "Kebakaran bawah tanah membakar gambut/bahan organik di bawah permukaan dan sulit dipadamkan karena membara lama."],
+  ["Tindakan pertama yang paling tepat saat menerima informasi titik panas (hotspot) di kawasan hutan adalah \u2026", ["Langsung mengumumkan kebakaran besar ke media", "Melakukan pengecekan lapangan (groundcheck) untuk memastikan ada tidaknya api", "Menunggu laporan warga selama seminggu", "Membakar sekat di sekitar titik tersebut", "Mengabaikannya karena hotspot selalu salah"], 1, "Informasi hotspot satelit harus diverifikasi melalui groundcheck sebelum menentukan tindakan pemadaman."],
+  ["Sekat bakar dibuat dengan tujuan utama \u2026", ["Mempercepat penyebaran api ke area kosong", "Menghentikan atau memperlambat laju api dengan memutus kesinambungan bahan bakar", "Menampung air untuk pemadaman", "Menandai batas kepemilikan lahan warga", "Mengeringkan lahan gambut"], 1, "Sekat bakar memutus bahan bakar sehingga api tidak mudah merambat ke areal berikutnya."],
+  ["Pada lahan gambut, upaya pencegahan kebakaran yang penting adalah menjaga \u2026", ["Ketinggian muka air agar gambut tetap basah", "Gambut sekering mungkin agar mudah dibakar", "Saluran drainase selalu terbuka lebar", "Vegetasi dibabat habis", "Tanah dibalik setiap musim kemarau"], 0, "Gambut basah sulit terbakar; penurunan muka air membuat gambut kering dan sangat rentan kebakaran bawah tanah."],
+  ["Faktor cuaca yang paling meningkatkan risiko kebakaran hutan adalah \u2026", ["Kelembapan udara tinggi dan hujan lebat", "Musim kemarau panjang dengan angin kencang dan kelembapan rendah", "Suhu rendah pada malam hari", "Kabut tebal di pagi hari", "Hujan gerimis terus-menerus"], 1, "Kemarau panjang mengeringkan bahan bakar, sedangkan angin kencang mempercepat perambatan api."],
+  ["Dalam pemadaman darat, serangan langsung pada api kecil yang baru menyala disebut pemadaman \u2026", ["Tidak langsung", "Dini (initial attack)", "Udara", "Balik (backfire) tanpa pengawasan", "Pasif"], 1, "Pemadaman dini dilakukan segera saat api masih kecil agar tidak berkembang menjadi kebakaran besar."],
+  ["Alat pelindung diri yang wajib dipakai petugas pemadam kebakaran hutan antara lain \u2026", ["Sandal dan kaus tipis", "Helm, sarung tangan, masker, dan sepatu boot", "Jas hujan plastik", "Topi kain dan celana pendek", "Tidak perlu APD bila api kecil"], 1, "APD melindungi petugas dari panas, asap, dan benda tajam selama pemadaman."],
+  ["Setelah api dinyatakan padam, kegiatan yang tetap perlu dilakukan adalah \u2026", ["Langsung meninggalkan lokasi tanpa pemantauan", "Pemadaman sisa bara dan pemantauan (mopping up) agar api tidak menyala lagi", "Membakar ulang areal bekas kebakaran", "Menebang semua pohon di sekitar lokasi", "Membuka lahan untuk pertanian"], 1, "Sisa bara terutama di gambut/tunggul dapat menyala kembali sehingga perlu pendinginan dan pemantauan."],
+  ["Penyebab kebakaran hutan dan lahan yang paling dominan di Indonesia adalah \u2026", ["Petir", "Aktivitas manusia, termasuk pembakaran untuk pembukaan lahan", "Gesekan ranting kering", "Letusan gunung berapi", "Sinar matahari langsung"], 1, "Sebagian besar karhutla dipicu aktivitas manusia, terutama pembakaran lahan dan kelalaian."],
+  ["Tujuan utama sosialisasi perlindungan dan pengamanan hutan kepada masyarakat sekitar hutan adalah \u2026", ["Menakut-nakuti warga agar menjauhi hutan", "Menumbuhkan kesadaran dan partisipasi masyarakat menjaga hutan", "Mengumpulkan data kepemilikan tanah warga", "Mengganti peran petugas di lapangan", "Mempromosikan produk hasil hutan"], 1, "Sosialisasi bertujuan membangun kesadaran dan keterlibatan masyarakat dalam perlindungan hutan."],
+  ["Metode sosialisasi yang paling efektif untuk masyarakat desa sekitar hutan umumnya adalah \u2026", ["Ceramah satu arah dengan bahasa teknis", "Diskusi kelompok dan pendekatan tokoh masyarakat dengan bahasa setempat", "Membagikan selebaran tanpa penjelasan", "Pengumuman melalui media nasional saja", "Memasang papan larangan tanpa pertemuan"], 1, "Pendekatan partisipatif melalui tokoh masyarakat dan bahasa setempat lebih mudah diterima."],
+  ["Materi sosialisasi pengamanan hutan yang tepat disampaikan kepada petani penggarap di tepi hutan adalah \u2026", ["Cara membuka lahan dengan membakar secara cepat", "Larangan membakar hutan/lahan dan alternatif pembukaan lahan tanpa bakar", "Cara menghindari patroli petugas", "Harga kayu ilegal di pasaran", "Jadwal patroli petugas secara rinci"], 1, "Petani perlu memahami larangan pembakaran dan pilihan cara membuka lahan tanpa bakar."],
+  ["Indikator keberhasilan sosialisasi perlindungan hutan dapat dilihat dari \u2026", ["Jumlah selebaran yang dicetak", "Berkurangnya pelanggaran dan meningkatnya laporan masyarakat tentang gangguan hutan", "Banyaknya peserta yang hadir tanpa tindak lanjut", "Lamanya acara berlangsung", "Jumlah foto kegiatan"], 1, "Keberhasilan diukur dari perubahan perilaku: pelanggaran menurun dan partisipasi masyarakat meningkat."],
+  ["Dalam sosialisasi, penyampaian sanksi hukum atas perusakan hutan berfungsi sebagai \u2026", ["Ancaman agar warga takut melapor", "Pencegahan (deterrence) agar masyarakat tidak melakukan pelanggaran", "Pengganti pembinaan masyarakat", "Syarat administrasi kegiatan", "Materi tambahan yang tidak penting"], 1, "Pemahaman sanksi memberi efek jera dan mencegah pelanggaran."],
+  ["Kelompok masyarakat yang perlu dilibatkan dalam sosialisasi pengamanan hutan antara lain \u2026", ["Hanya aparat desa", "Tokoh adat, kelompok tani, pemuda, dan masyarakat sekitar hutan", "Hanya perusahaan pemegang izin", "Hanya pelajar di kota", "Hanya petugas kehutanan"], 1, "Seluruh unsur masyarakat sekitar hutan berperan dalam menjaga kawasan."],
+  ["Bahasa yang sebaiknya digunakan petugas saat sosialisasi di desa adalah \u2026", ["Bahasa hukum yang rumit", "Bahasa sederhana yang dipahami masyarakat setempat", "Bahasa asing agar terlihat profesional", "Istilah teknis tanpa penjelasan", "Bahasa isyarat saja"], 1, "Bahasa sederhana dan setempat membuat pesan mudah dipahami."],
+  ["Tindak lanjut setelah sosialisasi perlindungan hutan yang baik adalah \u2026", ["Tidak ada tindak lanjut", "Pembentukan/pendampingan kelompok masyarakat peduli hutan dan saluran pelaporan gangguan", "Menutup akses warga ke hutan sepenuhnya", "Menyerahkan pengamanan kepada warga tanpa pendampingan", "Menghentikan patroli"], 1, "Tindak lanjut berupa pendampingan kelompok peduli hutan dan mekanisme laporan memperkuat hasil sosialisasi."],
+  ["Media sosialisasi yang cocok untuk menjangkau masyarakat luas dengan cepat adalah \u2026", ["Surat resmi ke satu orang", "Radio lokal, media sosial, dan papan informasi desa", "Buku teks perguruan tinggi", "Seminar tertutup", "Pengumuman di kantor pusat"], 1, "Media lokal dan media sosial menjangkau masyarakat secara cepat dan luas."],
+  ["Sikap petugas saat menerima keluhan masyarakat dalam sosialisasi adalah \u2026", ["Memotong pembicaraan", "Mendengarkan, mencatat, dan menindaklanjuti sesuai kewenangan", "Mengabaikan keluhan", "Menyalahkan masyarakat", "Menjanjikan hal di luar kewenangan"], 1, "Petugas harus mendengar dan menindaklanjuti keluhan sesuai kewenangannya."],
+  ["Perbuatan berikut yang termasuk tindak pidana kehutanan adalah \u2026", ["Menanam pohon di lahan sendiri", "Menebang pohon di kawasan hutan tanpa izin", "Memungut daun kering di pekarangan", "Berkemah dengan izin pengelola", "Meneliti satwa dengan izin resmi"], 1, "Penebangan tanpa izin di kawasan hutan merupakan tindak pidana kehutanan."],
+  ["Mengangkut hasil hutan kayu tanpa dokumen angkutan yang sah merupakan \u2026", ["Kegiatan yang diperbolehkan", "Pelanggaran/tindak pidana di bidang kehutanan", "Urusan administrasi biasa tanpa sanksi", "Hak setiap warga", "Kegiatan yang cukup dilaporkan lisan"], 1, "Pengangkutan hasil hutan wajib disertai dokumen sah; tanpa itu merupakan pelanggaran hukum."],
+  ["Perambahan kawasan hutan adalah \u2026", ["Penanaman kembali kawasan hutan", "Pendudukan dan penggunaan kawasan hutan secara tidak sah", "Patroli rutin petugas", "Pemetaan batas kawasan", "Penelitian ekosistem hutan"], 1, "Perambahan adalah pendudukan/penggunaan kawasan hutan tanpa hak."],
+  ["Memperdagangkan satwa liar yang dilindungi tanpa izin termasuk perbuatan \u2026", ["Diperbolehkan bila satwa hasil tangkapan sendiri", "Melanggar ketentuan konservasi sumber daya alam hayati", "Hanya dikenai teguran lisan", "Diperbolehkan untuk satwa kecil", "Bukan urusan kehutanan"], 1, "Perdagangan satwa dilindungi tanpa izin melanggar UU Konservasi Sumber Daya Alam Hayati dan Ekosistemnya."],
+  ["Membakar kawasan hutan dengan sengaja dapat dikenai sanksi \u2026", ["Hanya denda administratif kecil", "Pidana sesuai ketentuan peraturan perundang-undangan kehutanan dan lingkungan hidup", "Tidak ada sanksi bila api padam sendiri", "Sanksi sosial saja", "Peringatan tertulis saja"], 1, "Pembakaran hutan merupakan tindak pidana dengan ancaman pidana menurut peraturan kehutanan/lingkungan hidup."],
+  ["Dokumen yang membuktikan sahnya pengangkutan hasil hutan kayu antara lain \u2026", ["Kuitansi pembelian biasa", "Surat Keterangan Sahnya Hasil Hutan (SKSHH) atau dokumen angkutan resmi sejenis", "Surat keterangan domisili", "Kartu tanda penduduk pengangkut", "Foto muatan kayu"], 1, "Keabsahan angkutan hasil hutan dibuktikan dokumen resmi seperti SKSHH."],
+  ["Penyelidikan dan penyidikan tindak pidana kehutanan dapat dilakukan oleh \u2026", ["Setiap warga", "Penyidik Pegawai Negeri Sipil (PPNS) Kehutanan dan/atau Polri sesuai ketentuan", "Kepala desa saja", "Perusahaan pemegang izin", "Lembaga swadaya masyarakat"], 1, "Penyidikan tindak pidana kehutanan dilakukan PPNS Kehutanan dan/atau penyidik Polri."],
+  ["Barang bukti hasil hutan dari tindak pidana kehutanan pada prinsipnya \u2026", ["Dibagi kepada petugas", "Disita dan diproses sesuai ketentuan hukum, dapat dirampas untuk negara", "Dikembalikan kepada pelaku", "Dijual bebas oleh petugas", "Dibakar di tempat tanpa berita acara"], 1, "Barang bukti disita secara sah dan penanganannya mengikuti proses hukum."],
+  ["Korporasi yang melakukan perusakan hutan dapat dimintai pertanggungjawaban \u2026", ["Tidak dapat, hanya perorangan", "Pidana korporasi sesuai ketentuan UU Pencegahan dan Pemberantasan Perusakan Hutan", "Hanya teguran", "Hanya ganti rugi sukarela", "Tidak ada aturan"], 1, "UU 18/2013 mengatur pertanggungjawaban pidana korporasi dalam perusakan hutan."],
+  ["Menambang di dalam kawasan hutan lindung tanpa izin termasuk \u2026", ["Kegiatan yang bebas dilakukan", "Perbuatan melawan hukum di bidang kehutanan", "Hak masyarakat adat tanpa syarat", "Kegiatan yang cukup izin lisan kepala desa", "Bukan pelanggaran"], 1, "Kegiatan di kawasan hutan memerlukan izin; penambangan tanpa izin melanggar hukum."],
+  ["Undang-undang pokok yang mengatur kehutanan di Indonesia adalah \u2026", ["UU No. 41 Tahun 1999 tentang Kehutanan", "UU No. 5 Tahun 1960 tentang Pokok Agraria", "UU No. 32 Tahun 2009 tentang Lingkungan Hidup saja", "UU No. 20 Tahun 2023 tentang ASN", "UU No. 17 Tahun 2023 tentang Kesehatan"], 0, "UU 41/1999 adalah undang-undang pokok kehutanan."],
+  ["UU No. 18 Tahun 2013 mengatur tentang \u2026", ["Konservasi sumber daya alam hayati", "Pencegahan dan Pemberantasan Perusakan Hutan", "Aparatur Sipil Negara", "Penyelenggaraan kehutanan", "Kepolisian khusus"], 1, "UU 18/2013 adalah UU Pencegahan dan Pemberantasan Perusakan Hutan (P3H)."],
+  ["UU No. 5 Tahun 1990 mengatur tentang \u2026", ["Kehutanan", "Konservasi Sumber Daya Alam Hayati dan Ekosistemnya", "Perusakan hutan", "ASN", "Lingkungan hidup"], 1, "UU 5/1990 mengatur konservasi sumber daya alam hayati dan ekosistemnya."],
+  ["PP No. 23 Tahun 2021 mengatur tentang \u2026", ["Penyelenggaraan Kehutanan", "Manajemen PNS", "Perlindungan konsumen", "Pengelolaan keuangan negara", "Kesehatan"], 0, "PP 23/2021 adalah Peraturan Pemerintah tentang Penyelenggaraan Kehutanan."],
+  ["Berdasarkan fungsi pokoknya, hutan dibedakan menjadi \u2026", ["Hutan rakyat, hutan negara, hutan adat", "Hutan konservasi, hutan lindung, dan hutan produksi", "Hutan primer dan hutan sekunder", "Hutan dataran rendah dan pegunungan", "Hutan tanaman dan hutan alam"], 1, "Menurut UU Kehutanan, fungsi pokok hutan: konservasi, lindung, dan produksi."],
+  ["Hutan lindung berfungsi pokok untuk \u2026", ["Produksi kayu secara besar-besaran", "Perlindungan sistem penyangga kehidupan, tata air, dan pencegahan erosi/banjir", "Kawasan industri", "Permukiman", "Pertambangan terbuka"], 1, "Hutan lindung melindungi tata air, mencegah banjir dan erosi, serta memelihara kesuburan tanah."],
+  ["Kawasan suaka alam dan kawasan pelestarian alam termasuk hutan \u2026", ["Produksi", "Lindung", "Konservasi", "Rakyat", "Tanaman industri"], 2, "Kawasan suaka alam dan pelestarian alam adalah bagian hutan konservasi."],
+  ["Peraturan Menteri Kehutanan yang mengatur Polisi Kehutanan antara lain \u2026", ["Permenhut No. P.75/Menhut-II/2014", "Permenkes No. 72/2016", "PermenPANRB No. 1/2023", "Perkapolri No. 9/2021 saja", "PP No. 23/2021"], 0, "Permenhut P.75/Menhut-II/2014 mengatur Polisi Kehutanan."],
+  ["Perkapolri No. 9 Tahun 2021 mengatur tentang \u2026", ["Kehutanan", "Kepolisian Khusus", "Konservasi", "ASN", "Perusakan hutan"], 1, "Perkapolri 9/2021 mengatur Kepolisian Khusus, termasuk pembinaan teknis Polsus."],
+  ["Polisi Kehutanan pada dasarnya adalah \u2026", ["Anggota Polri yang ditugaskan di hutan", "Pegawai negeri sipil tertentu dalam lingkup instansi kehutanan yang diberi wewenang kepolisian khusus di bidang kehutanan", "Relawan masyarakat", "Satuan pengamanan perusahaan", "TNI yang menjaga hutan"], 1, "Polhut adalah PNS tertentu dengan wewenang kepolisian khusus kehutanan."],
+  ["Kegiatan yustisi dalam pengamanan hutan berkaitan dengan \u2026", ["Penanaman pohon", "Penegakan hukum terhadap tindak pidana kehutanan", "Penyuluhan pertanian", "Pemasaran hasil hutan", "Inventarisasi tegakan"], 1, "Yustisi adalah penegakan hukum, termasuk penyelidikan dan penyidikan tindak pidana kehutanan."],
+  ["Saat menemukan dugaan tindak pidana kehutanan di lapangan, tindakan awal petugas yang benar adalah \u2026", ["Mengamankan lokasi/tempat kejadian dan barang bukti, lalu melaporkan kepada atasan/penyidik", "Melepaskan pelaku dan barang bukti", "Menjual barang bukti", "Mengabaikan temuan", "Mengumumkan nama tersangka ke media sosial"], 0, "Petugas mengamankan TKP dan barang bukti serta melaporkan untuk proses penyidikan."],
+  ["Berita acara pemeriksaan dibuat untuk \u2026", ["Formalitas tanpa guna", "Mencatat secara resmi keterangan dan tindakan dalam proses penegakan hukum", "Mengganti putusan pengadilan", "Menentukan hukuman pelaku", "Mengumumkan sanksi ke publik"], 1, "Berita acara adalah catatan resmi tindakan/keterangan dalam proses hukum."],
+  ["Penggeledahan dan penyitaan dalam penyidikan tindak pidana kehutanan harus dilakukan \u2026", ["Tanpa prosedur", "Sesuai ketentuan hukum acara pidana dan kewenangan penyidik", "Oleh siapa saja", "Tanpa izin dalam semua keadaan", "Hanya berdasarkan perintah lisan warga"], 1, "Tindakan upaya paksa mengikuti KUHAP dan kewenangan penyidik."],
+  ["Saksi dalam perkara tindak pidana kehutanan adalah \u2026", ["Orang yang mendengar cerita dari orang lain saja", "Orang yang melihat, mendengar, atau mengalami sendiri peristiwa pidana", "Keluarga tersangka", "Petugas yang tidak berada di lokasi", "Siapa pun yang bersedia"], 1, "Saksi memberikan keterangan tentang apa yang ia lihat, dengar, atau alami sendiri."],
+  ["Tujuan operasi yustisi pengamanan hutan adalah \u2026", ["Mencari keuntungan dari barang sitaan", "Menindak pelaku tindak pidana kehutanan dan memberi efek jera", "Menakut-nakuti masyarakat sekitar", "Mengganti patroli rutin selamanya", "Mengumpulkan data statistik saja"], 1, "Operasi yustisi menegakkan hukum dan menimbulkan efek jera."],
+  ["Koordinasi penegakan hukum kehutanan dengan Polri diperlukan karena \u2026", ["Polhut tidak punya wewenang apa pun", "Penyidikan dan penindakan tertentu memerlukan dukungan penyidik Polri sesuai ketentuan", "Semua perkara kehutanan ditangani desa", "Polri mengelola kawasan hutan", "Tidak ada PPNS kehutanan"], 1, "PPNS berkoordinasi dengan penyidik Polri dalam penegakan hukum."],
+  ["Tersangka tindak pidana kehutanan berhak \u2026", ["Tidak didampingi penasihat hukum", "Mendapat bantuan hukum dan diperlakukan sesuai hak asasi manusia", "Dihukum tanpa pengadilan", "Disiksa untuk mengaku", "Diumumkan bersalah sebelum putusan"], 1, "Tersangka memiliki hak atas bantuan hukum dan asas praduga tak bersalah."],
+  ["Alat bukti yang sah menurut hukum acara pidana antara lain \u2026", ["Rumor masyarakat", "Keterangan saksi, keterangan ahli, surat, petunjuk, dan keterangan terdakwa", "Mimpi petugas", "Berita media sosial tanpa verifikasi", "Dugaan pribadi"], 1, "Alat bukti sah meliputi keterangan saksi/ahli, surat, petunjuk, dan keterangan terdakwa."],
+  ["Penangkapan terhadap pelaku tindak pidana kehutanan yang tertangkap tangan \u2026", ["Tidak boleh dilakukan petugas", "Dapat dilakukan sesuai ketentuan hukum acara pidana", "Harus menunggu putusan pengadilan", "Hanya oleh kepala desa", "Dilarang dalam segala keadaan"], 1, "Dalam hal tertangkap tangan, penangkapan dapat dilakukan sesuai KUHAP."],
+  ["Patroli pengamanan hutan bertujuan utama untuk \u2026", ["Mencari hasil hutan untuk dijual", "Mencegah dan mendeteksi gangguan keamanan hutan secara dini", "Menghitung jumlah pohon untuk tebangan liar", "Mengusir satwa liar", "Membuka jalan baru di hutan"], 1, "Patroli mencegah dan mendeteksi dini gangguan seperti perambahan dan penebangan liar."],
+  ["Pos jaga/pondok kerja di kawasan hutan berfungsi sebagai \u2026", ["Tempat tinggal permanen warga", "Basis petugas untuk pengawasan dan pengamanan kawasan", "Gudang kayu ilegal", "Tempat wisata tanpa izin", "Kantor perusahaan tambang"], 1, "Pos jaga menjadi basis pengawasan kawasan oleh petugas."],
+  ["Pemeriksaan dokumen angkutan hasil hutan di jalan dilakukan untuk \u2026", ["Memungut biaya dari pengangkut", "Memastikan hasil hutan yang diangkut berasal dari sumber yang sah", "Menghambat perdagangan legal", "Mencatat nama pengemudi saja", "Mengganti dokumen resmi"], 1, "Pemeriksaan dokumen memastikan legalitas asal hasil hutan."],
+  ["Tanda batas kawasan hutan penting untuk \u2026", ["Hiasan kawasan", "Kepastian hukum batas kawasan dan mencegah perambahan", "Menandai lahan yang boleh digarap warga", "Membatasi satwa liar", "Menentukan harga tanah"], 1, "Tanda batas memberi kepastian hukum dan mencegah penguasaan tidak sah."],
+  ["Penggunaan teknologi penginderaan jauh dalam pengamanan hutan bermanfaat untuk \u2026", ["Mengganti seluruh patroli darat selamanya", "Memantau perubahan tutupan hutan dan titik gangguan secara berkala", "Menentukan hukuman pelaku", "Menghitung harga kayu", "Mengusir masyarakat"], 1, "Citra satelit membantu memantau perubahan tutupan dan gangguan hutan."],
+  ["Apabila menemukan jerat satwa liar di kawasan konservasi, petugas sebaiknya \u2026", ["Membiarkannya", "Melepas/memusnahkan jerat, mencatat lokasi, dan meningkatkan patroli", "Memasang jerat tambahan", "Menjual jerat tersebut", "Menunggu satwa terjerat"], 1, "Jerat harus disingkirkan dan lokasi dipantau untuk mencegah perburuan."],
+  ["Pengamanan hasil hutan mencakup kegiatan \u2026", ["Hanya menjaga pohon berdiri", "Pengawasan penebangan, pengangkutan, dan peredaran hasil hutan agar sesuai izin", "Menjual hasil hutan sitaan", "Membuka izin tebang sendiri", "Mengangkut kayu tanpa dokumen"], 1, "Pengamanan hasil hutan mengawasi seluruh rantai penebangan sampai peredaran."],
+  ["Laporan kejadian gangguan hutan yang baik harus memuat \u2026", ["Pendapat pribadi petugas", "Waktu, lokasi, jenis gangguan, pelaku/barang bukti, dan tindakan yang diambil", "Nama wartawan", "Harga hasil hutan", "Jadwal cuti petugas"], 1, "Laporan memuat fakta kejadian dan tindakan secara jelas."],
+  ["Kerja sama pengamanan hutan dengan masyarakat dapat berbentuk \u2026", ["Pembiaran pelanggaran", "Kelompok masyarakat peduli hutan yang membantu pelaporan gangguan", "Penyerahan senjata kepada warga", "Pembagian hasil sitaan", "Pengusiran warga sekitar"], 1, "Masyarakat dilibatkan melalui kelompok peduli hutan dan pelaporan."],
+  ["Keselamatan petugas dalam patroli pengamanan hutan dijaga dengan \u2026", ["Patroli sendirian tanpa komunikasi", "Patroli berkelompok, membawa alat komunikasi, dan mematuhi SOP", "Tidak membawa identitas", "Menghindari laporan posisi", "Masuk kawasan tanpa pemberitahuan"], 1, "Patroli berkelompok dengan komunikasi dan SOP menjaga keselamatan petugas."]
+];
+var POLHUT_KHUSUS = [
+  ["Dalam operasi pengamanan peredaran hasil hutan, petugas menemukan truk bermuatan kayu tanpa dokumen sah. Tindakan yang tepat adalah \u2026", ["Melepaskan truk setelah pengemudi berjanji melengkapi dokumen", "Mengamankan kendaraan dan muatan, membuat berita acara, dan menyerahkan proses kepada penyidik", "Meminta sejumlah uang agar truk dapat lewat", "Membongkar muatan dan membagikannya", "Mencatat nomor polisi lalu membiarkan pergi"], 1, "Muatan tanpa dokumen sah diamankan dan diproses melalui penyidikan."],
+  ["Prioritas patroli pada musim kemarau di kawasan rawan kebakaran adalah \u2026", ["Mengurangi frekuensi patroli", "Meningkatkan patroli dan pemantauan titik rawan api", "Menutup pos jaga", "Menghentikan sosialisasi", "Membakar serasah di seluruh kawasan"], 1, "Musim kemarau memerlukan patroli dan pemantauan lebih intensif."],
+  ["Pengamanan kawasan hutan dari perambahan dilakukan antara lain dengan \u2026", ["Membiarkan perambah menguasai lahan", "Patroli, penertiban sesuai hukum, dan pembinaan masyarakat sekitar", "Menjual lahan kawasan kepada perambah", "Mengabaikan tanda batas", "Memberi izin lisan penggarapan"], 1, "Penertiban perambahan dilakukan sesuai hukum disertai pembinaan."],
+  ["Petugas menemukan tumpukan kayu hasil tebangan liar di tepi sungai. Langkah yang benar \u2026", ["Mengangkut kayu untuk kepentingan pribadi", "Mengamankan dan mencatat kayu sebagai barang bukti serta melaporkan kepada penyidik", "Membakar kayu tanpa berita acara", "Menyerahkan kayu kepada warga sekitar", "Membiarkan kayu hanyut"], 1, "Kayu ilegal diamankan sebagai barang bukti dan dilaporkan."],
+  ["Fungsi regu pengamanan hutan (RPH) di tingkat tapak adalah \u2026", ["Mengelola keuangan negara", "Melaksanakan perlindungan dan pengamanan hutan di wilayah kerjanya", "Menetapkan peraturan perundang-undangan", "Mengadili pelaku tindak pidana", "Memberikan izin usaha kehutanan"], 1, "RPH melaksanakan pengamanan hutan di wilayah kerjanya."],
+  ["Dalam pengamanan satwa liar, patroli difokuskan pada \u2026", ["Jalur perburuan dan titik rawan jerat/perdagangan satwa", "Area perkantoran", "Pasar di kota saja", "Jalan raya antarprovinsi saja", "Kawasan permukiman padat"], 0, "Patroli satwa menyasar jalur perburuan dan titik rawan jerat."],
+  ["Apabila terjadi konflik satwa liar dengan manusia di sekitar kawasan, petugas perlu \u2026", ["Membunuh satwa tersebut", "Berkoordinasi dengan instansi berwenang untuk penanganan dan mitigasi konflik", "Mengabaikan laporan warga", "Memindahkan warga secara paksa", "Menjual satwa kepada penangkar"], 1, "Konflik satwa ditangani melalui koordinasi dan mitigasi oleh instansi berwenang."],
+  ["Pengawasan terhadap pemegang izin pemanfaatan hutan bertujuan memastikan \u2026", ["Perusahaan memperoleh keuntungan sebesar-besarnya", "Kegiatan sesuai izin dan ketentuan perlindungan hutan", "Petugas mendapat bagian hasil", "Masyarakat tidak melapor", "Produksi selalu meningkat"], 1, "Pengawasan memastikan kegiatan pemegang izin sesuai ketentuan."],
+  ["Dokumen rencana patroli yang baik memuat \u2026", ["Hanya nama petugas", "Rute, waktu, sasaran, personel, dan perlengkapan patroli", "Harga bahan bakar saja", "Jadwal libur petugas", "Daftar wisatawan"], 1, "Rencana patroli memuat rute, waktu, sasaran, personel, dan perlengkapan."],
+  ["Hasil patroli pengamanan hutan wajib \u2026", ["Disimpan pribadi petugas", "Dilaporkan dan didokumentasikan untuk tindak lanjut", "Diumumkan ke media sosial pribadi", "Dibuang setelah patroli", "Hanya disampaikan lisan bila ditanya"], 1, "Hasil patroli dilaporkan dan didokumentasikan."],
+  ["Penjagaan pintu masuk kawasan konservasi bertujuan \u2026", ["Memungut biaya tidak resmi", "Mengawasi keluar-masuk orang dan barang dari kawasan", "Menghalangi peneliti berizin", "Menjual suvenir", "Menghitung pengunjung saja"], 1, "Penjagaan mengawasi lalu lintas orang dan barang di kawasan."],
+  ["Dalam menghadapi massa yang menolak penertiban perambahan, petugas harus \u2026", ["Menggunakan kekerasan berlebihan", "Mengedepankan pendekatan persuasif, koordinasi aparat, dan keselamatan semua pihak", "Melarikan diri dan membiarkan kawasan dikuasai", "Menjanjikan lahan kawasan kepada massa", "Membakar pondok perambah"], 1, "Penertiban mengedepankan persuasif, koordinasi, dan keselamatan."],
+  ["Pengamanan hasil hutan bukan kayu (misalnya rotan dan madu) dilakukan dengan \u2026", ["Melarang seluruh pemanfaatan masyarakat", "Memastikan pemanfaatan sesuai izin dan kelestarian", "Mengambil hasil untuk petugas", "Mengabaikan peredaran ilegal", "Menutup akses pasar"], 1, "Pemanfaatan hasil hutan bukan kayu diawasi agar sesuai izin dan lestari."],
+  ["Kamera jebak (camera trap) dalam pengamanan hutan berguna untuk \u2026", ["Mengawasi satwa dan mendeteksi aktivitas ilegal di kawasan", "Mengganti seluruh petugas", "Menghitung harga kayu", "Memotret wisatawan", "Menentukan batas negara"], 0, "Camera trap membantu pemantauan satwa dan deteksi aktivitas ilegal."],
+  ["Apabila menemukan alat berat beroperasi di kawasan hutan tanpa izin, tindakan petugas \u2026", ["Meminta bagian hasil tambang/tebangan", "Mengamankan lokasi, mendokumentasikan, dan melaporkan untuk penindakan", "Membiarkan karena alat berat sulit dipindah", "Mengoperasikan alat tersebut", "Menjual bahan bakarnya"], 1, "Aktivitas alat berat tanpa izin didokumentasikan dan dilaporkan untuk penindakan."],
+  ["Integritas petugas pengamanan hutan ditunjukkan dengan \u2026", ["Menerima imbalan dari pelaku pelanggaran", "Menolak suap dan menegakkan aturan secara konsisten", "Membocorkan jadwal operasi kepada pelaku", "Menggunakan barang sitaan", "Memalsukan laporan patroli"], 1, "Integritas berarti menolak suap dan konsisten menegakkan aturan."],
+  ["Perencanaan pengamanan hutan disusun berdasarkan \u2026", ["Keinginan pribadi petugas", "Data gangguan, kerawanan kawasan, dan sumber daya yang tersedia", "Jadwal wisata kawasan", "Harga hasil hutan", "Jumlah pengunjung"], 1, "Rencana pengamanan berbasis data kerawanan dan sumber daya."],
+  ["Pemetaan daerah rawan gangguan hutan berguna untuk \u2026", ["Menentukan prioritas patroli dan operasi pengamanan", "Menjual peta kepada pelaku", "Menghindari seluruh kawasan rawan", "Menentukan harga lahan", "Mengganti laporan patroli"], 0, "Peta kerawanan menentukan prioritas pengamanan."],
+  ["Rencana operasi pengamanan hutan yang baik memuat \u2026", ["Tujuan, sasaran, personel, waktu, sarana, dan anggaran", "Hanya nama operasi", "Daftar menu konsumsi", "Jadwal cuti pimpinan", "Harga seragam"], 0, "Rencana operasi memuat tujuan sampai kebutuhan sarana dan anggaran."],
+  ["Evaluasi kegiatan pengamanan hutan dilakukan untuk \u2026", ["Mencari kesalahan pribadi", "Menilai capaian dan memperbaiki perencanaan berikutnya", "Menghentikan patroli", "Mengurangi anggaran tanpa alasan", "Formalitas laporan saja"], 1, "Evaluasi menilai capaian dan memperbaiki rencana berikutnya."],
+  ["Kebutuhan personel pengamanan dihitung berdasarkan \u2026", ["Jumlah kendaraan dinas", "Luas dan tingkat kerawanan kawasan serta beban tugas", "Jumlah kantor", "Usia petugas", "Jarak ke ibu kota"], 1, "Kebutuhan personel mempertimbangkan luas, kerawanan, dan beban tugas."],
+  ["Perencanaan pencegahan kebakaran hutan meliputi \u2026", ["Pembakaran lahan secara bebas", "Sosialisasi, patroli musim kemarau, sekat bakar, dan kesiapan sarana pemadaman", "Penebangan seluruh vegetasi", "Penutupan pos jaga", "Pengeringan gambut"], 1, "Pencegahan karhutla meliputi sosialisasi, patroli, sekat bakar, dan kesiapan sarana."],
+  ["Data dan informasi gangguan hutan yang akurat penting untuk \u2026", ["Bahan gosip petugas", "Dasar perencanaan dan pengambilan keputusan pengamanan", "Menentukan harga kayu", "Mengisi laporan kosong", "Mengganti patroli"], 1, "Data gangguan menjadi dasar perencanaan pengamanan."],
+  ["Koordinasi perencanaan pengamanan dengan instansi terkait bertujuan \u2026", ["Menambah birokrasi", "Menyelaraskan tugas dan dukungan penegakan hukum", "Menghindari tanggung jawab", "Membagi barang sitaan", "Mengurangi patroli"], 1, "Koordinasi menyelaraskan tugas antarinstansi."],
+  ["Indikator kinerja pengamanan hutan antara lain \u2026", ["Jumlah suap yang diterima", "Menurunnya luas perambahan dan jumlah tindak pidana kehutanan", "Banyaknya kendaraan rusak", "Lamanya rapat", "Jumlah seragam baru"], 1, "Kinerja pengamanan terlihat dari menurunnya gangguan dan tindak pidana."],
+  ["Anggaran pengamanan hutan harus digunakan \u2026", ["Sesuai rencana dan dapat dipertanggungjawabkan", "Untuk kepentingan pribadi", "Tanpa dokumen", "Dihabiskan di akhir tahun tanpa kegiatan", "Dibagikan kepada petugas"], 0, "Anggaran negara digunakan sesuai rencana dan akuntabel."],
+  ["Sistem peringatan dini gangguan hutan dapat dibangun melalui \u2026", ["Jaringan informasi masyarakat dan pemantauan berkala", "Menunggu laporan tahunan", "Mengabaikan laporan warga", "Menutup saluran pengaduan", "Hanya mengandalkan media sosial"], 0, "Peringatan dini dibangun dari jaringan informasi dan pemantauan."],
+  ["Rencana pengamanan perlu diperbarui apabila \u2026", ["Tidak pernah", "Pola gangguan dan kondisi kawasan berubah", "Petugas berganti seragam", "Tahun anggaran belum selesai", "Tidak ada laporan"], 1, "Perubahan pola gangguan menuntut pembaruan rencana."],
+  ["Manfaat hutan bagi kehidupan manusia antara lain \u2026", ["Hanya sumber kayu", "Penyedia air, penyerap karbon, habitat satwa, dan sumber penghidupan", "Penghalang pembangunan", "Penyebab banjir", "Tidak ada manfaat"], 1, "Hutan memberi jasa lingkungan dan penghidupan yang luas."],
+  ["Deforestasi adalah \u2026", ["Penanaman hutan kembali", "Hilangnya tutupan hutan secara permanen", "Pertumbuhan pohon muda", "Pemeliharaan tegakan", "Inventarisasi hutan"], 1, "Deforestasi adalah kehilangan tutupan hutan permanen."],
+  ["Degradasi hutan berbeda dari deforestasi karena degradasi adalah \u2026", ["Hilangnya seluruh hutan", "Penurunan kualitas/kondisi hutan tanpa perubahan fungsi lahan", "Penambahan luas hutan", "Penanaman kembali", "Perubahan batas negara"], 1, "Degradasi adalah penurunan kualitas hutan."],
+  ["Peran masyarakat sekitar hutan dalam perlindungan hutan adalah \u2026", ["Tidak ada", "Mitra pengawasan dan penerima manfaat pengelolaan hutan lestari", "Pengganti seluruh petugas", "Penentu sanksi pidana", "Pemilik kawasan hutan negara"], 1, "Masyarakat adalah mitra perlindungan hutan."],
+  ["Pengelolaan hutan lestari berarti \u2026", ["Menebang sebanyak-banyaknya", "Memanfaatkan hutan dengan menjaga kelestarian fungsi ekologis, ekonomi, dan sosial", "Melarang semua pemanfaatan", "Mengubah hutan menjadi perkebunan", "Menjual kawasan hutan"], 1, "Kelestarian menyeimbangkan fungsi ekologis, ekonomi, dan sosial."],
+  ["Satwa liar dilindungi penting dijaga karena \u2026", ["Nilai jualnya tinggi", "Bagian keanekaragaman hayati dan keseimbangan ekosistem", "Mengganggu manusia", "Tidak ada manfaat", "Hanya untuk kebun binatang"], 1, "Satwa dilindungi menjaga keanekaragaman hayati dan ekosistem."],
+  ["Kawasan hutan yang telah ditetapkan pemerintah pengelolaannya berada di bawah \u2026", ["Pemilik lahan terdekat", "Negara melalui instansi kehutanan sesuai kewenangan", "Perusahaan swasta sepenuhnya", "Kepala desa", "Siapa saja yang menguasai"], 1, "Kawasan hutan negara dikelola negara melalui instansi berwenang."],
+  ["Rehabilitasi hutan dan lahan bertujuan \u2026", ["Mengubah hutan menjadi permukiman", "Memulihkan kondisi hutan/lahan yang rusak agar berfungsi kembali", "Menebang pohon tua", "Membuka tambang", "Mengeringkan rawa"], 1, "Rehabilitasi memulihkan fungsi hutan dan lahan rusak."],
+  ["Ancaman utama kelestarian hutan di Indonesia antara lain \u2026", ["Penanaman pohon", "Perambahan, penebangan liar, kebakaran, dan alih fungsi lahan", "Patroli petugas", "Penelitian kehutanan", "Ekowisata berizin"], 1, "Ancaman utama adalah perambahan, illegal logging, karhutla, dan alih fungsi."],
+  ["Hutan mangrove berperan penting untuk \u2026", ["Menahan abrasi dan menjadi habitat biota pesisir", "Mengeringkan pantai", "Menghalangi nelayan", "Sumber pasir bangunan", "Tidak berperan"], 0, "Mangrove menahan abrasi dan mendukung biota pesisir."],
+  ["Prinsip kehati-hatian dalam pengamanan hutan berarti \u2026", ["Bertindak tanpa data", "Mempertimbangkan risiko keselamatan dan dampak sebelum bertindak", "Mengabaikan SOP", "Menunda semua tindakan", "Menghindari laporan"], 1, "Kehati-hatian mempertimbangkan risiko dan dampak tindakan."],
+  ["Keberhasilan perlindungan hutan jangka panjang memerlukan \u2026", ["Penindakan saja tanpa pembinaan", "Kombinasi penegakan hukum, pembinaan masyarakat, dan pengelolaan lestari", "Pengusiran masyarakat sekitar", "Penutupan seluruh akses informasi", "Pembiaran pelanggaran kecil"], 1, "Perlindungan jangka panjang memadukan hukum, pembinaan, dan pengelolaan lestari."]
+];
+var POLHUT_FREE = [
+  ["Segitiga api terdiri atas \u2026", ["Bahan bakar, oksigen, sumber panas", "Air, tanah, angin", "Asap, bara, abu", "Pohon, tanah, hujan", "Api, air, minyak"], 0, "Api memerlukan bahan bakar, oksigen, dan sumber panas."],
+  ["UU tentang Pencegahan dan Pemberantasan Perusakan Hutan adalah UU No. \u2026", ["41 Tahun 1999", "18 Tahun 2013", "5 Tahun 1990", "20 Tahun 2023", "17 Tahun 2023"], 1, "UU 18/2013 mengatur pencegahan dan pemberantasan perusakan hutan."],
+  ["Hutan yang berfungsi pokok melindungi tata air dan mencegah erosi adalah hutan \u2026", ["Produksi", "Konservasi", "Lindung", "Rakyat", "Tanaman"], 2, "Itulah fungsi pokok hutan lindung."],
+  ["Patroli pengamanan hutan bertujuan \u2026", ["Mencari kayu untuk dijual", "Mencegah dan mendeteksi gangguan hutan", "Mengusir satwa", "Membuka lahan", "Menghitung wisatawan"], 1, "Patroli mencegah dan mendeteksi dini gangguan hutan."],
+  ["Dokumen sah angkutan hasil hutan kayu antara lain \u2026", ["SKSHH", "KTP", "SIM", "Kuitansi kosong", "Surat domisili"], 0, "SKSHH membuktikan sahnya hasil hutan yang diangkut."],
+  ["Sosialisasi perlindungan hutan bertujuan \u2026", ["Menakut-nakuti warga", "Menumbuhkan kesadaran masyarakat menjaga hutan", "Mengumpulkan pajak", "Menjual hasil hutan", "Mengganti patroli"], 1, "Sosialisasi membangun kesadaran dan partisipasi masyarakat."],
+  ["Menebang pohon di kawasan hutan tanpa izin termasuk \u2026", ["Hak warga", "Tindak pidana kehutanan", "Kegiatan sosial", "Pemanfaatan lestari", "Bukan pelanggaran"], 1, "Penebangan tanpa izin adalah tindak pidana kehutanan."],
+  ["Groundcheck hotspot dilakukan untuk \u2026", ["Memastikan ada tidaknya kebakaran di lapangan", "Menghitung luas desa", "Menentukan harga lahan", "Mengukur curah hujan", "Mendata wisatawan"], 0, "Groundcheck memverifikasi informasi titik panas."],
+  ["PPNS Kehutanan berwenang melakukan \u2026", ["Mengadili perkara", "Penyidikan tindak pidana kehutanan", "Menetapkan undang-undang", "Memberi izin tambang", "Menjual kawasan hutan"], 1, "PPNS Kehutanan menyidik tindak pidana kehutanan."],
+  ["Pendudukan dan penggarapan kawasan hutan tanpa hak disebut \u2026", ["Rehabilitasi", "Perambahan", "Patroli", "Inventarisasi", "Konservasi"], 1, "Perambahan adalah penguasaan kawasan hutan tanpa hak."],
+  ["Gambut yang basah \u2026", ["Mudah terbakar", "Sulit terbakar sehingga mencegah kebakaran", "Selalu mengeluarkan api", "Tidak berhubungan dengan kebakaran", "Harus dikeringkan"], 1, "Gambut basah sulit terbakar."],
+  ["Tanda batas kawasan hutan berguna untuk \u2026", ["Kepastian hukum batas kawasan", "Menandai lahan garapan bebas", "Hiasan", "Membatasi satwa", "Menentukan harga tanah"], 0, "Tanda batas memberi kepastian hukum kawasan."],
+  ["Barang bukti tindak pidana kehutanan harus \u2026", ["Dibagi petugas", "Disita dan diproses sesuai hukum", "Dikembalikan ke pelaku", "Dijual bebas", "Dibakar tanpa berita acara"], 1, "Barang bukti disita dan diproses secara hukum."],
+  ["Perencanaan pengamanan hutan didasarkan pada \u2026", ["Data kerawanan dan gangguan kawasan", "Keinginan pribadi", "Harga kayu", "Jumlah wisatawan", "Jadwal libur"], 0, "Rencana berbasis data kerawanan kawasan."],
+  ["Satwa dilindungi tidak boleh \u2026", ["Diamati dari jauh", "Diperdagangkan tanpa izin", "Difoto untuk penelitian berizin", "Dilindungi habitatnya", "Didata populasinya"], 1, "Perdagangan satwa dilindungi tanpa izin melanggar hukum."],
+  ["Operasi yustisi kehutanan bertujuan \u2026", ["Menindak pelaku tindak pidana kehutanan", "Menanam pohon", "Menjual hasil hutan", "Menyuluh pertanian", "Menghitung tegakan"], 0, "Yustisi adalah penegakan hukum kehutanan."],
+  ["Masyarakat sekitar hutan berperan sebagai \u2026", ["Mitra perlindungan hutan", "Pengganti pengadilan", "Pemilik kawasan negara", "Penentu sanksi", "Tidak berperan"], 0, "Masyarakat adalah mitra perlindungan hutan."],
+  ["Setelah api padam, petugas perlu melakukan \u2026", ["Pemantauan sisa bara agar tidak menyala lagi", "Langsung pergi tanpa cek", "Membakar ulang areal", "Menebang pohon sekitar", "Membuka lahan"], 0, "Sisa bara dapat menyala kembali sehingga perlu pemantauan."],
+  ["UU No. 41 Tahun 1999 mengatur tentang \u2026", ["Kehutanan", "Kesehatan", "ASN", "Konservasi saja", "Perusakan hutan"], 0, "UU 41/1999 adalah UU Kehutanan."],
+  ["Integritas petugas pengamanan hutan berarti \u2026", ["Menerima suap", "Menolak suap dan konsisten menegakkan aturan", "Membocorkan operasi", "Memalsukan laporan", "Menggunakan barang sitaan"], 1, "Integritas adalah menolak suap dan konsisten pada aturan."],
+  ["Peta daerah rawan gangguan berguna untuk \u2026", ["Prioritas patroli pengamanan", "Menjual lahan", "Menghindari kawasan", "Harga tanah", "Mengganti laporan"], 0, "Peta kerawanan menentukan prioritas patroli."],
+  ["Hilangnya tutupan hutan secara permanen disebut \u2026", ["Reboisasi", "Deforestasi", "Degradasi ringan", "Suksesi", "Regenerasi"], 1, "Deforestasi adalah kehilangan tutupan hutan permanen."],
+  ["Konflik satwa-manusia ditangani dengan \u2026", ["Membunuh satwa", "Koordinasi dan mitigasi oleh instansi berwenang", "Mengabaikan warga", "Menjual satwa", "Mengusir warga"], 1, "Konflik satwa ditangani melalui mitigasi terkoordinasi."],
+  ["Laporan gangguan hutan harus memuat \u2026", ["Waktu, lokasi, jenis gangguan, dan tindakan petugas", "Pendapat pribadi", "Harga kayu", "Nama wartawan", "Jadwal cuti"], 0, "Laporan memuat fakta kejadian dan tindakan."]
+];
+var PERAWAT_UMUM = [
+  ["Prinsip etik yang menekankan penghormatan terhadap hak pasien menentukan keputusan perawatan dirinya adalah \u2026", ["Beneficence", "Otonomi", "Keadilan", "Veracity", "Fidelity"], 1, "Otonomi menghormati hak pasien mengambil keputusan tentang perawatannya."],
+  ["Perawat tidak membuka informasi kesehatan pasien kepada pihak lain tanpa izin. Tindakan ini menerapkan prinsip \u2026", ["Kerahasiaan (confidentiality)", "Beneficence", "Nonmaleficence", "Keadilan", "Otonomi"], 0, "Kerahasiaan melindungi informasi pasien dari pihak yang tidak berhak."],
+  ["Prinsip nonmaleficence berarti perawat harus \u2026", ["Selalu menuruti permintaan pasien", "Tidak menimbulkan bahaya/kerugian bagi pasien", "Membagi sumber daya sama rata", "Selalu berkata jujur", "Menepati janji kepada pasien"], 1, "Nonmaleficence adalah kewajiban tidak membahayakan pasien."],
+  ["Pasien menolak tindakan infus setelah mendapat penjelasan lengkap. Sikap perawat yang tepat adalah \u2026", ["Memaksa karena demi kebaikan pasien", "Menghormati keputusan, mendokumentasikan, dan melaporkan kepada tim", "Mengabaikan pasien selanjutnya", "Meminta keluarga memaksa pasien", "Melakukan tindakan saat pasien tidur"], 1, "Penolakan pasien yang kompeten harus dihormati dan didokumentasikan."],
+  ["Prinsip beneficence dalam praktik keperawatan berarti \u2026", ["Berbuat baik dan mengutamakan kepentingan pasien", "Tidak membahayakan pasien", "Berkata jujur", "Menepati janji", "Adil dalam pembagian layanan"], 0, "Beneficence adalah berbuat baik demi kepentingan pasien."],
+  ["Perawat menemukan kesalahan pemberian obat yang dilakukannya. Tindakan etik yang benar adalah \u2026", ["Menyembunyikan kesalahan", "Melaporkan sesuai prosedur, memantau pasien, dan mendokumentasikan", "Menyalahkan rekan kerja", "Mengubah catatan medis", "Menunggu pasien mengeluh"], 1, "Kesalahan harus dilaporkan, pasien dipantau, dan kejadian didokumentasikan."],
+  ["Prinsip keadilan (justice) dalam pelayanan keperawatan tampak ketika perawat \u2026", ["Mengutamakan pasien yang dikenalnya", "Memberi pelayanan sesuai kebutuhan tanpa membeda-bedakan latar belakang pasien", "Memberi obat lebih banyak kepada pasien kaya", "Mendahulukan pasien yang memberi imbalan", "Menolak pasien tanpa asuransi"], 1, "Keadilan berarti pelayanan sesuai kebutuhan tanpa diskriminasi."],
+  ["Dokumen persetujuan tindakan medis setelah pasien menerima penjelasan disebut \u2026", ["Informed consent", "Resume medis", "Catatan perkembangan", "Surat rujukan", "Kartu berobat"], 0, "Informed consent adalah persetujuan setelah penjelasan yang memadai."],
+  ["Perawat hanya boleh melakukan tindakan keperawatan sesuai \u2026", ["Permintaan keluarga saja", "Kompetensi, kewenangan, dan standar profesi/standar prosedur operasional", "Kebiasaan di ruangan", "Perintah pasien", "Pengalaman pribadi tanpa dasar"], 1, "Tindakan perawat dibatasi kompetensi, kewenangan, dan standar."],
+  ["Kelalaian perawat yang menimbulkan kerugian pada pasien dapat berakibat \u2026", ["Tidak ada akibat hukum", "Tanggung jawab hukum perdata/pidana dan sanksi profesi sesuai ketentuan", "Hanya teguran lisan selalu", "Pasien yang bertanggung jawab", "Rumah sakit bebas dari segala tanggung jawab"], 1, "Kelalaian profesional dapat menimbulkan tanggung jawab hukum dan sanksi profesi."],
+  ["Dokumentasi asuhan keperawatan yang baik harus \u2026", ["Ditulis beberapa hari kemudian dari ingatan", "Akurat, jelas, tepat waktu, dan dapat dipertanggungjawabkan", "Menggunakan singkatan yang tidak baku", "Dihapus bila ada kesalahan tanpa jejak", "Hanya berisi tindakan dokter"], 1, "Dokumentasi adalah bukti legal yang harus akurat dan tepat waktu."],
+  ["Surat Tanda Registrasi (STR) bagi perawat berfungsi sebagai \u2026", ["Izin membuka praktik mandiri di mana saja tanpa syarat lain", "Bukti registrasi tenaga kesehatan yang memenuhi syarat kompetensi", "Pengganti ijazah", "Kartu identitas pegawai", "Izin mengemudi ambulans"], 1, "STR adalah bukti registrasi perawat yang kompeten."],
+  ["Perawat memberikan obat berdasarkan instruksi lisan dokter dalam keadaan darurat. Tindakan yang benar adalah \u2026", ["Tidak perlu dicatat", "Mengulang instruksi untuk konfirmasi, melaksanakan, lalu mendokumentasikan dan meminta tanda tangan dokter sesuai prosedur", "Menolak semua instruksi lisan", "Meminta pasien mengonfirmasi", "Melaksanakan tanpa verifikasi"], 1, "Instruksi lisan darurat harus dikonfirmasi ulang dan didokumentasikan."],
+  ["Rahasia kedokteran/keperawatan boleh dibuka tanpa persetujuan pasien apabila \u2026", ["Keluarga besar meminta", "Diperlukan untuk kepentingan hukum sesuai ketentuan peraturan perundang-undangan", "Media massa meminta", "Teman pasien bertanya", "Perawat ingin bercerita"], 1, "Pembukaan rahasia hanya dibenarkan dalam keadaan yang diatur peraturan."],
+  ["Praktik keperawatan peka budaya berarti perawat \u2026", ["Memaksakan budaya perawat kepada pasien", "Menghormati nilai, keyakinan, dan kebiasaan pasien dalam asuhan", "Mengabaikan keyakinan pasien", "Hanya merawat pasien sebudaya", "Menilai budaya pasien lebih rendah"], 1, "Peka budaya menghormati nilai dan keyakinan pasien."],
+  ["Pasien berpuasa dan menolak obat oral pada siang hari. Perawat sebaiknya \u2026", ["Memaksa pasien minum obat", "Berkonsultasi dengan dokter untuk penyesuaian jadwal/bentuk obat yang aman", "Menghentikan semua pengobatan", "Memberi obat diam-diam dalam makanan", "Memarahi pasien"], 1, "Penyesuaian regimen perlu dibahas dengan dokter tanpa melanggar keyakinan pasien."],
+  ["Komunikasi dengan pasien yang berbeda bahasa dapat dibantu dengan \u2026", ["Berbicara lebih keras", "Penerjemah/keluarga dan media gambar sederhana", "Mengabaikan pasien", "Menggunakan istilah medis rumit", "Menulis resep saja"], 1, "Penerjemah dan media sederhana membantu komunikasi lintas bahasa."],
+  ["Pasien perempuan meminta dirawat perawat perempuan untuk tindakan yang membuka aurat. Sikap yang tepat \u2026", ["Menolak permintaan", "Mengupayakan sesuai kemungkinan dan menjaga privasi pasien", "Mengejek permintaan pasien", "Melakukan tindakan di ruang terbuka", "Meminta pasien pulang"], 1, "Privasi dan keyakinan pasien perlu dihormati sejauh memungkinkan."],
+  ["Makanan pantangan budaya/agama pasien perlu diperhatikan karena \u2026", ["Tidak penting bagi kesembuhan", "Menghormati keyakinan dan meningkatkan kepatuhan asuhan", "Mengurangi biaya rumah sakit", "Mempercepat pulang", "Syarat administrasi"], 1, "Menghormati pantangan meningkatkan kepercayaan dan kepatuhan pasien."],
+  ["Stereotip terhadap kelompok budaya tertentu dalam asuhan keperawatan harus \u2026", ["Digunakan sebagai dasar keputusan", "Dihindari; nilai pasien sebagai individu", "Diajarkan kepada perawat baru", "Ditulis dalam catatan medis", "Dipakai untuk triase"], 1, "Perawat menilai pasien sebagai individu, bukan stereotip kelompok."],
+  ["Urutan proses keperawatan yang benar adalah \u2026", ["Implementasi, pengkajian, evaluasi, diagnosis, perencanaan", "Pengkajian, diagnosis, perencanaan, implementasi, evaluasi", "Diagnosis, pengkajian, implementasi, perencanaan, evaluasi", "Perencanaan, pengkajian, diagnosis, evaluasi, implementasi", "Evaluasi, perencanaan, pengkajian, diagnosis, implementasi"], 1, "Proses keperawatan: pengkajian\u2013diagnosis\u2013perencanaan\u2013implementasi\u2013evaluasi."],
+  ["Data subjektif dalam pengkajian keperawatan adalah \u2026", ["Suhu tubuh 38\xB0C", "Keluhan nyeri yang dirasakan pasien", "Tekanan darah 120/80 mmHg", "Hasil laboratorium", "Frekuensi napas terukur"], 1, "Data subjektif berasal dari ungkapan/perasaan pasien."],
+  ["Diagnosis keperawatan berbeda dari diagnosis medis karena diagnosis keperawatan berfokus pada \u2026", ["Penyakit pasien", "Respons manusia terhadap masalah kesehatan", "Hasil laboratorium", "Tindakan operasi", "Obat yang diberikan"], 1, "Diagnosis keperawatan adalah respons manusia terhadap masalah kesehatan."],
+  ["Tujuan asuhan keperawatan yang baik harus \u2026", ["Umum dan tidak terukur", "Spesifik, terukur, dapat dicapai, relevan, dan berbatas waktu", "Ditentukan tanpa melibatkan pasien", "Sama untuk semua pasien", "Tidak perlu dievaluasi"], 1, "Tujuan asuhan dirumuskan SMART."],
+  ["Evaluasi asuhan keperawatan dilakukan untuk \u2026", ["Mengakhiri hubungan dengan pasien", "Menilai pencapaian tujuan dan menentukan tindak lanjut asuhan", "Mengisi formulir administrasi saja", "Menentukan diagnosis medis", "Menghitung biaya perawatan"], 1, "Evaluasi menilai hasil asuhan terhadap tujuan yang ditetapkan."],
+  ["Keselamatan pasien (patient safety) dalam pemberian obat ditingkatkan dengan prinsip \u2026", ["Memberi obat secepat mungkin", "Benar pasien, benar obat, benar dosis, benar rute, benar waktu, dan dokumentasi", "Menghafal semua obat", "Menyerahkan obat kepada keluarga tanpa penjelasan", "Memberi obat tanpa label"], 1, "Prinsip benar dalam pemberian obat mencegah kesalahan medikasi."],
+  ["Cuci tangan sebelum dan sesudah kontak dengan pasien bertujuan \u2026", ["Formalitas kebersihan", "Mencegah infeksi terkait pelayanan kesehatan", "Menghemat sarung tangan", "Menunjukkan profesionalisme saja", "Mengurangi biaya"], 1, "Kebersihan tangan adalah kunci pencegahan infeksi."],
+  ["Tanda vital yang paling awal berubah pada pasien yang memburuk umumnya adalah \u2026", ["Suhu tubuh", "Frekuensi pernapasan", "Berat badan", "Tinggi badan", "Lingkar lengan"], 1, "Perubahan frekuensi napas sering menjadi tanda dini perburukan."],
+  ["Delegasi tugas keperawatan kepada anggota tim harus mempertimbangkan \u2026", ["Kedekatan pribadi", "Kompetensi penerima delegasi dan kondisi pasien", "Siapa yang paling muda", "Keinginan keluarga", "Jadwal libur saja"], 1, "Delegasi mempertimbangkan kompetensi dan kondisi pasien."],
+  ["Dalam triase bencana, pasien dengan label merah berarti \u2026", ["Sudah meninggal", "Gawat darurat, perlu penanganan segera", "Luka ringan", "Dapat menunggu lama", "Tidak perlu ditangani"], 1, "Label merah adalah prioritas tertinggi/gawat darurat."],
+  ["Metode penugasan keperawatan tim (team nursing) menekankan \u2026", ["Satu perawat untuk semua pasien", "Kerja sama tim di bawah koordinasi ketua tim", "Tidak ada pembagian tugas", "Pasien memilih perawat sendiri", "Dokter mengatur semua tugas perawat"], 1, "Team nursing bekerja dalam tim terkoordinasi."],
+  ["Kepala ruangan menemukan jadwal dinas tidak adil. Langkah manajerial yang tepat \u2026", ["Membiarkan agar tidak konflik", "Meninjau beban kerja dan menyusun ulang jadwal secara transparan", "Menghukum perawat yang mengeluh", "Mengurangi jumlah pasien tanpa koordinasi", "Menutup ruangan"], 1, "Manajer meninjau beban kerja dan memperbaiki jadwal secara adil."],
+  ["Komunikasi SBAR digunakan untuk \u2026", ["Mengobrol dengan keluarga", "Menyampaikan kondisi pasien secara terstruktur kepada dokter/tim", "Menulis resep", "Menghitung dosis obat", "Menilai kepuasan pasien"], 1, "SBAR adalah komunikasi terstruktur antarprofesional."],
+  ["Supervisi keperawatan bertujuan untuk \u2026", ["Mencari kesalahan bawahan", "Membimbing dan memastikan mutu asuhan keperawatan", "Mengurangi jumlah perawat", "Mengganti evaluasi kinerja", "Mengawasi pasien saja"], 1, "Supervisi membimbing dan menjaga mutu asuhan."],
+  ["Indikator mutu pelayanan keperawatan antara lain \u2026", ["Jumlah tempat tidur kosong", "Angka infeksi, kejadian jatuh, dan kepuasan pasien", "Harga obat", "Jumlah dokter", "Luas ruangan"], 1, "Mutu diukur antara lain dari infeksi, jatuh, dan kepuasan pasien."],
+  ["Pendidikan kesehatan kepada pasien pulang (discharge planning) sebaiknya dimulai \u2026", ["Saat pasien sudah di pintu keluar", "Sejak pasien masuk/dirawat, bertahap sesuai kebutuhan", "Tidak perlu dilakukan", "Hanya bila keluarga meminta", "Setelah pasien membayar"], 1, "Discharge planning dimulai sejak awal perawatan."],
+  ["Metode pendidikan kesehatan yang paling efektif untuk mengajarkan cara menyuntik insulin adalah \u2026", ["Ceramah saja", "Demonstrasi dan praktik langsung dengan umpan balik", "Membagikan brosur tanpa penjelasan", "Video tanpa diskusi", "Ujian tertulis"], 1, "Keterampilan psikomotor diajarkan dengan demonstrasi dan praktik."],
+  ["Dalam penelitian keperawatan, variabel bebas adalah variabel yang \u2026", ["Dipengaruhi variabel lain", "Memengaruhi/menjadi sebab perubahan variabel terikat", "Selalu berupa angka", "Tidak dapat diukur", "Sama dengan sampel"], 1, "Variabel bebas memengaruhi variabel terikat."],
+  ["Sampel penelitian yang representatif berarti \u2026", ["Jumlahnya paling banyak", "Mewakili karakteristik populasi yang diteliti", "Dipilih dari teman peneliti", "Selalu berjumlah 100", "Tidak perlu kriteria"], 1, "Sampel representatif mewakili populasi."],
+  ["Etik penelitian keperawatan mengharuskan \u2026", ["Memaksa responden", "Persetujuan responden (informed consent) dan kerahasiaan data", "Menyembunyikan tujuan penelitian selamanya", "Memberi imbalan besar agar mau", "Menggunakan data pasien tanpa izin"], 1, "Penelitian memerlukan persetujuan dan perlindungan responden."],
+  ["Evidence based practice dalam keperawatan berarti asuhan berdasarkan \u2026", ["Kebiasaan lama", "Bukti ilmiah terbaik, keahlian klinis, dan nilai pasien", "Pendapat perawat senior saja", "Permintaan keluarga", "Iklan produk kesehatan"], 1, "EBP memadukan bukti ilmiah, keahlian, dan preferensi pasien."],
+  ["Kuesioner penelitian dikatakan valid apabila \u2026", ["Selalu menghasilkan nilai tinggi", "Mengukur apa yang seharusnya diukur", "Jumlah pertanyaannya banyak", "Mudah diisi", "Dibuat oleh peneliti sendiri"], 1, "Validitas adalah ketepatan alat ukur."],
+  ["Pengembangan profesional berkelanjutan bagi perawat bertujuan \u2026", ["Menaikkan gaji saja", "Menjaga dan meningkatkan kompetensi sesuai perkembangan ilmu", "Menghindari tugas jaga", "Mengganti STR", "Memenuhi formalitas"], 1, "CPD menjaga kompetensi perawat tetap mutakhir."],
+  ["Refleksi praktik (reflective practice) membantu perawat untuk \u2026", ["Menyalahkan orang lain", "Belajar dari pengalaman dan memperbaiki praktik berikutnya", "Menghindari dokumentasi", "Mengurangi beban kerja", "Menentukan diagnosis medis"], 1, "Refleksi mengubah pengalaman menjadi pembelajaran."],
+  ["Perawat yang mengalami kelelahan emosional (burnout) sebaiknya \u2026", ["Memendam dan bekerja terus tanpa istirahat", "Mencari dukungan, mengatur istirahat, dan berkonsultasi bila perlu", "Melampiaskan kepada pasien", "Berhenti merawat semua pasien", "Mengabaikan keselamatan pasien"], 1, "Burnout perlu ditangani dengan dukungan dan pemulihan."],
+  ["Komunikasi terapeutik ditandai oleh \u2026", ["Perawat banyak bercerita tentang dirinya", "Empati, mendengar aktif, dan fokus pada kebutuhan pasien", "Memberi nasihat tanpa mendengar", "Menghindari kontak mata", "Menggunakan bahasa yang sulit"], 1, "Komunikasi terapeutik berpusat pada pasien dengan empati."],
+  ["Kerja sama interprofesional yang baik ditunjukkan dengan \u2026", ["Merasa profesi sendiri paling penting", "Menghormati peran profesi lain dan berkolaborasi demi pasien", "Tidak mau berdiskusi", "Menyembunyikan informasi pasien dari tim", "Bekerja sendiri-sendiri"], 1, "Kolaborasi interprofesional menghormati peran tiap profesi."],
+  ["Perawat menunjukkan profesionalisme ketika \u2026", ["Datang terlambat tanpa kabar", "Bertanggung jawab, menjaga kerahasiaan, dan bekerja sesuai standar", "Membicarakan pasien di media sosial", "Menolak belajar hal baru", "Mengabaikan SOP"], 1, "Profesionalisme tercermin dari tanggung jawab dan kepatuhan standar."],
+  ["Manajemen waktu perawat yang baik membantu \u2026", ["Mengurangi jumlah pasien", "Prioritas asuhan terpenuhi dan keselamatan pasien terjaga", "Menghindari dokumentasi", "Mempercepat pulang semua pasien", "Mengurangi komunikasi"], 1, "Manajemen waktu menjaga prioritas dan keselamatan asuhan."],
+  ["Perawat yang menemukan rekan kerja melakukan tindakan tidak aman bagi pasien sebaiknya \u2026", ["Membiarkan karena bukan tanggung jawabnya", "Mengingatkan rekan tersebut dan melaporkan melalui jalur yang berlaku demi keselamatan pasien", "Menyebarkan ke media sosial", "Ikut melakukan tindakan yang sama", "Menutupi kejadian dari atasan"], 1, "Keselamatan pasien mengharuskan perawat mengingatkan dan melaporkan tindakan tidak aman."]
+];
+var PERAWAT_KHUSUS = [
+  ["Pasien hipertensi mengeluh nyeri kepala dan tekanan darah 180/110 mmHg. Prioritas perawat adalah \u2026", ["Memberi makanan asin", "Memantau tanda vital, menilai gejala, dan melaporkan kepada dokter", "Menyuruh pasien berolahraga berat", "Mengabaikan karena biasa", "Memberi obat penurun tekanan darah tanpa instruksi"], 1, "Hipertensi berat perlu pemantauan dan pelaporan segera."],
+  ["Tanda hipoglikemia pada pasien diabetes melitus antara lain \u2026", ["Kulit kering dan haus berlebihan", "Keringat dingin, gemetar, dan lemas", "Demam tinggi", "Nyeri dada menjalar", "Sesak napas berat"], 1, "Hipoglikemia ditandai keringat dingin, tremor, dan lemas."],
+  ["Pasien gagal jantung dengan sesak napas sebaiknya diposisikan \u2026", ["Telentang datar", "Duduk/semi-Fowler untuk memudahkan pernapasan", "Tengkurap", "Kaki diangkat tinggi di atas kepala", "Berdiri terus"], 1, "Posisi duduk mengurangi beban pernapasan pada gagal jantung."],
+  ["Perawatan luka operasi yang benar meliputi \u2026", ["Membuka balutan dengan tangan tidak steril", "Teknik aseptik dan memantau tanda infeksi", "Mengoleskan ramuan tradisional", "Membiarkan balutan basah berhari-hari", "Menekan luka dengan kuat"], 1, "Perawatan luka menggunakan teknik aseptik dan observasi infeksi."],
+  ["Pasien pascaoperasi mengeluh nyeri hebat. Langkah awal perawat adalah \u2026", ["Mengabaikan keluhan", "Mengaji nyeri (lokasi, skala, sifat) dan memberi intervensi sesuai instruksi", "Memberi obat nyeri tanpa instruksi", "Menyuruh pasien menahan nyeri", "Memulangkan pasien"], 1, "Pengkajian nyeri mendahului intervensi."],
+  ["Tanda infeksi pada luka antara lain \u2026", ["Luka kering dan bersih", "Kemerahan, bengkak, nyeri bertambah, dan keluar nanah", "Jahitan rapat", "Kulit sekitar pucat", "Tidak ada nyeri"], 1, "Tanda infeksi luka: rubor, tumor, dolor, dan pus."],
+  ["Pasien PPOK dengan sesak napas kronik, perawat mengajarkan \u2026", ["Bernapas cepat dan dangkal", "Teknik napas bibir mengerucut (pursed-lip breathing)", "Menahan napas lama", "Berbaring telentang terus", "Menghindari semua aktivitas selamanya"], 1, "Pursed-lip breathing membantu pasien PPOK."],
+  ["Pencegahan trombosis vena dalam pada pasien tirah baring dilakukan dengan \u2026", ["Imobilisasi total tanpa gerak", "Mobilisasi dini dan latihan rentang gerak sesuai kondisi", "Memijat betis dengan kuat", "Memberi makanan berlemak", "Mengikat kaki erat"], 1, "Mobilisasi dini mencegah trombosis vena."],
+  ["Pasien stroke dengan kelemahan satu sisi tubuh berisiko \u2026", ["Tidak ada risiko", "Jatuh dan aspirasi, perlu pengawasan dan posisi aman saat makan", "Hanya risiko demam", "Risiko kelebihan cairan saja", "Tidak perlu rehabilitasi"], 1, "Stroke menimbulkan risiko jatuh dan aspirasi."],
+  ["Diet yang dianjurkan untuk pasien hipertensi adalah \u2026", ["Tinggi garam", "Rendah garam dan kaya sayur-buah", "Tinggi lemak jenuh", "Hanya daging merah", "Minuman bersoda"], 1, "Diet rendah garam membantu mengendalikan tekanan darah."],
+  ["Tanda bahaya kehamilan yang harus segera dirujuk antara lain \u2026", ["Mual ringan pagi hari", "Perdarahan pervaginam dan nyeri kepala hebat dengan pandangan kabur", "Sering buang air kecil", "Kaki bengkak ringan sore hari", "Mudah lelah"], 1, "Perdarahan dan gejala preeklamsia adalah tanda bahaya kehamilan."],
+  ["Preeklamsia ditandai oleh \u2026", ["Tekanan darah rendah dan anemia", "Hipertensi pada kehamilan disertai proteinuria/tanda kerusakan organ", "Demam dan menggigil", "Muntah berlebihan saja", "Nyeri punggung"], 1, "Preeklamsia adalah hipertensi kehamilan dengan proteinuria/kerusakan organ."],
+  ["ASI eksklusif dianjurkan diberikan selama \u2026", ["1 bulan pertama", "6 bulan pertama kehidupan bayi", "2 minggu pertama", "Sampai bayi 3 tahun tanpa makanan lain", "Hanya saat bayi sakit"], 1, "ASI eksklusif diberikan 6 bulan pertama."],
+  ["Perawatan masa nifas meliputi pemantauan \u2026", ["Hanya berat badan ibu", "Involusi uterus, lokia, tanda infeksi, dan menyusui", "Warna rambut ibu", "Tekanan darah saja sekali", "Tidak perlu pemantauan"], 1, "Nifas dipantau involusi, lokia, infeksi, dan laktasi."],
+  ["Tanda persalinan sejati adalah \u2026", ["Kontraksi hilang dengan istirahat", "Kontraksi teratur makin kuat disertai pembukaan serviks", "Nyeri punggung sesekali", "Keluar lendir tanpa kontraksi", "Perut terasa kencang sekali"], 1, "Persalinan sejati ditandai kontraksi progresif dan pembukaan serviks."],
+  ["Anemia pada ibu hamil dapat dicegah dengan \u2026", ["Menghindari semua makanan", "Tablet tambah darah dan makanan kaya zat besi", "Minum teh bersamaan dengan tablet besi", "Berpuasa panjang", "Mengurangi minum air"], 1, "Tablet tambah darah dan diet kaya besi mencegah anemia kehamilan."],
+  ["Posisi menyusui yang benar ditandai dengan \u2026", ["Bayi hanya mengisap puting", "Mulut bayi terbuka lebar, areola masuk, dagu menempel payudara", "Ibu membungkuk jauh", "Bayi dipaksa mengisap", "Kepala bayi diputar menjauhi payudara"], 1, "Perlekatan yang benar memasukkan areola dan dagu menempel."],
+  ["Keluarga berencana bertujuan untuk \u2026", ["Melarang kehamilan selamanya", "Mengatur jarak dan jumlah kelahiran demi kesehatan ibu dan anak", "Menentukan jenis kelamin anak", "Mengganti pemeriksaan kehamilan", "Menghindari imunisasi"], 1, "KB mengatur jarak/jumlah kelahiran demi kesehatan."],
+  ["Perdarahan pascapersalinan paling sering disebabkan oleh \u2026", ["Atonia uteri (rahim tidak berkontraksi baik)", "Kelebihan ASI", "Bayi besar saja", "Ibu terlalu banyak minum", "Posisi tidur ibu"], 0, "Atonia uteri adalah penyebab tersering perdarahan pascapersalinan."],
+  ["Pemeriksaan kehamilan (ANC) bertujuan untuk \u2026", ["Menentukan nama bayi", "Memantau kesehatan ibu-janin dan mendeteksi risiko sejak dini", "Mengganti persalinan di fasilitas kesehatan", "Menentukan jenis kelamin saja", "Memberi obat tanpa pemeriksaan"], 1, "ANC memantau kehamilan dan mendeteksi risiko dini."],
+  ["Imunisasi dasar lengkap pada bayi bertujuan untuk \u2026", ["Membuat bayi kebal semua penyakit", "Melindungi anak dari penyakit yang dapat dicegah dengan imunisasi", "Mengganti ASI", "Mempercepat pertumbuhan gigi", "Menghindari pemeriksaan kesehatan"], 1, "Imunisasi melindungi dari penyakit yang dapat dicegah."],
+  ["Tanda dehidrasi berat pada anak diare antara lain \u2026", ["Anak aktif dan mau minum", "Mata cekung, sangat haus/lemas, turgor kulit kembali sangat lambat", "Buang air kecil banyak", "Kulit lembap", "Anak bermain aktif"], 1, "Dehidrasi berat ditandai mata cekung, lemas, dan turgor sangat lambat."],
+  ["Cairan oralit pada anak diare diberikan untuk \u2026", ["Menghentikan diare seketika", "Mengganti cairan dan elektrolit yang hilang", "Membunuh semua kuman", "Menambah nafsu makan saja", "Mengganti makanan"], 1, "Oralit mengganti cairan dan elektrolit."],
+  ["Demam pada anak perlu segera dibawa ke fasilitas kesehatan bila \u2026", ["Anak masih aktif bermain", "Disertai kejang, sesak, atau anak sangat lemas", "Suhu 37,5\xB0C dan anak ceria", "Anak mau makan", "Demam turun setelah kompres"], 1, "Kejang, sesak, dan lemas adalah tanda bahaya demam anak."],
+  ["Pemantauan tumbuh kembang anak dilakukan dengan \u2026", ["Menimbang dan mengukur serta menilai perkembangan sesuai usia", "Membandingkan dengan anak tetangga", "Melihat warna kulit", "Menghitung jumlah gigi saja", "Tidak perlu dicatat"], 0, "Tumbuh kembang dipantau melalui pengukuran dan penilaian perkembangan."],
+  ["Gizi buruk pada anak ditandai antara lain \u2026", ["Berat badan sesuai usia", "Sangat kurus, edema, dan rambut kemerahan mudah rontok", "Anak aktif", "Nafsu makan baik", "Tinggi badan normal"], 1, "Tanda gizi buruk meliputi sangat kurus dan edema."],
+  ["Saat anak kejang demam, tindakan perawat/orang tua yang benar adalah \u2026", ["Memasukkan sendok ke mulut anak", "Memiringkan anak, menjauhkan benda berbahaya, dan tidak memasukkan apa pun ke mulut", "Menyiram air dingin ke seluruh tubuh", "Memegang anak dengan kuat agar berhenti", "Memberi makanan"], 1, "Anak kejang dimiringkan dan mulut tidak dimasuki benda."],
+  ["Pencegahan kecelakaan pada balita di rumah meliputi \u2026", ["Menyimpan obat dan bahan kimia jauh dari jangkauan anak", "Membiarkan anak bermain di dapur tanpa pengawasan", "Menaruh air panas di lantai", "Membuka pagar tangga", "Memberi mainan kecil yang mudah tertelan"], 0, "Bahan berbahaya harus jauh dari jangkauan anak."],
+  ["Anak dengan pneumonia umumnya menunjukkan gejala \u2026", ["Batuk dan napas cepat/sesak", "Hanya gatal kulit", "Nyeri telinga saja", "Diare berdarah", "Kejang tanpa demam"], 0, "Pneumonia anak ditandai batuk dan napas cepat/sesak."],
+  ["Bermain bagi anak yang dirawat di rumah sakit bermanfaat untuk \u2026", ["Mengganggu istirahat", "Mengurangi kecemasan dan mendukung perkembangan anak", "Mengganti pengobatan", "Memperlama rawat inap", "Tidak bermanfaat"], 1, "Bermain terapeutik mengurangi kecemasan anak."],
+  ["Komunikasi terapeutik pada pasien gangguan jiwa menekankan \u2026", ["Menghakimi perilaku pasien", "Empati, mendengar aktif, dan membangun rasa percaya", "Berbicara sangat keras", "Mengabaikan pasien", "Memberi janji palsu"], 1, "Komunikasi terapeutik membangun kepercayaan dengan empati."],
+  ["Halusinasi adalah \u2026", ["Keyakinan yang salah dan menetap", "Persepsi tanpa rangsang nyata, misalnya mendengar suara yang tidak ada", "Ketakutan berlebihan", "Kehilangan ingatan", "Perubahan mood"], 1, "Halusinasi adalah persepsi tanpa stimulus nyata."],
+  ["Waham adalah \u2026", ["Mendengar suara tanpa sumber", "Keyakinan salah yang dipertahankan meski bertentangan dengan kenyataan", "Rasa cemas", "Sulit tidur", "Menarik diri"], 1, "Waham adalah keyakinan salah yang menetap."],
+  ["Pasien dengan risiko bunuh diri memerlukan \u2026", ["Dibiarkan sendiri agar tenang", "Pengawasan ketat, menjauhkan benda berbahaya, dan dukungan profesional", "Diberi obat tidur banyak", "Dimarahi agar sadar", "Diisolasi tanpa pemantauan"], 1, "Risiko bunuh diri memerlukan pengawasan dan pengamanan lingkungan."],
+  ["Tanda ansietas berat antara lain \u2026", ["Tenang dan fokus", "Gelisah, jantung berdebar, sulit berkonsentrasi", "Tidur nyenyak", "Nafsu makan meningkat", "Mudah bergaul"], 1, "Ansietas berat ditandai gelisah dan sulit konsentrasi."],
+  ["Peran keluarga dalam perawatan pasien gangguan jiwa adalah \u2026", ["Mengucilkan pasien", "Memberi dukungan, mengawasi obat, dan mengenali tanda kekambuhan", "Menghentikan obat bila pasien tampak sehat", "Menyembunyikan pasien dari masyarakat", "Tidak perlu terlibat"], 1, "Keluarga mendukung kepatuhan obat dan deteksi kekambuhan."],
+  ["Pasien skizofrenia yang berhenti minum obat berisiko \u2026", ["Sembuh total", "Kekambuhan gejala", "Tidak ada risiko", "Menjadi lebih cerdas", "Kebal penyakit"], 1, "Putus obat meningkatkan risiko kekambuhan."],
+  ["Teknik relaksasi napas dalam bermanfaat untuk \u2026", ["Menambah kecemasan", "Mengurangi ketegangan dan ansietas", "Mengganti semua obat", "Menyembuhkan skizofrenia", "Menurunkan berat badan"], 1, "Relaksasi napas mengurangi ansietas."],
+  ["Stigma terhadap orang dengan gangguan jiwa dapat menyebabkan \u2026", ["Pasien cepat berobat", "Pasien enggan berobat dan dikucilkan", "Keluarga lebih mendukung", "Layanan lebih baik", "Tidak berpengaruh"], 1, "Stigma menghambat pengobatan dan dukungan sosial."],
+  ["Perawat menghadapi pasien agitasi/gelisah berat. Tindakan awal yang tepat \u2026", ["Berteriak membalas", "Tetap tenang, jaga jarak aman, dan gunakan komunikasi menenangkan", "Mengikat pasien tanpa prosedur", "Meninggalkan pasien tanpa pengawasan", "Memberi hukuman"], 1, "Pendekatan tenang dan aman adalah langkah awal menghadapi agitasi."],
+  ["PHBS (Perilaku Hidup Bersih dan Sehat) di rumah tangga antara lain \u2026", ["Membuang sampah ke sungai", "Mencuci tangan pakai sabun dan menggunakan jamban sehat", "Merokok di dalam rumah", "Minum air tanpa dimasak dari sumber tercemar", "Membiarkan genangan air"], 1, "Cuci tangan dan jamban sehat adalah PHBS."],
+  ["Posyandu berfungsi untuk \u2026", ["Mengobati penyakit berat", "Pelayanan kesehatan dasar ibu-anak dan pemantauan tumbuh kembang", "Menjual obat", "Mengganti rumah sakit", "Pemeriksaan laboratorium lengkap"], 1, "Posyandu melayani kesehatan dasar ibu dan anak."],
+  ["Kunjungan rumah oleh perawat komunitas bertujuan \u2026", ["Menagih biaya", "Menilai kondisi keluarga dan memberi asuhan/pendidikan kesehatan di rumah", "Mengawasi harta keluarga", "Mengganti peran dokter", "Mendata untuk pajak"], 1, "Kunjungan rumah menilai dan membina kesehatan keluarga."],
+  ["Pencegahan demam berdarah dengue dilakukan dengan \u2026", ["Membiarkan genangan air", "3M Plus: menguras, menutup, mendaur ulang tempat penampungan air", "Membakar sampah plastik di rumah", "Menimbun barang bekas berisi air", "Menghindari kelambu"], 1, "3M Plus mencegah perkembangbiakan nyamuk Aedes."],
+  ["Kader kesehatan di masyarakat berperan sebagai \u2026", ["Pengganti dokter", "Penggerak dan penghubung masyarakat dengan pelayanan kesehatan", "Penjual obat", "Petugas pajak", "Pengawas pemilu"], 1, "Kader menggerakkan masyarakat dan menghubungkan ke layanan kesehatan."],
+  ["Penyuluhan kesehatan yang efektif harus \u2026", ["Menggunakan bahasa sulit", "Sesuai kebutuhan dan bahasa masyarakat sasaran", "Satu arah tanpa tanya jawab selalu", "Hanya untuk orang berpendidikan tinggi", "Tanpa media apa pun"], 1, "Penyuluhan disesuaikan dengan sasaran."],
+  ["Kelompok rentan yang menjadi prioritas pelayanan kesehatan komunitas antara lain \u2026", ["Hanya orang kaya", "Ibu hamil, bayi, balita, dan lansia", "Hanya remaja", "Hanya pekerja kantoran", "Tidak ada prioritas"], 1, "Ibu, anak, dan lansia adalah kelompok rentan prioritas."],
+  ["Sanitasi lingkungan yang buruk dapat menyebabkan \u2026", ["Penyakit diare dan infeksi saluran cerna", "Kesehatan membaik", "Tidak berpengaruh", "Anak lebih cerdas", "Air menjadi bersih"], 0, "Sanitasi buruk memicu penyakit berbasis lingkungan."],
+  ["Deteksi dini hipertensi di masyarakat dilakukan melalui \u2026", ["Menunggu gejala berat", "Pengukuran tekanan darah berkala di posbindu/fasilitas kesehatan", "Melihat warna kulit", "Menimbang berat badan saja", "Bertanya kepada tetangga"], 1, "Skrining tekanan darah berkala mendeteksi hipertensi dini."],
+  ["Peran perawat komunitas dalam wabah penyakit adalah \u2026", ["Menyembunyikan data kasus", "Surveilans, pelaporan, edukasi, dan membantu pengendalian wabah", "Menjual obat kepada warga", "Menghindari wilayah wabah tanpa tugas", "Menunggu instruksi media"], 1, "Perawat komunitas berperan dalam surveilans dan pengendalian wabah."]
+];
+var PERAWAT_FREE = [
+  ["Prinsip otonomi dalam etik keperawatan berarti \u2026", ["Menghormati hak pasien menentukan keputusan perawatannya", "Perawat menentukan semua tindakan", "Keluarga selalu yang memutuskan", "Dokter tidak perlu persetujuan", "Pasien tidak boleh menolak"], 0, "Otonomi menghormati keputusan pasien."],
+  ["Tahap pertama dan terakhir proses keperawatan adalah \u2026", ["Pengkajian dan evaluasi", "Implementasi dan diagnosis", "Diagnosis dan perencanaan", "Perencanaan dan pengkajian", "Evaluasi dan implementasi"], 0, "Proses keperawatan dimulai pengkajian dan diakhiri evaluasi."],
+  ["Tanda hipoglikemia adalah \u2026", ["Keringat dingin dan gemetar", "Demam tinggi", "Kulit sangat kering", "Nyeri dada", "Sesak berat"], 0, "Hipoglikemia ditandai keringat dingin dan tremor."],
+  ["ASI eksklusif diberikan selama \u2026", ["6 bulan pertama", "1 bulan", "2 minggu", "3 tahun tanpa makanan lain", "Hanya saat sakit"], 0, "ASI eksklusif 6 bulan pertama."],
+  ["Mendengar suara tanpa ada sumber suara yang nyata adalah contoh \u2026", ["Halusinasi pendengaran", "Waham", "Ansietas", "Amnesia", "Depresi"], 0, "Halusinasi adalah persepsi tanpa stimulus nyata."],
+  ["Cuci tangan sebelum kontak pasien bertujuan \u2026", ["Mencegah infeksi", "Formalitas", "Menghemat sarung tangan", "Mengurangi biaya saja", "Menunjukkan jabatan"], 0, "Kebersihan tangan mencegah infeksi."],
+  ["Informed consent adalah \u2026", ["Persetujuan tindakan setelah penjelasan", "Resume medis", "Surat rujukan", "Kartu berobat", "Catatan perawat"], 0, "Informed consent adalah persetujuan setelah penjelasan."],
+  ["Pasien gagal jantung sesak sebaiknya diposisikan \u2026", ["Duduk/semi-Fowler", "Telentang datar", "Tengkurap", "Kaki di atas kepala", "Berdiri"], 0, "Posisi duduk memudahkan pernapasan."],
+  ["Tanda bahaya kehamilan antara lain \u2026", ["Perdarahan pervaginam", "Mual ringan", "Sering kencing", "Mudah lelah", "Kaki bengkak ringan"], 0, "Perdarahan kehamilan adalah tanda bahaya."],
+  ["Oralit pada diare anak berfungsi \u2026", ["Mengganti cairan dan elektrolit", "Menghentikan diare seketika", "Membunuh kuman", "Mengganti makanan", "Menambah berat badan"], 0, "Oralit mengganti cairan yang hilang."],
+  ["Label merah pada triase bencana berarti \u2026", ["Gawat darurat, tangani segera", "Luka ringan", "Meninggal", "Dapat menunggu", "Tidak ditangani"], 0, "Merah adalah prioritas tertinggi."],
+  ["PHBS di rumah antara lain \u2026", ["Cuci tangan pakai sabun", "Buang sampah ke sungai", "Merokok di dalam rumah", "Membiarkan genangan", "Minum air tercemar"], 0, "Cuci tangan adalah PHBS."],
+  ["Data subjektif contohnya \u2026", ["Keluhan nyeri pasien", "Suhu 38\xB0C", "Tekanan darah terukur", "Hasil lab", "Frekuensi napas"], 0, "Data subjektif berasal dari ungkapan pasien."],
+  ["Preeklamsia ditandai \u2026", ["Hipertensi kehamilan dengan proteinuria", "Anemia", "Demam", "Muntah saja", "Nyeri punggung"], 0, "Preeklamsia adalah hipertensi kehamilan dengan proteinuria/kerusakan organ."],
+  ["Pasien risiko bunuh diri memerlukan \u2026", ["Pengawasan ketat dan lingkungan aman", "Dibiarkan sendiri", "Dimarahi", "Diisolasi tanpa pantauan", "Obat tidur banyak"], 0, "Pengawasan dan pengamanan lingkungan diperlukan."],
+  ["Pelayanan kesehatan dasar ibu dan anak di tingkat masyarakat dilaksanakan melalui \u2026", ["Posyandu", "Ruang operasi", "Apotek", "Laboratorium rujukan", "Unit gawat darurat"], 0, "Posyandu melayani kesehatan dasar ibu-anak."],
+  ["Prinsip benar pemberian obat meliputi \u2026", ["Benar pasien, obat, dosis, rute, waktu", "Cepat saja", "Tanpa label", "Diserahkan ke keluarga tanpa penjelasan", "Menghafal obat"], 0, "Prinsip benar mencegah kesalahan medikasi."],
+  ["Diet hipertensi yang dianjurkan \u2026", ["Rendah garam", "Tinggi garam", "Tinggi lemak jenuh", "Minuman bersoda", "Hanya daging"], 0, "Diet rendah garam membantu tekanan darah."],
+  ["Imunisasi anak bertujuan \u2026", ["Melindungi dari penyakit yang dapat dicegah imunisasi", "Mengganti ASI", "Kebal semua penyakit", "Mempercepat gigi tumbuh", "Menghindari periksa"], 0, "Imunisasi melindungi dari penyakit tertentu."],
+  ["Komunikasi terapeutik menekankan \u2026", ["Empati dan mendengar aktif", "Menghakimi pasien", "Bercerita tentang diri perawat", "Bahasa sulit", "Menghindari kontak mata"], 0, "Komunikasi terapeutik berpusat pada pasien."],
+  ["Delegasi tugas harus mempertimbangkan \u2026", ["Kompetensi penerima dan kondisi pasien", "Kedekatan pribadi", "Usia termuda", "Keinginan keluarga", "Jadwal libur"], 0, "Delegasi mempertimbangkan kompetensi dan kondisi pasien."],
+  ["Tanda infeksi luka adalah \u2026", ["Kemerahan, bengkak, nanah", "Luka kering bersih", "Jahitan rapat", "Tidak nyeri", "Kulit pucat"], 0, "Tanda infeksi: merah, bengkak, nyeri, nanah."],
+  ["Kader kesehatan berperan sebagai \u2026", ["Penggerak masyarakat dan penghubung layanan kesehatan", "Pengganti dokter", "Penjual obat", "Petugas pajak", "Pengawas pemilu"], 0, "Kader menggerakkan masyarakat."],
+  ["Dokumentasi keperawatan harus \u2026", ["Akurat, jelas, tepat waktu", "Ditulis berhari-hari kemudian", "Singkatan tidak baku", "Dihapus tanpa jejak", "Hanya tindakan dokter"], 0, "Dokumentasi adalah bukti legal yang akurat."]
+];
+var APOTEKER_UMUM = [
+  ["Menurut UU No. 17 Tahun 2023, sediaan farmasi meliputi \u2026", ["Obat saja", "Obat, bahan obat, obat bahan alam, dan kosmetika", "Alat kesehatan dan BMHP", "Suplemen dan pangan olahan saja", "Vaksin saja"], 1, "Pasal 1 angka 13 UU 17/2023: sediaan farmasi adalah obat, bahan obat, obat bahan alam, dan kosmetika."],
+  ["Praktik kefarmasian menurut UU Kesehatan mencakup antara lain \u2026", ["Hanya penjualan obat bebas", "Pembuatan, pengendalian mutu, pengamanan, pengadaan, penyimpanan, pendistribusian, dan pelayanan obat", "Diagnosis penyakit pasien", "Tindakan operasi", "Pemeriksaan laboratorium klinik saja"], 1, "Praktik kefarmasian mencakup seluruh rantai pengelolaan dan pelayanan obat."],
+  ["Kewajiban apoteker dalam menjalankan praktik antara lain diatur dalam UU 17/2023, yaitu \u2026", ["Memberikan pelayanan sesuai standar profesi dan standar pelayanan", "Menjual obat tanpa resep untuk semua golongan", "Mendiagnosis penyakit", "Mengabaikan kode etik", "Menyerahkan obat kedaluwarsa"], 0, "Apoteker wajib berpraktik sesuai standar profesi dan standar pelayanan."],
+  ["Tenaga kefarmasian terdiri atas \u2026", ["Dokter dan perawat", "Apoteker dan tenaga vokasi farmasi", "Bidan dan radiografer", "Analis laboratorium saja", "Semua tenaga kesehatan"], 1, "Tenaga kefarmasian adalah apoteker dan tenaga vokasi farmasi."],
+  ["Syarat utama apoteker untuk menjalankan praktik adalah memiliki \u2026", ["Ijazah SMA", "Surat Tanda Registrasi (STR) dan Surat Izin Praktik (SIP) sesuai ketentuan", "Kartu anggota organisasi saja", "Pengalaman kerja tanpa pendidikan profesi", "Izin usaha perdagangan"], 1, "Praktik apoteker memerlukan STR dan SIP."],
+  ["Obat keras pada prinsipnya hanya boleh diserahkan berdasarkan \u2026", ["Permintaan pasien", "Resep dokter, kecuali pengecualian tertentu yang diatur peraturan", "Saran tetangga", "Iklan obat", "Keinginan apoteker"], 1, "Obat keras diserahkan atas resep, dengan pengecualian terbatas yang diatur."],
+  ["Pengecualian penyerahan obat keras tertentu tanpa resep menurut PP 28/2024 antara lain untuk \u2026", ["Narkotika", "Swamedikasi, penyakit kronis pada resep ulangan, penggunaan topikal, dan daftar yang ditetapkan Menteri", "Semua antibiotik tanpa batas", "Obat suntik untuk umum", "Psikotropika golongan apa pun"], 1, "PP 28/2024 Pasal 922 mengatur pengecualian terbatas; narkotika tidak termasuk."],
+  ["PP No. 28 Tahun 2024 merupakan peraturan pelaksanaan UU Kesehatan yang antara lain \u2026", ["Mencabut PP 51/2009 tentang Pekerjaan Kefarmasian", "Mengatur tarif rumah sakit saja", "Menghapus profesi apoteker", "Mengatur kurikulum farmasi", "Mengganti UU Kesehatan"], 0, "PP 28/2024 mencabut PP 51/2009; PP 51/2009 tidak lagi berlaku."],
+  ["Peredaran sediaan farmasi yang tidak memenuhi standar keamanan, khasiat, dan mutu \u2026", ["Diperbolehkan bila murah", "Dilarang dan dapat dikenai sanksi", "Hanya dikenai teguran", "Diperbolehkan untuk obat tradisional", "Urusan penjual saja"], 1, "Sediaan farmasi wajib memenuhi standar keamanan, khasiat, dan mutu."],
+  ["Pengawasan sediaan farmasi yang beredar dilakukan oleh \u2026", ["Kementerian perdagangan saja", "Pemerintah melalui BPOM sesuai kewenangan", "Organisasi profesi saja", "Rumah sakit", "Pasien"], 1, "BPOM mengawasi obat dan makanan yang beredar."],
+  ["Standar Profesi Apoteker ditetapkan melalui \u2026", ["Permenkes 72/2016", "Kepmenkes No. 13 Tahun 2023", "UU 41/1999", "PP 23/2021", "Permenkes 74/2016"], 1, "Kepmenkes 13/2023 menetapkan Standar Profesi Apoteker."],
+  ["Salah satu area kompetensi apoteker menurut Standar Profesi Apoteker adalah \u2026", ["Bedah mayor", "Komunikasi efektif", "Radiologi diagnostik", "Anestesi umum", "Patologi anatomi"], 1, "Komunikasi efektif adalah salah satu area kompetensi apoteker."],
+  ["Area kompetensi profesionalisme apoteker mencakup \u2026", ["Menjual obat sebanyak-banyaknya", "Bertindak sesuai etik, hukum, dan tanggung jawab profesi", "Mengabaikan peraturan", "Mempromosikan obat keras ke publik", "Menyerahkan tugas kepada bukan tenaga kefarmasian"], 1, "Profesionalisme berarti praktik sesuai etik dan hukum."],
+  ["Kompetensi pengelolaan praktik kefarmasian meliputi kemampuan \u2026", ["Mengelola sumber daya, sediaan farmasi, dan pelayanan kefarmasian secara bermutu", "Melakukan operasi", "Menegakkan diagnosis", "Mengatur jadwal dokter", "Mengelola keuangan negara"], 0, "Pengelolaan praktik adalah area kompetensi apoteker."],
+  ["Mawas diri dan pengembangan diri bagi apoteker berarti \u2026", ["Tidak perlu belajar lagi setelah lulus", "Mengikuti pendidikan berkelanjutan dan menilai kompetensi diri", "Hanya belajar dari iklan obat", "Menghindari pelatihan", "Menyerahkan pengembangan diri kepada atasan"], 1, "Apoteker wajib mengembangkan diri secara berkelanjutan."],
+  ["Landasan ilmiah ilmu farmasi dalam standar profesi apoteker mencakup \u2026", ["Farmakologi, farmakoterapi, dan ilmu biomedik terkait", "Astronomi", "Teknik sipil", "Hukum pidana saja", "Ekonomi makro saja"], 0, "Landasan ilmiah apoteker meliputi farmakologi dan ilmu terkait."],
+  ["Keterampilan apoteker dalam pelayanan pasien antara lain \u2026", ["Pengkajian resep dan konseling obat", "Pembedahan", "Intubasi", "Kateterisasi jantung", "Endoskopi"], 0, "Pengkajian resep dan konseling adalah keterampilan inti apoteker."],
+  ["Apoteker yang menemukan resep yang meragukan keamanannya harus \u2026", ["Langsung menyerahkan obat", "Menghubungi dokter penulis resep untuk klarifikasi", "Mengubah resep sendiri tanpa komunikasi", "Menolak pasien tanpa penjelasan", "Menyerahkan obat pengganti sembarangan"], 1, "Resep meragukan harus diklarifikasi kepada dokter."],
+  ["Permenkes No. 72 Tahun 2016 mengatur tentang \u2026", ["Standar Pelayanan Kefarmasian di Rumah Sakit", "Standar Pelayanan Kefarmasian di Puskesmas", "Standar Profesi Apoteker", "Perizinan apotek", "Harga obat"], 0, "Permenkes 72/2016 adalah standar pelayanan kefarmasian di rumah sakit."],
+  ["Pelayanan kefarmasian di rumah sakit meliputi dua kegiatan utama, yaitu \u2026", ["Operasi dan rawat inap", "Pengelolaan sediaan farmasi/alkes/BMHP dan pelayanan farmasi klinik", "Pendaftaran dan pembayaran", "Laboratorium dan radiologi", "Gizi dan laundry"], 1, "Dua kegiatan utama: pengelolaan dan pelayanan farmasi klinik."],
+  ["Instalasi farmasi rumah sakit dipimpin oleh \u2026", ["Dokter umum", "Apoteker", "Perawat senior", "Administrator rumah sakit", "Tenaga vokasi farmasi"], 1, "Instalasi farmasi RS dipimpin apoteker."],
+  ["Sistem distribusi obat dosis unit (unit dose dispensing) bertujuan \u2026", ["Menambah stok di ruangan", "Mengurangi kesalahan pemberian obat dan meningkatkan keamanan pasien", "Mempercepat penjualan obat", "Mengurangi peran apoteker", "Menghemat label obat"], 1, "Dosis unit meningkatkan keamanan dan ketepatan pemberian obat."],
+  ["Obat high-alert adalah obat yang \u2026", ["Harganya paling mahal", "Berisiko tinggi menimbulkan bahaya serius bila terjadi kesalahan penggunaan", "Paling sering diresepkan", "Tidak memerlukan resep", "Selalu berbentuk suntikan"], 1, "High-alert medication berisiko tinggi bila salah digunakan."],
+  ["Obat LASA (Look Alike Sound Alike) harus \u2026", ["Ditempatkan berdekatan agar mudah dicari", "Tidak ditempatkan berdekatan dan diberi penandaan khusus", "Diberi label yang sama", "Disimpan tanpa label", "Diserahkan tanpa pemeriksaan"], 1, "Obat LASA dipisah dan ditandai khusus untuk mencegah tertukar."],
+  ["Pengkajian resep di rumah sakit meliputi pemeriksaan \u2026", ["Hanya nama pasien", "Persyaratan administrasi, kesesuaian farmasetik, dan pertimbangan klinis", "Harga obat saja", "Tanda tangan pasien", "Warna kertas resep"], 1, "Pengkajian resep mencakup aspek administrasi, farmasetik, dan klinis."],
+  ["Rekonsiliasi obat dilakukan untuk \u2026", ["Menghitung stok gudang", "Memastikan daftar obat pasien akurat saat perpindahan pelayanan", "Menentukan harga obat", "Memusnahkan obat kedaluwarsa", "Mengatur jadwal dokter"], 1, "Rekonsiliasi mencegah duplikasi dan kelalaian obat saat transisi perawatan."],
+  ["Pemantauan Terapi Obat (PTO) bertujuan \u2026", ["Menjual obat lebih banyak", "Memastikan terapi obat efektif dan aman bagi pasien", "Mengganti diagnosis dokter", "Mengurangi jumlah apoteker", "Menentukan tarif RS"], 1, "PTO memastikan efektivitas dan keamanan terapi."],
+  ["Monitoring Efek Samping Obat (MESO) merupakan bagian dari \u2026", ["Farmakovigilans", "Farmakoekonomi", "Pengadaan obat", "Distribusi obat", "Produksi obat"], 0, "MESO adalah kegiatan farmakovigilans."],
+  ["Penyimpanan obat yang memerlukan suhu dingin (2\u20138\xB0C) harus dilakukan di \u2026", ["Suhu ruangan", "Lemari pendingin khusus obat dengan pemantauan suhu", "Freezer makanan", "Gudang tanpa ventilasi", "Mobil pengangkut biasa"], 1, "Obat rantai dingin disimpan di lemari pendingin terpantau."],
+  ["Obat emergensi di unit pelayanan harus \u2026", ["Dikunci dan tidak boleh digunakan", "Tersedia, mudah dijangkau, dan diperiksa berkala kelengkapan serta kedaluwarsanya", "Disimpan di gudang pusat saja", "Diserahkan kepada pasien pulang", "Tidak perlu dicatat"], 1, "Obat emergensi harus siap pakai dan terpantau."],
+  ["Permenkes No. 74 Tahun 2016 mengatur tentang \u2026", ["Standar Pelayanan Kefarmasian di Puskesmas", "Standar Pelayanan Kefarmasian di Rumah Sakit", "Standar Profesi Apoteker", "Harga eceran tertinggi obat", "Perizinan industri farmasi"], 0, "Permenkes 74/2016 adalah standar pelayanan kefarmasian di Puskesmas."],
+  ["Pelayanan kefarmasian di Puskesmas yang tidak memiliki apoteker \u2026", ["Tidak boleh ada pelayanan obat sama sekali", "Dilakukan secara terbatas oleh tenaga kefarmasian sesuai ketentuan", "Dilakukan oleh siapa saja", "Diserahkan kepada pasien", "Dilakukan oleh kader kesehatan"], 1, "Tanpa apoteker, pelayanan kefarmasian Puskesmas bersifat terbatas sesuai ketentuan."],
+  ["Pengelolaan obat di Puskesmas meliputi \u2026", ["Hanya penyimpanan", "Perencanaan, permintaan, penerimaan, penyimpanan, pendistribusian, pengendalian, pencatatan dan pelaporan", "Produksi obat", "Penjualan bebas", "Promosi obat"], 1, "Pengelolaan obat Puskesmas mencakup seluruh siklus logistik."],
+  ["Pelayanan Informasi Obat (PIO) di Puskesmas bertujuan \u2026", ["Mempromosikan merek obat", "Memberikan informasi obat yang akurat kepada pasien dan tenaga kesehatan", "Menjual obat", "Mengganti konsultasi dokter", "Mengurangi stok"], 1, "PIO memberikan informasi obat yang benar dan akurat."],
+  ["Konseling obat kepada pasien terutama diperlukan untuk pasien \u2026", ["Semua pasien tanpa kecuali dengan cara sama", "Pasien dengan terapi kompleks, obat khusus, atau kepatuhan rendah", "Pasien yang sudah paham", "Hanya pasien rawat inap", "Hanya pasien anak"], 1, "Konseling diprioritaskan untuk terapi kompleks dan risiko ketidakpatuhan."],
+  ["Kartu stok obat berfungsi untuk \u2026", ["Hiasan gudang", "Mencatat mutasi obat masuk dan keluar secara tertib", "Menentukan harga jual", "Mengganti resep", "Mencatat nama pasien saja"], 1, "Kartu stok mencatat mutasi persediaan obat."],
+  ["Obat yang mendekati kedaluwarsa di Puskesmas harus \u2026", ["Tetap diserahkan sampai habis tanpa perhatian", "Diprioritaskan penggunaannya sesuai FEFO dan dipantau", "Dibuang ke tempat sampah biasa", "Diberikan kepada pegawai", "Disembunyikan"], 1, "FEFO memastikan obat kedaluwarsa lebih dulu dikeluarkan lebih dulu."],
+  ["Laporan pemakaian obat di Puskesmas digunakan untuk \u2026", ["Formalitas", "Perencanaan kebutuhan obat periode berikutnya", "Menentukan gaji pegawai", "Promosi Puskesmas", "Menghitung jumlah pasien saja"], 1, "Data pemakaian menjadi dasar perencanaan kebutuhan."],
+  ["Pelayanan kefarmasian di rumah (home pharmacy care) bertujuan \u2026", ["Menjual obat ke rumah pasien", "Memantau penggunaan obat pasien di rumah, terutama pasien kronis/lansia", "Mengganti kunjungan dokter sepenuhnya", "Mengantar obat tanpa edukasi", "Mendata harta pasien"], 1, "Home pharmacy care memantau terapi pasien di rumah."],
+  ["Apoteker di Puskesmas berperan dalam upaya kesehatan masyarakat antara lain \u2026", ["Promosi penggunaan obat rasional", "Menjual obat keras bebas", "Mengabaikan program imunisasi", "Menolak program pemerintah", "Hanya melayani resep"], 0, "Apoteker mempromosikan penggunaan obat yang rasional."],
+  ["Kode Etik Apoteker Indonesia menjadi pedoman \u2026", ["Harga obat", "Perilaku profesional apoteker dalam menjalankan praktik", "Kurikulum pendidikan", "Perizinan industri", "Tarif pelayanan"], 1, "Kode etik memandu perilaku profesional apoteker."],
+  ["Apoteker dilarang melakukan perbuatan yang \u2026", ["Merendahkan martabat profesi kefarmasian", "Mengikuti pelatihan", "Berkonsultasi dengan dokter", "Memberi informasi obat", "Menolak resep palsu"], 0, "Apoteker wajib menjaga martabat profesi."],
+  ["Kerahasiaan informasi pasien dalam kode etik apoteker berarti \u2026", ["Boleh diceritakan kepada keluarga besar", "Wajib dijaga dan hanya dibuka sesuai ketentuan", "Boleh diumumkan untuk promosi", "Tidak penting", "Hanya untuk pasien rawat inap"], 1, "Apoteker wajib menjaga rahasia pasien."],
+  ["Apoteker menerima imbalan dari perusahaan farmasi untuk mengarahkan resep ke produk tertentu. Perbuatan ini \u2026", ["Diperbolehkan sebagai bonus", "Melanggar etik karena menimbulkan konflik kepentingan", "Wajib dilakukan", "Tidak diatur", "Diperbolehkan bila produk bagus"], 1, "Imbalan yang memengaruhi keputusan profesional melanggar etik."],
+  ["Hubungan apoteker dengan sejawat tenaga kesehatan harus didasarkan pada \u2026", ["Persaingan tidak sehat", "Saling menghormati dan bekerja sama demi pasien", "Merendahkan profesi lain", "Mengabaikan komunikasi", "Merebut pasien"], 1, "Kolaborasi antarprofesi demi kepentingan pasien."],
+  ["Apoteker wajib mengutamakan \u2026", ["Keuntungan apotek", "Keselamatan dan kepentingan pasien", "Keinginan perusahaan farmasi", "Kemudahan pekerjaan", "Jumlah penjualan"], 1, "Kepentingan dan keselamatan pasien adalah yang utama."],
+  ["Menyerahkan obat yang diketahui rusak/kedaluwarsa kepada pasien adalah perbuatan \u2026", ["Diperbolehkan bila pasien tidak tahu", "Melanggar etik dan hukum", "Diperbolehkan dengan diskon", "Hanya melanggar administrasi", "Diperbolehkan untuk obat bebas"], 1, "Menyerahkan obat rusak/kedaluwarsa melanggar etik dan hukum."],
+  ["Apoteker yang mengetahui rekannya melakukan pelanggaran etik sebaiknya \u2026", ["Membiarkan saja", "Mengingatkan dan/atau melaporkan melalui mekanisme organisasi profesi", "Ikut melakukan", "Menyebarkan di media sosial", "Memeras rekan tersebut"], 1, "Pelanggaran etik ditangani melalui mekanisme profesi."],
+  ["Promosi obat keras langsung kepada masyarakat umum oleh apoteker \u2026", ["Diperbolehkan", "Tidak diperbolehkan karena obat keras memerlukan resep dan pengawasan", "Wajib dilakukan", "Diperbolehkan di media sosial", "Diperbolehkan bila ada diskon"], 1, "Obat keras tidak boleh dipromosikan bebas kepada publik."],
+  ["Tanggung jawab apoteker terhadap masyarakat antara lain \u2026", ["Memberikan informasi obat yang benar dan mendorong penggunaan obat rasional", "Menjual obat sebanyak-banyaknya", "Menyembunyikan efek samping obat", "Mengabaikan keluhan pasien", "Mempromosikan swamedikasi antibiotik"], 0, "Apoteker bertanggung jawab atas informasi dan penggunaan obat rasional."]
+];
+var APOTEKER_KHUSUS = [
+  ["Penyusunan rencana praktik kefarmasian diawali dengan \u2026", ["Membeli obat sebanyak-banyaknya", "Analisis kebutuhan pelayanan dan sumber daya yang tersedia", "Menentukan harga jual", "Merekrut pegawai tanpa analisis", "Membuat promosi"], 1, "Rencana praktik disusun berdasarkan analisis kebutuhan dan sumber daya."],
+  ["Rencana kebutuhan obat disusun berdasarkan \u2026", ["Perkiraan tanpa data", "Data pemakaian sebelumnya, pola penyakit, dan sisa stok", "Keinginan pemasok", "Harga termurah saja", "Jumlah pegawai"], 1, "Perencanaan obat berbasis data pemakaian dan pola penyakit."],
+  ["Metode perencanaan obat berdasarkan konsumsi menggunakan data \u2026", ["Jumlah penduduk saja", "Pemakaian obat periode sebelumnya", "Anggaran tahun depan saja", "Jumlah dokter", "Luas gudang"], 1, "Metode konsumsi memakai data pemakaian sebelumnya."],
+  ["Stok pengaman (buffer stock) disediakan untuk \u2026", ["Menimbun obat", "Mengantisipasi keterlambatan pengiriman dan lonjakan kebutuhan", "Menjual ke fasilitas lain", "Menghindari pencatatan", "Mengisi gudang kosong"], 1, "Buffer stock mengantisipasi keterlambatan dan lonjakan kebutuhan."],
+  ["Indikator keberhasilan rencana praktik kefarmasian antara lain \u2026", ["Obat sering kosong", "Ketersediaan obat terjaga dan pelayanan sesuai standar", "Stok menumpuk kedaluwarsa", "Pasien sering mengeluh", "Anggaran tidak terserap"], 1, "Keberhasilan tampak dari ketersediaan dan mutu pelayanan."],
+  ["Penyusunan SOP pelayanan kefarmasian bertujuan \u2026", ["Menambah birokrasi", "Menyeragamkan proses agar mutu dan keselamatan terjaga", "Mengganti peran apoteker", "Menghindari audit", "Mempercepat penjualan"], 1, "SOP menyeragamkan proses demi mutu dan keselamatan."],
+  ["Evaluasi rencana praktik kefarmasian dilakukan untuk \u2026", ["Mencari kesalahan pegawai", "Menilai capaian dan memperbaiki rencana berikutnya", "Menghentikan pelayanan", "Mengurangi stok tanpa alasan", "Formalitas"], 1, "Evaluasi menilai capaian dan memperbaiki rencana."],
+  ["Kebutuhan tenaga kefarmasian direncanakan berdasarkan \u2026", ["Beban kerja dan volume pelayanan", "Usia pegawai", "Luas ruangan saja", "Jumlah kendaraan", "Keinginan pimpinan saja"], 0, "Kebutuhan tenaga berdasarkan beban kerja pelayanan."],
+  ["Prinsip FEFO dalam pengeluaran obat berarti \u2026", ["Obat yang datang pertama keluar pertama", "Obat dengan kedaluwarsa terdekat dikeluarkan lebih dulu", "Obat termahal keluar dulu", "Obat yang paling laku keluar dulu", "Obat besar keluar dulu"], 1, "FEFO: first expired first out."],
+  ["Prinsip FIFO berarti \u2026", ["Obat kedaluwarsa terdekat keluar dulu", "Obat yang pertama masuk dikeluarkan pertama", "Obat terakhir masuk keluar pertama", "Obat termurah keluar dulu", "Tidak ada urutan"], 1, "FIFO: first in first out."],
+  ["Penerimaan sediaan farmasi harus diperiksa kesesuaiannya dengan \u2026", ["Keinginan petugas gudang", "Dokumen pengiriman, jumlah, nomor batch, dan tanggal kedaluwarsa", "Harga pasar", "Nama pengemudi", "Warna kemasan saja"], 1, "Penerimaan memeriksa dokumen, jumlah, batch, dan kedaluwarsa."],
+  ["Penyimpanan narkotika dan psikotropika harus dilakukan di \u2026", ["Rak terbuka", "Lemari khusus terkunci sesuai ketentuan", "Meja pelayanan", "Gudang umum tanpa kunci", "Rumah apoteker"], 1, "Narkotika/psikotropika disimpan di lemari khusus terkunci."],
+  ["Obat rusak atau kedaluwarsa harus \u2026", ["Tetap diserahkan dengan diskon", "Dipisahkan, diberi tanda, dan dimusnahkan sesuai prosedur", "Dibuang ke sungai", "Diberikan kepada pegawai", "Dicampur dengan stok baik"], 1, "Obat rusak/kedaluwarsa dipisahkan dan dimusnahkan sesuai prosedur."],
+  ["Pemusnahan obat kedaluwarsa dilakukan dengan \u2026", ["Membakar sembarangan di halaman", "Berita acara dan saksi sesuai ketentuan", "Membuang ke tempat sampah umum", "Menjual ke pengepul", "Mengubur tanpa catatan"], 1, "Pemusnahan memerlukan berita acara dan saksi."],
+  ["Pengendalian persediaan obat bertujuan menghindari \u2026", ["Kekosongan dan penumpukan stok berlebihan", "Pelayanan kepada pasien", "Pencatatan stok", "Penggunaan obat rasional", "Audit stok"], 0, "Pengendalian persediaan mencegah kosong dan overstock."],
+  ["Stock opname dilakukan untuk \u2026", ["Menjual stok lama", "Mencocokkan stok fisik dengan catatan", "Menghitung keuntungan saja", "Mengganti kartu stok", "Menghindari audit"], 1, "Stock opname mencocokkan fisik dan catatan."],
+  ["Suhu penyimpanan obat pada suhu ruang terkendali umumnya \u2026", ["Di bawah 0\xB0C", "15\u201325\xB0C sesuai ketentuan penyimpanan", "40\xB0C", "Tidak perlu diatur", "Sama dengan suhu luar ruangan"], 1, "Suhu ruang terkendali umumnya 15\u201325\xB0C."],
+  ["Alat kesehatan yang steril harus disimpan \u2026", ["Di tempat lembap", "Sesuai petunjuk penyimpanan dan menjaga kemasan steril tetap utuh", "Dibuka sebelum dipakai lama", "Dicampur dengan bahan kimia", "Di lantai gudang"], 1, "Sterilitas alkes dijaga melalui penyimpanan yang benar."],
+  ["Pengadaan obat yang baik memperhatikan \u2026", ["Harga termurah tanpa mutu", "Mutu, ketersediaan, harga, dan legalitas pemasok", "Hubungan pribadi dengan pemasok", "Bonus untuk petugas", "Kecepatan tanpa dokumen"], 1, "Pengadaan mempertimbangkan mutu, harga, dan legalitas."],
+  ["Distribusi obat ke unit pelayanan harus disertai \u2026", ["Dokumen serah terima yang jelas", "Tanpa catatan", "Pesan lisan saja", "Foto petugas", "Kuitansi kosong"], 0, "Distribusi memerlukan dokumen serah terima."],
+  ["BMHP adalah singkatan dari \u2026", ["Bahan Medis Habis Pakai", "Bahan Makanan Hasil Pertanian", "Badan Medis Harian Pasien", "Bahan Mentah Hasil Produksi", "Berkas Medis Harian Pasien"], 0, "BMHP adalah Bahan Medis Habis Pakai."],
+  ["Gas medis di rumah sakit termasuk dalam pengelolaan \u2026", ["Tidak perlu dikelola", "Sediaan farmasi/alkes yang diawasi instalasi farmasi sesuai ketentuan", "Bagian dapur", "Bagian keamanan", "Pasien sendiri"], 1, "Gas medis dikelola dan diawasi sesuai ketentuan kefarmasian."],
+  ["Pengkajian resep aspek klinis meliputi pemeriksaan \u2026", ["Nama dan alamat pasien saja", "Indikasi, dosis, interaksi obat, dan kontraindikasi", "Harga obat", "Tanda tangan dokter saja", "Tanggal resep saja"], 1, "Aspek klinis: indikasi, dosis, interaksi, kontraindikasi."],
+  ["Seorang anak berat 20 kg diresepkan parasetamol 10 mg/kgBB per kali minum. Dosis sekali minum anak adalah \u2026", ["100 mg", "200 mg", "300 mg", "400 mg", "500 mg"], 1, "10 mg/kg \xD7 20 kg = 200 mg per kali minum."],
+  ["Sirup mengandung 120 mg obat per 5 ml. Volume yang diperlukan untuk dosis 180 mg adalah \u2026", ["5 ml", "6 ml", "7,5 ml", "10 ml", "12,5 ml"], 2, "180/120 \xD7 5 ml = 7,5 ml."],
+  ["Larutan stok 10% akan diencerkan menjadi 100 ml larutan 2%. Volume larutan stok yang diperlukan adalah \u2026", ["10 ml", "20 ml", "25 ml", "40 ml", "50 ml"], 1, "C1V1 = C2V2 \u2192 10% \xD7 V1 = 2% \xD7 100 ml \u2192 V1 = 20 ml."],
+  ["Pasien diresepkan obat 500 mg diminum 3 kali sehari selama 7 hari. Jumlah tablet yang diserahkan adalah \u2026", ["14 tablet", "18 tablet", "21 tablet", "24 tablet", "30 tablet"], 2, "3 \xD7 7 = 21 tablet."],
+  ["Interaksi obat yang perlu diwaspadai adalah penggunaan bersamaan \u2026", ["Parasetamol dengan air putih", "Antikoagulan dengan obat antiinflamasi nonsteroid yang meningkatkan risiko perdarahan", "Vitamin dengan makanan", "Antasida dengan air", "Obat tetes mata dengan salep kulit"], 1, "Kombinasi antikoagulan dan NSAID meningkatkan risiko perdarahan."],
+  ["Drug Related Problem (DRP) adalah \u2026", ["Harga obat yang mahal", "Kejadian terkait terapi obat yang mengganggu hasil terapi yang diinginkan", "Kekosongan stok obat", "Resep yang sulit dibaca saja", "Pasien tidak datang kontrol"], 1, "DRP adalah masalah terkait terapi obat yang memengaruhi hasil terapi."],
+  ["Konseling obat yang baik mencakup penjelasan tentang \u2026", ["Hanya harga obat", "Cara pakai, dosis, waktu minum, efek samping, dan penyimpanan obat", "Riwayat perusahaan obat", "Nama dokter saja", "Jadwal libur apotek"], 1, "Konseling menjelaskan penggunaan obat secara lengkap."],
+  ["Pasien hipertensi tidak patuh minum obat karena merasa sehat. Apoteker sebaiknya \u2026", ["Memarahi pasien", "Memberi edukasi bahwa hipertensi sering tanpa gejala dan obat harus diminum teratur", "Menghentikan obat", "Mengganti obat tanpa konsultasi", "Mengabaikan pasien"], 1, "Edukasi kepatuhan penting pada penyakit kronis tanpa gejala."],
+  ["Dispensing obat yang aman meliputi \u2026", ["Menyiapkan obat tanpa label", "Penyiapan, pemberian etiket yang jelas, dan penyerahan disertai informasi", "Menyerahkan obat dalam plastik tanpa nama", "Mengambil obat dari rak tanpa pemeriksaan", "Menyerahkan kepada anak kecil"], 1, "Dispensing aman memerlukan etiket jelas dan informasi obat."],
+  ["Etiket obat harus memuat antara lain \u2026", ["Nama pasien, nama obat, aturan pakai, dan tanggal", "Harga beli obat", "Nama pemasok", "Nomor batch saja", "Iklan apotek"], 0, "Etiket memuat identitas pasien, obat, dan aturan pakai."],
+  ["Antibiotik harus digunakan \u2026", ["Sampai gejala hilang lalu berhenti", "Sesuai resep dan dihabiskan sesuai anjuran untuk mencegah resistensi", "Dibagi dengan keluarga", "Disimpan untuk sakit berikutnya", "Dibeli bebas tanpa resep"], 1, "Antibiotik digunakan sesuai resep untuk mencegah resistensi."],
+  ["Efek samping obat yang serius harus \u2026", ["Disembunyikan dari pasien", "Dilaporkan melalui sistem farmakovigilans/MESO", "Diabaikan", "Diceritakan ke media sosial", "Ditangani dengan menambah dosis"], 1, "Efek samping serius dilaporkan melalui MESO."],
+  ["Visite apoteker bersama tim medis bertujuan \u2026", ["Mengatur jadwal operasi", "Memantau terapi obat pasien dan memberi rekomendasi kefarmasian", "Menentukan diagnosis utama", "Menghitung biaya rawat", "Mengganti perawat"], 1, "Visite memantau terapi dan memberi rekomendasi obat."],
+  ["Pelayanan farmasi khusus di rumah sakit antara lain meliputi \u2026", ["Pencampuran obat suntik steril (IV admixture) secara aseptik", "Operasi jantung", "Pemeriksaan radiologi", "Fisioterapi", "Hemodialisis oleh apoteker"], 0, "Pencampuran sediaan steril adalah pelayanan farmasi khusus."],
+  ["Penyiapan obat sitostatika (kemoterapi) harus dilakukan \u2026", ["Di ruang terbuka", "Di fasilitas khusus dengan perlindungan petugas dan teknik aseptik", "Oleh pasien sendiri", "Tanpa alat pelindung", "Di gudang obat umum"], 1, "Sitostatika disiapkan di fasilitas khusus yang aman."],
+  ["Sterilisasi sentral bertujuan \u2026", ["Mensterilkan alat kesehatan secara terpusat dan terkendali", "Mencuci pakaian pasien", "Memasak makanan pasien", "Membersihkan ruangan saja", "Mensterilkan obat oral"], 0, "Sterilisasi sentral menjamin kesterilan alat kesehatan."],
+  ["Sediaan steril yang dicampur (compounding) harus memperhatikan \u2026", ["Kecepatan saja", "Teknik aseptik, kompatibilitas, dan stabilitas sediaan", "Warna larutan", "Harga bahan", "Nama pasien saja"], 1, "Compounding steril memperhatikan asepsis, kompatibilitas, stabilitas."],
+  ["Total Parenteral Nutrition (TPN) disiapkan oleh \u2026", ["Bagian dapur", "Instalasi farmasi dengan teknik aseptik sesuai pesanan tim medis", "Keluarga pasien", "Perawat tanpa perhitungan", "Apotek luar tanpa resep"], 1, "TPN disiapkan instalasi farmasi secara aseptik."],
+  ["Pengelolaan obat untuk pasien penyakit kronis khusus (misalnya HIV/TB) memerlukan \u2026", ["Pengabaian kerahasiaan", "Kerahasiaan, kepatuhan terapi, dan pemantauan efek samping", "Penyerahan tanpa konseling", "Penghentian obat bila merasa sehat", "Pembagian obat dengan pasien lain"], 1, "Terapi kronis khusus memerlukan kerahasiaan dan kepatuhan."],
+  ["Pelayanan farmasi pada pasien geriatri perlu memperhatikan \u2026", ["Dosis sama untuk semua usia", "Perubahan fungsi ginjal/hati dan risiko polifarmasi", "Tidak perlu penyesuaian", "Obat sebanyak-banyaknya", "Mengabaikan interaksi obat"], 1, "Geriatri rentan polifarmasi dan perubahan fungsi organ."],
+  ["Farmakoekonomi adalah kajian yang membandingkan \u2026", ["Harga obat antarapotek saja", "Biaya dan konsekuensi (outcome) terapi obat", "Jumlah stok obat", "Kecepatan distribusi", "Kemasan obat"], 1, "Farmakoekonomi membandingkan biaya dan outcome terapi."],
+  ["Analisis minimisasi biaya (Cost Minimization Analysis) digunakan bila \u2026", ["Outcome terapi berbeda jauh", "Outcome kedua terapi terbukti sama, dipilih biaya terendah", "Tidak ada data biaya", "Terapi tanpa efek", "Harga obat sama"], 1, "CMA dipakai bila outcome sama; pilih biaya terendah."],
+  ["Analisis efektivitas biaya (Cost Effectiveness Analysis) mengukur outcome dalam satuan \u2026", ["Rupiah", "Satuan klinis, misalnya mmHg penurunan tekanan darah atau tahun hidup yang diselamatkan", "QALY saja", "Jumlah tablet", "Hari rawat saja"], 1, "CEA memakai outcome klinis alami."],
+  ["Analisis utilitas biaya (Cost Utility Analysis) menggunakan outcome berupa \u2026", ["QALY (Quality Adjusted Life Year)", "Rupiah", "Jumlah kunjungan", "Berat badan", "Tekanan darah"], 0, "CUA menggunakan QALY sebagai outcome."],
+  ["ICER (Incremental Cost Effectiveness Ratio) dihitung dari \u2026", ["Biaya total dibagi jumlah pasien", "Selisih biaya dibagi selisih efektivitas dua terapi", "Harga obat dibagi dosis", "Biaya promosi dibagi penjualan", "Efektivitas dibagi biaya promosi"], 1, "ICER = \u0394biaya/\u0394efektivitas."],
+  ["Analisis manfaat biaya (Cost Benefit Analysis) mengukur biaya dan manfaat dalam satuan \u2026", ["QALY", "Uang (rupiah)", "Milimeter raksa", "Jumlah tablet", "Hari"], 1, "CBA mengukur biaya dan manfaat dalam uang."],
+  ["Perspektif dalam kajian farmakoekonomi dapat berupa perspektif \u2026", ["Pasien, rumah sakit, pembayar, atau masyarakat", "Perusahaan obat saja", "Apoteker saja", "Media massa", "Tidak perlu ditentukan"], 0, "Perspektif kajian dapat dari pasien, RS, pembayar, atau masyarakat."]
+];
+var APOTEKER_FREE = [
+  ["Sediaan farmasi menurut UU 17/2023 meliputi \u2026", ["Obat, bahan obat, obat bahan alam, kosmetika", "Alat kesehatan saja", "Suplemen saja", "Vaksin saja", "BMHP"], 0, "Definisi sediaan farmasi dalam UU 17/2023."],
+  ["Permenkes 72/2016 mengatur standar pelayanan kefarmasian di \u2026", ["Rumah sakit", "Puskesmas", "Apotek", "Industri", "Klinik kecantikan"], 0, "Permenkes 72/2016 untuk rumah sakit."],
+  ["FEFO berarti obat yang \u2026", ["Kedaluwarsanya terdekat dikeluarkan dulu", "Datang pertama keluar pertama", "Termahal keluar dulu", "Paling laku keluar dulu", "Terbesar keluar dulu"], 0, "FEFO: first expired first out."],
+  ["Obat LASA harus \u2026", ["Dipisah dan ditandai khusus", "Didekatkan", "Tanpa label", "Label sama", "Disimpan terbuka"], 0, "LASA dipisah agar tidak tertukar."],
+  ["Anak 20 kg, dosis parasetamol 10 mg/kgBB. Dosis sekali minum \u2026", ["200 mg", "100 mg", "300 mg", "400 mg", "500 mg"], 0, "10 \xD7 20 = 200 mg."],
+  ["Kode Etik Apoteker menjadi pedoman \u2026", ["Perilaku profesional apoteker", "Harga obat", "Kurikulum", "Perizinan industri", "Tarif"], 0, "Kode etik memandu perilaku profesional."],
+  ["Pengkajian resep meliputi aspek \u2026", ["Administrasi, farmasetik, klinis", "Harga saja", "Nama pasien saja", "Warna kertas", "Tanda tangan pasien"], 0, "Tiga aspek pengkajian resep."],
+  ["PP 28/2024 mencabut \u2026", ["PP 51/2009 tentang Pekerjaan Kefarmasian", "UU Kesehatan", "Permenkes 72/2016", "Kepmenkes 13/2023", "Permenkes 74/2016"], 0, "PP 51/2009 dicabut PP 28/2024."],
+  ["MESO adalah bagian dari \u2026", ["Farmakovigilans", "Farmakoekonomi", "Pengadaan", "Produksi", "Distribusi"], 0, "MESO adalah farmakovigilans."],
+  ["Sirup 120 mg/5 ml, dosis 180 mg memerlukan \u2026", ["7,5 ml", "5 ml", "10 ml", "6 ml", "12,5 ml"], 0, "180/120 \xD7 5 = 7,5 ml."],
+  ["Standar Profesi Apoteker ditetapkan Kepmenkes \u2026", ["13/2023", "72/2016", "74/2016", "41/1999", "23/2021"], 0, "Kepmenkes 13/2023."],
+  ["Obat high-alert adalah obat \u2026", ["Berisiko tinggi bila salah digunakan", "Termahal", "Paling laku", "Tanpa resep", "Selalu suntikan"], 0, "High-alert berisiko bahaya serius."],
+  ["Konseling obat menjelaskan \u2026", ["Cara pakai, dosis, efek samping, penyimpanan", "Harga saja", "Nama perusahaan", "Jadwal libur", "Nama dokter saja"], 0, "Konseling menjelaskan penggunaan obat."],
+  ["ICER dihitung dari \u2026", ["Selisih biaya dibagi selisih efektivitas", "Biaya total dibagi pasien", "Harga dibagi dosis", "Promosi dibagi penjualan", "Efektivitas dibagi promosi"], 0, "ICER = \u0394biaya/\u0394efektivitas."],
+  ["Narkotika disimpan di \u2026", ["Lemari khusus terkunci", "Rak terbuka", "Meja pelayanan", "Gudang tanpa kunci", "Rumah apoteker"], 0, "Narkotika di lemari khusus terkunci."],
+  ["Untuk mencegah resistensi, antibiotik harus \u2026", ["Digunakan sesuai resep dan anjuran dokter", "Dihentikan saat gejala hilang", "Dibagi dengan keluarga", "Disimpan untuk sakit berikutnya", "Dibeli bebas tanpa resep"], 0, "Antibiotik digunakan sesuai resep."],
+  ["Permenkes 74/2016 mengatur pelayanan kefarmasian di \u2026", ["Puskesmas", "Rumah sakit", "Industri", "Apotek", "Klinik"], 0, "Permenkes 74/2016 untuk Puskesmas."],
+  ["Rekonsiliasi obat bertujuan \u2026", ["Memastikan daftar obat pasien akurat saat transisi pelayanan", "Menghitung stok", "Menentukan harga", "Memusnahkan obat", "Mengatur jadwal dokter"], 0, "Rekonsiliasi mencegah kesalahan obat saat transisi."],
+  ["QALY digunakan dalam analisis \u2026", ["Utilitas biaya (CUA)", "Minimisasi biaya", "Manfaat biaya", "Efektivitas biaya klinis", "Stok obat"], 0, "CUA menggunakan QALY."],
+  ["Etiket obat memuat \u2026", ["Nama pasien, obat, aturan pakai", "Harga beli", "Nama pemasok", "Iklan", "Nomor batch saja"], 0, "Etiket memuat identitas dan aturan pakai."],
+  ["Dalam menjalankan praktik, hal utama yang wajib diutamakan apoteker adalah \u2026", ["Keselamatan dan kepentingan pasien", "Keuntungan apotek", "Perusahaan farmasi", "Jumlah penjualan", "Kemudahan kerja"], 0, "Keselamatan pasien adalah yang utama."],
+  ["Stock opname bertujuan \u2026", ["Mencocokkan stok fisik dan catatan", "Menjual stok", "Menghitung untung saja", "Mengganti kartu stok", "Menghindari audit"], 0, "Stock opname mencocokkan fisik-catatan."],
+  ["Pencampuran obat suntik steril dilakukan dengan \u2026", ["Teknik aseptik", "Ruang terbuka", "Tanpa APD", "Oleh pasien", "Di gudang umum"], 0, "Sediaan steril memerlukan teknik aseptik."],
+  ["Resep yang meragukan harus \u2026", ["Diklarifikasi ke dokter penulis resep", "Langsung diserahkan", "Diubah sendiri", "Ditolak tanpa penjelasan", "Diganti sembarangan"], 0, "Klarifikasi kepada dokter."]
+];
+var DOSEN_KHUSUS = [
+  ["Tri Dharma Perguruan Tinggi terdiri atas \u2026", ["Pendidikan, penelitian, dan pengabdian kepada masyarakat", "Pengajaran, ujian, dan wisuda", "Penelitian, publikasi, dan paten", "Pendidikan, akreditasi, dan audit", "Pengabdian, birokrasi, dan keuangan"], 0, "Tri Dharma: pendidikan-pengajaran, penelitian, pengabdian masyarakat."],
+  ["Plagiarisme dalam karya ilmiah adalah \u2026", ["Mengutip dengan mencantumkan sumber", "Mengambil karya orang lain dan mengakuinya sebagai karya sendiri tanpa atribusi", "Menulis ulang dengan bahasa sendiri dan sitasi", "Menggunakan data sendiri", "Menerjemahkan dengan izin"], 1, "Plagiarisme adalah pengakuan karya orang lain tanpa atribusi."],
+  ["Dosen menerima hadiah dari mahasiswa agar nilai diubah. Perbuatan ini \u2026", ["Wajar sebagai terima kasih", "Melanggar etika dan integritas akademik", "Diperbolehkan bila hadiah kecil", "Hak dosen", "Tidak diatur"], 1, "Menerima imbalan untuk mengubah nilai melanggar etika."],
+  ["Integritas akademik menuntut dosen untuk \u2026", ["Memalsukan data penelitian demi publikasi", "Jujur dalam penelitian, pengajaran, dan penilaian", "Menyalin karya mahasiswa", "Mengabaikan sitasi", "Menjual nilai"], 1, "Integritas akademik adalah kejujuran ilmiah."],
+  ["Konflik kepentingan dalam penelitian harus \u2026", ["Disembunyikan", "Diungkapkan secara transparan kepada pihak terkait", "Dimanfaatkan untuk keuntungan pribadi", "Diabaikan", "Dijadikan rahasia selamanya"], 1, "Konflik kepentingan wajib diungkapkan."],
+  ["Dosen wajib menjaga kerahasiaan data pribadi mahasiswa karena \u2026", ["Tidak penting", "Bagian dari etika profesi dan perlindungan data pribadi", "Hanya untuk mahasiswa berprestasi", "Menghambat pengajaran", "Syarat akreditasi saja"], 1, "Kerahasiaan data mahasiswa adalah kewajiban etis."],
+  ["Jabatan fungsional dosen dari yang terendah adalah \u2026", ["Guru Besar, Lektor Kepala, Lektor, Asisten Ahli", "Asisten Ahli, Lektor, Lektor Kepala, Guru Besar (Profesor)", "Lektor, Asisten Ahli, Guru Besar, Lektor Kepala", "Asisten Ahli, Guru Besar, Lektor, Lektor Kepala", "Profesor, Asisten Ahli, Lektor, Lektor Kepala"], 1, "Jenjang jabatan fungsional dosen: Asisten Ahli sampai Guru Besar."],
+  ["Sertifikasi dosen bertujuan untuk \u2026", ["Menambah beban administrasi", "Mengakui profesionalisme dosen sebagai pendidik profesional", "Mengganti jabatan fungsional", "Menentukan gaji pokok saja", "Syarat menjadi rektor"], 1, "Sertifikasi mengakui dosen sebagai pendidik profesional."],
+  ["Dosen yang memanipulasi data penelitian melanggar prinsip \u2026", ["Kejujuran ilmiah", "Kebebasan akademik", "Otonomi kampus", "Efisiensi", "Kreativitas"], 0, "Manipulasi data melanggar kejujuran ilmiah."],
+  ["Etika dalam penilaian mahasiswa menuntut dosen menilai \u2026", ["Berdasarkan kedekatan pribadi", "Objektif berdasarkan capaian belajar dan rubrik yang jelas", "Berdasarkan kemampuan membayar", "Sama rata tanpa melihat hasil", "Berdasarkan asal daerah"], 1, "Penilaian harus objektif dan berbasis capaian."],
+  ["Kebebasan akademik dosen dibatasi oleh \u2026", ["Tidak ada batas", "Etika ilmiah, hukum, dan tanggung jawab akademik", "Keinginan mahasiswa", "Pendapat masyarakat saja", "Media sosial"], 1, "Kebebasan akademik berjalan dengan etika dan hukum."],
+  ["Dosen menyebarkan soal ujian kepada mahasiswa tertentu sebelum ujian. Ini adalah \u2026", ["Bantuan belajar", "Pelanggaran etika dan keadilan penilaian", "Hak dosen", "Strategi mengajar", "Tidak masalah"], 1, "Membocorkan soal melanggar etika dan keadilan."],
+  ["Rencana Pembelajaran Semester (RPS) memuat antara lain \u2026", ["Capaian pembelajaran, materi, metode, dan penilaian mata kuliah", "Jadwal libur dosen", "Anggaran fakultas", "Daftar wisudawan", "Struktur organisasi kampus"], 0, "RPS memuat capaian, materi, metode, dan penilaian."],
+  ["Capaian pembelajaran lulusan (CPL) adalah \u2026", ["Nilai akhir mahasiswa", "Kemampuan yang harus dimiliki lulusan setelah menyelesaikan program studi", "Jumlah SKS", "Judul skripsi", "Jadwal kuliah"], 1, "CPL adalah profil kemampuan lulusan."],
+  ["Pembelajaran berpusat pada mahasiswa (student-centered learning) menekankan \u2026", ["Dosen berceramah terus", "Mahasiswa aktif membangun pengetahuan melalui diskusi, proyek, dan pemecahan masalah", "Mahasiswa menghafal buku", "Tidak ada penilaian", "Kuliah tanpa dosen"], 1, "SCL menempatkan mahasiswa sebagai pembelajar aktif."],
+  ["Penilaian formatif bertujuan untuk \u2026", ["Menentukan nilai akhir saja", "Memberi umpan balik selama proses belajar untuk perbaikan", "Menghukum mahasiswa", "Mengganti ujian akhir", "Menentukan kelulusan"], 1, "Penilaian formatif memberi umpan balik perbaikan."],
+  ["Rubrik penilaian digunakan untuk \u2026", ["Mempercepat penilaian tanpa kriteria", "Menilai secara konsisten dan transparan berdasarkan kriteria", "Mengurangi jumlah tugas", "Mengganti kehadiran", "Menentukan jadwal ujian"], 1, "Rubrik membuat penilaian konsisten dan transparan."],
+  ["Metode studi kasus dalam pembelajaran bermanfaat untuk \u2026", ["Menghafal definisi", "Melatih analisis dan pengambilan keputusan pada situasi nyata", "Mengurangi diskusi", "Mengganti praktikum", "Menilai kehadiran"], 1, "Studi kasus melatih analisis situasi nyata."],
+  ["Dosen menghadapi mahasiswa dengan kebutuhan khusus. Sikap yang tepat \u2026", ["Mengabaikan", "Memberi akomodasi pembelajaran yang wajar sesuai kebutuhan", "Menurunkan standar kelulusan tanpa dasar", "Memisahkan dari kelas selamanya", "Meminta mahasiswa berhenti kuliah"], 1, "Akomodasi wajar mendukung pembelajaran inklusif."],
+  ["Umpan balik yang efektif kepada mahasiswa bersifat \u2026", ["Umum dan terlambat", "Spesifik, tepat waktu, dan menunjukkan cara perbaikan", "Hanya berisi kritik", "Diberikan di depan kelas untuk mempermalukan", "Tanpa contoh"], 1, "Umpan balik efektif spesifik dan konstruktif."],
+  ["Pembelajaran daring yang baik memerlukan \u2026", ["Materi diunggah tanpa interaksi", "Desain interaksi, materi terstruktur, dan penilaian yang jelas", "Tidak ada tenggat tugas", "Kamera selalu mati", "Tanpa umpan balik"], 1, "Pembelajaran daring memerlukan desain interaksi yang baik."],
+  ["Taksonomi Bloom tingkat tertinggi dalam ranah kognitif adalah \u2026", ["Mengingat", "Mencipta (create)", "Memahami", "Menerapkan", "Menganalisis"], 1, "Tingkat tertinggi taksonomi Bloom revisi adalah mencipta."],
+  ["Dosen sebagai fasilitator pembelajaran berperan \u2026", ["Satu-satunya sumber pengetahuan", "Membimbing dan memfasilitasi mahasiswa mencapai capaian belajar", "Menentukan semua jawaban", "Menghindari diskusi", "Hanya memberi nilai"], 1, "Dosen fasilitator membimbing proses belajar mahasiswa."],
+  ["Evaluasi pembelajaran di akhir semester digunakan untuk \u2026", ["Formalitas", "Menilai ketercapaian capaian pembelajaran dan memperbaiki perkuliahan berikutnya", "Menghukum mahasiswa", "Menentukan gaji dosen", "Mengganti kurikulum tanpa kajian"], 1, "Evaluasi menilai capaian dan memperbaiki pembelajaran."],
+  ["Microteaching dalam seleksi dosen bertujuan menilai \u2026", ["Kemampuan menulis artikel", "Keterampilan mengajar calon dosen dalam praktik mengajar singkat", "Kemampuan administrasi", "Penguasaan bahasa asing saja", "Kesehatan jasmani"], 1, "Microteaching menilai keterampilan mengajar."],
+  ["Bimbingan akademik kepada mahasiswa bertujuan \u2026", ["Menentukan nilai mahasiswa", "Membantu mahasiswa merencanakan studi dan mengatasi kesulitan akademik", "Mengganti peran orang tua sepenuhnya", "Mengatur keuangan mahasiswa", "Menentukan pekerjaan mahasiswa"], 1, "Bimbingan akademik membantu perencanaan dan kesulitan studi."],
+  ["Rumusan masalah penelitian yang baik harus \u2026", ["Sangat luas dan tidak terukur", "Jelas, spesifik, dan dapat diteliti", "Sudah mengandung jawaban pasti", "Tidak perlu variabel", "Sama dengan judul"], 1, "Rumusan masalah harus jelas dan dapat diteliti."],
+  ["Hipotesis penelitian adalah \u2026", ["Kesimpulan akhir", "Dugaan sementara yang akan diuji kebenarannya", "Data hasil penelitian", "Teori yang sudah pasti", "Sampel penelitian"], 1, "Hipotesis adalah dugaan sementara yang diuji."],
+  ["Variabel terikat adalah variabel yang \u2026", ["Memengaruhi variabel lain", "Dipengaruhi oleh variabel bebas", "Selalu berupa kategori", "Tidak dapat diukur", "Sama dengan populasi"], 1, "Variabel terikat dipengaruhi variabel bebas."],
+  ["Validitas instrumen penelitian menunjukkan \u2026", ["Konsistensi hasil pengukuran", "Ketepatan instrumen mengukur yang seharusnya diukur", "Jumlah responden", "Kecepatan pengisian", "Harga instrumen"], 1, "Validitas adalah ketepatan pengukuran."],
+  ["Reliabilitas instrumen menunjukkan \u2026", ["Ketepatan konsep", "Konsistensi hasil pengukuran bila diulang", "Jumlah pertanyaan", "Kemudahan bahasa", "Kebaruan instrumen"], 1, "Reliabilitas adalah konsistensi pengukuran."],
+  ["Penelitian kualitatif bertujuan utama untuk \u2026", ["Menguji hipotesis statistik", "Memahami makna dan fenomena secara mendalam", "Menghitung rata-rata populasi", "Membuat generalisasi angka", "Mengukur variabel dengan kuesioner tertutup saja"], 1, "Penelitian kualitatif memahami fenomena secara mendalam."],
+  ["Sampel acak (random sampling) bertujuan agar \u2026", ["Peneliti mudah memilih teman", "Setiap anggota populasi berpeluang sama terpilih sehingga representatif", "Sampel selalu kecil", "Hasil selalu signifikan", "Tidak perlu populasi"], 1, "Random sampling memberi peluang sama dan representativitas."],
+  ["Etika penelitian yang melibatkan manusia mengharuskan \u2026", ["Persetujuan responden dan perlindungan kerahasiaan", "Memaksa partisipasi", "Menyembunyikan risiko penelitian", "Menggunakan data tanpa izin", "Memberi imbalan berlebihan"], 0, "Penelitian manusia memerlukan persetujuan dan kerahasiaan."],
+  ["Publikasi hasil penelitian di jurnal ilmiah melalui proses \u2026", ["Tanpa penilaian", "Penelaahan sejawat (peer review)", "Voting mahasiswa", "Persetujuan keluarga", "Undian"], 1, "Artikel jurnal melalui peer review."],
+  ["Sitasi dalam karya ilmiah berfungsi untuk \u2026", ["Memperpanjang tulisan", "Mengakui sumber dan menghindari plagiarisme", "Menambah nilai", "Mengganti analisis", "Mengisi halaman"], 1, "Sitasi mengakui sumber dan mencegah plagiarisme."],
+  ["Data penelitian yang tidak sesuai hipotesis harus \u2026", ["Diubah agar sesuai", "Dilaporkan apa adanya dan dianalisis secara jujur", "Dibuang tanpa catatan", "Disembunyikan", "Diganti data orang lain"], 1, "Data dilaporkan apa adanya secara jujur."],
+  ["Luaran penelitian dosen dapat berupa \u2026", ["Artikel ilmiah, buku, paten, atau teknologi tepat guna", "Hanya laporan keuangan", "Jadwal kuliah", "Daftar hadir", "Notulen rapat"], 0, "Luaran penelitian beragam termasuk publikasi dan paten."],
+  ["Pengabdian kepada masyarakat oleh dosen bertujuan \u2026", ["Mencari keuntungan pribadi", "Menerapkan ilmu untuk memecahkan masalah dan memberdayakan masyarakat", "Mengganti pemerintah daerah", "Menjual produk kampus", "Mengumpulkan data tanpa izin"], 1, "Pengabdian menerapkan ilmu bagi masyarakat."],
+  ["Program pengabdian yang baik diawali dengan \u2026", ["Menentukan kegiatan tanpa survei", "Identifikasi kebutuhan dan masalah masyarakat sasaran", "Membagikan bantuan tanpa pendampingan", "Menentukan anggaran saja", "Membuat laporan akhir"], 1, "Pengabdian diawali identifikasi kebutuhan masyarakat."],
+  ["Pemberdayaan masyarakat berarti \u2026", ["Masyarakat bergantung selamanya pada bantuan", "Masyarakat mampu mandiri memecahkan masalahnya", "Dosen mengambil alih semua keputusan", "Bantuan sekali lalu ditinggal", "Masyarakat menjadi objek pasif"], 1, "Pemberdayaan menumbuhkan kemandirian masyarakat."],
+  ["Kuliah Kerja Nyata (KKN) adalah bentuk \u2026", ["Penelitian laboratorium", "Pengabdian mahasiswa kepada masyarakat sebagai bagian pendidikan", "Magang industri", "Ujian akhir", "Praktik mengajar"], 1, "KKN adalah pengabdian mahasiswa kepada masyarakat."],
+  ["Evaluasi program pengabdian dilakukan untuk \u2026", ["Formalitas laporan", "Menilai manfaat dan keberlanjutan program bagi masyarakat", "Menghabiskan anggaran", "Menentukan nilai mahasiswa saja", "Mengganti program tanpa kajian"], 1, "Evaluasi menilai manfaat dan keberlanjutan pengabdian."],
+  ["Kemitraan dalam pengabdian masyarakat dapat dilakukan dengan \u2026", ["Pemerintah daerah, kelompok masyarakat, dan dunia usaha", "Tidak boleh bermitra", "Hanya sesama dosen", "Hanya mahasiswa", "Pihak asing tanpa izin"], 0, "Pengabdian bermitra dengan berbagai pihak terkait."],
+  ["Hasil penelitian dosen yang diterapkan untuk masyarakat merupakan wujud \u2026", ["Plagiarisme", "Hilirisasi ilmu pengetahuan melalui pengabdian", "Konflik kepentingan", "Pelanggaran etik", "Birokrasi"], 1, "Penerapan hasil riset adalah hilirisasi ilmu."],
+  ["Pengabdian masyarakat harus menghormati \u2026", ["Nilai dan budaya masyarakat setempat", "Keinginan dosen saja", "Kepentingan sponsor saja", "Tidak ada yang perlu dihormati", "Hanya aturan kampus"], 0, "Pengabdian menghormati nilai budaya setempat."],
+  ["Indikator keberhasilan pengabdian antara lain \u2026", ["Jumlah spanduk terpasang", "Perubahan pengetahuan/keterampilan dan kemandirian masyarakat sasaran", "Besarnya anggaran terpakai", "Jumlah foto kegiatan", "Lamanya acara"], 1, "Keberhasilan pengabdian tampak dari perubahan dan kemandirian masyarakat."],
+  ["Dosen membimbing mahasiswa dalam pengabdian berperan sebagai \u2026", ["Penonton", "Fasilitator dan pendamping kegiatan mahasiswa di masyarakat", "Pengganti masyarakat", "Penentu nilai tanpa proses", "Penyandang dana pribadi"], 1, "Dosen mendampingi mahasiswa dalam pengabdian."],
+  ["Keberlanjutan program pengabdian dijaga dengan \u2026", ["Ketergantungan pada dosen", "Pelatihan kader lokal dan pendampingan bertahap", "Bantuan sekali besar", "Tidak ada tindak lanjut", "Menutup program setelah laporan"], 1, "Kader lokal menjaga keberlanjutan program."],
+  ["Laporan pengabdian kepada masyarakat harus \u2026", ["Dibuat tanpa data kegiatan", "Menggambarkan proses, hasil, dan manfaat kegiatan secara jujur", "Hanya berisi foto", "Menyalin laporan tahun lalu", "Tidak perlu diserahkan"], 1, "Laporan pengabdian jujur dan berbasis data kegiatan."]
+];
+var DOSEN_UMUM = [
+  ["Semua dosen adalah pendidik. Sebagian pendidik adalah peneliti. Kesimpulan yang pasti benar adalah \u2026", ["Semua dosen adalah peneliti", "Sebagian dosen mungkin peneliti, tetapi tidak dapat dipastikan dari premis", "Tidak ada dosen yang peneliti", "Semua peneliti adalah dosen", "Sebagian pendidik bukan dosen"], 1, "Premis tidak menjamin sebagian dosen adalah peneliti."],
+  ["Jika hujan turun, jalanan basah. Jalanan tidak basah. Kesimpulan yang sah adalah \u2026", ["Hujan turun", "Hujan tidak turun", "Jalanan kering karena panas", "Tidak dapat disimpulkan apa pun", "Hujan akan turun"], 1, "Modus tollens: akibat tidak ada, maka sebab tidak ada."],
+  ["Deret angka 2, 6, 12, 20, 30, \u2026 bilangan berikutnya adalah \u2026", ["36", "40", "42", "44", "48"], 2, "Selisih bertambah 4,6,8,10, berikutnya 12 sehingga 30+12=42."],
+  ["Sebuah program studi memiliki 120 mahasiswa. Jika 25% lulus tepat waktu, jumlah yang lulus tepat waktu adalah \u2026", ["20 orang", "25 orang", "30 orang", "35 orang", "40 orang"], 2, "25% \xD7 120 = 30 orang."],
+  ["Analisis SWOT digunakan untuk menilai \u2026", ["Kekuatan, kelemahan, peluang, dan ancaman", "Keuangan saja", "Jumlah mahasiswa", "Kualitas gedung", "Jadwal kuliah"], 0, "SWOT: strengths, weaknesses, opportunities, threats."],
+  ["Berpikir kritis dalam memecahkan masalah ditandai dengan \u2026", ["Menerima informasi pertama", "Memeriksa bukti, asumsi, dan berbagai sudut pandang sebelum menyimpulkan", "Mengikuti pendapat mayoritas", "Menghindari data", "Memutuskan berdasarkan emosi"], 1, "Berpikir kritis memeriksa bukti dan asumsi."],
+  ["Berpikir kreatif dalam pembelajaran tampak ketika dosen \u2026", ["Menggunakan metode yang sama selalu", "Merancang cara baru yang inovatif untuk mencapai capaian belajar", "Menghafal buku teks", "Menghindari teknologi", "Menolak perubahan"], 1, "Kreativitas adalah menghasilkan cara baru yang bermanfaat."],
+  ["Berpikir strategis berarti \u2026", ["Memikirkan langkah jangka pendek saja", "Merencanakan tindakan dengan mempertimbangkan tujuan jangka panjang dan lingkungan", "Bertindak tanpa rencana", "Meniru pesaing", "Menghindari risiko sepenuhnya"], 1, "Berpikir strategis berorientasi jangka panjang."],
+  ["Data menunjukkan nilai mahasiswa naik setelah metode diskusi diterapkan, tetapi bersamaan dengan itu soal ujian dibuat lebih mudah. Kesimpulan bahwa diskusi menyebabkan kenaikan nilai \u2026", ["Pasti benar", "Belum dapat dipastikan karena ada faktor pengganggu", "Pasti salah", "Tidak perlu data tambahan", "Benar karena nilai naik"], 1, "Ada variabel pengganggu sehingga sebab-akibat belum pasti."],
+  ["Jika A lebih tinggi dari B, dan B lebih tinggi dari C, maka \u2026", ["C lebih tinggi dari A", "A lebih tinggi dari C", "A sama dengan C", "B paling tinggi", "Tidak dapat ditentukan"], 1, "Relasi transitif: A > B > C maka A > C."],
+  ["Sebuah kelas berisi 40 mahasiswa, perbandingan laki-laki dan perempuan 3:5. Jumlah mahasiswa perempuan adalah \u2026", ["15 orang", "20 orang", "25 orang", "30 orang", "35 orang"], 2, "Perempuan = 5/8 \xD7 40 = 25 orang."],
+  ["Langkah pertama pemecahan masalah yang sistematis adalah \u2026", ["Langsung mencoba solusi", "Mengidentifikasi dan merumuskan masalah dengan jelas", "Menyalahkan pihak lain", "Membuat laporan akhir", "Mengumpulkan anggaran"], 1, "Pemecahan masalah dimulai dari perumusan masalah."],
+  ["Korelasi antara dua variabel tidak selalu berarti \u2026", ["Ada hubungan", "Hubungan sebab-akibat", "Data dapat dianalisis", "Variabel dapat diukur", "Ada pola"], 1, "Korelasi tidak membuktikan kausalitas."],
+  ["Rata-rata nilai 5 mahasiswa adalah 80. Jika satu mahasiswa bernilai 100 dikeluarkan, rata-rata 4 mahasiswa sisanya adalah \u2026", ["70", "75", "78", "80", "85"], 1, "Total 400\u2212100=300; 300/4=75."],
+  ["Argumentasi yang kuat harus didukung oleh \u2026", ["Pendapat pribadi saja", "Bukti dan penalaran yang logis", "Suara paling keras", "Jumlah pengikut", "Pengulangan pernyataan"], 1, "Argumentasi kuat berbasis bukti dan logika."],
+  ["Sebuah kebijakan dinilai dari dampak jangka panjang dan alternatifnya. Cara berpikir ini termasuk \u2026", ["Berpikir strategis", "Berpikir impulsif", "Berpikir sempit", "Menghafal", "Meniru"], 0, "Mempertimbangkan dampak jangka panjang adalah berpikir strategis."],
+  ["Jika semua A adalah B, dan semua B adalah C, maka \u2026", ["Semua C adalah A", "Semua A adalah C", "Sebagian A bukan C", "Tidak ada A yang C", "Semua B adalah A"], 1, "Silogisme: A\u2282B\u2282C maka A\u2282C."],
+  ["Harga sebuah buku naik dari Rp80.000 menjadi Rp100.000. Persentase kenaikannya adalah \u2026", ["20%", "25%", "30%", "15%", "10%"], 1, "Kenaikan 20.000/80.000 = 25%."],
+  ["Dalam mengambil keputusan, mempertimbangkan berbagai alternatif dan konsekuensinya menunjukkan \u2026", ["Berpikir analitis", "Berpikir tergesa", "Mengikuti intuisi saja", "Menghindari tanggung jawab", "Menunda selamanya"], 0, "Analisis alternatif adalah berpikir analitis."],
+  ["Pola huruf A, C, F, J, O, \u2026 huruf berikutnya adalah \u2026", ["S", "T", "U", "R", "V"], 2, "Selisih posisi +2,+3,+4,+5, berikutnya +6: O(15)+6=U(21)."],
+  ["Integritas akademik mahasiswa ditunjukkan dengan \u2026", ["Menyalin tugas teman", "Mengerjakan tugas sendiri dan mencantumkan sumber kutipan", "Membeli skripsi", "Memalsukan data praktikum", "Menyontek saat ujian"], 1, "Integritas akademik adalah kejujuran dalam karya ilmiah."],
+  ["Motivasi berprestasi yang tinggi ditandai dengan \u2026", ["Menghindari tantangan", "Menetapkan target, berusaha keras, dan belajar dari kegagalan", "Bergantung pada orang lain", "Cepat menyerah", "Tidak peduli hasil"], 1, "Motivasi berprestasi mendorong target dan ketekunan."],
+  ["Belajar berkelanjutan (lifelong learning) berarti \u2026", ["Berhenti belajar setelah lulus", "Terus mengembangkan pengetahuan dan keterampilan sepanjang hayat", "Hanya belajar saat ujian", "Belajar hanya dari buku", "Tidak perlu pelatihan"], 1, "Pembelajaran sepanjang hayat terus berlanjut."],
+  ["Keterampilan interpersonal yang baik meliputi \u2026", ["Mengabaikan perasaan orang lain", "Empati, komunikasi efektif, dan kerja sama", "Mendominasi pembicaraan", "Menghindari tim", "Menilai orang lain"], 1, "Interpersonal yang baik berbasis empati dan komunikasi."],
+  ["Perilaku kolaboratif dalam tim ditunjukkan dengan \u2026", ["Menyimpan informasi sendiri", "Berbagi tugas, saling membantu, dan menghargai kontribusi anggota", "Mengambil semua kredit", "Menolak diskusi", "Bekerja sendiri"], 1, "Kolaborasi adalah berbagi dan saling menghargai."],
+  ["Kemampuan sosial dosen dalam menghadapi mahasiswa yang berbeda pendapat adalah \u2026", ["Memarahi mahasiswa", "Mendengarkan dan berdiskusi secara terbuka dan santun", "Mengabaikan mahasiswa", "Menurunkan nilai mahasiswa", "Mengusir dari kelas"], 1, "Perbedaan pendapat dihadapi dengan diskusi santun."],
+  ["Mahasiswa yang cemas menghadapi ujian dapat dibantu dosen dengan \u2026", ["Menambah tekanan", "Memberi kejelasan materi/kisi-kisi dan dukungan belajar", "Mengabaikan kecemasan", "Membandingkan dengan mahasiswa lain", "Mengancam nilai"], 1, "Kejelasan dan dukungan mengurangi kecemasan ujian."],
+  ["Kecerdasan emosional dalam profesi dosen penting untuk \u2026", ["Mengendalikan emosi dan membangun hubungan positif dengan mahasiswa", "Menentukan nilai secara subjektif", "Menghindari mahasiswa", "Menunjukkan kekuasaan", "Mengganti kompetensi akademik"], 0, "Kecerdasan emosional mendukung hubungan positif."],
+  ["Dosen yang reflektif terhadap pengajarannya akan \u2026", ["Merasa selalu benar", "Mengevaluasi diri dan memperbaiki metode mengajar", "Menyalahkan mahasiswa", "Tidak mengubah apa pun", "Menghindari umpan balik"], 1, "Refleksi mendorong perbaikan pengajaran."],
+  ["Sikap terbuka terhadap kritik menunjukkan \u2026", ["Kelemahan dosen", "Kedewasaan profesional dan kemauan berkembang", "Tidak percaya diri", "Pelanggaran etika", "Kehilangan wibawa"], 1, "Terbuka pada kritik adalah kedewasaan profesional."],
+  ["Mahasiswa dengan gaya belajar visual terbantu dengan \u2026", ["Hanya ceramah lisan", "Diagram, gambar, dan peta konsep", "Hanya diskusi suara", "Hanya praktik lapangan", "Tanpa media"], 1, "Pembelajar visual terbantu media gambar."],
+  ["Rasa percaya diri yang sehat pada dosen tampak dari \u2026", ["Merendahkan orang lain", "Yakin pada kemampuan sambil tetap mau belajar", "Tidak mau dikritik", "Merasa paling tahu", "Menghindari tantangan"], 1, "Percaya diri sehat disertai kemauan belajar."],
+  ["Manajemen stres yang baik bagi dosen antara lain \u2026", ["Bekerja tanpa istirahat", "Mengatur waktu, berolahraga, dan mencari dukungan bila perlu", "Melampiaskan ke mahasiswa", "Mengabaikan kesehatan", "Menunda semua pekerjaan"], 1, "Manajemen stres menjaga kesehatan dan kinerja."],
+  ["Empati dosen kepada mahasiswa berarti \u2026", ["Menyetujui semua permintaan mahasiswa", "Memahami perasaan dan sudut pandang mahasiswa", "Memberi nilai tinggi kepada semua", "Menghindari aturan", "Menggantikan usaha mahasiswa"], 1, "Empati adalah memahami perasaan orang lain."],
+  ["Ketekunan (grit) dalam pengembangan karier akademik ditunjukkan dengan \u2026", ["Menyerah saat artikel ditolak jurnal", "Terus memperbaiki karya dan mencoba lagi secara konsisten", "Menyalin karya orang lain", "Menghindari penelitian", "Berganti profesi segera"], 1, "Grit adalah ketekunan jangka panjang."],
+  ['"The research findings suggest that regular exercise improves memory." The word "suggest" in the sentence is closest in meaning to \u2026', ["Prove absolutely", "Indicate", "Deny", "Ignore", "Repeat"], 1, "Suggest berarti menunjukkan/mengindikasikan."],
+  ['"Students are required to submit their assignments before the deadline." The sentence means students \u2026', ["May submit anytime", "Must submit on time", "Should not submit", "Have submitted already", "Will be punished"], 1, "Are required to berarti wajib."],
+  ["Choose the correct sentence in the simple present tense.", ["She don't like coffee.", "She doesn't likes coffee.", "She doesn't like coffee.", "She not like coffee.", "She isn't like coffee."], 2, "Bentuk negatif present tense: doesn't + verb dasar."],
+  ['"The university will hold an international conference next month." The word "hold" means \u2026', ["Carry", "Organize/conduct", "Cancel", "Postpone", "Attend"], 1, "Hold a conference berarti menyelenggarakan konferensi."],
+  ['"Despite the heavy rain, the seminar continued as scheduled." The word "despite" shows \u2026', ["Cause", "Contrast", "Result", "Purpose", "Sequence"], 1, "Despite menunjukkan pertentangan/konsesi."],
+  ['Choose the correct form: "The data ___ collected from 200 respondents."', ["was", "were", "is being collect", "has collect", "be"], 1, "Data dalam konteks akademik diperlakukan jamak: were collected."],
+  ['"Applicants must attach a copy of their diploma to the application form." This announcement is about \u2026', ["Graduation ceremony", "Job/application requirements", "Library rules", "Exam schedule", "Scholarship winners"], 1, "Pengumuman tentang syarat lamaran."],
+  ['"The new policy aims to improve the quality of higher education." The word "aims" is closest to \u2026', ["Intends", "Fails", "Refuses", "Delays", "Forgets"], 0, "Aim berarti bertujuan/bermaksud."],
+  ["Choose the correct sentence in the simple past tense.", ["I have went to the library yesterday.", "I went to the library yesterday.", "I go to the library yesterday.", "I gone to the library yesterday.", "I am go to the library yesterday."], 1, "Yesterday memakai past tense: went."],
+  ['"Reading academic articles helps students develop critical thinking." The main idea is \u2026', ["Articles are difficult", "Reading articles benefits critical thinking", "Students dislike reading", "Critical thinking is unimportant", "Articles should be avoided"], 1, "Ide utama: membaca artikel mengembangkan berpikir kritis."],
+  ['"The professor explained the theory clearly, so the students understood it well." The word "so" indicates \u2026', ["Contrast", "Result", "Condition", "Comparison", "Time"], 1, "So menunjukkan hasil/akibat."],
+  ['Choose the correct form: "If I ___ more time, I would join the research project."', ["have", "had", "has", "having", "will have"], 1, "Conditional type 2: If I had\u2026, I would\u2026."],
+  ['"All participants are expected to arrive thirty minutes before the workshop starts." Participants should \u2026', ["Come late", "Arrive early", "Skip the workshop", "Bring food", "Leave early"], 1, "Diharapkan tiba 30 menit sebelum mulai."],
+  ['"The study was conducted to examine the effect of feedback on student achievement." The purpose of the study was to \u2026', ["Give feedback", "Investigate feedback's effect on achievement", "Raise student scores directly", "Replace teachers", "Cancel examinations"], 1, "Tujuan studi meneliti pengaruh umpan balik."],
+  ["Choose the correct sentence in the present perfect tense.", ["The committee have decide the winner.", "The committee has decided the winner.", "The committee deciding the winner.", "The committee decide yesterday the winner.", "The committee has decide the winner."], 1, "Present perfect: has decided."]
+];
+var DOSEN_FREE = [
+  ["Tri Dharma Perguruan Tinggi meliputi \u2026", ["Pendidikan, penelitian, pengabdian masyarakat", "Ujian, wisuda, akreditasi", "Publikasi, paten, audit", "Birokrasi, keuangan, pengajaran", "Penelitian saja"], 0, "Tri Dharma: pendidikan, penelitian, pengabdian."],
+  ["Plagiarisme adalah \u2026", ["Mengakui karya orang lain sebagai karya sendiri", "Mengutip dengan sitasi", "Menulis ulang dengan sumber", "Menggunakan data sendiri", "Menerjemahkan dengan izin"], 0, "Plagiarisme melanggar integritas akademik."],
+  ["Jika hujan turun, jalan basah. Jalan tidak basah, maka \u2026", ["Hujan tidak turun", "Hujan turun", "Tidak dapat disimpulkan", "Jalan kering karena panas", "Hujan akan turun"], 0, "Modus tollens."],
+  ["Deret 2, 6, 12, 20, \u2026 berikutnya \u2026", ["30", "28", "32", "36", "40"], 0, "Selisih +4,+6,+8,+10 \u2192 30."],
+  ["RPS memuat \u2026", ["Capaian pembelajaran, materi, metode, penilaian", "Jadwal libur", "Anggaran fakultas", "Daftar wisudawan", "Struktur organisasi"], 0, "RPS adalah rencana pembelajaran semester."],
+  ["Hipotesis adalah \u2026", ["Dugaan sementara yang diuji", "Kesimpulan akhir", "Data penelitian", "Sampel", "Teori pasti"], 0, "Hipotesis diuji kebenarannya."],
+  ["Pengabdian masyarakat bertujuan \u2026", ["Menerapkan ilmu untuk memberdayakan masyarakat", "Keuntungan pribadi", "Mengganti pemerintah", "Menjual produk", "Mengumpulkan data tanpa izin"], 0, "Pengabdian menerapkan ilmu bagi masyarakat."],
+  ["Motivasi berprestasi ditandai \u2026", ["Menetapkan target dan tekun berusaha", "Menghindari tantangan", "Cepat menyerah", "Bergantung orang lain", "Tidak peduli hasil"], 0, "Motivasi berprestasi mendorong ketekunan."],
+  ['"Students must submit assignments on time." It means students \u2026', ["Are required to submit punctually", "May submit anytime", "Should not submit", "Have submitted", "Will be punished"], 0, "Must berarti wajib."],
+  ["Which sentence is grammatically correct?", ["She doesn't like coffee.", "She don't like coffee.", "She doesn't likes coffee.", "She not like coffee.", "She isn't like coffee."], 0, "Doesn't + verb dasar."],
+  ["Jabatan fungsional dosen terendah adalah \u2026", ["Asisten Ahli", "Lektor", "Lektor Kepala", "Guru Besar", "Profesor"], 0, "Asisten Ahli adalah jenjang awal."],
+  ["Penilaian formatif bertujuan \u2026", ["Memberi umpan balik perbaikan selama belajar", "Menentukan nilai akhir saja", "Menghukum mahasiswa", "Mengganti ujian", "Menentukan kelulusan"], 0, "Formatif untuk perbaikan proses belajar."],
+  ["Variabel bebas adalah variabel yang \u2026", ["Memengaruhi variabel terikat", "Dipengaruhi variabel lain", "Selalu kategori", "Tidak terukur", "Sama dengan sampel"], 0, "Variabel bebas memengaruhi terikat."],
+  ["Empati berarti \u2026", ["Memahami perasaan orang lain", "Menyetujui semua permintaan", "Memberi nilai tinggi", "Menghindari aturan", "Mengganti usaha orang"], 0, "Empati adalah memahami perasaan orang lain."],
+  ['"Despite the rain, the seminar continued." Despite shows \u2026', ["Contrast", "Cause", "Result", "Purpose", "Sequence"], 0, "Despite menunjukkan konsesi/pertentangan."],
+  ["Korelasi tidak selalu berarti \u2026", ["Sebab-akibat", "Ada hubungan", "Data terukur", "Ada pola", "Dapat dianalisis"], 0, "Korelasi bukan kausalitas."],
+  ["Microteaching menilai \u2026", ["Keterampilan mengajar", "Menulis artikel", "Administrasi", "Bahasa asing saja", "Kesehatan"], 0, "Microteaching menilai praktik mengajar."],
+  ["Validitas instrumen adalah \u2026", ["Ketepatan mengukur yang seharusnya diukur", "Konsistensi hasil", "Jumlah responden", "Kecepatan isi", "Harga instrumen"], 0, "Validitas adalah ketepatan pengukuran."],
+  ["Belajar berkelanjutan berarti \u2026", ["Terus belajar sepanjang hayat", "Berhenti setelah lulus", "Belajar saat ujian saja", "Hanya dari buku", "Tanpa pelatihan"], 0, "Lifelong learning."],
+  ['"The policy aims to improve education." Aims means \u2026', ["Intends", "Fails", "Refuses", "Delays", "Forgets"], 0, "Aim berarti bertujuan."],
+  ["KKN adalah bentuk \u2026", ["Pengabdian mahasiswa kepada masyarakat", "Penelitian lab", "Magang industri", "Ujian akhir", "Praktik mengajar"], 0, "KKN adalah pengabdian mahasiswa."],
+  ["Berpikir kritis ditandai \u2026", ["Memeriksa bukti dan asumsi sebelum menyimpulkan", "Menerima informasi pertama", "Ikut mayoritas", "Menghindari data", "Berdasarkan emosi"], 0, "Berpikir kritis memeriksa bukti."],
+  ["Sitasi berfungsi untuk \u2026", ["Mengakui sumber dan menghindari plagiarisme", "Memperpanjang tulisan", "Menambah nilai", "Mengganti analisis", "Mengisi halaman"], 0, "Sitasi mengakui sumber."],
+  ["Which sentence uses the correct past tense form?", ["I went to the library yesterday.", "I have went yesterday.", "I go yesterday.", "I gone yesterday.", "I am go yesterday."], 0, "Past tense untuk yesterday."]
+];
+var SKB_EXAMS = {
+  "skb-polhut-gratis": {
+    track: "skb",
+    durationMin: 25,
+    questions: mk(UMUM, POLHUT_FREE)
+  },
+  "skb-polhut": {
+    track: "skb",
+    durationMin: 90,
+    questions: [...mk(UMUM, POLHUT_UMUM), ...mk(KHUSUS, POLHUT_KHUSUS)]
+  },
+  "skb-perawat-gratis": {
+    track: "skb",
+    durationMin: 25,
+    questions: mk(UMUM, PERAWAT_FREE)
+  },
+  "skb-perawat": {
+    track: "skb",
+    durationMin: 90,
+    questions: [...mk(UMUM, PERAWAT_UMUM), ...mk(KHUSUS, PERAWAT_KHUSUS)]
+  },
+  "skb-apoteker-gratis": {
+    track: "skb",
+    durationMin: 25,
+    questions: mk(UMUM, APOTEKER_FREE)
+  },
+  "skb-apoteker": {
+    track: "skb",
+    durationMin: 90,
+    questions: [...mk(UMUM, APOTEKER_UMUM), ...mk(KHUSUS, APOTEKER_KHUSUS)]
+  },
+  "skb-dosen-gratis": {
+    track: "skb",
+    durationMin: 25,
+    questions: mk(KHUSUS, DOSEN_FREE)
+  },
+  "skb-dosen": {
+    track: "skb",
+    durationMin: 90,
+    questions: [...mk(KHUSUS, DOSEN_KHUSUS), ...mk(UMUM, DOSEN_UMUM)]
+  }
+};
+
+// src/questions.ts
+function shuffled2(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
     seed = seed * 31 + stem.charCodeAt(i) >>> 0;
@@ -6787,12 +7377,12 @@ function shuffled(stem, items, answer) {
     order
   };
 }
-var mk = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled(stem, options, answer);
+var mk2 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled2(stem, options, answer);
   return { subtest, stem, options: s.items, answer: s.answer, explanation };
 });
 var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled(stem, options, answer);
+  const s = shuffled2(stem, options, answer);
   return {
     subtest,
     passage,
@@ -6805,7 +7395,7 @@ var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanat
 var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
   const weights = opts.map((o) => o[1]);
   const best = weights.indexOf(Math.max(...weights));
-  const s = shuffled(stem, opts, best);
+  const s = shuffled2(stem, opts, best);
   return {
     subtest: "TKP",
     stem,
@@ -6815,7 +7405,7 @@ var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
     explanation
   };
 });
-var TWK = mk("TWK", [
+var TWK = mk2("TWK", [
   [
     "Bunyi sila ketiga Pancasila adalah \u2026",
     ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia", "Ketuhanan Yang Maha Esa"],
@@ -6955,7 +7545,7 @@ var TWK = mk("TWK", [
     "Indonesia Raya diperdengarkan secara instrumental pada Kongres Pemuda II, 28 Oktober 1928."
   ]
 ]);
-var TIU = mk("TIU", [
+var TIU = mk2("TIU", [
   [
     "Sinonim kata \u201Cabsah\u201D adalah \u2026",
     ["Batal", "Sah", "Ragu", "Palsu", "Lama"],
@@ -7350,7 +7940,7 @@ var TKP = tkp([
     "Anti-radikalisme dan intoleransi: jangan menyebar hasutan, ingatkan, dan laporkan melalui jalur yang ada."
   ]
 ]);
-var PU = mk("Penalaran Umum", [
+var PU = mk2("Penalaran Umum", [
   [
     "Pola bilangan: 4, 9, 16, 25, 36, \u2026 Bilangan berikutnya adalah \u2026",
     ["42", "45", "48", "49", "64"],
@@ -7490,7 +8080,7 @@ var PU = mk("Penalaran Umum", [
     "Pola Fibonacci: tiap bilangan jumlah dua sebelumnya. 13 + 21 = 34."
   ]
 ]);
-var KUANTITATIF = mk("Kuantitatif", [
+var KUANTITATIF = mk2("Kuantitatif", [
   [
     "Jika 3x + 7 = 25, nilai x adalah \u2026",
     ["4", "5", "6", "7", "8"],
@@ -7784,7 +8374,7 @@ var LITERASI = [
     ]
   ])
 ];
-var TWK_EXTRA = mk("TWK", [
+var TWK_EXTRA = mk2("TWK", [
   [
     "Piagam Jakarta dirumuskan pada tanggal \u2026",
     ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "28 Oktober 1928"],
@@ -7876,7 +8466,7 @@ var TWK_EXTRA = mk("TWK", [
     "Pasal 36A mengatur lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
   ]
 ]);
-var TIU_EXTRA = mk("TIU", [
+var TIU_EXTRA = mk2("TIU", [
   [
     "Sinonim kata \u201Ceksklusif\u201D adalah \u2026",
     ["Umum", "Khusus", "Terbuka", "Biasa", "Murah"],
@@ -8330,7 +8920,7 @@ var TKP_EXTRA = tkp([
     "Anti-radikalisme: cegah penyebaran paham kekerasan melalui jalur resmi."
   ]
 ]);
-var PU_EXTRA = mk("Penalaran Umum", [
+var PU_EXTRA = mk2("Penalaran Umum", [
   [
     "Pola: 3, 7, 15, 31, 63, \u2026 Berikutnya adalah \u2026",
     ["95", "111", "127", "128", "135"],
@@ -8482,7 +9072,7 @@ var PU_EXTRA = mk("Penalaran Umum", [
     "Dadu 6 kemungkinan \xD7 koin 2 kemungkinan = 12 hasil."
   ]
 ]);
-var KUANTITATIF_EXTRA = mk("Kuantitatif", [
+var KUANTITATIF_EXTRA = mk2("Kuantitatif", [
   [
     "Jika 2x \u2212 5 = 11, nilai x adalah \u2026",
     ["6", "7", "8", "9", "16"],
@@ -8827,7 +9417,7 @@ var EXAMS = {
       {
         track: "cpns",
         durationMin: 100,
-        questions: [...mk("TWK", extra.twk), ...mk("TIU", extra.tiu), ...tkp(extra.tkp)],
+        questions: [...mk2("TWK", extra.twk), ...mk2("TIU", extra.tiu), ...tkp(extra.tkp)],
         targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
       }
     ];
@@ -8849,7 +9439,8 @@ var EXAMS = {
       ...take([...KUANTITATIF, ...KUANTITATIF_EXTRA], 8, 40),
       ...take([...LITERASI, ...LITERASI_EXTRA], 8, 40)
     ]
-  }
+  },
+  ...SKB_EXAMS
 };
 var BANK_COUNTS = {
   TWK: TWK.length + TWK_EXTRA.length,
@@ -9762,6 +10353,519 @@ var STRATEGI_PAGE = {
     }
   ]
 };
+
+// src/belajar-skb.ts
+var SUMBER = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
+var SKB_BELAJAR_PAGES = [
+  {
+    id: "skb-polhut",
+    track: "skb",
+    title: "SKB Polisi Kehutanan Ahli Pertama",
+    subtitle: "SKB \xB7 Kehutanan \xB7 B/5457/2024 no. 393",
+    info: [
+      { label: "Formasi Polhut 2026", value: "60.000 (SLTA 21.000 \xB7 D-III 18.000 \xB7 S-1 21.000)" },
+      { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+      { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+      { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
+    ],
+    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER,
+    tips: [
+      "Kuasai peraturan inti: UU 41/1999 Kehutanan, UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan, UU 5/1990 Konservasi, PP 23/2021 Penyelenggaraan Kehutanan.",
+      "Latih soal studi kasus: penindakan di tempat kejadian, dokumen angkutan hasil hutan (SKSHH), dan prosedur yustisi.",
+      "Pahami pengendalian kebakaran hutan: segitiga api, tipe kebakaran, hotspot dan groundcheck, sekat bakar, gambut basah.",
+      "Ingat peran Polhut sebagai PNS dengan wewenang kepolisian khusus kehutanan dan PPNS Kehutanan dalam penyidikan."
+    ],
+    topics: [
+      "Umum: Pengendalian Kebakaran Hutan",
+      "Umum: Metode Sosialisasi Perlindungan dan Pengamanan Hutan",
+      "Umum: Tindak Pidana Kehutanan",
+      "Umum: Wawasan Tentang Peraturan Perlindungan dan Pengamanan Hutan",
+      "Umum: Pelaksanaan Kegiatan Yustisi Tindak Pidana Kehutanan",
+      "Umum: Pelaksanaan Perlindungan dan Pengamanan Hutan, Kawasan Hutan dan Hasil Hutan",
+      "Khusus: Pelaksanaan Perlindungan dan Pengamanan Hutan, Kawasan Hutan dan Hasil Hutan",
+      "Khusus: Perencanaan Perlindungan dan Pengamanan Hutan, Kawasan Hutan dan Hasil Hutan",
+      "Khusus: Wawasan Umum Perlindungan dan Pengamanan Hutan"
+    ],
+    videos: [],
+    links: [
+      { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+      { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+    ],
+    syncNote: "Tryout SKB Polisi Kehutanan di Tryout Lulus berisi 100 soal orisinal (60 Kemampuan Umum + 40 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 393, plus paket gratis 24 soal sebagai contoh.",
+    sections: [
+      {
+        heading: "Pengendalian kebakaran hutan dan lahan",
+        body: "Kebakaran hutan memerlukan tiga unsur segitiga api: bahan bakar, oksigen, dan sumber panas. Memutus salah satu unsur memadamkan api. Tipe kebakaran meliputi kebakaran permukaan (serasah dan tumbuhan bawah), kebakaran tajuk, dan kebakaran bawah tanah pada gambut yang membara lama dan sulit dipadamkan. Informasi titik panas (hotspot) dari satelit wajib diverifikasi melalui pengecekan lapangan (groundcheck) sebelum menentukan tindakan. Pencegahan meliputi sosialisasi larangan membakar, patroli musim kemarau, sekat bakar untuk memutus kesinambungan bahan bakar, dan menjaga gambut tetap basah dengan mempertahankan muka air. Setelah api padam, sisa bara harus didinginkan dan dipantau (mopping up) agar tidak menyala lagi.",
+        points: [
+          "Segitiga api: bahan bakar + oksigen + sumber panas.",
+          "Hotspot satelit harus di-groundcheck di lapangan.",
+          "Gambut basah sulit terbakar; drainase berlebihan meningkatkan risiko.",
+          "Pemadaman dini saat api kecil mencegah kebakaran besar.",
+          "APD wajib: helm, sarung tangan, masker, sepatu boot."
+        ],
+        sync: "Soal tryout menguji segitiga api, tipe kebakaran, groundcheck hotspot, sekat bakar, dan pemantauan sisa bara.",
+        traps: ["Menganggap hotspot pasti kebakaran tanpa verifikasi lapangan."],
+        examples: [
+          {
+            question: "Petugas menerima informasi hotspot di kawasan gambut. Langkah pertama yang tepat adalah \u2026",
+            options: ["Mengumumkan kebakaran besar", "Groundcheck untuk memastikan ada tidaknya api", "Menunggu seminggu", "Membakar sekat di sekitar titik"],
+            answerIndex: 1,
+            explanation: "Hotspot adalah indikasi satelit yang harus diverifikasi di lapangan (groundcheck)."
+          }
+        ]
+      },
+      {
+        heading: "Peraturan perlindungan dan pengamanan hutan",
+        body: "Undang-undang pokok kehutanan adalah UU No. 41 Tahun 1999. UU No. 18 Tahun 2013 mengatur Pencegahan dan Pemberantasan Perusakan Hutan, termasuk pertanggungjawaban pidana korporasi. UU No. 5 Tahun 1990 mengatur Konservasi Sumber Daya Alam Hayati dan Ekosistemnya, termasuk perlindungan satwa liar. PP No. 23 Tahun 2021 mengatur Penyelenggaraan Kehutanan. Polisi Kehutanan diatur antara lain dalam Permenhut No. P.75/Menhut-II/2014, dan Kepolisian Khusus dalam Perkapolri No. 9 Tahun 2021. Berdasarkan fungsi pokoknya hutan dibedakan menjadi hutan konservasi, hutan lindung, dan hutan produksi.",
+        points: [
+          "UU 41/1999 Kehutanan; UU 18/2013 P3H; UU 5/1990 KSDAE.",
+          "PP 23/2021 Penyelenggaraan Kehutanan.",
+          "Permenhut P.75/Menhut-II/2014 tentang Polisi Kehutanan.",
+          "Fungsi hutan: konservasi, lindung, produksi."
+        ],
+        sync: "Soal tryout menanyakan nomor dan isi peraturan inti serta fungsi pokok hutan."
+      },
+      {
+        heading: "Tindak pidana kehutanan",
+        body: "Tindak pidana kehutanan antara lain penebangan pohon di kawasan hutan tanpa izin, pengangkutan hasil hutan tanpa dokumen sah seperti Surat Keterangan Sahnya Hasil Hutan (SKSHH), perambahan kawasan hutan, perdagangan satwa dilindungi tanpa izin, pembakaran hutan, dan penambangan tanpa izin di kawasan hutan. Penyelidikan dan penyidikan dilakukan oleh Penyidik Pegawai Negeri Sipil (PPNS) Kehutanan dan/atau Polri sesuai ketentuan. Barang bukti disita dan diproses sesuai hukum dan dapat dirampas untuk negara. Korporasi yang melakukan perusakan hutan dapat dimintai pertanggungjawaban pidana menurut UU 18/2013.",
+        points: [
+          "Angkutan hasil hutan wajib dokumen sah (SKSHH).",
+          "Perambahan = pendudukan kawasan hutan tanpa hak.",
+          "Penyidikan oleh PPNS Kehutanan dan/atau Polri.",
+          "Korporasi dapat dipidana dalam perusakan hutan."
+        ],
+        sync: "Soal tryout berbentuk kasus: muatan kayu tanpa dokumen, jerat satwa, alat berat tanpa izin, dan barang bukti."
+      },
+      {
+        heading: "Kegiatan yustisi tindak pidana kehutanan",
+        body: "Yustisi adalah penegakan hukum terhadap tindak pidana kehutanan. Saat menemukan dugaan tindak pidana, petugas mengamankan tempat kejadian dan barang bukti, membuat berita acara, dan melaporkan kepada penyidik. Penggeledahan dan penyitaan mengikuti hukum acara pidana dan kewenangan penyidik. Saksi adalah orang yang melihat, mendengar, atau mengalami sendiri peristiwa pidana. Alat bukti yang sah meliputi keterangan saksi, keterangan ahli, surat, petunjuk, dan keterangan terdakwa. Tersangka berhak atas bantuan hukum dan asas praduga tak bersalah. Dalam hal tertangkap tangan, penangkapan dapat dilakukan sesuai KUHAP.",
+        points: [
+          "Amankan TKP dan barang bukti, buat berita acara, laporkan ke penyidik.",
+          "Upaya paksa mengikuti KUHAP dan kewenangan penyidik.",
+          "Tersangka berhak bantuan hukum dan praduga tak bersalah."
+        ],
+        sync: "Soal tryout menguji langkah awal penindakan, berita acara, saksi, dan alat bukti."
+      },
+      {
+        heading: "Pelaksanaan perlindungan dan pengamanan hutan",
+        body: "Pelaksanaan pengamanan meliputi patroli untuk mencegah dan mendeteksi dini gangguan, penjagaan pos dan pintu masuk kawasan, pemeriksaan dokumen angkutan hasil hutan, pemeliharaan tanda batas kawasan, pemanfaatan penginderaan jauh dan kamera jebak, serta kerja sama dengan kelompok masyarakat peduli hutan. Pengamanan hasil hutan mengawasi rantai penebangan, pengangkutan, dan peredaran agar sesuai izin. Laporan gangguan hutan memuat waktu, lokasi, jenis gangguan, pelaku/barang bukti, dan tindakan petugas. Keselamatan petugas dijaga melalui patroli berkelompok, alat komunikasi, dan SOP. Integritas petugas berarti menolak suap dan tidak membocorkan jadwal operasi.",
+        points: [
+          "Patroli mencegah dan mendeteksi dini gangguan hutan.",
+          "Tanda batas memberi kepastian hukum kawasan.",
+          "Laporan gangguan memuat fakta dan tindakan petugas.",
+          "Integritas: menolak suap, konsisten menegakkan aturan."
+        ],
+        sync: "Soal tryout menguji patroli, pemeriksaan dokumen, tanda batas, dan integritas petugas."
+      },
+      {
+        heading: "Perencanaan perlindungan dan pengamanan hutan",
+        body: "Perencanaan pengamanan disusun berdasarkan data gangguan, peta kerawanan kawasan, dan sumber daya yang tersedia. Peta daerah rawan menentukan prioritas patroli dan operasi. Rencana operasi memuat tujuan, sasaran, personel, waktu, sarana, dan anggaran. Kebutuhan personel dihitung dari luas dan tingkat kerawanan kawasan serta beban tugas. Perencanaan pencegahan kebakaran meliputi sosialisasi, patroli musim kemarau, sekat bakar, dan kesiapan sarana pemadaman. Evaluasi menilai capaian \u2014 misalnya menurunnya luas perambahan dan jumlah tindak pidana kehutanan \u2014 dan memperbaiki perencanaan berikutnya. Rencana diperbarui bila pola gangguan berubah.",
+        points: [
+          "Rencana berbasis data kerawanan dan sumber daya.",
+          "Peta rawan menentukan prioritas patroli/operasi.",
+          "Evaluasi menilai capaian dan memperbaiki rencana."
+        ],
+        sync: "Soal tryout menguji dasar perencanaan, peta kerawanan, indikator kinerja, dan evaluasi."
+      },
+      {
+        heading: "Sosialisasi dan wawasan umum perlindungan hutan",
+        body: "Sosialisasi bertujuan menumbuhkan kesadaran dan partisipasi masyarakat sekitar hutan, bukan menakut-nakuti. Metode efektif adalah diskusi kelompok dan pendekatan tokoh masyarakat/adat dengan bahasa setempat, menyampaikan larangan membakar dan alternatif pembukaan lahan tanpa bakar, serta sanksi hukum sebagai pencegahan. Keberhasilan terlihat dari berkurangnya pelanggaran dan meningkatnya laporan masyarakat. Secara umum, hutan bermanfaat sebagai penyedia air, penyerap karbon, habitat satwa, dan sumber penghidupan. Deforestasi adalah hilangnya tutupan hutan permanen, sedangkan degradasi adalah penurunan kualitas hutan. Perlindungan jangka panjang memadukan penegakan hukum, pembinaan masyarakat, dan pengelolaan hutan lestari.",
+        points: [
+          "Sosialisasi partisipatif melalui tokoh masyarakat dan bahasa setempat.",
+          "Deforestasi \u2260 degradasi hutan.",
+          "Perlindungan jangka panjang: hukum + pembinaan + pengelolaan lestari."
+        ],
+        sync: "Soal tryout menguji metode sosialisasi, indikator keberhasilan, dan konsep deforestasi/degradasi."
+      }
+    ]
+  },
+  {
+    id: "skb-perawat",
+    track: "skb",
+    title: "SKB Perawat Ahli Pertama",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024 no. 375",
+    info: [
+      { label: "Formasi Perawat 2026 (rincian)", value: "352 kursi \u2014 Kemenimipas 173 \xB7 Kemenkes 85 \xB7 Polri 43 \xB7 Kejaksaan 40 \xB7 Kemenhut 5 \xB7 MA 5 \xB7 BIN 1" },
+      { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+      { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+      { label: "Catatan angka formasi", value: "Angka rincian per instansi; sumber lain menyebut headline berbeda \u2014 pakai rincian ini dengan catatan selisih sumber" }
+    ],
+    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER,
+    tips: [
+      "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
+      "Hafalkan prinsip etik: otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan, veracity, fidelity.",
+      "Latih kasus asuhan: hipertensi, diabetes, gagal jantung, tanda bahaya kehamilan, dehidrasi anak, halusinasi, PHBS.",
+      "Perhatikan metode SKB instansi tujuanmu \u2014 ada yang menambah tes kesehatan menggugurkan, praktik kerja, dan wawancara."
+    ],
+    topics: [
+      "Umum: Praktik keperawatan berdasarkan Etik",
+      "Umum: Praktik keperawatan berdasarkan Legal",
+      "Umum: Praktik keperawatan berdasarkan Peka Budaya",
+      "Umum: Area Praktik Keperawatan Profesional",
+      "Umum: Area Kepemimpinan dan Manajemen",
+      "Umum: Area Pendidikan dan Penelitian",
+      "Umum: Area Pengembangan Kualitas Personal dan Profesional",
+      "Khusus: Asuhan Keperawatan Medikal Bedah",
+      "Khusus: Asuhan Keperawatan Maternitas",
+      "Khusus: Asuhan Keperawatan Anak",
+      "Khusus: Asuhan Keperawatan Jiwa",
+      "Khusus: Asuhan Keperawatan Komunitas"
+    ],
+    videos: [],
+    links: [
+      { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+      { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+    ],
+    syncNote: "Tryout SKB Perawat di Tryout Lulus berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 375, plus paket gratis 24 soal sebagai contoh.",
+    sections: [
+      {
+        heading: "Etik, legal, dan peka budaya",
+        body: "Prinsip etik keperawatan meliputi otonomi (menghormati keputusan pasien), beneficence (berbuat baik), nonmaleficence (tidak membahayakan), keadilan (pelayanan sesuai kebutuhan tanpa diskriminasi), kerahasiaan, veracity (kejujuran), dan fidelity (menepati janji). Secara legal, tindakan keperawatan dibatasi kompetensi, kewenangan, dan standar; persetujuan tindakan memerlukan informed consent; dokumentasi asuhan adalah bukti legal yang harus akurat dan tepat waktu; perawat memerlukan STR sebagai bukti registrasi. Kesalahan pemberian obat harus dilaporkan, pasien dipantau, dan kejadian didokumentasikan. Praktik peka budaya menghormati nilai, keyakinan, bahasa, dan kebiasaan pasien \u2014 misalnya penyesuaian jadwal obat saat pasien berpuasa dibahas dengan dokter, bukan memaksa atau memberi obat diam-diam.",
+        points: [
+          "Otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan.",
+          "Informed consent sebelum tindakan; dokumentasi akurat dan tepat waktu.",
+          "Kesalahan obat: laporkan, pantau pasien, dokumentasikan.",
+          "Peka budaya: hormati keyakinan, bahasa, dan privasi pasien."
+        ],
+        sync: "Soal tryout berbentuk kasus etik/legal: penolakan tindakan, kerahasiaan, kesalahan obat, dan pasien berpuasa.",
+        examples: [
+          {
+            question: "Pasien kompeten menolak infus setelah penjelasan lengkap. Sikap perawat yang tepat adalah \u2026",
+            options: ["Memaksa demi kebaikan pasien", "Menghormati keputusan, mendokumentasikan, dan melaporkan ke tim", "Melakukan saat pasien tidur", "Meminta keluarga memaksa"],
+            answerIndex: 1,
+            explanation: "Otonomi pasien harus dihormati; penolakan didokumentasikan dan dilaporkan."
+          }
+        ]
+      },
+      {
+        heading: "Praktik keperawatan profesional",
+        body: "Proses keperawatan berjalan sistematis: pengkajian (data subjektif dari ungkapan pasien dan data objektif terukur), diagnosis keperawatan (respons manusia terhadap masalah kesehatan, berbeda dari diagnosis medis), perencanaan dengan tujuan SMART, implementasi, dan evaluasi pencapaian tujuan. Keselamatan pasien dalam pemberian obat menggunakan prinsip benar pasien, benar obat, benar dosis, benar rute, benar waktu, dan dokumentasi. Kebersihan tangan sebelum dan sesudah kontak pasien mencegah infeksi terkait pelayanan kesehatan. Perubahan frekuensi pernapasan sering menjadi tanda dini perburukan kondisi pasien.",
+        points: [
+          "Pengkajian\u2013diagnosis\u2013perencanaan\u2013implementasi\u2013evaluasi.",
+          "Diagnosis keperawatan = respons manusia terhadap masalah kesehatan.",
+          "Prinsip benar pemberian obat dan kebersihan tangan."
+        ],
+        sync: "Soal tryout menguji urutan proses keperawatan, data subjektif/objektif, dan keselamatan pemberian obat."
+      },
+      {
+        heading: "Kepemimpinan, manajemen, pendidikan, dan penelitian",
+        body: "Delegasi tugas mempertimbangkan kompetensi penerima delegasi dan kondisi pasien. Triase bencana memberi label merah untuk gawat darurat yang perlu penanganan segera. Komunikasi SBAR menyampaikan kondisi pasien secara terstruktur kepada dokter/tim. Supervisi membimbing dan memastikan mutu asuhan; indikator mutu antara lain angka infeksi, kejadian jatuh, dan kepuasan pasien. Pendidikan kesehatan pulang (discharge planning) dimulai sejak awal perawatan; keterampilan seperti menyuntik insulin diajarkan dengan demonstrasi dan praktik. Dalam penelitian, variabel bebas memengaruhi variabel terikat; sampel representatif mewakili populasi; etik penelitian memerlukan informed consent dan kerahasiaan; evidence based practice memadukan bukti ilmiah terbaik, keahlian klinis, dan nilai pasien.",
+        points: [
+          "Delegasi sesuai kompetensi dan kondisi pasien; triase merah = gawat darurat.",
+          "SBAR untuk komunikasi terstruktur antarprofesional.",
+          "Discharge planning sejak awal; demonstrasi untuk keterampilan.",
+          "Variabel, sampel representatif, validitas, dan etik penelitian."
+        ],
+        sync: "Soal tryout menguji delegasi, triase, SBAR, discharge planning, dan dasar penelitian."
+      },
+      {
+        heading: "Asuhan medikal bedah",
+        body: "Kasus yang sering diuji: hipertensi berat (pantau tanda vital, nilai gejala, laporkan dokter; diet rendah garam), diabetes melitus (tanda hipoglikemia: keringat dingin, gemetar, lemas), gagal jantung (posisi duduk/semi-Fowler memudahkan pernapasan), perawatan luka dengan teknik aseptik dan pengenalan tanda infeksi (kemerahan, bengkak, nyeri bertambah, nanah), pengkajian nyeri sebelum intervensi, PPOK dengan teknik pursed-lip breathing, pencegahan trombosis vena melalui mobilisasi dini, dan risiko jatuh serta aspirasi pada pasien stroke.",
+        points: [
+          "Hipoglikemia: keringat dingin, tremor, lemas.",
+          "Gagal jantung sesak: posisi duduk/semi-Fowler.",
+          "Tanda infeksi luka: merah, bengkak, nyeri, nanah.",
+          "Mobilisasi dini mencegah trombosis vena."
+        ],
+        sync: "Soal tryout medikal bedah berbentuk kasus hipertensi, diabetes, gagal jantung, luka, PPOK, dan stroke."
+      },
+      {
+        heading: "Asuhan maternitas",
+        body: "Tanda bahaya kehamilan antara lain perdarahan pervaginam serta nyeri kepala hebat dengan pandangan kabur (gejala preeklamsia: hipertensi kehamilan dengan proteinuria/kerusakan organ). Pemeriksaan kehamilan (ANC) memantau ibu-janin dan mendeteksi risiko dini; anemia dicegah dengan tablet tambah darah dan makanan kaya zat besi. Persalinan sejati ditandai kontraksi teratur makin kuat dengan pembukaan serviks. Perdarahan pascapersalinan paling sering disebabkan atonia uteri. Masa nifas dipantau involusi uterus, lokia, tanda infeksi, dan menyusui. ASI eksklusif diberikan 6 bulan pertama dengan perlekatan yang benar: mulut bayi terbuka lebar, areola masuk, dagu menempel payudara.",
+        points: [
+          "Tanda bahaya: perdarahan, nyeri kepala hebat + pandangan kabur.",
+          "Preeklamsia = hipertensi kehamilan + proteinuria/kerusakan organ.",
+          "Atonia uteri penyebab tersering perdarahan pascapersalinan.",
+          "ASI eksklusif 6 bulan pertama."
+        ],
+        sync: "Soal tryout maternitas menguji tanda bahaya, preeklamsia, nifas, dan menyusui."
+      },
+      {
+        heading: "Asuhan anak",
+        body: "Imunisasi dasar melindungi anak dari penyakit yang dapat dicegah dengan imunisasi. Pada diare, oralit mengganti cairan dan elektrolit; dehidrasi berat ditandai mata cekung, sangat lemas, dan turgor kulit kembali sangat lambat. Demam anak dengan kejang, sesak, atau sangat lemas harus segera ke fasilitas kesehatan; saat kejang demam anak dimiringkan dan mulut tidak dimasuki benda apa pun. Tumbuh kembang dipantau melalui penimbangan, pengukuran, dan penilaian perkembangan sesuai usia. Gizi buruk ditandai sangat kurus, edema, rambut kemerahan mudah rontok. Pneumonia anak ditandai batuk dan napas cepat/sesak. Bermain terapeutik mengurangi kecemasan anak yang dirawat.",
+        points: [
+          "Oralit mengganti cairan-elektrolit diare.",
+          "Dehidrasi berat: mata cekung, lemas, turgor sangat lambat.",
+          "Kejang demam: miringkan anak, jangan masukkan benda ke mulut."
+        ],
+        sync: "Soal tryout anak menguji imunisasi, diare-dehidrasi, kejang demam, dan gizi buruk."
+      },
+      {
+        heading: "Asuhan jiwa",
+        body: "Komunikasi terapeutik menekankan empati, mendengar aktif, dan membangun rasa percaya. Halusinasi adalah persepsi tanpa rangsang nyata (misalnya mendengar suara yang tidak ada), sedangkan waham adalah keyakinan salah yang dipertahankan meski bertentangan dengan kenyataan. Pasien risiko bunuh diri memerlukan pengawasan ketat, menjauhkan benda berbahaya, dan dukungan profesional. Ansietas berat ditandai gelisah, jantung berdebar, sulit berkonsentrasi; relaksasi napas dalam membantu menguranginya. Keluarga berperan memberi dukungan, mengawasi obat, dan mengenali tanda kekambuhan; putus obat pada skizofrenia meningkatkan risiko kekambuhan. Stigma membuat pasien enggan berobat dan dikucilkan. Menghadapi pasien agitasi: tetap tenang, jaga jarak aman, komunikasi menenangkan.",
+        points: [
+          "Halusinasi = persepsi tanpa stimulus; waham = keyakinan salah menetap.",
+          "Risiko bunuh diri: pengawasan ketat dan lingkungan aman.",
+          "Keluarga mengawasi obat dan tanda kekambuhan."
+        ],
+        sync: "Soal tryout jiwa menguji halusinasi, waham, risiko bunuh diri, ansietas, dan peran keluarga."
+      },
+      {
+        heading: "Asuhan komunitas dan pengembangan profesional",
+        body: "PHBS rumah tangga antara lain mencuci tangan pakai sabun dan menggunakan jamban sehat. Posyandu melayani kesehatan dasar ibu-anak dan pemantauan tumbuh kembang; kader kesehatan menggerakkan masyarakat dan menghubungkan ke pelayanan kesehatan. Kunjungan rumah menilai kondisi keluarga dan memberi pendidikan kesehatan. Pencegahan demam berdarah melalui 3M Plus. Kelompok rentan prioritas: ibu hamil, bayi, balita, lansia. Deteksi dini hipertensi melalui pengukuran tekanan darah berkala. Dalam wabah, perawat komunitas berperan dalam surveilans, pelaporan, edukasi, dan pengendalian. Pengembangan profesional berkelanjutan, refleksi praktik, komunikasi terapeutik, kolaborasi interprofesional, dan manajemen waktu menjaga mutu asuhan dan mencegah burnout.",
+        points: [
+          "PHBS, posyandu, kader, kunjungan rumah, 3M Plus.",
+          "Kelompok rentan: ibu hamil, bayi, balita, lansia.",
+          "CPD dan refleksi praktik menjaga kompetensi."
+        ],
+        sync: "Soal tryout komunitas menguji PHBS, posyandu, 3M Plus, dan peran perawat komunitas."
+      }
+    ]
+  },
+  {
+    id: "skb-apoteker",
+    track: "skb",
+    title: "SKB Apoteker Ahli Pertama",
+    subtitle: "SKB \xB7 Kesehatan (Farmasi) \xB7 B/5457/2024",
+    info: [
+      { label: "Formasi Apoteker 2026", value: "201 kursi di 7 instansi \u2014 Kemenimipas 130 \xB7 Polri 35 \xB7 Kejaksaan 26 \xB7 Kemenhut 3 \xB7 Kemenkes 3 \xB7 Kementan 3 \xB7 Kemenkop 1" },
+      { label: "Syarat", value: "Profesi Apoteker + STR aktif \xB7 usia 18\u201335 tahun" },
+      { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+      { label: "Catatan jumlah soal", value: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin bila sudah terkonfirmasi" }
+    ],
+    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER,
+    tips: [
+      "Kuasai regulasi inti: UU 17/2023, PP 28/2024 (termasuk pengecualian obat keras tertentu Pasal 922), Permenkes 72/2016 dan 74/2016.",
+      "Latih perhitungan farmasi: dosis mg/kgBB, konversi sirup mg/5 ml, pengenceran C1V1=C2V2, jumlah obat.",
+      "Pahami pengelolaan: FEFO/FIFO, LASA, high-alert, penyimpanan rantai dingin dan narkotika.",
+      "Farmakoekonomi: bedakan CMA, CEA, CUA (QALY), CBA, dan hitung ICER = selisih biaya/selisih efektivitas."
+    ],
+    topics: [
+      "Regulasi & praktik kefarmasian (UU 17/2023, PP 28/2024, Kode Etik)",
+      "Standar pelayanan kefarmasian (Permenkes 72/2016 RS, 74/2016 Puskesmas)",
+      "Pengelolaan sediaan farmasi, alkes, dan BMHP (FEFO/FIFO, LASA, high-alert)",
+      "Pelayanan farmasi klinik (pengkajian resep, PIO, konseling, PTO, MESO, rekonsiliasi)",
+      "Perhitungan farmasi (dosis anak, konversi kadar, pengenceran)",
+      "Farmakologi & farmakoterapi (DRP, interaksi, penggunaan obat rasional)",
+      "Keselamatan pasien (medication error, LASA, high-alert, rekonsiliasi)",
+      "Farmasi khusus & sterilisasi sentral (sediaan steril, pencampuran)",
+      "Farmakoekonomi (CMA, CEA, CUA/QALY, CBA, ICER)",
+      "Komunikasi & konseling pasien",
+      "Penyusunan rencana praktik kefarmasian",
+      "Standar Profesi Apoteker (Kepmenkes 13/2023, 6 area kompetensi)"
+    ],
+    videos: [],
+    links: [
+      { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+      { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+    ],
+    syncNote: "Tryout SKB Apoteker di Tryout Lulus berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 dan 12 topik materi laporan farmasi, plus paket gratis 24 soal sebagai contoh. Jumlah soal dapat diubah admin (80/100) bila ketentuan resmi sudah terkonfirmasi.",
+    sections: [
+      {
+        heading: "Regulasi dan praktik kefarmasian",
+        body: "UU No. 17 Tahun 2023 tentang Kesehatan mendefinisikan sediaan farmasi sebagai obat, bahan obat, obat bahan alam, dan kosmetika (Pasal 1 angka 13). Tenaga kefarmasian terdiri atas apoteker dan tenaga vokasi farmasi; apoteker berpraktik dengan STR dan SIP sesuai ketentuan dan wajib melayani sesuai standar profesi dan standar pelayanan. Obat keras pada prinsipnya diserahkan berdasarkan resep dokter, dengan pengecualian terbatas menurut PP 28/2024 Pasal 922 (swamedikasi, penyakit kronis pada resep ulangan, penggunaan topikal, daftar yang ditetapkan Menteri) \u2014 narkotika tidak termasuk pengecualian. PP 28/2024 mencabut PP 51/2009 tentang Pekerjaan Kefarmasian, sehingga PP 51/2009 tidak lagi menjadi rujukan berlaku. Pengawasan sediaan farmasi beredar dilakukan pemerintah melalui BPOM.",
+        points: [
+          "Sediaan farmasi: obat, bahan obat, obat bahan alam, kosmetika.",
+          "Obat keras atas resep; pengecualian terbatas PP 28/2024 Pasal 922.",
+          "PP 51/2009 dicabut PP 28/2024 \u2014 jangan dipakai sebagai rujukan berlaku."
+        ],
+        sync: "Soal tryout menguji definisi UU 17/2023, pengecualian obat keras, dan pencabutan PP 51/2009.",
+        traps: ["Menjawab berdasarkan PP 51/2009 yang sudah dicabut."]
+      },
+      {
+        heading: "Standar profesi dan standar pelayanan kefarmasian",
+        body: "Kepmenkes No. 13 Tahun 2023 menetapkan Standar Profesi Apoteker dengan enam area kompetensi: profesionalisme, mawas diri dan pengembangan diri, komunikasi efektif, landasan ilmiah ilmu farmasi/biomedik/humaniora/kesehatan masyarakat, keterampilan apoteker, dan pengelolaan praktik kefarmasian. Permenkes 72/2016 mengatur standar pelayanan kefarmasian di rumah sakit: pengelolaan sediaan farmasi/alkes/BMHP dan pelayanan farmasi klinik, dipimpin apoteker di instalasi farmasi. Permenkes 74/2016 mengatur standar di Puskesmas; tanpa apoteker, pelayanan kefarmasian dilakukan secara terbatas oleh tenaga kefarmasian sesuai ketentuan. Kode Etik Apoteker memandu perilaku profesional: mengutamakan keselamatan pasien, menjaga kerahasiaan, menolak konflik kepentingan, dan tidak mempromosikan obat keras langsung ke publik.",
+        points: [
+          "Kepmenkes 13/2023: 6 area kompetensi apoteker.",
+          "Permenkes 72/2016 = RS; Permenkes 74/2016 = Puskesmas.",
+          "Kode etik: keselamatan pasien utama, kerahasiaan, tanpa konflik kepentingan."
+        ],
+        sync: "Soal tryout membedakan Permenkes 72/2016 dan 74/2016 serta area kompetensi standar profesi."
+      },
+      {
+        heading: "Pengelolaan sediaan farmasi, alkes, dan BMHP",
+        body: "Pengelolaan meliputi perencanaan, pengadaan, penerimaan, penyimpanan, pendistribusian, pemusnahan, pengendalian, pencatatan, dan pelaporan. Pengeluaran obat memakai FEFO (kedaluwarsa terdekat keluar dulu) dan FIFO (pertama masuk pertama keluar). Penerimaan memeriksa dokumen pengiriman, jumlah, nomor batch, dan tanggal kedaluwarsa. Obat LASA (Look Alike Sound Alike) tidak ditempatkan berdekatan dan diberi penandaan khusus; obat high-alert berisiko bahaya serius bila salah digunakan; obat emergensi harus tersedia, mudah dijangkau, dan diperiksa berkala. Obat rantai dingin disimpan pada 2\u20138\xB0C di lemari pendingin khusus terpantau; narkotika/psikotropika di lemari khusus terkunci. Obat rusak/kedaluwarsa dipisahkan dan dimusnahkan dengan berita acara dan saksi. Stock opname mencocokkan stok fisik dengan catatan; kartu stok mencatat mutasi.",
+        points: [
+          "FEFO dan FIFO dalam pengeluaran obat.",
+          "LASA dipisah + penandaan; high-alert diawasi ketat.",
+          "Rantai dingin 2\u20138\xB0C; narkotika lemari khusus terkunci.",
+          "Pemusnahan dengan berita acara dan saksi."
+        ],
+        sync: "Soal tryout menguji FEFO/FIFO, LASA, high-alert, penyimpanan, dan pemusnahan obat.",
+        examples: [
+          {
+            question: "Dua obat dengan kemasan mirip (LASA) sebaiknya \u2026",
+            options: ["Ditempatkan berdekatan", "Tidak berdekatan dan diberi penandaan khusus", "Diberi label sama", "Disimpan tanpa label"],
+            answerIndex: 1,
+            explanation: "Obat LASA dipisah dan ditandai khusus untuk mencegah tertukar."
+          }
+        ]
+      },
+      {
+        heading: "Pelayanan farmasi klinik dan keselamatan pasien",
+        body: "Pelayanan farmasi klinik meliputi pengkajian resep (aspek administrasi, farmasetik, dan klinis: indikasi, dosis, interaksi, kontraindikasi), dispensing dengan etiket jelas, Pelayanan Informasi Obat (PIO), konseling, Pelayanan Kefarmasian di Rumah, Pemantauan Terapi Obat (PTO), Monitoring Efek Samping Obat (MESO/farmakovigilans), rekonsiliasi obat saat transisi pelayanan, dan visite bersama tim medis. Resep yang meragukan harus diklarifikasi kepada dokter penulis resep. Drug Related Problem (DRP) adalah kejadian terkait terapi obat yang mengganggu hasil terapi. Antibiotik digunakan sesuai resep untuk mencegah resistensi. Keselamatan pasien dijaga melalui pencegahan medication error, pengelolaan LASA/high-alert, dan rekonsiliasi obat.",
+        points: [
+          "Pengkajian resep: administrasi, farmasetik, klinis.",
+          "PIO, konseling, PTO, MESO, rekonsiliasi, visite.",
+          "Resep meragukan diklarifikasi ke dokter."
+        ],
+        sync: "Soal tryout menguji pengkajian resep, DRP, interaksi obat, dan konseling kepatuhan."
+      },
+      {
+        heading: "Perhitungan farmasi",
+        body: "Perhitungan yang sering diuji: dosis anak berdasarkan berat badan (mg/kgBB \xD7 berat anak), konversi kadar sirup (misalnya 120 mg/5 ml untuk dosis 180 mg memerlukan 7,5 ml), pengenceran dengan C1V1 = C2V2, dan jumlah obat (frekuensi \xD7 lama terapi). Bedakan dosis sekali minum dan dosis harian, serta periksa kewajaran dosis saat pengkajian resep. Contoh: anak 20 kg dengan dosis 10 mg/kgBB memerlukan 200 mg sekali minum. Larutan stok 10% diencerkan menjadi 100 ml larutan 2% memerlukan 20 ml stok. Obat 3 kali sehari selama 7 hari memerlukan 21 tablet.",
+        points: [
+          "Dosis anak = mg/kgBB \xD7 berat badan.",
+          "Konversi sirup: dosis/kadar \xD7 volume satuan.",
+          "Pengenceran: C1V1 = C2V2.",
+          "Jumlah obat = frekuensi \xD7 lama terapi."
+        ],
+        sync: "Soal tryout memuat perhitungan dosis anak, volume sirup, pengenceran, dan jumlah tablet.",
+        examples: [
+          {
+            question: "Sirup mengandung 120 mg per 5 ml. Volume untuk dosis 180 mg adalah \u2026",
+            options: ["5 ml", "6 ml", "7,5 ml", "10 ml"],
+            answerIndex: 2,
+            explanation: "180/120 \xD7 5 ml = 7,5 ml."
+          }
+        ]
+      },
+      {
+        heading: "Farmasi khusus, sterilisasi, dan rencana praktik",
+        body: "Pelayanan farmasi khusus antara lain pencampuran obat suntik steril (IV admixture) secara aseptik, penyiapan sitostatika di fasilitas khusus dengan perlindungan petugas, penyiapan Total Parenteral Nutrition (TPN) oleh instalasi farmasi, dan sterilisasi sentral alat kesehatan. Sediaan steril yang dicampur memperhatikan teknik aseptik, kompatibilitas, dan stabilitas. Pasien geriatri perlu perhatian pada perubahan fungsi ginjal/hati dan polifarmasi; terapi kronis khusus memerlukan kerahasiaan dan kepatuhan. Penyusunan rencana praktik kefarmasian diawali analisis kebutuhan dan sumber daya; rencana kebutuhan obat berdasarkan data pemakaian, pola penyakit, dan sisa stok, dilengkapi stok pengaman (buffer stock), SOP, dan evaluasi berkala.",
+        points: [
+          "IV admixture dan sitostatika: aseptik dan fasilitas khusus.",
+          "Sterilisasi sentral menjamin kesterilan alkes.",
+          "Rencana kebutuhan obat berbasis data pemakaian dan pola penyakit."
+        ],
+        sync: "Soal tryout menguji sediaan steril, sitostatika, TPN, dan perencanaan kebutuhan obat."
+      },
+      {
+        heading: "Farmakoekonomi",
+        body: "Farmakoekonomi membandingkan biaya dan konsekuensi (outcome) terapi obat dari perspektif pasien, rumah sakit, pembayar, atau masyarakat. Analisis minimisasi biaya (CMA) dipakai bila outcome kedua terapi sama dan dipilih biaya terendah. Analisis efektivitas biaya (CEA) mengukur outcome dalam satuan klinis. Analisis utilitas biaya (CUA) menggunakan QALY (Quality Adjusted Life Year). Analisis manfaat biaya (CBA) mengukur biaya dan manfaat dalam uang. ICER (Incremental Cost Effectiveness Ratio) adalah selisih biaya dibagi selisih efektivitas dua terapi, digunakan untuk menilai apakah tambahan biaya sebanding dengan tambahan manfaat.",
+        points: [
+          "CMA: outcome sama, pilih biaya terendah.",
+          "CEA: outcome klinis; CUA: QALY; CBA: uang.",
+          "ICER = \u0394biaya / \u0394efektivitas."
+        ],
+        sync: "Soal tryout membedakan CMA/CEA/CUA/CBA dan menghitung ICER secara konsep."
+      }
+    ]
+  },
+  {
+    id: "skb-dosen",
+    track: "skb",
+    title: "SKB Dosen Asisten Ahli",
+    subtitle: "SKB \xB7 Pendidikan \xB7 B/5457/2024 no. 76",
+    info: [
+      { label: "Formasi Asisten Ahli 2026", value: "Kemendiktisaintek 6.565 \xB7 Kemenag 5.132" },
+      { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+      { label: "Metode Kemendiktisaintek", value: "CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5)" },
+      { label: "Metode Kemenag", value: "CAT 50% + Praktik & Sikap Kerja Berwawasan Moderasi Beragama 40% + Wawancara Moderasi Beragama 10%" }
+    ],
+    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER,
+    tips: [
+      "Kuasai Tri Dharma dan etika akademik: plagiarisme, integritas, konflik kepentingan, penilaian objektif.",
+      "Latih penalaran: silogisme, deret, persentase, korelasi vs kausalitas, berpikir kritis-kreatif-strategis.",
+      "Bahasa Inggris: baca teks ilmiah dan pengumuman, kuasai kosakata akademik dan tata bahasa dasar.",
+      "Siapkan microteaching (Kemendiktisaintek, menggugurkan) atau moderasi beragama (Kemenag) sesuai instansi tujuan."
+    ],
+    topics: [
+      "Khusus: Etika & Tri Dharma Perguruan Tinggi \u2014 etika",
+      "Khusus: Pendidikan dan pengajaran",
+      "Khusus: Penelitian",
+      "Khusus: Pengabdian kepada masyarakat",
+      "Umum: Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking)",
+      "Umum: Dimensi Psikologi (integritas akademik, interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, kolaboratif)",
+      "Umum: Bahasa Inggris (artikel ilmiah, argumentatif, pengumuman, berita)"
+    ],
+    videos: [],
+    links: [
+      { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+      { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+    ],
+    syncNote: "Tryout SKB Dosen di Tryout Lulus berisi 100 soal orisinal (50 Kemampuan Khusus Etika & Tri Dharma + 50 Kemampuan Umum penalaran, psikologi, dan Bahasa Inggris) mengikuti materi pokok B/5457/2024 no. 76, plus paket gratis 24 soal sebagai contoh.",
+    sections: [
+      {
+        heading: "Etika dan Tri Dharma Perguruan Tinggi",
+        body: "Tri Dharma Perguruan Tinggi terdiri atas pendidikan dan pengajaran, penelitian, dan pengabdian kepada masyarakat. Etika dosen menuntut integritas akademik: jujur dalam penelitian, pengajaran, dan penilaian; tidak melakukan plagiarisme (mengambil karya orang lain tanpa atribusi); mengungkapkan konflik kepentingan; menjaga kerahasiaan data mahasiswa; menilai objektif berdasarkan capaian dan rubrik; serta menolak imbalan untuk mengubah nilai atau membocorkan soal. Jenjang jabatan fungsional dosen adalah Asisten Ahli, Lektor, Lektor Kepala, dan Guru Besar (Profesor). Sertifikasi dosen mengakui profesionalisme dosen sebagai pendidik profesional. Kebebasan akademik dibatasi etika ilmiah, hukum, dan tanggung jawab akademik.",
+        points: [
+          "Tri Dharma: pendidikan, penelitian, pengabdian masyarakat.",
+          "Plagiarisme dan manipulasi data melanggar integritas akademik.",
+          "Jenjang: Asisten Ahli \u2192 Lektor \u2192 Lektor Kepala \u2192 Guru Besar."
+        ],
+        sync: "Soal tryout menguji Tri Dharma, plagiarisme, konflik kepentingan, dan jabatan fungsional.",
+        examples: [
+          {
+            question: "Dosen menerima hadiah dari mahasiswa agar nilai diubah. Perbuatan ini \u2026",
+            options: ["Wajar sebagai terima kasih", "Melanggar etika dan integritas akademik", "Hak dosen", "Tidak diatur"],
+            answerIndex: 1,
+            explanation: "Imbalan untuk mengubah nilai melanggar etika profesi dosen."
+          }
+        ]
+      },
+      {
+        heading: "Pendidikan dan pengajaran",
+        body: "Rencana Pembelajaran Semester (RPS) memuat capaian pembelajaran, materi, metode, dan penilaian. Capaian pembelajaran lulusan (CPL) adalah kemampuan yang harus dimiliki lulusan program studi. Pembelajaran berpusat pada mahasiswa menempatkan mahasiswa aktif melalui diskusi, proyek, dan pemecahan masalah, dengan dosen sebagai fasilitator. Penilaian formatif memberi umpan balik perbaikan selama proses belajar; rubrik membuat penilaian konsisten dan transparan; umpan balik efektif bersifat spesifik dan tepat waktu. Taksonomi Bloom revisi mencapai tingkat tertinggi pada mencipta (create). Mahasiswa berkebutuhan khusus diberi akomodasi pembelajaran yang wajar. Microteaching menilai keterampilan mengajar dalam praktik singkat \u2014 pada seleksi Kemendiktisaintek bersifat menggugurkan dengan passing grade 12,5.",
+        points: [
+          "RPS: capaian, materi, metode, penilaian.",
+          "Student-centered learning; dosen sebagai fasilitator.",
+          "Formatif = umpan balik; rubrik = penilaian transparan.",
+          "Microteaching Kemendiktisaintek menggugurkan (PG 12,5)."
+        ],
+        sync: "Soal tryout menguji RPS, CPL, penilaian formatif, rubrik, dan microteaching."
+      },
+      {
+        heading: "Penelitian",
+        body: "Penelitian diawali rumusan masalah yang jelas, spesifik, dan dapat diteliti, dengan hipotesis sebagai dugaan sementara yang diuji. Variabel bebas memengaruhi variabel terikat. Instrumen yang valid mengukur apa yang seharusnya diukur; reliabilitas adalah konsistensi hasil pengukuran. Penelitian kualitatif memahami makna fenomena secara mendalam, sedangkan sampel acak memberi peluang sama sehingga representatif. Etik penelitian manusia memerlukan informed consent dan kerahasiaan. Data yang tidak sesuai hipotesis dilaporkan apa adanya. Publikasi jurnal melalui penelaahan sejawat (peer review) dan sitasi mengakui sumber untuk menghindari plagiarisme. Luaran penelitian dapat berupa artikel, buku, paten, atau teknologi tepat guna.",
+        points: [
+          "Hipotesis = dugaan sementara yang diuji.",
+          "Validitas = ketepatan; reliabilitas = konsistensi.",
+          "Peer review dan sitasi menjaga integritas publikasi."
+        ],
+        sync: "Soal tryout menguji hipotesis, variabel, validitas-reliabilitas, dan etik penelitian."
+      },
+      {
+        heading: "Pengabdian kepada masyarakat",
+        body: "Pengabdian kepada masyarakat menerapkan ilmu untuk memecahkan masalah dan memberdayakan masyarakat agar mandiri, diawali identifikasi kebutuhan masyarakat sasaran dan menghormati nilai budaya setempat. Kuliah Kerja Nyata (KKN) adalah pengabdian mahasiswa sebagai bagian pendidikan, didampingi dosen sebagai fasilitator. Kemitraan dapat dilakukan dengan pemerintah daerah, kelompok masyarakat, dan dunia usaha. Penerapan hasil penelitian untuk masyarakat adalah hilirisasi ilmu pengetahuan. Keberhasilan dinilai dari perubahan pengetahuan/keterampilan dan kemandirian masyarakat, dan keberlanjutan dijaga melalui kader lokal dan pendampingan bertahap. Laporan pengabdian menggambarkan proses, hasil, dan manfaat secara jujur.",
+        points: [
+          "Pengabdian diawali identifikasi kebutuhan masyarakat.",
+          "Pemberdayaan = kemandirian masyarakat.",
+          "Keberlanjutan melalui kader lokal."
+        ],
+        sync: "Soal tryout menguji tujuan pengabdian, KKN, pemberdayaan, dan keberlanjutan program."
+      },
+      {
+        heading: "Penalaran dan pemecahan masalah",
+        body: "Penalaran analitis memecah masalah dan memeriksa alternatif serta konsekuensinya; berpikir kritis memeriksa bukti, asumsi, dan sudut pandang sebelum menyimpulkan; berpikir kreatif menghasilkan cara baru yang inovatif; berpikir strategis merencanakan dengan mempertimbangkan tujuan jangka panjang dan lingkungan. Logika dasar yang diuji antara lain modus tollens (jika hujan jalan basah; jalan tidak basah maka hujan tidak turun), silogisme (semua A adalah B, semua B adalah C, maka semua A adalah C), relasi transitif, deret angka/huruf, persentase, perbandingan, dan rata-rata. Korelasi antara dua variabel tidak membuktikan hubungan sebab-akibat, dan kesimpulan sebab-akibat harus mewaspadai faktor pengganggu.",
+        points: [
+          "Analitis, kritis, kreatif, strategis.",
+          "Modus tollens dan silogisme dasar.",
+          "Korelasi \u2260 kausalitas; waspadai faktor pengganggu."
+        ],
+        sync: "Soal tryout memuat silogisme, deret, persentase, rata-rata, dan analisis sebab-akibat.",
+        examples: [
+          {
+            question: "Jika semua A adalah B dan semua B adalah C, maka \u2026",
+            options: ["Semua C adalah A", "Semua A adalah C", "Sebagian A bukan C", "Tidak ada A yang C"],
+            answerIndex: 1,
+            explanation: "A\u2282B\u2282C sehingga semua A adalah C."
+          }
+        ]
+      },
+      {
+        heading: "Dimensi psikologi",
+        body: "Dimensi psikologi dosen meliputi integritas akademik, keterampilan interpersonal (empati, komunikasi efektif, kerja sama), motivasi berprestasi (menetapkan target, tekun, belajar dari kegagalan), belajar berkelanjutan sepanjang hayat, kemampuan sosial menghadapi perbedaan pendapat secara santun, dan perilaku kolaboratif dalam tim. Kecerdasan emosional membantu mengendalikan emosi dan membangun hubungan positif dengan mahasiswa. Dosen reflektif mengevaluasi dan memperbaiki pengajarannya serta terbuka terhadap kritik. Mahasiswa cemas ujian dibantu dengan kejelasan materi dan dukungan belajar. Ketekunan (grit) tampak dari konsistensi memperbaiki karya setelah penolakan jurnal. Manajemen stres melalui pengaturan waktu, olahraga, dan dukungan menjaga kinerja.",
+        points: [
+          "Integritas, interpersonal, motivasi berprestasi, lifelong learning.",
+          "Empati dan kolaborasi dalam tim.",
+          "Refleksi dan keterbukaan terhadap kritik."
+        ],
+        sync: "Soal tryout menguji integritas akademik, motivasi, empati, kolaborasi, dan grit."
+      },
+      {
+        heading: "Bahasa Inggris akademik",
+        body: "Bahasa Inggris SKB Dosen menguji pemahaman teks artikel ilmiah, teks argumentatif, pengumuman, dan berita. Kuasai kosakata akademik: suggest (mengindikasikan), require (mewajibkan), hold a conference (menyelenggarakan konferensi), aim (bertujuan), despite (meskipun, menunjukkan konsesi), conduct a study (melakukan penelitian). Tata bahasa dasar yang sering muncul: simple present (she doesn't like), simple past dengan yesterday (I went), present perfect (has decided), conditional type 2 (If I had\u2026, I would\u2026), dan passive voice (data were collected). Strategi membaca: temukan ide utama, perhatikan kata penghubung (so = hasil, despite = pertentangan), dan simpulkan makna kata dari konteks.",
+        points: [
+          "Kosakata akademik: suggest, require, aim, despite, conduct.",
+          "Present, past, present perfect, conditional, passive voice.",
+          "Ide utama dan kata penghubung menentukan makna teks."
+        ],
+        sync: "Soal tryout memuat kosakata, tata bahasa, dan pemahaman teks pengumuman/artikel."
+      }
+    ]
+  }
+];
 
 // src/belajar.ts
 var BELAJAR_AI_VIDEOS = {
@@ -10996,6 +12100,7 @@ for (const page of EXTRA_PAGES) {
   else
     BELAJAR_PAGES.push(STRATEGI_PAGE);
 }
+BELAJAR_PAGES.push(...SKB_BELAJAR_PAGES);
 
 // src/materi-pdf.ts
 var MATERI_PDF_FILENAME = "Materi-Lengkap-Tryout-Lulus.pdf";
@@ -11212,6 +12317,7 @@ function fmtDate(iso) {
 function buildLines(data) {
   const lines = [];
   const isCpns = data.track === "cpns";
+  const isSkb = data.track === "skb";
   const pct = data.maxScore ? Math.round(data.score / data.maxScore * 100) : 0;
   const snbtEstimate = data.maxScore ? Math.round(200 + 800 * (data.score / data.maxScore)) : 200;
   addWrapped(lines, "Tryout Lulus", {
@@ -11234,7 +12340,7 @@ function buildLines(data) {
   addWrapped(lines, `Nama peserta: ${data.name}`, { spaceBefore: 10 });
   addWrapped(lines, `Tanggal selesai: ${fmtDate(data.submittedAt)}`);
   addWrapped(lines, `Durasi pengerjaan: ${fmtDuration(data.durationUsedSec)}`);
-  addWrapped(lines, isCpns ? `Skor total: ${data.score} dari ${data.maxScore} (${pct}% dari nilai maksimal)` : `Estimasi skor SNBT: ${snbtEstimate} (skala 200-1000) \xB7 benar ${data.score} dari ${data.maxScore} soal`, { font: "bold", size: 12, spaceBefore: 8 });
+  addWrapped(lines, isCpns || isSkb ? `Skor total${isSkb ? " SKB" : ""}: ${data.score} dari ${data.maxScore} (${pct}% dari nilai maksimal)` : `Estimasi skor SNBT: ${snbtEstimate} (skala 200-1000) \xB7 benar ${data.score} dari ${data.maxScore} soal`, { font: "bold", size: 12, spaceBefore: 8 });
   addWrapped(lines, `Benar ${data.correct} \xB7 Salah ${data.wrong} \xB7 Kosong ${data.blank} \xB7 Total ${data.review.length} soal`);
   addWrapped(lines, "Skor per subtes", {
     size: 13,
@@ -11484,7 +12590,95 @@ var DEFAULT_PACKAGES = [
     isFree: 0,
     active: 1,
     sort: 5 + n
-  }))
+  })),
+  {
+    slug: "skb-polhut-gratis",
+    track: "skb",
+    title: "SKB Polisi Kehutanan Gratis",
+    description: "Contoh soal SKB Polisi Kehutanan Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 no. 393 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 11
+  },
+  {
+    slug: "skb-polhut",
+    track: "skb",
+    title: "SKB Polisi Kehutanan Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (Kemampuan Umum + Khusus) sesuai materi pokok B/5457/2024 no. 393, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 12
+  },
+  {
+    slug: "skb-perawat-gratis",
+    track: "skb",
+    title: "SKB Perawat Gratis",
+    description: "Contoh soal SKB Perawat Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 no. 375 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 13
+  },
+  {
+    slug: "skb-perawat",
+    track: "skb",
+    title: "SKB Perawat Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (Kemampuan Umum + Khusus asuhan keperawatan) sesuai materi pokok B/5457/2024 no. 375, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 14
+  },
+  {
+    slug: "skb-apoteker-gratis",
+    track: "skb",
+    title: "SKB Apoteker Gratis",
+    description: "Contoh soal SKB Apoteker Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 15
+  },
+  {
+    slug: "skb-apoteker",
+    track: "skb",
+    title: "SKB Apoteker Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (Kemampuan Umum + Khusus kefarmasian) sesuai materi pokok B/5457/2024, 90 menit, skor maks 500, pembahasan lengkap. Jumlah soal akan disesuaikan bila ketentuan resmi (80/100) sudah terkonfirmasi. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 16
+  },
+  {
+    slug: "skb-dosen-gratis",
+    track: "skb",
+    title: "SKB Dosen Gratis",
+    description: "Contoh soal SKB Dosen Asisten Ahli: 24 soal orisinal materi pokok B/5457/2024 no. 76 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 17
+  },
+  {
+    slug: "skb-dosen",
+    track: "skb",
+    title: "SKB Dosen Asisten Ahli",
+    description: "100 soal orisinal SKB CAT (Etika & Tri Dharma, penalaran, dimensi psikologi, Bahasa Inggris) sesuai materi pokok B/5457/2024 no. 76, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 18
+  }
 ];
 var DEFAULT_SETTINGS = {
   payment_info: [
@@ -11504,7 +12698,8 @@ var DEFAULT_SETTINGS = {
   ].join(`
 `),
   wa_admin: "",
-  announcement: ""
+  announcement: "",
+  skb_apoteker_soal: "100"
 };
 async function ensureSeed(ctx) {
   const db = ctx.db();
@@ -11548,25 +12743,25 @@ async function verifyAdmin(ctx, password) {
     throw new Error("Kata sandi admin salah.");
   }
 }
-function examMeta(slug) {
+function examMeta(slug, apotekerSoal = 100) {
   if (slug === "akses-semua" || slug === "bundle-premium") {
     return {
       questionCount: 230,
       durationMin: 0,
-      subtests: ["TWK", "TIU", "TKP", "Penalaran Umum", "Kuantitatif", "Literasi"]
+      subtests: ["TWK", "TIU", "TKP", "Penalaran Umum", "Kuantitatif", "Literasi", "SKB per Jabatan"]
     };
   }
   const exam = EXAMS[slug];
   if (!exam)
     return { questionCount: 0, durationMin: 0, subtests: [] };
   return {
-    questionCount: exam.questions.length,
+    questionCount: slug === "skb-apoteker" ? Math.min(apotekerSoal, exam.questions.length) : exam.questions.length,
     durationMin: exam.durationMin,
     subtests: [...new Set(exam.questions.map((q) => q.subtest))]
   };
 }
-function packageView(row) {
-  const meta = examMeta(row.slug);
+function packageView(row, apotekerSoal = 100) {
+  const meta = examMeta(row.slug, apotekerSoal);
   return {
     slug: row.slug,
     track: row.track,
@@ -11604,6 +12799,29 @@ var subscoreSchema = object({
   total: number2(),
   targetPct: number2().nullable()
 });
+function apotekerExam(exam, count) {
+  if (count >= exam.questions.length)
+    return exam;
+  const perSubtest = Math.floor(count / 2);
+  const umum = exam.questions.filter((q) => q.subtest === "Kemampuan Umum").slice(0, perSubtest);
+  const khusus = exam.questions.filter((q) => q.subtest === "Kemampuan Khusus").slice(0, count - perSubtest);
+  return { ...exam, questions: [...umum, ...khusus] };
+}
+async function resolveExam(ctx, slug) {
+  const exam = EXAMS[slug];
+  if (!exam || slug !== "skb-apoteker")
+    return exam;
+  const settings2 = await getSettings(ctx);
+  return apotekerExam(exam, settings2.skb_apoteker_soal === "80" ? 80 : 100);
+}
+function examForAttempt(slug, answerCount) {
+  const exam = EXAMS[slug];
+  if (!exam || slug !== "skb-apoteker")
+    return exam;
+  if (answerCount === 80 || answerCount === 100)
+    return apotekerExam(exam, answerCount);
+  return exam;
+}
 function scoreExam(exam, answers) {
   const bySubtest = new Map;
   let score = 0;
@@ -11627,8 +12845,7 @@ function scoreExam(exam, answers) {
       bySubtest.set(q.subtest, sub);
     }
     sub.total += 1;
-    const isCpns = exam.track === "cpns";
-    const qMax = isCpns ? 5 : 1;
+    const qMax = exam.track === "snbt" ? 1 : 5;
     sub.maxScore += qMax;
     maxScore += qMax;
     const a = answers[i] ?? null;
@@ -11663,8 +12880,8 @@ function scoreExam(exam, answers) {
   };
 }
 function resultView(row, packageTitle = row.packageSlug) {
-  const exam = EXAMS[row.packageSlug];
   const answers = JSON.parse(row.answersJson);
+  const exam = examForAttempt(row.packageSlug, answers.length);
   const subscores = JSON.parse(row.subscoresJson);
   return {
     attemptId: row.id,
@@ -11734,7 +12951,11 @@ function unlocksFor(packageSlug) {
       "cpns-paket-3",
       "cpns-paket-4",
       "cpns-paket-5",
-      "snbt-premium"
+      "snbt-premium",
+      "skb-polhut",
+      "skb-perawat",
+      "skb-apoteker",
+      "skb-dosen"
     ];
   return [packageSlug];
 }
@@ -11976,7 +13197,7 @@ var Actions = {
       const submitted = await db.select().from(attempts).where(eq(attempts.status, "submitted"));
       const participants2 = new Set(submitted.map((a) => a.name.trim().toLowerCase()));
       return {
-        packages: pkgs.filter((p) => p.active === 1).map(packageView),
+        packages: pkgs.filter((p) => p.active === 1).map((p) => packageView(p, settings2.skb_apoteker_soal === "80" ? 80 : 100)),
         paymentInfo: settings2.payment_info ?? "",
         waAdmin: settings2.wa_admin ?? "",
         announcement: settings2.announcement ?? "",
@@ -12201,7 +13422,7 @@ var Actions = {
       const pkg = await findPackage(ctx, args.packageSlug);
       if (pkg.active !== 1)
         throw new Error("Paket ini sedang tidak aktif.");
-      const exam = EXAMS[args.packageSlug];
+      const exam = await resolveExam(ctx, args.packageSlug);
       if (!exam)
         throw new Error("Paket ini bukan paket soal langsung.");
       const participant = await participantByToken(ctx, args.participantToken);
@@ -12258,7 +13479,7 @@ var Actions = {
       if (attempt.status === "submitted") {
         return resultView(attempt, await packageTitleFor(ctx, attempt.packageSlug));
       }
-      const exam = EXAMS[attempt.packageSlug];
+      const exam = examForAttempt(attempt.packageSlug, args.answers.length);
       if (!exam)
         throw new Error("Paket soal tidak ditemukan.");
       const answers = exam.questions.map((_, i) => args.answers[i] ?? null);
@@ -12492,7 +13713,20 @@ var Actions = {
         ppu: "Literasi",
         pbm: "Literasi"
       };
+      const SKB_PAGE_SLUGS = {
+        "skb-polhut": ["skb-polhut-gratis", "skb-polhut"],
+        "skb-perawat": ["skb-perawat-gratis", "skb-perawat"],
+        "skb-apoteker": ["skb-apoteker-gratis", "skb-apoteker"],
+        "skb-dosen": ["skb-dosen-gratis", "skb-dosen"]
+      };
       const relatedFor = (pageId, track) => {
+        if (track === "skb") {
+          return (SKB_PAGE_SLUGS[pageId] ?? []).map((slug) => ({
+            slug,
+            subtest: "Kemampuan Umum & Khusus",
+            questionCount: EXAMS[slug]?.questions.length ?? 0
+          }));
+        }
         const subtest = PAGE_SUBTEST[pageId];
         if (!subtest)
           return [];
@@ -12615,7 +13849,7 @@ var Actions = {
     }),
     async handler(ctx, args) {
       await verifyAdmin(ctx, args.password);
-      const exam = EXAMS[args.packageSlug];
+      const exam = await resolveExam(ctx, args.packageSlug);
       if (!exam)
         throw new Error("Paket soal tidak ditemukan.");
       return {
@@ -12714,7 +13948,8 @@ var Actions = {
       settings: object({
         paymentInfo: string2(),
         waAdmin: string2(),
-        announcement: string2()
+        announcement: string2(),
+        skbApotekerSoal: string2()
       })
     }),
     async handler(ctx, args) {
@@ -12741,7 +13976,7 @@ var Actions = {
         });
       }
       return {
-        packages: pkgs.map(packageView),
+        packages: pkgs.map((p) => packageView(p, settings2.skb_apoteker_soal === "80" ? 80 : 100)),
         orders: orders2.map((o) => ({
           id: o.id,
           code: o.code,
@@ -12773,7 +14008,8 @@ var Actions = {
         settings: {
           paymentInfo: settings2.payment_info ?? "",
           waAdmin: settings2.wa_admin ?? "",
-          announcement: settings2.announcement ?? ""
+          announcement: settings2.announcement ?? "",
+          skbApotekerSoal: settings2.skb_apoteker_soal === "80" ? "80" : "100"
         }
       };
     }
@@ -12811,7 +14047,8 @@ var Actions = {
       password: string2().min(1).max(100),
       paymentInfo: string2().trim().max(1000),
       waAdmin: string2().trim().max(20),
-      announcement: string2().trim().max(300)
+      announcement: string2().trim().max(300),
+      skbApotekerSoal: _enum(["80", "100"]).default("100")
     }),
     response: object({ ok: boolean2() }),
     async handler(ctx, args) {
@@ -12821,7 +14058,8 @@ var Actions = {
       const pairs = [
         ["payment_info", args.paymentInfo],
         ["wa_admin", args.waAdmin],
-        ["announcement", args.announcement]
+        ["announcement", args.announcement],
+        ["skb_apoteker_soal", args.skbApotekerSoal]
       ];
       for (const [key, value] of pairs) {
         await db.insert(settings).values({ key, value }).onConflictDoUpdate({ target: settings.key, set: { value } });

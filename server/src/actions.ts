@@ -85,6 +85,104 @@ const DEFAULT_PACKAGES = [
     active: 1,
     sort: 5 + n,
   })),
+  // SKB per jabatan Batch 1 (materi pokok B/5457/2024): paket lengkap
+  // 100 soal/90 menit termasuk Akses Semua, paket gratis 24 soal contoh.
+  {
+    slug: "skb-polhut-gratis",
+    track: "skb" as const,
+    title: "SKB Polisi Kehutanan Gratis",
+    description:
+      "Contoh soal SKB Polisi Kehutanan Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 no. 393 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 11,
+  },
+  {
+    slug: "skb-polhut",
+    track: "skb" as const,
+    title: "SKB Polisi Kehutanan Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (Kemampuan Umum + Khusus) sesuai materi pokok B/5457/2024 no. 393, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 12,
+  },
+  {
+    slug: "skb-perawat-gratis",
+    track: "skb" as const,
+    title: "SKB Perawat Gratis",
+    description:
+      "Contoh soal SKB Perawat Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 no. 375 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 13,
+  },
+  {
+    slug: "skb-perawat",
+    track: "skb" as const,
+    title: "SKB Perawat Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (Kemampuan Umum + Khusus asuhan keperawatan) sesuai materi pokok B/5457/2024 no. 375, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 14,
+  },
+  {
+    slug: "skb-apoteker-gratis",
+    track: "skb" as const,
+    title: "SKB Apoteker Gratis",
+    description:
+      "Contoh soal SKB Apoteker Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 15,
+  },
+  {
+    slug: "skb-apoteker",
+    track: "skb" as const,
+    title: "SKB Apoteker Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (Kemampuan Umum + Khusus kefarmasian) sesuai materi pokok B/5457/2024, 90 menit, skor maks 500, pembahasan lengkap. Jumlah soal akan disesuaikan bila ketentuan resmi (80/100) sudah terkonfirmasi. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 16,
+  },
+  {
+    slug: "skb-dosen-gratis",
+    track: "skb" as const,
+    title: "SKB Dosen Gratis",
+    description:
+      "Contoh soal SKB Dosen Asisten Ahli: 24 soal orisinal materi pokok B/5457/2024 no. 76 dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 17,
+  },
+  {
+    slug: "skb-dosen",
+    track: "skb" as const,
+    title: "SKB Dosen Asisten Ahli",
+    description:
+      "100 soal orisinal SKB CAT (Etika & Tri Dharma, penalaran, dimensi psikologi, Bahasa Inggris) sesuai materi pokok B/5457/2024 no. 76, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 18,
+  },
 ];
 
 const DEFAULT_SETTINGS: Record<string, string> = {
@@ -109,6 +207,9 @@ const DEFAULT_SETTINGS: Record<string, string> = {
   ].join("\n"),
   wa_admin: "",
   announcement: "",
+  // Jumlah soal SKB Apoteker (80/100) belum terverifikasi resmi; admin dapat
+  // mengubahnya di panel admin bila ketentuan resmi sudah terkonfirmasi.
+  skb_apoteker_soal: "100",
 };
 
 async function ensureSeed(ctx: Ctx) {
@@ -178,25 +279,28 @@ async function verifyAdmin(ctx: Ctx, password: string) {
 type PackageRow = typeof schema.packages.$inferSelect;
 type AttemptRow = typeof schema.attempts.$inferSelect;
 
-function examMeta(slug: string) {
+function examMeta(slug: string, apotekerSoal = 100) {
   if (slug === "akses-semua" || slug === "bundle-premium") {
     return {
       questionCount: 230,
       durationMin: 0,
-      subtests: ["TWK", "TIU", "TKP", "Penalaran Umum", "Kuantitatif", "Literasi"],
+      subtests: ["TWK", "TIU", "TKP", "Penalaran Umum", "Kuantitatif", "Literasi", "SKB per Jabatan"],
     };
   }
   const exam = EXAMS[slug];
   if (!exam) return { questionCount: 0, durationMin: 0, subtests: [] as string[] };
   return {
-    questionCount: exam.questions.length,
+    questionCount:
+      slug === "skb-apoteker"
+        ? Math.min(apotekerSoal, exam.questions.length)
+        : exam.questions.length,
     durationMin: exam.durationMin,
     subtests: [...new Set(exam.questions.map((q) => q.subtest))],
   };
 }
 
-function packageView(row: PackageRow) {
-  const meta = examMeta(row.slug);
+function packageView(row: PackageRow, apotekerSoal = 100) {
+  const meta = examMeta(row.slug, apotekerSoal);
   return {
     slug: row.slug,
     track: row.track,
@@ -239,6 +343,38 @@ const subscoreSchema = z.object({
 
 type Subscore = z.infer<typeof subscoreSchema>;
 
+/** Potong soal SKB Apoteker menjadi 80 (40 Umum + 40 Khusus) bila admin mengatur demikian. */
+function apotekerExam(exam: ExamDef, count: number): ExamDef {
+  if (count >= exam.questions.length) return exam;
+  const perSubtest = Math.floor(count / 2);
+  const umum = exam.questions
+    .filter((q) => q.subtest === "Kemampuan Umum")
+    .slice(0, perSubtest);
+  const khusus = exam.questions
+    .filter((q) => q.subtest === "Kemampuan Khusus")
+    .slice(0, count - perSubtest);
+  return { ...exam, questions: [...umum, ...khusus] };
+}
+
+async function resolveExam(
+  ctx: Ctx,
+  slug: string,
+): Promise<ExamDef | undefined> {
+  const exam = EXAMS[slug];
+  if (!exam || slug !== "skb-apoteker") return exam;
+  const settings = await getSettings(ctx);
+  return apotekerExam(exam, settings.skb_apoteker_soal === "80" ? 80 : 100);
+}
+
+/** Soal untuk hasil attempt: jumlah mengikuti jawaban yang dikirim peserta. */
+function examForAttempt(slug: string, answerCount: number): ExamDef | undefined {
+  const exam = EXAMS[slug];
+  if (!exam || slug !== "skb-apoteker") return exam;
+  if (answerCount === 80 || answerCount === 100)
+    return apotekerExam(exam, answerCount);
+  return exam;
+}
+
 function scoreExam(exam: ExamDef, answers: (number | null)[]) {
   const bySubtest = new Map<string, Subscore>();
   let score = 0;
@@ -262,8 +398,8 @@ function scoreExam(exam: ExamDef, answers: (number | null)[]) {
       bySubtest.set(q.subtest, sub);
     }
     sub.total += 1;
-    const isCpns = exam.track === "cpns";
-    const qMax = isCpns ? 5 : 1;
+    // SKD CPNS dan SKB CAT: benar 5. SNBT: benar 1 (skala estimasi).
+    const qMax = exam.track === "snbt" ? 1 : 5;
     sub.maxScore += qMax;
     maxScore += qMax;
     const a = answers[i] ?? null;
@@ -299,8 +435,8 @@ function scoreExam(exam: ExamDef, answers: (number | null)[]) {
 }
 
 function resultView(row: AttemptRow, packageTitle = row.packageSlug) {
-  const exam = EXAMS[row.packageSlug];
   const answers = JSON.parse(row.answersJson) as (number | null)[];
+  const exam = examForAttempt(row.packageSlug, answers.length);
   const subscores = JSON.parse(row.subscoresJson) as Subscore[];
   return {
     attemptId: row.id,
@@ -379,6 +515,10 @@ function unlocksFor(packageSlug: string): string[] {
       "cpns-paket-4",
       "cpns-paket-5",
       "snbt-premium",
+      "skb-polhut",
+      "skb-perawat",
+      "skb-apoteker",
+      "skb-dosen",
     ];
   return [packageSlug];
 }
@@ -714,7 +854,11 @@ export const Actions = {
         submitted.map((a) => a.name.trim().toLowerCase()),
       );
       return {
-        packages: pkgs.filter((p) => p.active === 1).map(packageView),
+        packages: pkgs
+          .filter((p) => p.active === 1)
+          .map((p) =>
+            packageView(p, settings.skb_apoteker_soal === "80" ? 80 : 100),
+          ),
         paymentInfo: settings.payment_info ?? "",
         waAdmin: settings.wa_admin ?? "",
         announcement: settings.announcement ?? "",
@@ -985,7 +1129,7 @@ export const Actions = {
     async handler(ctx, args) {
       const pkg = await findPackage(ctx, args.packageSlug);
       if (pkg.active !== 1) throw new Error("Paket ini sedang tidak aktif.");
-      const exam = EXAMS[args.packageSlug];
+      const exam = await resolveExam(ctx, args.packageSlug);
       if (!exam) throw new Error("Paket ini bukan paket soal langsung.");
       const participant = await participantByToken(ctx, args.participantToken);
       const allowed = await hasAccess(
@@ -1061,7 +1205,7 @@ export const Actions = {
           await packageTitleFor(ctx, attempt.packageSlug),
         );
       }
-      const exam = EXAMS[attempt.packageSlug];
+      const exam = examForAttempt(attempt.packageSlug, args.answers.length);
       if (!exam) throw new Error("Paket soal tidak ditemukan.");
       const answers = exam.questions.map((_, i) => args.answers[i] ?? null);
       const scored = scoreExam(exam, answers);
@@ -1370,7 +1514,20 @@ export const Actions = {
         ppu: "Literasi",
         pbm: "Literasi",
       };
+      const SKB_PAGE_SLUGS: Record<string, string[]> = {
+        "skb-polhut": ["skb-polhut-gratis", "skb-polhut"],
+        "skb-perawat": ["skb-perawat-gratis", "skb-perawat"],
+        "skb-apoteker": ["skb-apoteker-gratis", "skb-apoteker"],
+        "skb-dosen": ["skb-dosen-gratis", "skb-dosen"],
+      };
       const relatedFor = (pageId: string, track: string) => {
+        if (track === "skb") {
+          return (SKB_PAGE_SLUGS[pageId] ?? []).map((slug) => ({
+            slug,
+            subtest: "Kemampuan Umum & Khusus",
+            questionCount: EXAMS[slug]?.questions.length ?? 0,
+          }));
+        }
         const subtest = PAGE_SUBTEST[pageId];
         if (!subtest) return [];
         const slugs =
@@ -1533,7 +1690,7 @@ export const Actions = {
     }),
     async handler(ctx, args) {
       await verifyAdmin(ctx, args.password);
-      const exam = EXAMS[args.packageSlug];
+      const exam = await resolveExam(ctx, args.packageSlug);
       if (!exam) throw new Error("Paket soal tidak ditemukan.");
       return {
         packageSlug: args.packageSlug,
@@ -1654,6 +1811,7 @@ export const Actions = {
         paymentInfo: z.string(),
         waAdmin: z.string(),
         announcement: z.string(),
+        skbApotekerSoal: z.string(),
       }),
     }),
     async handler(ctx, args) {
@@ -1700,7 +1858,9 @@ export const Actions = {
         });
       }
       return {
-        packages: pkgs.map(packageView),
+        packages: pkgs.map((p) =>
+          packageView(p, settings.skb_apoteker_soal === "80" ? 80 : 100),
+        ),
         orders: orders.map((o) => ({
           id: o.id,
           code: o.code,
@@ -1738,6 +1898,7 @@ export const Actions = {
           paymentInfo: settings.payment_info ?? "",
           waAdmin: settings.wa_admin ?? "",
           announcement: settings.announcement ?? "",
+          skbApotekerSoal: settings.skb_apoteker_soal === "80" ? "80" : "100",
         },
       };
     },
@@ -1783,6 +1944,7 @@ export const Actions = {
       paymentInfo: z.string().trim().max(1000),
       waAdmin: z.string().trim().max(20),
       announcement: z.string().trim().max(300),
+      skbApotekerSoal: z.enum(["80", "100"]).default("100"),
     }),
     response: z.object({ ok: z.boolean() }),
     async handler(ctx, args) {
@@ -1793,6 +1955,7 @@ export const Actions = {
         ["payment_info", args.paymentInfo],
         ["wa_admin", args.waAdmin],
         ["announcement", args.announcement],
+        ["skb_apoteker_soal", args.skbApotekerSoal],
       ];
       for (const [key, value] of pairs) {
         await db

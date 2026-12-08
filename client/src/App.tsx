@@ -76,7 +76,7 @@ type ExamStart = ApiResponse<typeof api, "startAttempt">;
 type Result = ApiResponse<typeof api, "submitAttempt">;
 type AdminData = ApiResponse<typeof api, "adminGet">;
 type Participant = ApiResponse<typeof api, "getParticipant">["participant"];
-type Tab = "home" | "belajar" | "formasi" | "ranking" | "history" | "snbt" | "peserta" | "admin";
+type Tab = "home" | "belajar" | "skb" | "formasi" | "ranking" | "history" | "snbt" | "peserta" | "admin";
 
 type Session = ExamStart & {
   name: string;
@@ -278,6 +278,7 @@ export function App() {
   const [orderPkg, setOrderPkg] = useState<Pkg | null>(null);
   const [rankingSlug, setRankingSlug] = useState("cpns-gratis");
   const [belajarPageId, setBelajarPageId] = useState<string | null>(null);
+  const [skbPageId, setSkbPageId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [participantToken, setParticipantToken] = useState(() =>
     load<string>("tl_participant_token", ""),
@@ -447,9 +448,14 @@ export function App() {
         }}
         onGoBelajar={(pageId) => {
           setResult(null);
-          setBelajarTrack(result.track === "snbt" ? "snbt" : "cpns");
-          setBelajarPageId(pageId);
-          setTab("belajar");
+          if (pageId.startsWith("skb-")) {
+            setSkbPageId(pageId);
+            setTab("skb");
+          } else {
+            setBelajarTrack(result.track === "snbt" ? "snbt" : "cpns");
+            setBelajarPageId(pageId);
+            setTab("belajar");
+          }
           window.scrollTo({ top: 0 });
         }}
         onRetry={() => {
@@ -490,6 +496,7 @@ export function App() {
   const sideItems: { label: string; icon: typeof Home; active: boolean; onClick: () => void }[] = [
     { label: "Dashboard CPNS", icon: LayoutDashboard, active: tab === "home", onClick: () => goTab("home") },
     { label: "Belajar CPNS", icon: BookOpen, active: tab === "belajar" && belajarTrack === "cpns", onClick: () => goBelajar("cpns") },
+    { label: "SKB per Jabatan", icon: ClipboardList, active: tab === "skb", onClick: () => { setSkbPageId(null); goTab("skb"); } },
     { label: "Formasi CPNS", icon: Briefcase, active: tab === "formasi", onClick: () => goTab("formasi") },
     { label: "Ranking CPNS", icon: Trophy, active: tab === "ranking", onClick: () => { setRankingSlug("cpns-gratis"); goTab("ranking"); } },
     { label: "Riwayat Tryout", icon: History, active: tab === "history", onClick: () => goTab("history") },
@@ -664,8 +671,34 @@ export function App() {
           />
           </div>
         )}
+        {tab === "skb" && (
+          <div className="mx-auto w-full max-w-3xl">
+            <SkbView
+              packages={home.data?.packages ?? []}
+              unlocked={unlocked}
+              codes={codes}
+              participantToken={participantToken}
+              initialPageId={skbPageId}
+              onStart={setStartPkg}
+              onOrder={setOrderPkg}
+              onAddCode={addCode}
+              onGoFormasi={() => goTab("formasi")}
+              onSeeRanking={(slug) => {
+                setRankingSlug(slug);
+                setTab("ranking");
+                window.scrollTo({ top: 0 });
+              }}
+            />
+          </div>
+        )}
         {tab === "formasi" && (
-          <FormasiView onGoTryout={goPaket} />
+          <FormasiView
+            onGoTryout={goPaket}
+            onGoSkb={() => {
+              setSkbPageId(null);
+              goTab("skb");
+            }}
+          />
         )}
         {tab === "ranking" && (
           <div className="mx-auto w-full max-w-3xl">
@@ -768,29 +801,36 @@ export function App() {
         aria-label="Navigasi utama"
         className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--surface)] lg:hidden"
       >
-        <div className="mx-auto grid max-w-3xl grid-cols-6">
+        <div className="mx-auto grid max-w-3xl grid-cols-7">
           {(
             [
-              ["home", "Dashboard", LayoutDashboard],
-              ["belajar", "Belajar CPNS", BookOpen],
-              ["formasi", "Formasi", Briefcase],
-              ["ranking", "Ranking", Trophy],
-              ["snbt", "SNBT", GraduationCap],
-              ["peserta", "Peserta", UserRound],
+              ["home", "Dashboard", "Dashboard", LayoutDashboard],
+              ["belajar", "Belajar CPNS", "Belajar", BookOpen],
+              ["skb", "SKB per Jabatan", "SKB", ClipboardList],
+              ["formasi", "Formasi", "Formasi", Briefcase],
+              ["ranking", "Ranking", "Ranking", Trophy],
+              ["snbt", "SNBT", "SNBT", GraduationCap],
+              ["peserta", "Peserta", "Peserta", UserRound],
             ] as const
-          ).map(([key, label, Icon]) => (
+          ).map(([key, label, shortLabel, Icon]) => (
             <button
               key={key}
               type="button"
               aria-label={label}
               aria-current={tab === key ? "page" : undefined}
-              onClick={() => (key === "belajar" ? goBelajar("cpns") : goTab(key))}
-              className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${
+              onClick={() =>
+                key === "belajar"
+                  ? goBelajar("cpns")
+                  : key === "skb"
+                    ? (setSkbPageId(null), goTab("skb"))
+                    : goTab(key)
+              }
+              className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${
                 tab === key ? "text-[#1d6ff2]" : "text-[var(--dim)]"
               }`}
             >
-              <Icon size={21} />
-              {label}
+              <Icon size={20} />
+              {shortLabel}
             </button>
           ))}
         </div>
@@ -958,7 +998,11 @@ function HomeView(props: {
   const greeting = hour < 11 ? "Selamat pagi" : hour < 15 ? "Selamat siang" : hour < 19 ? "Selamat sore" : "Selamat malam";
   const query = props.searchQuery.trim().toLowerCase();
   const shownPkgs = query
-    ? trackPkgs.filter((pkg) => `${pkg.title} ${pkg.description} ${pkg.subtests.join(" ")}`.toLowerCase().includes(query))
+    ? data.packages.filter(
+        (pkg) =>
+          (pkg.track === "cpns" || pkg.track === "skb") &&
+          `${pkg.title} ${pkg.description} ${pkg.subtests.join(" ")}`.toLowerCase().includes(query),
+      )
     : trackPkgs;
   const markedDays = new Set(hist.map((h) => h.submittedAt.slice(0, 10)));
   const weakest = last?.subscores?.length
@@ -1003,6 +1047,13 @@ function HomeView(props: {
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1d6ff2] px-5 text-sm font-extrabold text-white shadow-soft"
               >
                 Mulai Tryout <ArrowRight size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => props.onNavigate("skb")}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--surface)] px-5 text-sm font-extrabold text-[#1d6ff2] shadow-soft"
+              >
+                <ClipboardList size={16} /> SKB per Jabatan
               </button>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 text-xs font-bold dark:bg-white/10">
                 <Users size={14} /> {data.stats.totalParticipants} peserta
@@ -1143,9 +1194,14 @@ function HomeView(props: {
         {accessPkg && (!query || "akses semua cpns belajar".includes(query)) && (
           <PackageCard
             pkg={accessPkg}
-            descriptionOverride="Sekali bayar untuk semua CPNS: 5 paket Tryout CPNS Lengkap dan menu Belajar CPNS (materi + video TWK, TIU, dan TKP)."
-            displayQuestionCount={550}
-            displaySubtests={["TWK", "TIU", "TKP"]}
+            descriptionOverride="Sekali bayar untuk semua: 5 paket Tryout CPNS Lengkap, menu Belajar CPNS (materi + video), dan paket lengkap SKB per jabatan beserta materinya."
+            displayQuestionCount={
+              550 +
+              data.packages
+                .filter((p) => p.track === "skb" && !p.isFree)
+                .reduce((n, p) => n + p.questionCount, 0)
+            }
+            displaySubtests={["TWK", "TIU", "TKP", "SKB per Jabatan"]}
             accessPrice={accessPkg.price}
             unlocked={
               props.unlocked.has("cpns-premium") &&
@@ -2187,6 +2243,7 @@ function ResultView(props: {
     (e) => e.name.trim().toLowerCase() === result.name.trim().toLowerCase(),
   );
   const isCpns = result.track === "cpns";
+  const isSkb = result.track === "skb";
   const pct = result.maxScore ? Math.round((result.score / result.maxScore) * 100) : 0;
   const belowTargets = result.subscores.filter(
     (s) => s.targetPct !== null && s.maxScore > 0 && s.score / s.maxScore < s.targetPct,
@@ -2210,7 +2267,7 @@ function ResultView(props: {
             <p className="text-sm font-bold text-blue-200">
               Hasil {result.name}
             </p>
-            {isCpns ? (
+            {isCpns || isSkb ? (
               <>
                 <p className="tnum mt-2 text-6xl font-extrabold">
                   {result.score}
@@ -2219,7 +2276,7 @@ function ResultView(props: {
                   </span>
                 </p>
                 <p className="mt-1 text-sm font-semibold text-blue-100">
-                  Skor SKD latihan · {pct}% dari nilai maksimal
+                  Skor {isSkb ? "SKB" : "SKD"} latihan · {pct}% dari nilai maksimal
                 </p>
               </>
             ) : (
@@ -2312,6 +2369,20 @@ function ResultView(props: {
                     </p>
                   )}
                   <div className="mt-2 flex flex-wrap gap-2">
+                    {isSkb && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          props.onGoBelajar(
+                            result.packageSlug.replace(/-gratis$/, ""),
+                          )
+                        }
+                        aria-label="Pelajari materi SKB jabatan ini"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--amber-soft)] px-3.5 text-xs font-extrabold"
+                      >
+                        <BookOpen size={14} /> Materi SKB jabatan ini
+                      </button>
+                    )}
                     {(SUBTEST_BELAJAR[s.name] ?? []).map((b) => (
                       <button
                         key={b.id}
@@ -2589,7 +2660,11 @@ function RankingView(props: {
   myName: string;
   packages: Pkg[];
 }) {
-  const rankingTrack = props.slug.startsWith("snbt") ? "snbt" : "cpns";
+  const rankingTrack = props.slug.startsWith("snbt")
+    ? "snbt"
+    : props.slug.startsWith("skb")
+      ? "skb"
+      : "cpns";
   const examPkgs = props.packages.filter((p) => p.track === rankingTrack);
   const ranking = useQuery({
     queryKey: ["ranking", props.slug],
@@ -2599,7 +2674,8 @@ function RankingView(props: {
   return (
     <div className="pt-5">
       <h1 className="flex items-center gap-2 text-2xl font-extrabold">
-        <Trophy size={26} className="text-[var(--amber)]" /> Ranking {rankingTrack === "cpns" ? "CPNS" : "SNBT"}
+        <Trophy size={26} className="text-[var(--amber)]" /> Ranking{" "}
+        {rankingTrack === "cpns" ? "CPNS" : rankingTrack === "skb" ? "SKB" : "SNBT"}
       </h1>
       <p className="mt-1 text-sm text-[var(--dim)]">
         Skor terbaik tiap peserta. Jika skor sama, yang lebih cepat selesai
@@ -2768,7 +2844,7 @@ function HistoryView(props: {
                   {h.track === "snbt"
                     ? snbtEstimate(h.score, h.maxScore)
                     : h.score}
-                  {h.track === "cpns" && (
+                  {(h.track === "cpns" || h.track === "skb") && (
                     <span className="text-sm font-semibold text-[var(--dim)]">
                       /{h.maxScore}
                     </span>
@@ -3668,6 +3744,240 @@ function BelajarDetail(props: {
 }
 
 // ------------------------------------------------------------------- SNBT
+
+// ---------------------------------------------------------------- SKB
+const SKB_JOBS: {
+  pageId: string;
+  bidang: string;
+  jabatan: string;
+  formasi: string;
+  metode: string;
+  freeSlug: string;
+  fullSlug: string;
+  note?: string;
+}[] = [
+  {
+    pageId: "skb-polhut",
+    bidang: "Kehutanan",
+    jabatan: "Polisi Kehutanan Ahli Pertama",
+    formasi: "60.000 formasi (SLTA 21.000 · D-III 18.000 · S-1 21.000)",
+    metode: "Materi pokok B/5457/2024 no. 393: pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, peraturan, yustisi, dan perlindungan hutan.",
+    freeSlug: "skb-polhut-gratis",
+    fullSlug: "skb-polhut",
+  },
+  {
+    pageId: "skb-perawat",
+    bidang: "Kesehatan",
+    jabatan: "Perawat Ahli Pertama",
+    formasi: "352 kursi rincian (Kemenimipas 173 · Kemenkes 85 · Polri 43 · Kejaksaan 40 · Kemenhut 5 · MA 5 · BIN 1) — angka rincian, ada selisih dengan headline sumber lain",
+    metode: "Kemenkes CAT 100% (tenaga kesehatan) · Kemenimipas CAT 70% + tes kesehatan 20% menggugurkan + wawancara 10% · Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%.",
+    freeSlug: "skb-perawat-gratis",
+    fullSlug: "skb-perawat",
+  },
+  {
+    pageId: "skb-apoteker",
+    bidang: "Kesehatan",
+    jabatan: "Apoteker Ahli Pertama",
+    formasi: "201 kursi di 7 instansi (Kemenimipas 130 · Polri 35 · Kejaksaan 26 · Kemenhut 3 · Kemenkes 3 · Kementan 3 · Kemenkop 1) · syarat Profesi Apoteker + STR aktif, usia 18–35",
+    metode: "Materi pokok B/5457/2024: regulasi kefarmasian, standar pelayanan RS/Puskesmas, pengelolaan, farmasi klinik, farmasi khusus, farmakoekonomi.",
+    freeSlug: "skb-apoteker-gratis",
+    fullSlug: "skb-apoteker",
+    note: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi. Paket ini dibangun 100 soal; jumlahnya akan disesuaikan bila sudah terkonfirmasi resmi (dapat diubah admin).",
+  },
+  {
+    pageId: "skb-dosen",
+    bidang: "Pendidikan",
+    jabatan: "Dosen Asisten Ahli",
+    formasi: "Kemendiktisaintek 6.565 · Kemenag 5.132",
+    metode: "Kemendiktisaintek CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5) · Kemenag CAT 50% + praktik & sikap kerja moderasi beragama 40% + wawancara moderasi beragama 10%.",
+    freeSlug: "skb-dosen-gratis",
+    fullSlug: "skb-dosen",
+  },
+];
+
+function SkbView(props: {
+  packages: Pkg[];
+  unlocked: Set<string>;
+  codes: string[];
+  participantToken: string;
+  initialPageId: string | null;
+  onStart: (p: Pkg) => void;
+  onOrder: (p: Pkg) => void;
+  onAddCode: (code: string) => void;
+  onGoFormasi: () => void;
+  onSeeRanking: (slug: string) => void;
+}) {
+  const [pageId, setPageId] = useState<string | null>(props.initialPageId);
+  useEffect(() => {
+    setPageId(props.initialPageId);
+  }, [props.initialPageId]);
+  const belajar = useQuery({
+    queryKey: ["belajar", props.codes.join(","), props.participantToken],
+    queryFn: () =>
+      api.getBelajar({ codes: props.codes, participantToken: props.participantToken }),
+  });
+  const accessPkg = props.packages.find((p) => p.slug === "akses-semua");
+  const accessPrice = accessPkg?.price ?? 50000;
+  const skbPages = (belajar.data?.pages ?? []).filter((pg) => pg.track === "skb");
+  const page = skbPages.find((pg) => pg.id === pageId) ?? null;
+
+  if (page && belajar.data) {
+    return (
+      <BelajarDetail
+        page={page}
+        member={belajar.data.member}
+        materiPdf={belajar.data.materiPdf}
+        codes={props.codes}
+        participantToken={props.participantToken}
+        unlocked={props.unlocked}
+        packages={props.packages}
+        onOrder={props.onOrder}
+        onAddCode={props.onAddCode}
+        onStart={props.onStart}
+        onBack={() => {
+          setPageId(null);
+          window.scrollTo({ top: 0 });
+        }}
+      />
+    );
+  }
+
+  return (
+    <div className="pt-5">
+      <h1 className="flex items-center gap-2 text-2xl font-extrabold">
+        <ClipboardList size={26} className="text-[var(--amber)]" /> SKB per Jabatan
+      </h1>
+      <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+        Tryout dan materi Seleksi Kompetensi Bidang sesuai jabatan yang kamu
+        lamar. Paket lengkap termasuk dalam Akses Semua sekali bayar; paket
+        gratis 24 soal terbuka untuk semua.
+      </p>
+
+      <section className="mt-4 rounded-3xl bg-[#1d6ff2] p-5 text-white">
+        <h2 className="flex items-center gap-2 font-extrabold">
+          <Target size={18} className="text-[#bcd8ff]" /> Format SKB CPNS 2026
+        </h2>
+        <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-blue-100">
+          <li>Nilai akhir: <b className="text-white">SKD 40% + SKB 60%</b>.</li>
+          <li>Peserta SKB maksimal <b className="text-white">3× jumlah formasi</b> per jabatan.</li>
+          <li>SKB CAT <b className="text-white">90 menit</b>, benar 5, salah/kosong 0 (100 soal, maks 500).</li>
+          <li>SKB CAT <b className="text-white">30 Maret–6 April 2027</b> · SKB non-CAT <b className="text-white">3–12 April 2027</b>.</li>
+        </ul>
+        <button
+          type="button"
+          onClick={props.onGoFormasi}
+          className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-extrabold text-[#1d6ff2]"
+        >
+          <Briefcase size={15} /> Lihat Formasi CPNS 2026
+        </button>
+      </section>
+
+      <p className="mt-3 rounded-2xl bg-[var(--amber-soft)] px-4 py-3 text-xs font-semibold leading-relaxed">
+        Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi
+        pokok SKB 2026 belum terbit per 8 Desember 2026 — akan dicocokkan
+        ulang bila sudah terbit.
+      </p>
+
+      {belajar.isPending ? (
+        <p className="py-10 text-center text-[var(--dim)]">Memuat materi SKB…</p>
+      ) : belajar.error || !belajar.data ? (
+        <div className="py-10 text-center">
+          <p className="text-[var(--dim)]">Gagal memuat materi SKB.</p>
+          <button
+            type="button"
+            onClick={() => belajar.refetch()}
+            className="mt-4 rounded-full bg-[var(--accent)] px-5 py-2 font-bold text-[var(--on-accent)]"
+          >
+            Coba Lagi
+          </button>
+        </div>
+      ) : (
+        <>
+          {!belajar.data.member && (
+            <BelajarLockCard
+              packages={props.packages}
+              onOrder={props.onOrder}
+              onAddCode={props.onAddCode}
+            />
+          )}
+          {SKB_JOBS.map((job) => {
+            const freePkg = props.packages.find((p) => p.slug === job.freeSlug);
+            const fullPkg = props.packages.find((p) => p.slug === job.fullSlug);
+            const materi = skbPages.find((pg) => pg.id === job.pageId);
+            return (
+              <section key={job.pageId} className="mt-7">
+                <p className="text-xs font-extrabold uppercase tracking-wide text-[var(--dim)]">
+                  {job.bidang}
+                </p>
+                <h2 className="mt-0.5 text-xl font-extrabold leading-snug">{job.jabatan}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+                  <b className="text-[var(--text)]">Formasi:</b> {job.formasi}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{job.metode}</p>
+                {job.note && (
+                  <p className="mt-2 rounded-2xl bg-[var(--amber-soft)] px-3.5 py-2.5 text-xs font-semibold leading-relaxed">
+                    {job.note}
+                  </p>
+                )}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPageId(job.pageId);
+                      window.scrollTo({ top: 0 });
+                    }}
+                    aria-label={`Buka materi SKB ${job.jabatan}`}
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--amber-soft)] px-4 text-sm font-extrabold"
+                  >
+                    <BookOpen size={15} /> Materi SKB
+                    {materi ? ` · ${materi.topics.length} topik` : ""}
+                    {!belajar.data.member && <Lock size={14} />}
+                  </button>
+                  {fullPkg && (
+                    <button
+                      type="button"
+                      onClick={() => props.onSeeRanking(job.fullSlug)}
+                      aria-label={`Lihat ranking ${job.jabatan}`}
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--surface-2)] px-4 text-sm font-extrabold"
+                    >
+                      <Trophy size={15} /> Ranking
+                    </button>
+                  )}
+                </div>
+                <div className="mt-3 space-y-3">
+                  {freePkg && (
+                    <PackageCard
+                      pkg={freePkg}
+                      accessPrice={accessPrice}
+                      unlocked
+                      onStart={() => props.onStart(freePkg)}
+                      onOrder={() => accessPkg && props.onOrder(accessPkg)}
+                    />
+                  )}
+                  {fullPkg && (
+                    <PackageCard
+                      pkg={fullPkg}
+                      accessPrice={accessPrice}
+                      unlocked={props.unlocked.has(fullPkg.slug)}
+                      onStart={() => props.onStart(fullPkg)}
+                      onOrder={() => accessPkg && props.onOrder(accessPkg)}
+                    />
+                  )}
+                </div>
+              </section>
+            );
+          })}
+          <p className="mt-7 text-xs leading-relaxed text-[var(--dim)]">
+            Soal tryout SKB di Tryout Lulus adalah soal orisinal yang mengikuti
+            materi pokok resmi, bukan salinan soal resmi. Bidang dan jabatan
+            lain menyusul pada batch berikutnya.
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
 function SnbtView(props: {
   packages: Pkg[];
   unlocked: Set<string>;
@@ -3857,6 +4167,7 @@ function ParticipantView(props: {
           {[
             "5 paket Tryout CPNS Lengkap — total 550 soal (110 soal per paket)",
             "Menu Belajar CPNS: materi + video TWK, TIU, TKP",
+            "SKB per jabatan: paket lengkap + materi (Polhut, Perawat, Apoteker, Dosen)",
             "Pembahasan lengkap, skor, dan ranking",
             "SNBT di tab terpisah dengan akses yang sama",
           ].map((item) => (
@@ -3904,6 +4215,7 @@ function ParticipantView(props: {
           {[
             { label: "Tryout CPNS", icon: Landmark, tab: "home" as Tab },
             { label: "Belajar CPNS", icon: BookOpen, tab: "belajar" as Tab },
+            { label: "SKB per Jabatan", icon: ClipboardList, tab: "skb" as Tab },
             { label: "Formasi CPNS", icon: Briefcase, tab: "formasi" as Tab },
             { label: "Ranking CPNS", icon: Trophy, tab: "ranking" as Tab },
             { label: "Riwayat", icon: History, tab: "history" as Tab },
@@ -4037,6 +4349,7 @@ function ParticipantAuth(props: {
           {[
             "5 paket Tryout CPNS Lengkap — total 550 soal",
             "Menu Belajar CPNS: materi + video TWK, TIU, TKP",
+            "SKB per jabatan: paket lengkap + materi",
             "Foto profil, riwayat, statistik, dan ranking peserta",
           ].map((item) => (
             <li key={item} className="flex gap-2">
@@ -4313,7 +4626,7 @@ function ParticipantAttempts(props: {
                   {attempt.track === "snbt"
                     ? snbtEstimate(attempt.score, attempt.maxScore)
                     : attempt.score}
-                  {attempt.track === "cpns" && (
+                  {(attempt.track === "cpns" || attempt.track === "skb") && (
                     <span className="text-sm font-semibold text-[var(--dim)]">/{attempt.maxScore}</span>
                   )}
                 </span>
@@ -5117,6 +5430,9 @@ function AdminSettings(props: {
   const [paymentInfo, setPaymentInfo] = useState(props.data.settings.paymentInfo);
   const [waAdmin, setWaAdmin] = useState(props.data.settings.waAdmin);
   const [announcement, setAnnouncement] = useState(props.data.settings.announcement);
+  const [skbApotekerSoal, setSkbApotekerSoal] = useState<"80" | "100">(
+    props.data.settings.skbApotekerSoal === "80" ? "80" : "100",
+  );
   const [newPassword, setNewPassword] = useState("");
   const [msg, setMsg] = useState("");
   const [pwMsg, setPwMsg] = useState("");
@@ -5127,6 +5443,7 @@ function AdminSettings(props: {
         paymentInfo: paymentInfo.trim(),
         waAdmin: waAdmin.trim(),
         announcement: announcement.trim(),
+        skbApotekerSoal,
       }),
     onSuccess: () => {
       setMsg("Pengaturan tersimpan.");
@@ -5187,6 +5504,18 @@ function AdminSettings(props: {
             placeholder="Contoh: Akses Semua sekali bayar!"
             className={inputCls}
           />
+        </label>
+        <label className="mt-3 block text-sm font-bold">
+          Jumlah soal SKB Apoteker (belum terverifikasi resmi 80/100)
+          <select
+            aria-label="Jumlah soal SKB Apoteker"
+            value={skbApotekerSoal}
+            onChange={(e) => setSkbApotekerSoal(e.target.value === "80" ? "80" : "100")}
+            className={inputCls}
+          >
+            <option value="100">100 soal (maks 500)</option>
+            <option value="80">80 soal (maks 400)</option>
+          </select>
         </label>
         <div className="mt-4 flex items-center gap-3">
           <button

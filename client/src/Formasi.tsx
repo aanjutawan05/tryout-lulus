@@ -322,7 +322,7 @@ function useCountdown() {
   return { days, hours };
 }
 
-export function FormasiView(props: { onGoTryout: () => void }) {
+export function FormasiView(props: { onGoTryout: () => void; onGoSkb?: () => void }) {
   const [query, setQuery] = useState("");
   const [level, setLevel] = useState<(typeof LEVELS)[number]>("Semua");
   const countdown = useCountdown();
@@ -476,6 +476,15 @@ export function FormasiView(props: { onGoTryout: () => void }) {
         >
           Latihan SKD Sekarang <ArrowRight size={15} />
         </button>
+        {props.onGoSkb && (
+          <button
+            type="button"
+            onClick={props.onGoSkb}
+            className="ml-2 mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--surface-2)] px-5 text-sm font-extrabold text-[#1d6ff2]"
+          >
+            Tryout SKB per Jabatan <ArrowRight size={15} />
+          </button>
+        )}
       </div>
 
       {/* Jadwal */}

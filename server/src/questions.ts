@@ -6,6 +6,7 @@
 // SNBT Lengkap 120 soal (40 per kelompok).
 
 import { cpnsExtraRaws } from "./questions-cpns-extra";
+import { SKB_EXAMS } from "./questions-skb";
 
 export type Question = {
   subtest: string;
@@ -1242,7 +1243,7 @@ const LITERASI_EXTRA: Question[] = [
 
 // ------------------------------------------------------------ Paket ujian
 export type ExamDef = {
-  track: "cpns" | "snbt";
+  track: "cpns" | "snbt" | "skb";
   durationMin: number;
   questions: Question[];
   /** Proporsi ambang lulus per subtes (CPNS), dari passing grade resmi. */
@@ -1301,6 +1302,8 @@ export const EXAMS: Record<string, ExamDef> = {
       ...take([...LITERASI, ...LITERASI_EXTRA], 8, 40),
     ],
   },
+  // SKB per jabatan (Batch 1): Polhut, Perawat, Apoteker, Dosen.
+  ...SKB_EXAMS,
 };
 
 export const BANK_COUNTS = {
