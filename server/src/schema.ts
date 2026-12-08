@@ -16,12 +16,34 @@ export const packages = sqliteTable("packages", {
     .$defaultFn(() => new Date()),
 });
 
+export const participants = sqliteTable("participants", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  name: text("name").notNull(),
+  whatsapp: text("whatsapp").notNull().unique(),
+  photoBlobKey: text("photo_blob_key"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+export const participantSessions = sqliteTable("participant_sessions", {
+  tokenHash: text("token_hash").primaryKey(),
+  participantId: integer("participant_id").notNull(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
 export const orders = sqliteTable("orders", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   code: text("code").notNull().unique(),
   packageId: integer("package_id").notNull(),
   packageSlug: text("package_slug").notNull(),
   packageTitle: text("package_title").notNull(),
+  participantId: integer("participant_id"),
   name: text("name").notNull(),
   whatsapp: text("whatsapp").notNull(),
   price: integer("price").notNull(),
@@ -38,6 +60,7 @@ export const attempts = sqliteTable("attempts", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   packageId: integer("package_id").notNull(),
   packageSlug: text("package_slug").notNull(),
+  participantId: integer("participant_id"),
   track: text("track").notNull(),
   name: text("name").notNull(),
   answersJson: text("answers_json").notNull().default("[]"),

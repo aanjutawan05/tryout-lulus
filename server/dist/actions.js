@@ -6080,12 +6080,26 @@ var packages = sqliteTable("packages", {
   sort: integer2("sort").notNull().default(0),
   createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
 });
+var participants = sqliteTable("participants", {
+  id: integer2("id").primaryKey({ autoIncrement: true }),
+  name: text("name").notNull(),
+  whatsapp: text("whatsapp").notNull().unique(),
+  photoBlobKey: text("photo_blob_key"),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date),
+  updatedAt: integer2("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+});
+var participantSessions = sqliteTable("participant_sessions", {
+  tokenHash: text("token_hash").primaryKey(),
+  participantId: integer2("participant_id").notNull(),
+  createdAt: integer2("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date)
+});
 var orders = sqliteTable("orders", {
   id: integer2("id").primaryKey({ autoIncrement: true }),
   code: text("code").notNull().unique(),
   packageId: integer2("package_id").notNull(),
   packageSlug: text("package_slug").notNull(),
   packageTitle: text("package_title").notNull(),
+  participantId: integer2("participant_id"),
   name: text("name").notNull(),
   whatsapp: text("whatsapp").notNull(),
   price: integer2("price").notNull(),
@@ -6097,6 +6111,7 @@ var attempts = sqliteTable("attempts", {
   id: integer2("id").primaryKey({ autoIncrement: true }),
   packageId: integer2("package_id").notNull(),
   packageSlug: text("package_slug").notNull(),
+  participantId: integer2("participant_id"),
   track: text("track").notNull(),
   name: text("name").notNull(),
   answersJson: text("answers_json").notNull().default("[]"),
@@ -6115,6 +6130,639 @@ var settings = sqliteTable("settings", {
   key: text("key").primaryKey(),
   value: text("value").notNull()
 });
+
+// src/questions-cpns-extra.ts
+var pick2 = (items, index) => items[(index % items.length + items.length) % items.length];
+function options(correct, pool, seed) {
+  const distractors = [];
+  for (let i = 0;distractors.length < 4 && i < pool.length * 2; i++) {
+    const candidate = pick2(pool, seed + i * 3 + 1);
+    if (candidate !== correct && !distractors.includes(candidate)) {
+      distractors.push(candidate);
+    }
+  }
+  return [correct, ...distractors];
+}
+function numOptions(correct, deltas, format = (n) => String(n)) {
+  const values = [correct];
+  for (const delta of deltas) {
+    let value = correct + delta;
+    if (value <= 0 || values.includes(value))
+      value = correct + Math.abs(delta) + values.length;
+    values.push(value);
+  }
+  return values.map(format);
+}
+var rp = (n) => `Rp${n.toLocaleString("id-ID")}`;
+var SILA = [
+  ["Pertama", "Ketuhanan Yang Maha Esa", "Bintang", "Beribadah sesuai agama dan menghormati pemeluk agama lain"],
+  ["Kedua", "Kemanusiaan yang adil dan beradab", "Rantai", "Membantu korban bencana tanpa membedakan latar belakang"],
+  ["Ketiga", "Persatuan Indonesia", "Pohon beringin", "Menjaga persatuan dan bangga menggunakan bahasa Indonesia"],
+  ["Keempat", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan", "Kepala banteng", "Memilih ketua RT melalui musyawarah untuk mencapai mufakat"],
+  ["Kelima", "Keadilan sosial bagi seluruh rakyat Indonesia", "Padi dan kapas", "Membantu tetangga yang kurang mampu dan hidup sederhana"]
+];
+var PASAL = [
+  ["1 ayat (1)", "bentuk negara kesatuan yang berbentuk republik"],
+  ["1 ayat (2)", "kedaulatan berada di tangan rakyat"],
+  ["1 ayat (3)", "Indonesia adalah negara hukum"],
+  ["2", "Majelis Permusyawaratan Rakyat (MPR)"],
+  ["3", "kewenangan MPR mengubah dan menetapkan UUD"],
+  ["4", "Presiden memegang kekuasaan pemerintahan"],
+  ["5", "Presiden berhak mengajukan rancangan undang-undang kepada DPR"],
+  ["6A", "pemilihan Presiden dan Wakil Presiden secara langsung"],
+  ["7", "masa jabatan Presiden dan Wakil Presiden"],
+  ["7C", "Presiden tidak dapat membubarkan DPR"],
+  ["9", "sumpah Presiden dan Wakil Presiden"],
+  ["11", "pernyataan perang, perdamaian, dan perjanjian dengan negara lain"],
+  ["12", "keadaan bahaya"],
+  ["14", "grasi, rehabilitasi, amnesti, dan abolisi"],
+  ["15", "gelar, tanda jasa, dan tanda kehormatan"],
+  ["17", "kementerian negara"],
+  ["18", "pemerintahan daerah"],
+  ["18B", "satuan pemerintahan daerah yang bersifat khusus atau istimewa"],
+  ["19", "Dewan Perwakilan Rakyat (DPR)"],
+  ["20A", "fungsi legislasi, anggaran, dan pengawasan DPR"],
+  ["22", "peraturan pemerintah pengganti undang-undang"],
+  ["22C", "Dewan Perwakilan Daerah (DPD)"],
+  ["22E", "pemilihan umum"],
+  ["23", "keuangan negara dan APBN"],
+  ["23A", "pajak dan pungutan lain yang bersifat memaksa"],
+  ["23B", "macam dan harga mata uang"],
+  ["23E", "Badan Pemeriksa Keuangan (BPK)"],
+  ["24", "kekuasaan kehakiman"],
+  ["24A", "Mahkamah Agung (MA)"],
+  ["24B", "Komisi Yudisial (KY)"],
+  ["24C", "Mahkamah Konstitusi (MK)"],
+  ["26", "warga negara dan penduduk"],
+  ["27", "hak dan kewajiban warga negara"],
+  ["28", "kemerdekaan berserikat, berkumpul, dan mengeluarkan pendapat"],
+  ["28A", "hak untuk hidup dan mempertahankan kehidupan"],
+  ["28E", "kebebasan memeluk agama dan beribadat"],
+  ["28I", "hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun"],
+  ["29", "negara berdasar atas Ketuhanan Yang Maha Esa"],
+  ["30", "pertahanan dan keamanan negara"],
+  ["31", "pendidikan"],
+  ["32", "kebudayaan nasional Indonesia"],
+  ["33", "perekonomian dan kesejahteraan sosial"],
+  ["34", "fakir miskin dan anak terlantar dipelihara oleh negara"],
+  ["35", "bendera negara Sang Merah Putih"],
+  ["36", "bahasa negara ialah bahasa Indonesia"],
+  ["36A", "lambang negara Garuda Pancasila"],
+  ["36B", "lagu kebangsaan Indonesia Raya"],
+  ["37", "perubahan Undang-Undang Dasar"]
+];
+var LEMBAGA = [
+  ["MPR", "mengubah dan menetapkan Undang-Undang Dasar"],
+  ["DPR", "membentuk undang-undang bersama Presiden serta mengawasi jalannya pemerintahan"],
+  ["DPD", "mengajukan dan ikut membahas RUU yang berkaitan dengan otonomi daerah"],
+  ["Presiden", "memegang kekuasaan pemerintahan menurut UUD 1945"],
+  ["Mahkamah Agung", "mengadili pada tingkat kasasi dan menguji peraturan di bawah undang-undang"],
+  ["Mahkamah Konstitusi", "menguji undang-undang terhadap UUD 1945"],
+  ["Komisi Yudisial", "mengusulkan pengangkatan hakim agung dan menjaga kehormatan hakim"],
+  ["BPK", "memeriksa pengelolaan dan tanggung jawab keuangan negara"],
+  ["KPU", "menyelenggarakan pemilihan umum"],
+  ["Bawaslu", "mengawasi penyelenggaraan pemilihan umum"],
+  ["KPK", "memberantas tindak pidana korupsi"],
+  ["Ombudsman", "mengawasi penyelenggaraan pelayanan publik"],
+  ["Bank Indonesia", "menetapkan dan melaksanakan kebijakan moneter sebagai bank sentral"],
+  ["OJK", "mengawasi kegiatan jasa keuangan"],
+  ["Komnas HAM", "melakukan pengkajian, penelitian, dan perlindungan hak asasi manusia"],
+  ["PPATK", "menganalisis transaksi keuangan untuk mencegah tindak pidana pencucian uang"]
+];
+var SEJARAH = [
+  ["berdirinya Budi Utomo", "1908"],
+  ["Sumpah Pemuda", "1928"],
+  ["pidato lahirnya Pancasila oleh Soekarno", "1 Juni 1945"],
+  ["Proklamasi Kemerdekaan Indonesia", "17 Agustus 1945"],
+  ["sidang pertama PPKI yang mengesahkan UUD 1945", "18 Agustus 1945"],
+  ["pertempuran Surabaya yang diperingati sebagai Hari Pahlawan", "10 November 1945"],
+  ["Perjanjian Linggarjati", "1946"],
+  ["Perjanjian Renville", "1948"],
+  ["Konferensi Meja Bundar", "1949"],
+  ["kembalinya Indonesia ke bentuk negara kesatuan NKRI", "17 Agustus 1950"],
+  ["pemilihan umum pertama di Indonesia", "1955"],
+  ["Dekrit Presiden yang kembali ke UUD 1945", "5 Juli 1959"],
+  ["Surat Perintah Sebelas Maret (Supersemar)", "11 Maret 1966"],
+  ["amandemen pertama UUD 1945", "1999"],
+  ["pemilihan Presiden secara langsung untuk pertama kali", "2004"]
+];
+var TOKOH = [
+  ["Soekarno", "proklamator dan Presiden pertama Republik Indonesia"],
+  ["Mohammad Hatta", "proklamator dan Wakil Presiden pertama Republik Indonesia"],
+  ["Ki Hajar Dewantara", "Bapak Pendidikan Nasional dan pendiri Taman Siswa"],
+  ["R.A. Kartini", "pelopor emansipasi perempuan Indonesia"],
+  ["Pangeran Diponegoro", "pemimpin Perang Jawa melawan Belanda"],
+  ["Kapitan Pattimura", "pemimpin perlawanan rakyat Maluku melawan Belanda"],
+  ["Cut Nyak Dien", "pahlawan perempuan dari Aceh"],
+  ["Tuanku Imam Bonjol", "pemimpin Perang Padri di Sumatera Barat"],
+  ["Sultan Hasanuddin", "raja Gowa yang melawan VOC di Makassar"],
+  ["Dewi Sartika", "pelopor pendidikan bagi perempuan di Jawa Barat"],
+  ["Wahidin Soedirohoesodo", "penggagas berdirinya Budi Utomo"],
+  ["K.H. Ahmad Dahlan", "pendiri Muhammadiyah"],
+  ["K.H. Hasyim Asy'ari", "pendiri Nahdlatul Ulama"],
+  ["Jenderal Soedirman", "Panglima Besar Tentara Nasional Indonesia"],
+  ["Bung Tomo", "penggerak semangat perlawanan rakyat Surabaya pada 1945"],
+  ["Soepomo", "anggota BPUPKI yang menyampaikan gagasan dasar negara"]
+];
+var BUDAYA = [
+  ["Rumah Gadang", "Minangkabau, Sumatera Barat"],
+  ["Rumah Joglo", "Jawa"],
+  ["Rumah Tongkonan", "Toraja, Sulawesi Selatan"],
+  ["Rumah Honai", "Papua"],
+  ["Rumah Lamin", "Kalimantan Timur"],
+  ["Rumah Bolon", "Batak, Sumatera Utara"],
+  ["Rumah Limas", "Palembang, Sumatera Selatan"],
+  ["Tari Saman", "Aceh"],
+  ["Tari Kecak", "Bali"],
+  ["Tari Piring", "Minangkabau, Sumatera Barat"],
+  ["Tari Jaipong", "Jawa Barat"],
+  ["Reog", "Ponorogo, Jawa Timur"],
+  ["Tari Caci", "Nusa Tenggara Timur"],
+  ["Tari Yospan", "Papua"],
+  ["Tari Maengket", "Sulawesi Utara"],
+  ["Gending Sriwijaya", "Sumatera Selatan"]
+];
+var KONSEP = [
+  ["Wawasan Nusantara menekankan Indonesia sebagai \u2026", "satu kesatuan wilayah, bangsa, dan negara", ["kumpulan daerah yang berdiri sendiri", "wilayah tanpa batas yang jelas", "negara federasi", "kesatuan budaya satu daerah"]],
+  ["Bela negara bagi warga negara dapat diwujudkan dengan \u2026", "menjaga persatuan dan menaati hukum yang berlaku", ["hanya menjadi anggota TNI", "mengabaikan aturan daerah", "menolak semua kebijakan pemerintah", "memisahkan diri dari masyarakat"]],
+  ["Sikap integritas seorang ASN ditunjukkan dengan \u2026", "menolak gratifikasi dan bekerja sesuai aturan", ["menerima hadiah dari pemohon layanan", "menggunakan jabatan untuk keluarga", "memalsukan laporan kegiatan", "mengutamakan kepentingan pribadi"]],
+  ["Demokrasi Pancasila menekankan pengambilan keputusan melalui \u2026", "musyawarah untuk mencapai mufakat", ["keputusan satu orang tanpa diskusi", "pemaksaan kehendak mayoritas", "kekuatan fisik", "pengabaian pendapat minoritas"]],
+  ["Otonomi daerah bertujuan untuk \u2026", "mempercepat pelayanan dan pembangunan sesuai kebutuhan daerah", ["memisahkan daerah dari NKRI", "menghapus peran pemerintah pusat", "membuat mata uang daerah", "menutup akses antar daerah"]],
+  ["Hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun antara lain \u2026", "hak untuk hidup", ["hak memilih pekerjaan", "hak berlibur", "hak memiliki kendaraan", "hak membuka usaha"]],
+  ["Gotong royong mencerminkan nilai Pancasila terutama sila \u2026", "ketiga dan kelima", ["pertama saja", "kedua saja", "keempat saja", "tidak ada kaitannya"]],
+  ["Toleransi antarumat beragama berarti \u2026", "menghormati ibadah dan keyakinan orang lain", ["memaksakan keyakinan sendiri", "melarang rumah ibadah lain", "menghindari semua perbedaan", "menganggap agama sendiri paling benar di ruang publik"]],
+  ["Cinta tanah air dapat ditunjukkan dengan \u2026", "bangga menggunakan produk dan bahasa Indonesia", ["meremehkan budaya daerah", "menolak belajar sejarah bangsa", "mengutamakan produk asing selalu", "tidak peduli lingkungan"]],
+  ["Persatuan Indonesia dapat terancam apabila masyarakat \u2026", "menyebarkan ujaran kebencian berdasarkan SARA", ["menghormati perbedaan budaya", "menggunakan bahasa Indonesia", "ikut musyawarah warga", "membantu korban bencana"]],
+  ["Negara hukum berarti \u2026", "kekuasaan dijalankan berdasarkan hukum yang berlaku", ["penguasa bebas menentukan segalanya", "hukum hanya untuk rakyat kecil", "aturan dapat dilanggar pejabat", "tidak ada pengadilan"]],
+  ["Kedaulatan rakyat berarti kekuasaan tertinggi berada di tangan \u2026", "rakyat", ["Presiden", "DPR", "partai politik", "Mahkamah Konstitusi"]],
+  ["Pancasila sebagai pandangan hidup bangsa berfungsi sebagai \u2026", "pedoman sikap dan perilaku dalam kehidupan bermasyarakat", ["hiasan lambang negara saja", "pengganti semua peraturan", "slogan tanpa makna", "aturan khusus pejabat"]],
+  ["Sikap anti korupsi sejak dini dapat dilakukan dengan \u2026", "jujur dalam ujian dan tidak mencontek", ["menyuap petugas agar cepat dilayani", "memakai fasilitas kantor untuk pribadi", "memanipulasi absensi", "menerima titipan proyek"]],
+  ["Keberagaman budaya Indonesia sebaiknya disikapi dengan \u2026", "saling menghormati dan menjadikannya kekayaan bangsa", ["memaksakan satu budaya untuk semua", "merendahkan budaya daerah lain", "melarang bahasa daerah", "menghindari pergaulan antar daerah"]],
+  ["Tujuan negara Indonesia tercantum dalam Pembukaan UUD 1945 alinea \u2026", "keempat", ["pertama", "kedua", "ketiga", "kelima"]]
+];
+function twkExtra(paket) {
+  const base = paket - 2;
+  const raws = [];
+  SILA.forEach(([nomor, bunyi, lambang, contoh], i) => {
+    const type = (base + i) % 4;
+    if (type === 0) {
+      raws.push([
+        `Bunyi sila ${nomor.toLowerCase()} Pancasila adalah \u2026`,
+        options(bunyi, SILA.map((s) => s[1]), base + i),
+        0,
+        `Sila ${nomor.toLowerCase()} Pancasila berbunyi \u201C${bunyi}\u201D.`
+      ]);
+    } else if (type === 1) {
+      raws.push([
+        `Lambang sila ${nomor.toLowerCase()} Pancasila pada perisai Garuda adalah \u2026`,
+        options(lambang, SILA.map((s) => s[2]), base + i),
+        0,
+        `Sila ${nomor.toLowerCase()} dilambangkan ${lambang.toLowerCase()}.`
+      ]);
+    } else if (type === 2) {
+      raws.push([
+        `Contoh pengamalan sila ${nomor.toLowerCase()} Pancasila adalah \u2026`,
+        options(contoh, SILA.map((s) => s[3]), base + i),
+        0,
+        `\u201C${contoh}\u201D merupakan pengamalan sila ${nomor.toLowerCase()} (${bunyi}).`
+      ]);
+    } else {
+      raws.push([
+        `\u201C${bunyi}\u201D adalah bunyi sila \u2026 Pancasila.`,
+        options(nomor, SILA.map((s) => s[0]), base + i),
+        0,
+        `\u201C${bunyi}\u201D adalah sila ${nomor.toLowerCase()} Pancasila.`
+      ]);
+    }
+  });
+  for (let i = 0;i < 8; i++) {
+    const [pasal, topik] = pick2(PASAL, base * 8 + i);
+    if ((base + i) % 2 === 0) {
+      raws.push([
+        `Ketentuan mengenai ${topik} diatur dalam UUD 1945 Pasal \u2026`,
+        options(pasal, PASAL.map((p) => p[0]), base * 8 + i),
+        0,
+        `${topik[0]?.toUpperCase()}${topik.slice(1)} diatur dalam Pasal ${pasal} UUD 1945.`
+      ]);
+    } else {
+      raws.push([
+        `Pasal ${pasal} UUD 1945 mengatur tentang \u2026`,
+        options(topik, PASAL.map((p) => p[1]), base * 8 + i),
+        0,
+        `Pasal ${pasal} UUD 1945 mengatur ${topik}.`
+      ]);
+    }
+  }
+  for (let i = 0;i < 5; i++) {
+    const lembagaIndex = base * 5 + i;
+    const [lembaga, fungsi] = pick2(LEMBAGA, lembagaIndex);
+    if ((lembagaIndex + Math.floor(lembagaIndex / LEMBAGA.length)) % 2 === 0) {
+      raws.push([
+        `Lembaga yang bertugas ${fungsi} adalah \u2026`,
+        options(lembaga, LEMBAGA.map((l) => l[0]), base * 5 + i),
+        0,
+        `${lembaga} bertugas ${fungsi}.`
+      ]);
+    } else {
+      raws.push([
+        `Tugas utama ${lembaga} adalah \u2026`,
+        options(fungsi, LEMBAGA.map((l) => l[1]), base * 5 + i),
+        0,
+        `${lembaga} bertugas ${fungsi}.`
+      ]);
+    }
+  }
+  for (let i = 0;i < 5; i++) {
+    if (i % 2 === 0) {
+      const [peristiwa, waktu] = pick2(SEJARAH, base * 3 + i);
+      raws.push([
+        `Peristiwa ${peristiwa} terjadi pada \u2026`,
+        options(waktu, SEJARAH.map((s) => s[1]), base * 3 + i),
+        0,
+        `${peristiwa[0]?.toUpperCase()}${peristiwa.slice(1)} terjadi pada ${waktu}.`
+      ]);
+    } else {
+      const [tokoh, peran] = pick2(TOKOH, base * 3 + i);
+      raws.push([
+        `${tokoh} dikenal sebagai \u2026`,
+        options(peran, TOKOH.map((t) => t[1]), base * 3 + i),
+        0,
+        `${tokoh} adalah ${peran}.`
+      ]);
+    }
+  }
+  for (let i = 0;i < 4; i++) {
+    const [budaya, daerah] = pick2(BUDAYA, base * 4 + i);
+    raws.push([
+      `${budaya} berasal dari daerah \u2026`,
+      options(daerah, BUDAYA.map((b) => b[1]), base * 4 + i),
+      0,
+      `${budaya} berasal dari ${daerah}.`
+    ]);
+  }
+  for (let i = 0;i < 3; i++) {
+    const [stem, correct, distractors] = pick2(KONSEP, base * 3 + i);
+    raws.push([stem, [correct, ...distractors], 0, `Jawaban yang tepat: ${correct}.`]);
+  }
+  return raws;
+}
+var ANALOGI = [
+  ["Buku", "Penulis", "Lagu", "Pencipta lagu", ["Penyanyi", "Pendengar", "Radio", "Panggung"]],
+  ["Dokter", "Pasien", "Guru", "Murid", ["Sekolah", "Buku", "Kepala sekolah", "Kelas"]],
+  ["Api", "Panas", "Es", "Dingin", ["Air", "Putih", "Keras", "Cair"]],
+  ["Kaki", "Berjalan", "Mata", "Melihat", ["Mendengar", "Berbicara", "Berpikir", "Menulis"]],
+  ["Hujan", "Basah", "Matahari", "Terang", ["Panas sekali", "Siang", "Kering", "Silau"]],
+  ["Benih", "Pohon", "Telur", "Ayam", ["Sarang", "Induk", "Kandang", "Bulu"]],
+  ["Kunci", "Pintu", "Kata sandi", "Akun", ["Komputer", "Internet", "Layar", "Ponsel"]],
+  ["Nelayan", "Laut", "Petani", "Sawah", ["Gunung", "Pasar", "Kota", "Hutan"]]
+];
+var SINONIM = [
+  ["Cermat", "Teliti", ["Ceroboh", "Cepat", "Lalai", "Kasar"]],
+  ["Gigih", "Tekun", ["Malas", "Lelah", "Ragu", "Santai"]],
+  ["Sederhana", "Tidak berlebihan", ["Mewah", "Rumit", "Mahal", "Megah"]],
+  ["Tegas", "Jelas dan pasti", ["Ragu-ragu", "Lembut", "Lambat", "Samar"]],
+  ["Berani", "Tidak takut", ["Pengecut", "Cemas", "Gemetar", "Mundur"]],
+  ["Rajin", "Suka bekerja", ["Pemalas", "Bosan", "Lambat", "Acuh"]],
+  ["Cerdas", "Pandai", ["Bodoh", "Lamban", "Pelupa", "Bingung"]],
+  ["Jujur", "Tidak berbohong", ["Licik", "Curang", "Munafik", "Sombong"]]
+];
+var ANTONIM = [
+  ["Mudah", "Sulit", ["Ringan", "Cepat", "Sederhana", "Lancar"]],
+  ["Tinggi", "Rendah", ["Besar", "Panjang", "Lebar", "Dalam"]],
+  ["Cepat", "Lambat", ["Kencang", "Segera", "Gesit", "Lincah"]],
+  ["Terang", "Gelap", ["Cerah", "Jelas", "Bersih", "Putih"]],
+  ["Kuat", "Lemah", ["Kokoh", "Tegap", "Sehat", "Berani"]],
+  ["Penuh", "Kosong", ["Padat", "Ramai", "Banyak", "Sesak"]],
+  ["Awal", "Akhir", ["Mulai", "Pertama", "Pembuka", "Permulaan"]],
+  ["Naik", "Turun", ["Mendaki", "Bertambah", "Melonjak", "Tumbuh"]]
+];
+var KELOMPOK = [
+  [["Mangga", "Apel", "Jeruk", "Pisang"], "Wortel"],
+  [["Kucing", "Anjing", "Kambing", "Sapi"], "Elang"],
+  [["Merah", "Biru", "Hijau", "Kuning"], "Bulat"],
+  [["Sepeda", "Motor", "Mobil", "Bus"], "Kapal selam"],
+  [["Dokter", "Guru", "Polisi", "Petani"], "Pasien"],
+  [["Senin", "Selasa", "Rabu", "Kamis"], "Januari"],
+  [["Besi", "Tembaga", "Aluminium", "Emas"], "Kayu"],
+  [["Jakarta", "Bandung", "Surabaya", "Medan"], "Jawa Barat"]
+];
+function tiuExtra(paket) {
+  const p = paket;
+  const raws = [];
+  const add = (stem, opts, explanation) => raws.push([stem, opts, 0, explanation]);
+  {
+    const a = 3 + p * 2, d = 3 + p;
+    const seq = [0, 1, 2, 3, 4].map((i) => a + i * d);
+    const next = a + 5 * d;
+    add(`Deret ${seq.join(", ")}, \u2026 Bilangan berikutnya adalah \u2026`, numOptions(next, [d, -d, 2, -2]), `Selisih tetap ${d}, jadi berikutnya ${seq[4]} + ${d} = ${next}.`);
+  }
+  {
+    const a = p, r = 2;
+    const seq = [0, 1, 2, 3].map((i) => a * r ** i);
+    const next = a * r ** 4;
+    add(`Deret ${seq.join(", ")}, \u2026 Bilangan berikutnya adalah \u2026`, numOptions(next, [a * 4, -a * 4, a * 8, -a * 2]), `Setiap suku dikali ${r}, jadi berikutnya ${seq[3]} \xD7 ${r} = ${next}.`);
+  }
+  {
+    const start = p + 2;
+    const seq = [0, 1, 2, 3].map((i) => (start + i) ** 2);
+    const next = (start + 4) ** 2;
+    add(`Deret ${seq.join(", ")}, \u2026 Bilangan berikutnya adalah \u2026`, numOptions(next, [2 * start + 9, -(2 * start + 7), 10, -10]), `Deret kuadrat ${start}\xB2, ${start + 1}\xB2, \u2026 berikutnya ${start + 4}\xB2 = ${next}.`);
+  }
+  {
+    const a = 2 + p;
+    const diffs = [2, 4, 6, 8];
+    const seq = [a];
+    for (const d of diffs)
+      seq.push(seq[seq.length - 1] + d);
+    const next = seq[4] + 10;
+    add(`Deret ${seq.join(", ")}, \u2026 Bilangan berikutnya adalah \u2026`, numOptions(next, [2, -2, 4, -4]), `Selisih bertambah 2 setiap langkah (2, 4, 6, 8, 10), jadi berikutnya ${seq[4]} + 10 = ${next}.`);
+  }
+  {
+    const base = 200 + p * 50, pct = 10 + p * 5;
+    const result = base + base * pct / 100;
+    add(`Sebuah harga ${rp(base * 1000)} naik ${pct}%. Harga setelah kenaikan adalah \u2026`, numOptions(result * 1000, [base * 100, -base * 100, 50000, -50000], rp), `Kenaikan = ${pct}% \xD7 ${rp(base * 1000)} = ${rp(base * pct * 10)}, harga baru ${rp(result * 1000)}.`);
+  }
+  {
+    const price = (100 + p * 20) * 1000, pct = 20;
+    const pay = price * (1 - pct / 100);
+    add(`Baju seharga ${rp(price)} mendapat diskon ${pct}%. Uang yang harus dibayar adalah \u2026`, numOptions(pay, [1e4, -1e4, 20000, -20000], rp), `Bayar = 80% \xD7 ${rp(price)} = ${rp(pay)}.`);
+  }
+  {
+    const a = 3 + p, priceEach = 4000 + p * 500, b = a + 4;
+    add(`${a} buku harganya ${rp(a * priceEach)}. Harga ${b} buku yang sama adalah \u2026`, numOptions(b * priceEach, [priceEach, -priceEach, 2 * priceEach, -2 * priceEach], rp), `Harga satu buku ${rp(priceEach)}, jadi ${b} buku = ${rp(b * priceEach)}.`);
+  }
+  {
+    const workers = 6 + p, days = 12, workers2 = workers + 6;
+    const days2 = workers * days / workers2;
+    add(`${workers} pekerja menyelesaikan pekerjaan dalam ${days} hari. Jika pekerja menjadi ${workers2} orang, pekerjaan selesai dalam \u2026 hari.`, numOptions(days2, [1, -1, 2, -2]), `Total beban ${workers} \xD7 ${days} = ${workers * days}; dibagi ${workers2} pekerja = ${days2} hari.`);
+  }
+  {
+    const speed = 40 + p * 5, hours = 3;
+    add(`Sebuah mobil melaju ${speed} km/jam selama ${hours} jam. Jarak yang ditempuh adalah \u2026 km.`, numOptions(speed * hours, [speed, -speed, 10, -10]), `Jarak = kecepatan \xD7 waktu = ${speed} \xD7 ${hours} = ${speed * hours} km.`);
+  }
+  {
+    const speed = 50 + p * 10, hours = 2 + p % 3;
+    add(`Jarak dua kota ${speed * hours} km. Dengan kecepatan ${speed} km/jam, waktu tempuhnya adalah \u2026 jam.`, numOptions(hours, [1, -1, 2, -2]), `Waktu = jarak \xF7 kecepatan = ${speed * hours} \xF7 ${speed} = ${hours} jam.`);
+  }
+  {
+    const values = [70 + p, 75 + p, 80 + p, 85 + p];
+    const avg = values.reduce((a, b) => a + b, 0) / values.length;
+    add(`Nilai ulangan seorang siswa: ${values.join(", ")}. Rata-rata nilainya adalah \u2026`, numOptions(avg, [2.5, -2.5, 5, -5]), `Jumlah ${values.reduce((a, b) => a + b, 0)} dibagi 4 = ${avg}.`);
+  }
+  {
+    const values = [5 + p, 7 + p, 9 + p, 11 + p, 13 + p];
+    add(`Median dari data ${values.join(", ")} adalah \u2026`, numOptions(values[2], [2, -2, 4, -4]), `Data sudah urut, nilai tengahnya ${values[2]}.`);
+  }
+  {
+    const a = 12 + p * 6, b = 18 + p * 6;
+    const gcd = (x, y) => y === 0 ? x : gcd(y, x % y);
+    const result = gcd(a, b);
+    add(`FPB dari ${a} dan ${b} adalah \u2026`, numOptions(result, [result, -Math.max(1, result / 2), 2, -1]), `Pembagi bersama terbesar ${a} dan ${b} adalah ${result}.`);
+  }
+  {
+    const a = 4 + p, b = 6 + p * 2;
+    const gcd = (x, y) => y === 0 ? x : gcd(y, x % y);
+    const result = a * b / gcd(a, b);
+    add(`KPK dari ${a} dan ${b} adalah \u2026`, numOptions(result, [a, -b, a + b, -a]), `Kelipatan persekutuan terkecil ${a} dan ${b} adalah ${result}.`);
+  }
+  {
+    const den = 4 + p;
+    add(`Hasil dari 1/${den} + 2/${den} adalah \u2026`, [`3/${den}`, `2/${den}`, `3/${den * 2}`, `1/${den}`, `4/${den}`], `Penyebut sama, pembilang dijumlahkan: (1+2)/${den} = 3/${den}.`);
+  }
+  {
+    const x = 4 + p, coef = 3, constant = 5;
+    add(`Jika ${coef}x + ${constant} = ${coef * x + constant}, nilai x adalah \u2026`, numOptions(x, [1, -1, 2, -2]), `${coef}x = ${coef * x}, jadi x = ${x}.`);
+  }
+  {
+    const child = 8 + p, diff = 24;
+    add(`Umur ayah ${diff} tahun lebih tua dari anaknya. Jika umur anak ${child} tahun, umur ayah adalah \u2026 tahun.`, numOptions(child + diff, [2, -2, 4, -4]), `Umur ayah = ${child} + ${diff} = ${child + diff} tahun.`);
+  }
+  {
+    const principal = 1e6, pct = 5 + p;
+    const interest = principal * pct / 100;
+    add(`Tabungan ${rp(principal)} mendapat bunga ${pct}% per tahun. Bunga setelah 1 tahun adalah \u2026`, numOptions(interest, [1e4, -1e4, 20000, -20000], rp), `Bunga = ${pct}% \xD7 ${rp(principal)} = ${rp(interest)}.`);
+  }
+  {
+    const red = 2 + p, blue = 3 + p, total = red + blue;
+    add(`Dalam kantong ada ${red} kelereng merah dan ${blue} kelereng biru. Peluang mengambil kelereng merah adalah \u2026`, [`${red}/${total}`, `${blue}/${total}`, `${red}/${blue}`, `1/${total}`, `${total}/${red}`], `Peluang = ${red} dari total ${total} kelereng = ${red}/${total}.`);
+  }
+  {
+    const length = 10 + p, width = 6 + p;
+    add(`Luas persegi panjang berukuran ${length} cm \xD7 ${width} cm adalah \u2026 cm\xB2.`, numOptions(length * width, [length, -width, 20, -20]), `Luas = panjang \xD7 lebar = ${length} \xD7 ${width} = ${length * width} cm\xB2.`);
+  }
+  {
+    const side = 8 + p * 2;
+    add(`Keliling persegi dengan sisi ${side} cm adalah \u2026 cm.`, numOptions(side * 4, [side, -side, side * 2, -side * 2]), `Keliling persegi = 4 \xD7 sisi = 4 \xD7 ${side} = ${side * 4} cm.`);
+  }
+  {
+    const a = 5 + p, b = 4, c = 3;
+    add(`Volume balok berukuran ${a} cm \xD7 ${b} cm \xD7 ${c} cm adalah \u2026 cm\xB3.`, numOptions(a * b * c, [a * b, -a * c, 24, -24]), `Volume = ${a} \xD7 ${b} \xD7 ${c} = ${a * b * c} cm\xB3.`);
+  }
+  {
+    const a = 40 + p * 5, b = 60;
+    const c = 180 - a - b;
+    add(`Dua sudut segitiga besarnya ${a}\xB0 dan ${b}\xB0. Sudut ketiga besarnya \u2026\xB0.`, numOptions(c, [10, -10, 20, -20]), `Jumlah sudut segitiga 180\xB0, jadi sudut ketiga = 180 \u2212 ${a} \u2212 ${b} = ${c}\xB0.`);
+  }
+  {
+    const a = 15 + p, b = 12 + p, both = 5;
+    add(`Di kelas, ${a} siswa suka matematika, ${b} suka bahasa, dan ${both} suka keduanya. Siswa yang suka matematika atau bahasa ada \u2026 orang.`, numOptions(a + b - both, [both, -both, 2, -2]), `Gabungan = ${a} + ${b} \u2212 ${both} = ${a + b - both} orang.`);
+  }
+  {
+    const n = 6 + p;
+    add(`Hasil dari ${n}\xB2 \u2212 ${n} adalah \u2026`, numOptions(n * n - n, [n, -n, 2 * n, -2 * n]), `${n}\xB2 = ${n * n}, dikurangi ${n} menjadi ${n * n - n}.`);
+  }
+  {
+    const names = ["Andi", "Budi", "Citra", "Dewi", "Eko"];
+    const name = pick2(names, p);
+    add(`Semua peserta tryout membawa kartu ujian. ${name} adalah peserta tryout. Kesimpulan yang benar adalah \u2026`, [
+      `${name} membawa kartu ujian`,
+      `${name} tidak membawa kartu ujian`,
+      `Semua yang membawa kartu ujian adalah ${name}`,
+      `${name} mungkin membawa kartu ujian`,
+      `Tidak dapat disimpulkan apa pun`
+    ], `Karena semua peserta membawa kartu dan ${name} peserta, ${name} membawa kartu ujian.`);
+  }
+  {
+    const [a, b, c, d, distractors] = pick2(ANALOGI, p);
+    add(`${a} : ${b} = ${c} : \u2026`, [d, ...distractors], `Hubungan ${a}\u2013${b} sama dengan ${c}\u2013${d}.`);
+  }
+  {
+    const [word, correct, distractors] = pick2(SINONIM, p);
+    add(`Sinonim kata \u201C${word.toLowerCase()}\u201D adalah \u2026`, [correct, ...distractors], `\u201C${word}\u201D bersinonim dengan \u201C${correct.toLowerCase()}\u201D.`);
+  }
+  {
+    const [word, correct, distractors] = pick2(ANTONIM, p);
+    add(`Antonim kata \u201C${word.toLowerCase()}\u201D adalah \u2026`, [correct, ...distractors], `Lawan kata \u201C${word.toLowerCase()}\u201D adalah \u201C${correct.toLowerCase()}\u201D.`);
+  }
+  {
+    const [members, odd] = pick2(KELOMPOK, p);
+    add(`Kata yang tidak sekelompok dengan kata lainnya (${[...members, odd].join(", ")}) adalah \u2026`, [odd, ...members], `${members.join(", ")} sekelompok; ${odd} berbeda kelompok.`);
+  }
+  {
+    const shift = p;
+    const word = pick2(["BUKU", "PENA", "MEJA", "KOTA", "DESA"], p);
+    const coded = word.split("").map((ch) => String.fromCharCode((ch.charCodeAt(0) - 65 + shift) % 26 + 65)).join("");
+    const wrong = (s) => word.split("").map((ch) => String.fromCharCode((ch.charCodeAt(0) - 65 + s) % 26 + 65)).join("");
+    add(`Jika setiap huruf digeser ${shift} langkah ke depan dalam alfabet, kata ${word} menjadi \u2026`, [coded, wrong(shift + 1), wrong(shift - 1), wrong(shift + 2), word], `Setiap huruf ${word} digeser ${shift} langkah menjadi ${coded}.`);
+  }
+  {
+    const names = ["Andi", "Budi", "Citra", "Dewi"];
+    const first = pick2(names, p);
+    const others = names.filter((n) => n !== first);
+    add(`${first} lebih tinggi dari ${others[0]}. ${others[0]} lebih tinggi dari ${others[1]}. ${others[1]} lebih tinggi dari ${others[2]}. Yang paling tinggi adalah \u2026`, [first, ...others, "Tidak dapat ditentukan"], `Urutan dari paling tinggi: ${first}, ${others.join(", ")}.`);
+  }
+  {
+    const qty = 2 + p, price = 7500, pay = 1e5;
+    const total = qty * price;
+    add(`Sinta membeli ${qty} pulpen seharga ${rp(price)} per buah dan membayar dengan ${rp(pay)}. Kembaliannya adalah \u2026`, numOptions(pay - total, [price, -price, 5000, -5000], rp), `Total belanja ${qty} \xD7 ${rp(price)} = ${rp(total)}; kembalian ${rp(pay)} \u2212 ${rp(total)} = ${rp(pay - total)}.`);
+  }
+  {
+    const n = 20 + p * 4;
+    add(`Bilangan genap tepat setelah ${n} adalah \u2026`, numOptions(n + 2, [1, -1, 4, -2]), `Bilangan genap berikutnya setelah ${n} adalah ${n + 2}.`);
+  }
+  {
+    const ratioA = 2, ratioB = 3, total = (ratioA + ratioB) * (6 + p);
+    const partA = total * ratioA / (ratioA + ratioB);
+    add(`Perbandingan uang Ani dan Budi adalah ${ratioA} : ${ratioB}. Jumlah uang mereka ${rp(total * 1000)}. Uang Ani adalah \u2026`, numOptions(partA * 1000, [1e4, -1e4, 20000, -20000], rp), `Uang Ani = ${ratioA}/${ratioA + ratioB} \xD7 ${rp(total * 1000)} = ${rp(partA * 1000)}.`);
+  }
+  return raws;
+}
+var TKP_CORES = {
+  pelayanan: [
+    ["Seorang warga datang dengan berkas tidak lengkap dan tampak kebingungan", "Menjelaskan kekurangan berkas dengan ramah dan memberi daftar periksa agar ia dapat melengkapinya"],
+    ["Antrean layanan sangat panjang dan beberapa warga mulai mengeluh", "Mengatur antrean, memberi informasi perkiraan waktu, dan memprioritaskan warga lanjut usia serta disabilitas"],
+    ["Warga marah karena layanannya terlambat diproses", "Mendengarkan keluhannya, meminta maaf, lalu mengecek status proses dan memberi kepastian tindak lanjut"],
+    ["Seorang warga tidak memahami formulir yang harus diisi", "Membantu menjelaskan isi formulir tanpa mengisikan data pribadinya secara sembarangan"],
+    ["Sistem layanan daring sedang gangguan saat banyak warga membutuhkan layanan", "Mengumumkan gangguan, memberi alternatif layanan manual, dan mencatat permohonan agar tetap diproses"],
+    ["Warga meminta diprioritaskan karena mengenal pejabat", "Menjelaskan bahwa layanan mengikuti urutan dan aturan yang sama untuk semua warga"],
+    ["Seorang ibu membawa anak kecil dan kesulitan mengantre lama", "Menawarkan tempat duduk dan mengarahkan ke jalur prioritas bila tersedia"],
+    ["Warga salah membawa dokumen dan harus kembali lagi", "Memberi tahu dokumen yang benar secara tertulis agar kunjungan berikutnya tidak terulang"]
+  ],
+  jejaring: [
+    ["Rekan satu tim belum memahami tugas bersama yang mendesak", "Menjelaskan pembagian tugas dan menawarkan bantuan agar pekerjaan selesai tepat waktu"],
+    ["Terjadi perbedaan pendapat dalam rapat tim", "Mendengarkan semua pendapat lalu mencari titik temu berdasarkan data dan tujuan bersama"],
+    ["Unit lain terlambat mengirim data yang dibutuhkan tim Anda", "Menghubungi unit tersebut secara sopan, menanyakan kendala, dan menyepakati waktu pengiriman"],
+    ["Anggota tim baru kesulitan beradaptasi dengan pekerjaan", "Mendampinginya, memperkenalkan alur kerja, dan memberi kesempatan bertanya"],
+    ["Atasan memberi tugas tambahan saat pekerjaan Anda sedang penuh", "Menyampaikan beban kerja saat ini dan meminta prioritas agar semua tugas terkelola"],
+    ["Rekan kerja melakukan kesalahan yang memengaruhi hasil tim", "Membahas kesalahan secara pribadi dan membantu memperbaikinya tanpa mempermalukannya"],
+    ["Dua rekan berselisih dan mengganggu suasana kerja", "Menjadi penengah secara netral dan mengajak keduanya fokus pada penyelesaian masalah"],
+    ["Tim harus bekerja sama dengan instansi lain untuk sebuah program", "Membangun komunikasi yang jelas mengenai peran, jadwal, dan penanggung jawab masing-masing"]
+  ],
+  sosial: [
+    ["Rekan kerja berbeda agama sedang menjalankan ibadah", "Menghormati waktu ibadahnya dan menyesuaikan jadwal rapat bila memungkinkan"],
+    ["Di lingkungan kerja terdapat rekan dari berbagai daerah dan budaya", "Menghargai perbedaan dan tidak menjadikan asal daerah sebagai bahan candaan"],
+    ["Tetangga kantor mengadakan kegiatan budaya yang berbeda dengan kebiasaan Anda", "Menghormati kegiatan tersebut dan menjaga ketertiban bersama"],
+    ["Seorang rekan menyampaikan pendapat dengan logat daerah yang kental", "Mendengarkan isi pendapatnya tanpa mengejek cara bicaranya"],
+    ["Masyarakat sekitar kantor mengeluhkan kebisingan kegiatan Anda", "Menindaklanjuti keluhan dan mengatur kegiatan agar tidak mengganggu warga"],
+    ["Anda melihat ujaran kebencian terhadap kelompok tertentu di grup percakapan", "Menegur dengan sopan, tidak ikut menyebarkan, dan melaporkan bila melanggar aturan"],
+    ["Rekan kerja merayakan hari besar keagamaannya", "Mengucapkan selamat dan menghormati perayaannya"],
+    ["Warga dari latar belakang berbeda membutuhkan bantuan yang sama", "Memberikan bantuan secara adil tanpa membeda-bedakan latar belakang"]
+  ],
+  tik: [
+    ["Anda menerima pesan berantai berisi informasi yang belum jelas kebenarannya", "Memeriksa sumber resmi terlebih dahulu dan tidak meneruskan pesan sebelum terverifikasi"],
+    ["Data pekerjaan penting tersimpan hanya di satu komputer", "Membuat cadangan data secara berkala di tempat penyimpanan yang aman"],
+    ["Anda diminta membagikan kata sandi akun kantor kepada rekan", "Menolak membagikan kata sandi dan menyarankan rekan memakai akunnya sendiri"],
+    ["Aplikasi layanan baru mulai digunakan di kantor", "Mempelajari cara penggunaannya dan membantu rekan yang kesulitan"],
+    ["Anda menemukan tautan mencurigakan di email kantor", "Tidak mengklik tautan dan melaporkannya kepada pengelola teknologi informasi"],
+    ["Dokumen digital harus dikirim ke banyak pihak", "Memastikan dokumen benar, memakai format yang tepat, dan menjaga kerahasiaan data"],
+    ["Rapat daring terganggu karena koneksi internet tidak stabil", "Menyiapkan bahan rapat dalam bentuk dokumen dan menyepakati tindak lanjut tertulis"],
+    ["Data pribadi warga tersimpan dalam berkas layanan", "Menjaga kerahasiaan data dan hanya menggunakannya untuk keperluan layanan"]
+  ],
+  profesional: [
+    ["Anda melakukan kesalahan dalam laporan yang sudah dikirim", "Segera mengakui kesalahan, memperbaikinya, dan menyampaikan laporan revisi"],
+    ["Tenggat pekerjaan sangat dekat dan tugas masih banyak", "Menyusun prioritas, fokus pada yang paling mendesak, dan mengomunikasikan progres kepada atasan"],
+    ["Anda belum menguasai keterampilan yang dibutuhkan pekerjaan baru", "Belajar secara mandiri dan mengikuti pelatihan yang relevan"],
+    ["Hasil evaluasi menunjukkan kinerja Anda perlu ditingkatkan", "Menerima masukan, membuat rencana perbaikan, dan memantau kemajuannya"],
+    ["Pekerjaan Anda selesai lebih cepat dari jadwal", "Memeriksa kembali hasil kerja dan membantu pekerjaan tim lain yang membutuhkan"],
+    ["Anda merasa lelah dan konsentrasi menurun saat bekerja", "Mengambil jeda singkat lalu kembali bekerja dengan fokus"],
+    ["Atasan meminta laporan mendadak di luar rencana", "Menyesuaikan prioritas dan menyelesaikan laporan sesuai kebutuhan atasan"],
+    ["Anda menemukan cara kerja yang lebih efisien", "Mengusulkan cara tersebut kepada tim dengan penjelasan manfaatnya"]
+  ],
+  integritas: [
+    ["Pemohon layanan menawarkan uang agar urusannya dipercepat", "Menolak dengan sopan dan memproses layanan sesuai prosedur"],
+    ["Rekan kerja mengajak memanipulasi data laporan", "Menolak ajakan tersebut dan menyarankan data dilaporkan apa adanya"],
+    ["Anda melihat dugaan pungutan liar di unit kerja", "Melaporkan dugaan tersebut melalui saluran pengaduan resmi"],
+    ["Kerabat meminta bantuan agar diterima bekerja tanpa seleksi", "Menjelaskan bahwa penerimaan harus melalui seleksi yang adil dan transparan"],
+    ["Anda ditawari hadiah mahal oleh rekanan setelah proyek selesai", "Menolak hadiah yang berkaitan dengan jabatan sesuai aturan gratifikasi"],
+    ["Seseorang menyebarkan paham yang mengancam persatuan bangsa", "Tidak ikut menyebarkan dan melaporkan kepada pihak berwenang bila membahayakan"],
+    ["Anda menemukan dokumen rahasia negara tercecer", "Mengamankan dokumen dan menyerahkannya kepada pejabat yang berwenang"],
+    ["Rekan kerja mengajak membolos dengan alasan palsu", "Menolak dan tetap masuk kerja sesuai ketentuan"]
+  ]
+};
+var TKP_LESSER = {
+  pelayanan: [
+    "Membantu sebisa saya, lalu meneruskan ke petugas terkait bila belum selesai",
+    "Menunggu arahan atasan sebelum bertindak",
+    "Menunda sampai antrean sepi karena bukan tugas utama saya",
+    "Menolak membantu karena merepotkan"
+  ],
+  jejaring: [
+    "Membantu sebatas kemampuan saya dan mengoordinasikan sisanya dengan tim",
+    "Menunggu orang lain yang mengambil inisiatif",
+    "Fokus pada pekerjaan sendiri saja",
+    "Mengabaikan masalah tim karena bukan urusan saya"
+  ],
+  sosial: [
+    "Menghormati perbedaan tersebut sebisa saya",
+    "Bersikap netral dan tidak ikut campur",
+    "Menghindari orang yang berbeda kebiasaan dengan saya",
+    "Mengejek perbedaan tersebut bersama rekan lain"
+  ],
+  tik: [
+    "Berhati-hati dan bertanya kepada rekan yang lebih paham teknologi",
+    "Menunggu petugas teknologi informasi menangani semuanya",
+    "Mengabaikan masalah teknologi tersebut",
+    "Menggunakan cara pintas yang berisiko bagi keamanan data"
+  ],
+  profesional: [
+    "Berusaha menyelesaikan sebaik mungkin dan meminta masukan rekan",
+    "Menunggu arahan atasan untuk setiap langkah",
+    "Menunda pekerjaan sampai suasana hati membaik",
+    "Menyalahkan keadaan dan tidak berusaha memperbaiki"
+  ],
+  integritas: [
+    "Menolak secara halus tanpa melaporkan kejadian tersebut",
+    "Diam saja agar tidak menimbulkan masalah",
+    "Mengikuti ajakan tersebut bila tidak ada yang tahu",
+    "Memanfaatkan kesempatan tersebut untuk keuntungan pribadi"
+  ]
+};
+var TKP_CONTEXTS = [
+  "Di tempat kerja Anda, ",
+  "Saat menjalankan tugas, ",
+  "Dalam kegiatan pelayanan dan pekerjaan sehari-hari, ",
+  "Ketika bertugas bersama tim, "
+];
+function tkpExtra(paket) {
+  const base = paket - 2;
+  const aspects = Object.keys(TKP_CORES);
+  const raws = [];
+  for (let i = 0;i < 45; i++) {
+    const globalIndex = base * 45 + i;
+    const coreIndex = globalIndex % 48;
+    const aspect = aspects[Math.floor(coreIndex / 8)];
+    const cores = TKP_CORES[aspect];
+    const [situation, best] = cores[coreIndex % 8];
+    const context = pick2(TKP_CONTEXTS, Math.floor(globalIndex / 48));
+    const stem = `${context}${situation.charAt(0).toLowerCase()}${situation.slice(1)}. Sikap Anda adalah \u2026`;
+    const lesser = TKP_LESSER[aspect];
+    raws.push([
+      stem,
+      [
+        [best, 5],
+        [lesser[0], 4],
+        [lesser[1], 3],
+        [lesser[2], 2],
+        [lesser[3], 1]
+      ],
+      `Sikap terbaik adalah ${best.charAt(0).toLowerCase()}${best.slice(1)}.`
+    ]);
+  }
+  return raws;
+}
+function cpnsExtraRaws(paket) {
+  return { twk: twkExtra(paket), tiu: tiuExtra(paket), tkp: tkpExtra(paket) };
+}
 
 // src/questions.ts
 function shuffled(stem, items, answer) {
@@ -8171,6 +8819,18 @@ var EXAMS = {
     ],
     targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
   },
+  ...Object.fromEntries([2, 3, 4, 5].map((paket) => {
+    const extra = cpnsExtraRaws(paket);
+    return [
+      `cpns-paket-${paket}`,
+      {
+        track: "cpns",
+        durationMin: 100,
+        questions: [...mk("TWK", extra.twk), ...mk("TIU", extra.tiu), ...tkp(extra.tkp)],
+        targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
+      }
+    ];
+  })),
   "snbt-gratis": {
     track: "snbt",
     durationMin: 35,
@@ -8919,7 +9579,7 @@ var SECTIONS = {
         "1 Juni 1945 = pidato Soekarno (Hari Lahir Pancasila); 22 Juni 1945 = Piagam Jakarta; jangan tertukar.",
         "Jika dua sila terasa cocok, pilih yang kata kuncinya paling spesifik disebut di soal."
       ],
-      sync: "Di tryout CPNS, soal TWK tentang sila, lambang, dan tanggal-tanggal ini muncul di paket gratis maupun premium \u2014 persis pola kata kunci di atas."
+      sync: "Di tryout CPNS, soal TWK tentang sila, lambang, dan tanggal-tanggal ini muncul di tryout gratis maupun lengkap \u2014 persis pola kata kunci di atas."
     },
     {
       heading: "UUD 1945: pasal-pasal kunci yang wajib hafal",
@@ -8950,7 +9610,7 @@ var SECTIONS = {
         "Integritas diuji lewat gratifikasi, titip absen, dan manipulasi data \u2014 tolak dan laporkan lewat jalur resmi.",
         "Bela negara masa kini termasuk melawan hoaks dan menjaga persatuan di ruang digital."
       ],
-      sync: "Soal situasi TWK di tryout premium memakai pola ini; strategi kata kunci yang sama juga membantu menjawab TKP."
+      sync: "Soal situasi TWK di tryout lengkap memakai pola ini; strategi kata kunci yang sama juga membantu menjawab TKP."
     }
   ],
   tiu: [
@@ -8973,7 +9633,7 @@ var SECTIONS = {
         "Jika selisih berantakan, pisahkan posisi ganjil dan genap \u2014 sering ada dua pola sederhana.",
         "Tulis selisih di bawah deret; jangan menghitung di kepala saja."
       ],
-      sync: "Deret angka selalu ada di tryout TIU gratis dan premium; metode cek berurutan ini membuat soal deret selesai di bawah satu menit."
+      sync: "Deret angka selalu ada di tryout TIU gratis dan lengkap; metode cek berurutan ini membuat soal deret selesai di bawah satu menit."
     },
     {
       heading: "Numerik: perbandingan, persen, dan soal cerita",
@@ -9026,7 +9686,7 @@ var SECTIONS = {
         "Gagal mencapai target: evaluasi penyebab dan perbaiki, bukan menyalahkan keadaan.",
         "Sistem digital baru: pelajari dan bantu rekan yang kesulitan."
       ],
-      sync: "Soal gratifikasi, kegagalan target, dan adaptasi teknologi muncul berulang di tryout TKP premium."
+      sync: "Soal gratifikasi, kegagalan target, dan adaptasi teknologi muncul berulang di tryout TKP lengkap."
     },
     {
       heading: "Anti radikalisme: aktif, tenang, lewat jalur resmi",
@@ -9058,7 +9718,7 @@ var SECTIONS = {
         "Soal urutan: tulis posisi 1\u20135, coret kemungkinan yang dilarang syarat.",
         "Satu opsi gugur cukup dengan satu syarat yang dilanggar."
       ],
-      sync: "Simpulan logis dan urutan posisi muncul di soal Penalaran Umum tryout gratis maupun premium."
+      sync: "Simpulan logis dan urutan posisi muncul di soal Penalaran Umum tryout gratis maupun lengkap."
     },
     {
       heading: "Kuantitatif dasar: pola, perbandingan kuantitas, aritmetika",
@@ -9100,7 +9760,7 @@ var SECTIONS = {
         "Perubahan mean: hitung total lama, tambah/kurang data, bagi jumlah baru.",
         "Kecukupan data gugur jika satu pernyataan memberi dua jawaban berbeda."
       ],
-      sync: "Peluang, statistika, dan kecukupan data adalah tipe soal Kuantitatif yang muncul di tryout premium."
+      sync: "Peluang, statistika, dan kecukupan data adalah tipe soal Kuantitatif yang muncul di tryout lengkap."
     }
   ],
   "lit-bi": [
@@ -9255,14 +9915,14 @@ var SECTIONS = {
   ]
 };
 var SYNC_NOTES = {
-  twk: "Materi TWK ini sinkron dengan soal TWK di Tryout CPNS Gratis (8 soal) dan Premium (30 soal): sila Pancasila, pasal UUD 1945, NKRI, dan soal situasi kebangsaan.",
-  tiu: "Materi TIU ini sinkron dengan soal TIU di Tryout CPNS Gratis (8 soal) dan Premium (35 soal): verbal, deret angka, perbandingan, dan soal cerita.",
-  tkp: "Materi TKP ini sinkron dengan soal TKP di Tryout CPNS Gratis (8 soal) dan Premium (45 soal) yang berbobot 1\u20135 tiap opsi.",
-  pu: "Materi Penalaran Umum ini sinkron dengan soal Penalaran Umum di Tryout SNBT Gratis (8 soal) dan Premium (40 soal).",
-  pk: "Materi Pengetahuan Kuantitatif ini sinkron dengan kelompok soal Kuantitatif di Tryout SNBT Gratis (8 soal) dan Premium (40 soal).",
-  "lit-bi": "Materi Literasi Bahasa Indonesia ini sinkron dengan kelompok soal Literasi di Tryout SNBT Gratis (8 soal) dan Premium (40 soal).",
-  "lit-bing": "Materi Literasi Bahasa Inggris ini sinkron dengan teks bahasa Inggris pada kelompok soal Literasi di Tryout SNBT Gratis dan Premium.",
-  pm: "Materi Penalaran Matematika ini sinkron dengan kelompok soal Kuantitatif di Tryout SNBT Gratis (8 soal) dan Premium (40 soal).",
+  twk: "Materi TWK ini sinkron dengan soal TWK di Tryout CPNS Gratis (8 soal) dan Paket 1\u20135 (30 soal per paket): sila Pancasila, pasal UUD 1945, NKRI, dan soal situasi kebangsaan.",
+  tiu: "Materi TIU ini sinkron dengan soal TIU di Tryout CPNS Gratis (8 soal) dan Paket 1\u20135 (35 soal per paket): verbal, deret angka, perbandingan, dan soal cerita.",
+  tkp: "Materi TKP ini sinkron dengan soal TKP di Tryout CPNS Gratis (8 soal) dan Paket 1\u20135 (45 soal per paket) yang berbobot 1\u20135 tiap opsi.",
+  pu: "Materi Penalaran Umum ini sinkron dengan soal Penalaran Umum di Tryout SNBT Gratis (8 soal) dan Lengkap (40 soal).",
+  pk: "Materi Pengetahuan Kuantitatif ini sinkron dengan kelompok soal Kuantitatif di Tryout SNBT Gratis (8 soal) dan Lengkap (40 soal).",
+  "lit-bi": "Materi Literasi Bahasa Indonesia ini sinkron dengan kelompok soal Literasi di Tryout SNBT Gratis (8 soal) dan Lengkap (40 soal).",
+  "lit-bing": "Materi Literasi Bahasa Inggris ini sinkron dengan teks bahasa Inggris pada kelompok soal Literasi di Tryout SNBT Gratis dan Lengkap.",
+  pm: "Materi Penalaran Matematika ini sinkron dengan kelompok soal Kuantitatif di Tryout SNBT Gratis (8 soal) dan Lengkap (40 soal).",
   ppu: "PPU adalah subtes resmi UTBK (20 soal, 15 menit). Di Tryout Lulus belum ada soal PPU khusus; materi ini memperkuat soal Literasi Bahasa Indonesia.",
   pbm: "PBM adalah subtes resmi UTBK (20 soal, 25 menit). Di Tryout Lulus belum ada soal PBM khusus; materi ini memperkuat soal Literasi Bahasa Indonesia."
 };
@@ -9391,7 +10051,7 @@ var DEFAULT_PACKAGES = [
     slug: "cpns-gratis",
     track: "cpns",
     title: "Tryout CPNS Gratis",
-    description: "Simulasi mini SKD: TWK, TIU, dan TKP. Cocok untuk mengukur kemampuan awal sebelum ambil paket premium.",
+    description: "Simulasi mini SKD: TWK, TIU, dan TKP. Cocok untuk mengukur kemampuan awal sebelum membuka Akses Semua.",
     price: 0,
     comparePrice: 0,
     isFree: 1,
@@ -9401,10 +10061,10 @@ var DEFAULT_PACKAGES = [
   {
     slug: "cpns-premium",
     track: "cpns",
-    title: "Tryout CPNS Premium",
-    description: "Simulasi SKD format CAT asli: 110 soal (TWK 30, TIU 35, TKP 45) dalam 100 menit, pembahasan lengkap, indikator passing grade, plus menu Belajar berisi materi & video pembelajaran.",
-    price: 29000,
-    comparePrice: 59000,
+    title: "Tryout CPNS Paket 1",
+    description: "Paket 1 simulasi SKD format CAT asli: 110 soal (TWK 30, TIU 35, TKP 45) dalam 100 menit, pembahasan lengkap, dan indikator passing grade. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
     isFree: 0,
     active: 1,
     sort: 2
@@ -9423,25 +10083,36 @@ var DEFAULT_PACKAGES = [
   {
     slug: "snbt-premium",
     track: "snbt",
-    title: "Tryout SNBT Premium",
-    description: "120 soal Penalaran Umum, Kuantitatif, dan Literasi (termasuk teks bahasa Inggris) dengan pembahasan lengkap, plus menu Belajar berisi materi & video pembelajaran.",
-    price: 29000,
-    comparePrice: 59000,
+    title: "Tryout SNBT Lengkap",
+    description: "120 soal Penalaran Umum, Kuantitatif, dan Literasi (termasuk teks bahasa Inggris) dengan pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
     isFree: 0,
     active: 1,
     sort: 4
   },
   {
-    slug: "bundle-premium",
+    slug: "akses-semua",
     track: "bundle",
-    title: "Bundle CPNS + SNBT",
-    description: "Sekali bayar, membuka Tryout CPNS Premium (110 soal), Tryout SNBT Premium (120 soal), dan menu Belajar sekaligus. Paling hemat untuk dua target.",
-    price: 49000,
-    comparePrice: 118000,
+    title: "Akses Semua Tryout Lulus",
+    description: "Sekali bayar untuk membuka semua tryout lengkap dan menu Belajar (materi + video pembelajaran).",
+    price: 50000,
+    comparePrice: 0,
     isFree: 0,
     active: 1,
     sort: 5
-  }
+  },
+  ...[2, 3, 4, 5].map((n) => ({
+    slug: `cpns-paket-${n}`,
+    track: "cpns",
+    title: `Tryout CPNS Paket ${n}`,
+    description: `Paket ${n} simulasi SKD format CAT asli: 110 soal baru (TWK 30, TIU 35, TKP 45) dalam 100 menit, pembahasan lengkap, dan indikator passing grade. Termasuk dalam Akses Semua.`,
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 5 + n
+  }))
 ];
 var DEFAULT_SETTINGS = {
   payment_info: [
@@ -9465,22 +10136,11 @@ var DEFAULT_SETTINGS = {
 };
 async function ensureSeed(ctx) {
   const db = ctx.db();
-  const existing = await db.select().from(packages).limit(1);
-  if (existing.length === 0) {
-    await db.insert(packages).values(DEFAULT_PACKAGES);
-  } else {
-    const stale = {
-      "Simulasi SKD lebih dalam: 45 soal TWK, TIU, TKP dengan pembahasan lengkap dan indikator passing grade.": DEFAULT_PACKAGES[1]?.description ?? "",
-      "45 soal Penalaran Umum, Kuantitatif, dan Literasi (termasuk teks bahasa Inggris) dengan pembahasan lengkap.": DEFAULT_PACKAGES[3]?.description ?? "",
-      "Sekali bayar, membuka Tryout CPNS Premium dan Tryout SNBT Premium sekaligus. Paling hemat untuk dua target.": DEFAULT_PACKAGES[4]?.description ?? ""
-    };
-    const all = await db.select().from(packages);
-    for (const row of all) {
-      const next = stale[row.description];
-      if (next && next !== row.description) {
-        await db.update(packages).set({ description: next }).where(eq(packages.id, row.id));
-      }
-    }
+  const existing = await db.select().from(packages);
+  const haveSlugs = new Set(existing.map((r) => r.slug));
+  const missingPkgs = DEFAULT_PACKAGES.filter((pkg) => !haveSlugs.has(pkg.slug));
+  if (missingPkgs.length > 0) {
+    await db.insert(packages).values(missingPkgs);
   }
   const rows = await db.select().from(settings);
   const have = new Set(rows.map((r) => r.key));
@@ -9517,7 +10177,7 @@ async function verifyAdmin(ctx, password) {
   }
 }
 function examMeta(slug) {
-  if (slug === "bundle-premium") {
+  if (slug === "akses-semua" || slug === "bundle-premium") {
     return {
       questionCount: 230,
       durationMin: 0,
@@ -9693,14 +10353,177 @@ async function findPackage(ctx, slug) {
   return row;
 }
 function unlocksFor(packageSlug) {
-  if (packageSlug === "bundle-premium")
-    return ["cpns-premium", "snbt-premium"];
+  if (packageSlug === "akses-semua" || packageSlug === "bundle-premium")
+    return [
+      "cpns-premium",
+      "cpns-paket-2",
+      "cpns-paket-3",
+      "cpns-paket-4",
+      "cpns-paket-5",
+      "snbt-premium"
+    ];
   return [packageSlug];
 }
-async function hasAccess(ctx, slug, code) {
+function normalizeWhatsapp(raw) {
+  let digits = raw.replace(/\D/g, "");
+  if (digits.startsWith("62"))
+    digits = `0${digits.slice(2)}`;
+  else if (digits.startsWith("8"))
+    digits = `0${digits}`;
+  return digits;
+}
+function validWhatsapp(raw) {
+  const wa = normalizeWhatsapp(raw);
+  if (!/^08\d{8,11}$/.test(wa)) {
+    throw new Error("Nomor WhatsApp tidak valid. Gunakan nomor aktif, contoh 081234567890.");
+  }
+  return wa;
+}
+function sameName(a, b) {
+  return a.trim().replace(/\s+/g, " ").toLowerCase() === b.trim().replace(/\s+/g, " ").toLowerCase();
+}
+async function participantByWhatsapp(ctx, whatsapp) {
+  const db = ctx.db();
+  const rows = await db.select().from(participants).where(eq(participants.whatsapp, whatsapp)).limit(1);
+  return rows[0] ?? null;
+}
+async function participantByToken(ctx, token) {
+  const clean = token.trim();
+  if (!clean)
+    return null;
+  const db = ctx.db();
+  const hash = await sha256Hex(clean);
+  const sessions = await db.select().from(participantSessions).where(eq(participantSessions.tokenHash, hash)).limit(1);
+  const session = sessions[0];
+  if (!session)
+    return null;
+  const rows = await db.select().from(participants).where(eq(participants.id, session.participantId)).limit(1);
+  return rows[0] ?? null;
+}
+async function requireParticipant(ctx, token) {
+  const participant = await participantByToken(ctx, token);
+  if (!participant)
+    throw new Error("Sesi peserta tidak ditemukan. Daftar atau masuk lagi di menu Peserta.");
+  return participant;
+}
+async function createParticipantSession(ctx, participantId) {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  const token = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const db = ctx.db();
+  await db.insert(participantSessions).values({
+    tokenHash: await sha256Hex(token),
+    participantId
+  });
+  return token;
+}
+async function ordersForParticipant(ctx, participant) {
+  const db = ctx.db();
+  const all = await db.select().from(orders).orderBy(desc(orders.id));
+  return all.filter((o) => o.participantId === participant.id || normalizeWhatsapp(o.whatsapp) === participant.whatsapp);
+}
+function entitlementFromOrders(orders2) {
+  const unlocks = new Set;
+  let member = false;
+  for (const order of orders2) {
+    if (order.status !== "confirmed")
+      continue;
+    member = true;
+    for (const slug of unlocksFor(order.packageSlug))
+      unlocks.add(slug);
+  }
+  const accessStatus = member ? "active" : orders2.some((o) => o.status === "pending") ? "pending" : "none";
+  return { member, unlocks: [...unlocks], accessStatus };
+}
+async function participantPhotoUrl(ctx, participant) {
+  if (!participant.photoBlobKey)
+    return null;
+  try {
+    return await ctx.blobs.getUrl(participant.photoBlobKey);
+  } catch {
+    return null;
+  }
+}
+var participantOrderSchema = object({
+  code: string2(),
+  packageTitle: string2(),
+  price: number2(),
+  status: string2(),
+  createdAt: string2()
+});
+var participantAttemptSchema = object({
+  attemptId: number2(),
+  packageSlug: string2(),
+  packageTitle: string2(),
+  track: string2(),
+  score: number2(),
+  maxScore: number2(),
+  durationUsedSec: number2(),
+  submittedAt: string2().nullable(),
+  subscores: array(object({ name: string2(), score: number2(), maxScore: number2() }))
+});
+var participantViewSchema = object({
+  id: number2(),
+  name: string2(),
+  whatsapp: string2(),
+  photoUrl: string2().nullable(),
+  member: boolean2(),
+  accessStatus: string2(),
+  unlocks: array(string2()),
+  createdAt: string2(),
+  orders: array(participantOrderSchema),
+  attempts: array(participantAttemptSchema)
+});
+async function participantView(ctx, participant) {
+  const db = ctx.db();
+  const orders2 = await ordersForParticipant(ctx, participant);
+  const entitlement = entitlementFromOrders(orders2);
+  const pkgs = await db.select().from(packages);
+  const titleBySlug = new Map(pkgs.map((pkg) => [pkg.slug, pkg.title]));
+  const attemptRows = await db.select().from(attempts).where(eq(attempts.participantId, participant.id)).orderBy(desc(attempts.id));
+  return {
+    id: participant.id,
+    name: participant.name,
+    whatsapp: participant.whatsapp,
+    photoUrl: await participantPhotoUrl(ctx, participant),
+    member: entitlement.member,
+    accessStatus: entitlement.accessStatus,
+    unlocks: entitlement.unlocks,
+    createdAt: participant.createdAt.toISOString(),
+    orders: orders2.map((o) => ({
+      code: o.code,
+      packageTitle: o.packageTitle,
+      price: o.price,
+      status: o.status,
+      createdAt: o.createdAt.toISOString()
+    })),
+    attempts: attemptRows.filter((a) => a.status === "submitted").map((a) => ({
+      attemptId: a.id,
+      packageSlug: a.packageSlug,
+      packageTitle: titleBySlug.get(a.packageSlug) ?? a.packageSlug,
+      track: a.track,
+      score: a.score,
+      maxScore: a.maxScore,
+      durationUsedSec: a.durationUsedSec,
+      submittedAt: a.submittedAt ? a.submittedAt.toISOString() : null,
+      subscores: JSON.parse(a.subscoresJson).map((x) => ({
+        name: x.name,
+        score: x.score,
+        maxScore: x.maxScore
+      }))
+    }))
+  };
+}
+async function hasAccess(ctx, slug, code, participantToken = "") {
   const pkg = await findPackage(ctx, slug);
   if (pkg.isFree === 1)
     return true;
+  const participant = await participantByToken(ctx, participantToken);
+  if (participant) {
+    const entitlement = entitlementFromOrders(await ordersForParticipant(ctx, participant));
+    if (entitlement.unlocks.includes(slug))
+      return true;
+  }
   const clean = code.trim().toUpperCase();
   if (!clean)
     return false;
@@ -9737,7 +10560,7 @@ var Actions = {
       const db = ctx.db();
       const pkgs = await db.select().from(packages).orderBy(packages.sort);
       const submitted = await db.select().from(attempts).where(eq(attempts.status, "submitted"));
-      const participants = new Set(submitted.map((a) => a.name.trim().toLowerCase()));
+      const participants2 = new Set(submitted.map((a) => a.name.trim().toLowerCase()));
       return {
         packages: pkgs.filter((p) => p.active === 1).map(packageView),
         paymentInfo: settings2.payment_info ?? "",
@@ -9745,9 +10568,149 @@ var Actions = {
         announcement: settings2.announcement ?? "",
         stats: {
           totalAttempts: submitted.length,
-          totalParticipants: participants.size
+          totalParticipants: participants2.size
         }
       };
+    }
+  }),
+  registerParticipant: defineAction({
+    description: "Peserta daftar atau masuk dengan nama dan nomor WhatsApp; nomor baru otomatis terdaftar, nomor lama langsung masuk.",
+    request: object({
+      name: string2().trim().min(1, "Isi nama dulu.").max(60),
+      whatsapp: string2().trim().min(9, "Nomor WhatsApp tidak valid.").max(20)
+    }),
+    response: object({
+      token: string2(),
+      created: boolean2(),
+      participant: participantViewSchema
+    }),
+    async handler(ctx, args) {
+      await ensureSeed(ctx);
+      const whatsapp = validWhatsapp(args.whatsapp);
+      const db = ctx.db();
+      let participant = await participantByWhatsapp(ctx, whatsapp);
+      let created = false;
+      if (participant) {
+        if (!sameName(participant.name, args.name)) {
+          throw new Error("Nomor WhatsApp ini sudah terdaftar dengan nama lain. Masukkan nama sesuai pendaftaran, atau hubungi admin bila lupa.");
+        }
+      } else {
+        const inserted = await db.insert(participants).values({ name: args.name.trim(), whatsapp }).returning();
+        participant = inserted[0] ?? null;
+        created = true;
+        if (!participant)
+          throw new Error("Gagal mendaftarkan peserta.");
+      }
+      const token = await createParticipantSession(ctx, participant.id);
+      ctx.invalidateQueries();
+      return { token, created, participant: await participantView(ctx, participant) };
+    }
+  }),
+  getParticipant: defineAction({
+    description: "Mengambil profil peserta yang sedang masuk: foto, status Akses Semua, pesanan, dan riwayat tryout.",
+    request: object({ token: string2().min(1).max(200) }),
+    response: object({ participant: participantViewSchema }),
+    async handler(ctx, args) {
+      const participant = await requireParticipant(ctx, args.token);
+      return { participant: await participantView(ctx, participant) };
+    }
+  }),
+  updateParticipantName: defineAction({
+    description: "Peserta mengubah nama tampilannya.",
+    request: object({
+      token: string2().min(1).max(200),
+      name: string2().trim().min(1, "Isi nama dulu.").max(60)
+    }),
+    response: object({ participant: participantViewSchema }),
+    async handler(ctx, args) {
+      const participant = await requireParticipant(ctx, args.token);
+      const db = ctx.db();
+      const updated = await db.update(participants).set({ name: args.name.trim(), updatedAt: new Date }).where(eq(participants.id, participant.id)).returning();
+      const row = updated[0];
+      if (!row)
+        throw new Error("Gagal mengubah nama.");
+      ctx.invalidateQueries();
+      return { participant: await participantView(ctx, row) };
+    }
+  }),
+  updateParticipantPhoto: defineAction({
+    description: "Peserta mengganti foto profilnya.",
+    request: object({
+      token: string2().min(1).max(200),
+      dataBase64: string2().min(1).max(3000000),
+      mimeType: string2().max(50)
+    }),
+    response: object({ participant: participantViewSchema }),
+    async handler(ctx, args) {
+      const participant = await requireParticipant(ctx, args.token);
+      const allowed = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+      };
+      const ext = allowed[args.mimeType];
+      if (!ext)
+        throw new Error("Foto harus berupa JPG, PNG, atau WebP.");
+      let bytes;
+      try {
+        const binary = atob(args.dataBase64);
+        bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+      } catch {
+        throw new Error("Foto tidak terbaca. Coba pilih foto lain.");
+      }
+      if (bytes.length === 0 || bytes.length > 2000000) {
+        throw new Error("Ukuran foto terlalu besar. Pilih foto lain ya.");
+      }
+      const isJpeg = bytes[0] === 255 && bytes[1] === 216;
+      const isPng = bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71;
+      const isWebp = bytes[0] === 82 && bytes[1] === 73 && bytes[2] === 70 && bytes[3] === 70;
+      if (args.mimeType === "image/jpeg" && !isJpeg || args.mimeType === "image/png" && !isPng || args.mimeType === "image/webp" && !isWebp) {
+        throw new Error("File itu bukan foto yang valid. Pilih foto JPG, PNG, atau WebP.");
+      }
+      const key = `participants/${participant.id}/photo-${Date.now()}.${ext}`;
+      await ctx.blobs.put(key, bytes, { contentType: args.mimeType });
+      const db = ctx.db();
+      const updated = await db.update(participants).set({ photoBlobKey: key, updatedAt: new Date }).where(eq(participants.id, participant.id)).returning();
+      const row = updated[0];
+      if (!row)
+        throw new Error("Gagal menyimpan foto.");
+      if (participant.photoBlobKey && participant.photoBlobKey !== key) {
+        try {
+          await ctx.blobs.delete(participant.photoBlobKey);
+        } catch {}
+      }
+      ctx.invalidateQueries();
+      return { participant: await participantView(ctx, row) };
+    }
+  }),
+  removeParticipantPhoto: defineAction({
+    description: "Peserta menghapus foto profilnya.",
+    request: object({ token: string2().min(1).max(200) }),
+    response: object({ participant: participantViewSchema }),
+    async handler(ctx, args) {
+      const participant = await requireParticipant(ctx, args.token);
+      const db = ctx.db();
+      const updated = await db.update(participants).set({ photoBlobKey: null, updatedAt: new Date }).where(eq(participants.id, participant.id)).returning();
+      const row = updated[0];
+      if (!row)
+        throw new Error("Gagal menghapus foto.");
+      if (participant.photoBlobKey) {
+        try {
+          await ctx.blobs.delete(participant.photoBlobKey);
+        } catch {}
+      }
+      ctx.invalidateQueries();
+      return { participant: await participantView(ctx, row) };
+    }
+  }),
+  logoutParticipant: defineAction({
+    description: "Peserta keluar dari akunnya di perangkat ini.",
+    request: object({ token: string2().min(1).max(200) }),
+    response: object({ ok: boolean2() }),
+    async handler(ctx, args) {
+      const db = ctx.db();
+      await db.delete(participantSessions).where(eq(participantSessions.tokenHash, await sha256Hex(args.token.trim())));
+      return { ok: true };
     }
   }),
   getRanking: defineAction({
@@ -9757,6 +10720,7 @@ var Actions = {
       entries: array(object({
         rank: number2(),
         name: string2(),
+        photoUrl: string2().nullable(),
         score: number2(),
         maxScore: number2(),
         durationUsedSec: number2(),
@@ -9778,10 +10742,16 @@ var Actions = {
         seen.add(key);
         best.push(r);
       }
+      const participantRows = await db.select().from(participants);
+      const photoByParticipant = new Map;
+      for (const participant of participantRows) {
+        photoByParticipant.set(participant.id, await participantPhotoUrl(ctx, participant));
+      }
       return {
         entries: best.slice(0, 50).map((r, i) => ({
           rank: i + 1,
           name: r.name,
+          photoUrl: r.participantId ? photoByParticipant.get(r.participantId) ?? null : null,
           score: r.score,
           maxScore: r.maxScore,
           durationUsedSec: r.durationUsedSec,
@@ -9796,7 +10766,8 @@ var Actions = {
     request: object({
       packageSlug: string2().min(1).max(60),
       name: string2().trim().min(1, "Isi nama peserta dulu.").max(60),
-      accessCode: string2().max(30).default("")
+      accessCode: string2().max(30).default(""),
+      participantToken: string2().max(200).default("")
     }),
     response: object({
       attemptId: number2(),
@@ -9818,16 +10789,18 @@ var Actions = {
       const exam = EXAMS[args.packageSlug];
       if (!exam)
         throw new Error("Paket ini bukan paket soal langsung.");
-      const allowed = await hasAccess(ctx, args.packageSlug, args.accessCode);
+      const participant = await participantByToken(ctx, args.participantToken);
+      const allowed = await hasAccess(ctx, args.packageSlug, args.accessCode, args.participantToken);
       if (!allowed) {
-        throw new Error("Paket premium belum terbuka. Masukkan kode akses dari pesanan yang sudah dikonfirmasi admin.");
+        throw new Error("Tryout lengkap belum terbuka. Buka Akses Semua sekali bayar, lalu tunggu konfirmasi admin.");
       }
       const db = ctx.db();
       const inserted = await db.insert(attempts).values({
         packageId: pkg.id,
         packageSlug: pkg.slug,
+        participantId: participant?.id ?? null,
         track: exam.track,
-        name: args.name.trim()
+        name: participant?.name ?? args.name.trim()
       }).returning({ id: attempts.id });
       const row = inserted[0];
       if (!row)
@@ -9903,27 +10876,50 @@ var Actions = {
     }
   }),
   createOrder: defineAction({
-    description: "Membuat pesanan paket berbayar dan mengembalikan kode pesanan beserta info pembayaran.",
+    description: "Membuat pesanan Akses Semua sekali bayar dan mengembalikan kode pesanan beserta info pembayaran.",
     request: object({
       packageSlug: string2().min(1).max(60),
       name: string2().trim().min(1, "Isi nama dulu.").max(60),
-      whatsapp: string2().trim().min(9, "Nomor WhatsApp tidak valid.").max(20)
+      whatsapp: string2().trim().min(9, "Nomor WhatsApp tidak valid.").max(20),
+      participantToken: string2().max(200).default("")
     }),
     response: object({
       code: string2(),
       packageTitle: string2(),
       price: number2(),
       paymentInfo: string2(),
-      waAdmin: string2()
+      waAdmin: string2(),
+      participantToken: string2().nullable()
     }),
     async handler(ctx, args) {
       const pkg = await findPackage(ctx, args.packageSlug);
-      if (pkg.isFree === 1)
-        throw new Error("Paket ini gratis, langsung kerjakan saja.");
+      if (pkg.slug !== "akses-semua") {
+        throw new Error("Sekarang cukup satu pembayaran Akses Semua untuk membuka semuanya.");
+      }
       if (pkg.active !== 1)
-        throw new Error("Paket ini sedang tidak aktif.");
+        throw new Error("Akses Semua sedang tidak aktif.");
       const settings2 = await getSettings(ctx);
       const db = ctx.db();
+      const whatsapp = validWhatsapp(args.whatsapp);
+      let participant = await participantByToken(ctx, args.participantToken);
+      let newToken = null;
+      if (!participant) {
+        participant = await participantByWhatsapp(ctx, whatsapp);
+        if (participant && !sameName(participant.name, args.name)) {
+          throw new Error("Nomor WhatsApp ini sudah terdaftar dengan nama lain. Masuk dulu di menu Peserta, atau hubungi admin bila lupa.");
+        }
+        if (!participant) {
+          const inserted = await db.insert(participants).values({ name: args.name.trim(), whatsapp }).returning();
+          participant = inserted[0] ?? null;
+          if (!participant)
+            throw new Error("Gagal mendaftarkan peserta.");
+        }
+        newToken = await createParticipantSession(ctx, participant.id);
+      }
+      const existingOrders = await ordersForParticipant(ctx, participant);
+      if (entitlementFromOrders(existingOrders).unlocks.length >= 2) {
+        throw new Error("Akses Semua kamu sudah aktif, tidak perlu membayar lagi.");
+      }
       let code = makeOrderCode();
       for (let attempt = 0;attempt < 5; attempt++) {
         const clash = await db.select().from(orders).where(eq(orders.code, code)).limit(1);
@@ -9936,8 +10932,9 @@ var Actions = {
         packageId: pkg.id,
         packageSlug: pkg.slug,
         packageTitle: pkg.title,
-        name: args.name.trim(),
-        whatsapp: args.whatsapp.trim(),
+        participantId: participant.id,
+        name: participant.name,
+        whatsapp: participant.whatsapp,
         price: pkg.price
       });
       ctx.invalidateQueries();
@@ -9946,7 +10943,8 @@ var Actions = {
         packageTitle: pkg.title,
         price: pkg.price,
         paymentInfo: settings2.payment_info ?? "",
-        waAdmin: settings2.wa_admin ?? ""
+        waAdmin: settings2.wa_admin ?? "",
+        participantToken: newToken
       };
     }
   }),
@@ -9976,9 +10974,10 @@ var Actions = {
     }
   }),
   getBelajar: defineAction({
-    description: "Mengambil menu Belajar: daftar topik per subtes untuk semua pengunjung; materi lengkap dan video pembelajaran hanya untuk member paket premium/bundle yang terkonfirmasi.",
+    description: "Mengambil menu Belajar: daftar topik per subtes untuk semua pengunjung; materi lengkap dan video pembelajaran hanya untuk peserta Akses Semua yang terkonfirmasi.",
     request: object({
-      codes: array(string2().trim().max(30)).max(10).default([])
+      codes: array(string2().trim().max(30)).max(10).default([]),
+      participantToken: string2().max(200).default("")
     }),
     response: object({
       member: boolean2(),
@@ -10019,6 +11018,10 @@ var Actions = {
       await ensureSeed(ctx);
       const db = ctx.db();
       let member = false;
+      const participant = await participantByToken(ctx, args.participantToken);
+      if (participant) {
+        member = entitlementFromOrders(await ordersForParticipant(ctx, participant)).member;
+      }
       for (const raw of args.codes) {
         const code = raw.trim().toUpperCase();
         if (!code)
@@ -10078,7 +11081,7 @@ var Actions = {
     }
   }),
   adminPreviewQuestions: defineAction({
-    description: "Admin membuka dan melihat semua soal satu paket (gratis maupun premium) beserta kunci dan pembahasannya, tanpa perlu membeli.",
+    description: "Admin membuka dan melihat semua soal satu paket (gratis maupun lengkap) beserta kunci dan pembahasannya, tanpa perlu membeli.",
     request: object({
       password: string2().min(1).max(100),
       packageSlug: string2().min(1).max(60)
@@ -10153,7 +11156,7 @@ var Actions = {
     }
   }),
   adminGet: defineAction({
-    description: "Mengambil data panel admin: semua paket, pesanan, hasil peserta, dan pengaturan.",
+    description: "Mengambil data panel admin: paket Akses Semua, pesanan, peserta terdaftar, hasil tryout, dan pengaturan.",
     request: object({ password: string2().min(1).max(100) }),
     response: object({
       packages: array(packageSchema),
@@ -10165,6 +11168,15 @@ var Actions = {
         whatsapp: string2(),
         price: number2(),
         status: string2(),
+        createdAt: string2()
+      })),
+      participants: array(object({
+        id: number2(),
+        name: string2(),
+        whatsapp: string2(),
+        photoUrl: string2().nullable(),
+        accessStatus: string2(),
+        attemptCount: number2(),
         createdAt: string2()
       })),
       attempts: array(object({
@@ -10181,7 +11193,8 @@ var Actions = {
         ordersPending: number2(),
         ordersConfirmed: number2(),
         totalAttempts: number2(),
-        totalParticipants: number2()
+        totalParticipants: number2(),
+        registeredParticipants: number2()
       }),
       settings: object({
         paymentInfo: string2(),
@@ -10198,6 +11211,20 @@ var Actions = {
       const attempts2 = await db.select().from(attempts).orderBy(desc(attempts.id)).limit(100);
       const submitted = attempts2.filter((a) => a.status === "submitted");
       const allSubmitted = await db.select().from(attempts).where(eq(attempts.status, "submitted"));
+      const participantRows = await db.select().from(participants).orderBy(desc(participants.id));
+      const participants2 = [];
+      for (const participant of participantRows) {
+        const participantOrders = orders2.filter((o) => o.participantId === participant.id || normalizeWhatsapp(o.whatsapp) === participant.whatsapp);
+        participants2.push({
+          id: participant.id,
+          name: participant.name,
+          whatsapp: participant.whatsapp,
+          photoUrl: await participantPhotoUrl(ctx, participant),
+          accessStatus: entitlementFromOrders(participantOrders).accessStatus,
+          attemptCount: allSubmitted.filter((a) => a.participantId === participant.id).length,
+          createdAt: participant.createdAt.toISOString()
+        });
+      }
       return {
         packages: pkgs.map(packageView),
         orders: orders2.map((o) => ({
@@ -10210,6 +11237,7 @@ var Actions = {
           status: o.status,
           createdAt: o.createdAt.toISOString()
         })),
+        participants: participants2,
         attempts: submitted.map((a) => ({
           id: a.id,
           packageSlug: a.packageSlug,
@@ -10224,7 +11252,8 @@ var Actions = {
           ordersPending: orders2.filter((o) => o.status === "pending").length,
           ordersConfirmed: orders2.filter((o) => o.status === "confirmed").length,
           totalAttempts: allSubmitted.length,
-          totalParticipants: new Set(allSubmitted.map((a) => a.name.trim().toLowerCase())).size
+          totalParticipants: new Set(allSubmitted.map((a) => a.name.trim().toLowerCase())).size,
+          registeredParticipants: participantRows.length
         },
         settings: {
           paymentInfo: settings2.payment_info ?? "",

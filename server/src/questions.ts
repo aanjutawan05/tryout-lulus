@@ -1,9 +1,11 @@
 // Bank soal orisinal Tryout Lulus. Kunci jawaban & pembahasan hanya ada di
 // server; klien menerima soal tanpa kunci dan penskoran dilakukan di server.
 //
-// Paket gratis memakai 8 soal pertama tiap subtes; paket premium memakai
-// soal berikutnya (berbeda, bukan pengulangan): CPNS 110 soal sesuai format
-// CAT (TWK 30, TIU 35, TKP 45), SNBT 120 soal (40 per kelompok).
+// Paket gratis memakai 8 soal pertama tiap subtes; Tryout CPNS Paket 1–5
+// masing-masing 110 soal sesuai format CAT (TWK 30, TIU 35, TKP 45), dan
+// SNBT Lengkap 120 soal (40 per kelompok).
+
+import { cpnsExtraRaws } from "./questions-cpns-extra";
 
 export type Question = {
   subtest: string;
@@ -1267,6 +1269,20 @@ export const EXAMS: Record<string, ExamDef> = {
     ],
     targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 },
   },
+  ...Object.fromEntries(
+    [2, 3, 4, 5].map((paket) => {
+      const extra = cpnsExtraRaws(paket);
+      return [
+        `cpns-paket-${paket}`,
+        {
+          track: "cpns" as const,
+          durationMin: 100,
+          questions: [...mk("TWK", extra.twk), ...mk("TIU", extra.tiu), ...tkp(extra.tkp)],
+          targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 },
+        },
+      ];
+    }),
+  ),
   "snbt-gratis": {
     track: "snbt",
     durationMin: 35,

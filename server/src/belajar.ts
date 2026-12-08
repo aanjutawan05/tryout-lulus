@@ -773,7 +773,7 @@ const SECTIONS: Record<string, BelajarSection[]> = {
         "1 Juni 1945 = pidato Soekarno (Hari Lahir Pancasila); 22 Juni 1945 = Piagam Jakarta; jangan tertukar.",
         "Jika dua sila terasa cocok, pilih yang kata kuncinya paling spesifik disebut di soal.",
       ],
-      sync: "Di tryout CPNS, soal TWK tentang sila, lambang, dan tanggal-tanggal ini muncul di paket gratis maupun premium — persis pola kata kunci di atas.",
+      sync: "Di tryout CPNS, soal TWK tentang sila, lambang, dan tanggal-tanggal ini muncul di tryout gratis maupun lengkap — persis pola kata kunci di atas.",
     },
     {
       heading: "UUD 1945: pasal-pasal kunci yang wajib hafal",
@@ -804,7 +804,7 @@ const SECTIONS: Record<string, BelajarSection[]> = {
         "Integritas diuji lewat gratifikasi, titip absen, dan manipulasi data — tolak dan laporkan lewat jalur resmi.",
         "Bela negara masa kini termasuk melawan hoaks dan menjaga persatuan di ruang digital.",
       ],
-      sync: "Soal situasi TWK di tryout premium memakai pola ini; strategi kata kunci yang sama juga membantu menjawab TKP.",
+      sync: "Soal situasi TWK di tryout lengkap memakai pola ini; strategi kata kunci yang sama juga membantu menjawab TKP.",
     },
   ],
   tiu: [
@@ -827,7 +827,7 @@ const SECTIONS: Record<string, BelajarSection[]> = {
         "Jika selisih berantakan, pisahkan posisi ganjil dan genap — sering ada dua pola sederhana.",
         "Tulis selisih di bawah deret; jangan menghitung di kepala saja.",
       ],
-      sync: "Deret angka selalu ada di tryout TIU gratis dan premium; metode cek berurutan ini membuat soal deret selesai di bawah satu menit.",
+      sync: "Deret angka selalu ada di tryout TIU gratis dan lengkap; metode cek berurutan ini membuat soal deret selesai di bawah satu menit.",
     },
     {
       heading: "Numerik: perbandingan, persen, dan soal cerita",
@@ -880,7 +880,7 @@ const SECTIONS: Record<string, BelajarSection[]> = {
         "Gagal mencapai target: evaluasi penyebab dan perbaiki, bukan menyalahkan keadaan.",
         "Sistem digital baru: pelajari dan bantu rekan yang kesulitan.",
       ],
-      sync: "Soal gratifikasi, kegagalan target, dan adaptasi teknologi muncul berulang di tryout TKP premium.",
+      sync: "Soal gratifikasi, kegagalan target, dan adaptasi teknologi muncul berulang di tryout TKP lengkap.",
     },
     {
       heading: "Anti radikalisme: aktif, tenang, lewat jalur resmi",
@@ -912,7 +912,7 @@ const SECTIONS: Record<string, BelajarSection[]> = {
         "Soal urutan: tulis posisi 1–5, coret kemungkinan yang dilarang syarat.",
         "Satu opsi gugur cukup dengan satu syarat yang dilanggar.",
       ],
-      sync: "Simpulan logis dan urutan posisi muncul di soal Penalaran Umum tryout gratis maupun premium.",
+      sync: "Simpulan logis dan urutan posisi muncul di soal Penalaran Umum tryout gratis maupun lengkap.",
     },
     {
       heading: "Kuantitatif dasar: pola, perbandingan kuantitas, aritmetika",
@@ -954,7 +954,7 @@ const SECTIONS: Record<string, BelajarSection[]> = {
         "Perubahan mean: hitung total lama, tambah/kurang data, bagi jumlah baru.",
         "Kecukupan data gugur jika satu pernyataan memberi dua jawaban berbeda.",
       ],
-      sync: "Peluang, statistika, dan kecukupan data adalah tipe soal Kuantitatif yang muncul di tryout premium.",
+      sync: "Peluang, statistika, dan kecukupan data adalah tipe soal Kuantitatif yang muncul di tryout lengkap.",
     },
   ],
   "lit-bi": [
@@ -1110,14 +1110,14 @@ const SECTIONS: Record<string, BelajarSection[]> = {
 };
 
 const SYNC_NOTES: Record<string, string> = {
-  twk: "Materi TWK ini sinkron dengan soal TWK di Tryout CPNS Gratis (8 soal) dan Premium (30 soal): sila Pancasila, pasal UUD 1945, NKRI, dan soal situasi kebangsaan.",
-  tiu: "Materi TIU ini sinkron dengan soal TIU di Tryout CPNS Gratis (8 soal) dan Premium (35 soal): verbal, deret angka, perbandingan, dan soal cerita.",
-  tkp: "Materi TKP ini sinkron dengan soal TKP di Tryout CPNS Gratis (8 soal) dan Premium (45 soal) yang berbobot 1–5 tiap opsi.",
-  pu: "Materi Penalaran Umum ini sinkron dengan soal Penalaran Umum di Tryout SNBT Gratis (8 soal) dan Premium (40 soal).",
-  pk: "Materi Pengetahuan Kuantitatif ini sinkron dengan kelompok soal Kuantitatif di Tryout SNBT Gratis (8 soal) dan Premium (40 soal).",
-  "lit-bi": "Materi Literasi Bahasa Indonesia ini sinkron dengan kelompok soal Literasi di Tryout SNBT Gratis (8 soal) dan Premium (40 soal).",
-  "lit-bing": "Materi Literasi Bahasa Inggris ini sinkron dengan teks bahasa Inggris pada kelompok soal Literasi di Tryout SNBT Gratis dan Premium.",
-  pm: "Materi Penalaran Matematika ini sinkron dengan kelompok soal Kuantitatif di Tryout SNBT Gratis (8 soal) dan Premium (40 soal).",
+  twk: "Materi TWK ini sinkron dengan soal TWK di Tryout CPNS Gratis (8 soal) dan Paket 1–5 (30 soal per paket): sila Pancasila, pasal UUD 1945, NKRI, dan soal situasi kebangsaan.",
+  tiu: "Materi TIU ini sinkron dengan soal TIU di Tryout CPNS Gratis (8 soal) dan Paket 1–5 (35 soal per paket): verbal, deret angka, perbandingan, dan soal cerita.",
+  tkp: "Materi TKP ini sinkron dengan soal TKP di Tryout CPNS Gratis (8 soal) dan Paket 1–5 (45 soal per paket) yang berbobot 1–5 tiap opsi.",
+  pu: "Materi Penalaran Umum ini sinkron dengan soal Penalaran Umum di Tryout SNBT Gratis (8 soal) dan Lengkap (40 soal).",
+  pk: "Materi Pengetahuan Kuantitatif ini sinkron dengan kelompok soal Kuantitatif di Tryout SNBT Gratis (8 soal) dan Lengkap (40 soal).",
+  "lit-bi": "Materi Literasi Bahasa Indonesia ini sinkron dengan kelompok soal Literasi di Tryout SNBT Gratis (8 soal) dan Lengkap (40 soal).",
+  "lit-bing": "Materi Literasi Bahasa Inggris ini sinkron dengan teks bahasa Inggris pada kelompok soal Literasi di Tryout SNBT Gratis dan Lengkap.",
+  pm: "Materi Penalaran Matematika ini sinkron dengan kelompok soal Kuantitatif di Tryout SNBT Gratis (8 soal) dan Lengkap (40 soal).",
   ppu: "PPU adalah subtes resmi UTBK (20 soal, 15 menit). Di Tryout Lulus belum ada soal PPU khusus; materi ini memperkuat soal Literasi Bahasa Indonesia.",
   pbm: "PBM adalah subtes resmi UTBK (20 soal, 25 menit). Di Tryout Lulus belum ada soal PBM khusus; materi ini memperkuat soal Literasi Bahasa Indonesia.",
 };

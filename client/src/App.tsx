@@ -4,7 +4,7 @@ useMutation,
 useQuery,
 useQueryClient,
 } from "@tanstack/react-query";
-import { SafeAreaTopScrim } from "@hatch/space-sdk/client";
+import { SafeAreaTopScrim, fileToBase64 } from "@hatch/space-sdk/client";
 import {
 ArrowRight,
 BarChart3,
@@ -49,6 +49,11 @@ Timer,
 Trash2,
 Trophy,
 Users,
+Camera,
+KeyRound,
+Pencil,
+Phone,
+UserRound,
 Wallet,
 X,
 XCircle,
@@ -67,6 +72,8 @@ type Pkg = HomeData["packages"][number];
 type ExamStart = ApiResponse<typeof api, "startAttempt">;
 type Result = ApiResponse<typeof api, "submitAttempt">;
 type AdminData = ApiResponse<typeof api, "adminGet">;
+type Participant = ApiResponse<typeof api, "getParticipant">["participant"];
+type Tab = "home" | "belajar" | "formasi" | "ranking" | "history" | "snbt" | "peserta" | "admin";
 
 type Session = ExamStart & {
   name: string;
@@ -143,6 +150,31 @@ function subtestIcon(name: string) {
   return <Languages size={14} />;
 }
 
+function Avatar(props: { name: string; photoUrl?: string | null; size?: number }) {
+  const size = props.size ?? 40;
+  const initials =
+    props.name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("") || "TL";
+  if (props.photoUrl) {
+    return (
+      <img
+        src={props.photoUrl}
+        alt={`Foto ${props.name}`}
+        className="shrink-0 rounded-full object-cover"
+        style={{ width: size, height: size }}
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden
+      className="flex shrink-0 items-center justify-center rounded-full bg-[#1d6ff2] font-extrabold text-white"
+      style={{ width: size, height: size, fontSize: Math.max(11, Math.round(size * 0.36)) }}
+    >
+      {initials}
+    </span>
+  );
+}
+
 /** Sinkronisasi subtes soal tryout dengan halaman menu Belajar. */
 const SUBTEST_BELAJAR: Record<string, { id: string; label: string }[]> = {
   TWK: [{ id: "twk", label: "Materi TWK" }],
@@ -162,10 +194,10 @@ const SUBTEST_BELAJAR: Record<string, { id: string; label: string }[]> = {
 // ------------------------------------------------------------------- App
 export function App() {
   const queryClient = useQueryClient();
-  const [tab, setTab] = useState<"home" | "belajar" | "formasi" | "ranking" | "history" | "admin">(
+  const [tab, setTab] = useState<Tab>(
     () => (location.hash === "#admin" ? "admin" : "home"),
   );
-  const [track, setTrack] = useState<"cpns" | "snbt">("cpns");
+  const [belajarTrack, setBelajarTrack] = useState<"cpns" | "snbt">("cpns");
   const [name, setName] = useState(() => load<string>("tl_name", ""));
   const [codes, setCodes] = useState<string[]>(() => load("tl_codes", []));
   const [history, setHistory] = useState<HistoryEntry[]>(() =>
@@ -180,16 +212,63 @@ export function App() {
   const [rankingSlug, setRankingSlug] = useState("cpns-gratis");
   const [belajarPageId, setBelajarPageId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [participantToken, setParticipantToken] = useState(() =>
+    load<string>("tl_participant_token", ""),
+  );
 
   useEffect(() => {
     const onHash = () => {
       if (location.hash === "#admin") setTab("admin");
+      else setTab((prev) => (prev === "admin" ? "home" : prev));
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   const home = useQuery({ queryKey: ["home"], queryFn: () => api.getHome({}) });
+  const participantQuery = useQuery({
+    queryKey: ["participant", participantToken],
+    enabled: participantToken.length > 0,
+    queryFn: () => api.getParticipant({ token: participantToken }),
+    retry: false,
+  });
+  const participant = participantQuery.data?.participant ?? null;
+  useEffect(() => {
+    if (participantQuery.error && participantToken) {
+      setParticipantToken("");
+      save("tl_participant_token", "");
+    }
+  }, [participantQuery.error, participantToken]);
+  useEffect(() => {
+    if (!participant) return;
+    setName(participant.name);
+    save("tl_name", participant.name);
+    setHistory((prev) => {
+      const serverEntries: HistoryEntry[] = participant.attempts.map((a) => ({
+        attemptId: a.attemptId,
+        packageSlug: a.packageSlug,
+        packageTitle: a.packageTitle,
+        score: a.score,
+        maxScore: a.maxScore,
+        track: a.track,
+        submittedAt: a.submittedAt ?? new Date().toISOString(),
+        subscores: a.subscores,
+      }));
+      const serverIds = new Set(serverEntries.map((a) => a.attemptId));
+      const next = [...serverEntries, ...prev.filter((h) => !serverIds.has(h.attemptId))].sort(
+        (a, b) => b.submittedAt.localeCompare(a.submittedAt),
+      );
+      save("tl_history", next);
+      return next;
+    });
+  }, [participant?.id, participant?.name, participant?.attempts.length]);
+  const setToken = (token: string) => {
+    setParticipantToken(token);
+    save("tl_participant_token", token);
+    queryClient.invalidateQueries({ queryKey: ["participant"] });
+    queryClient.invalidateQueries({ queryKey: ["belajar"] });
+    queryClient.invalidateQueries({ queryKey: ["home"] });
+  };
 
   const access = useQuery({
     queryKey: ["access", codes.join(",")],
@@ -204,8 +283,9 @@ export function App() {
   const unlocked = useMemo(() => {
     const set = new Set<string>();
     for (const r of access.data ?? []) for (const s of r.unlocks) set.add(s);
+    for (const slug of participant?.unlocks ?? []) set.add(slug);
     return set;
-  }, [access.data]);
+  }, [access.data, participant?.unlocks.join(",")]);
   const codeFor = (slug: string) =>
     (access.data ?? []).find((r) => r.unlocks.includes(slug))?.code ?? "";
 
@@ -244,8 +324,26 @@ export function App() {
     });
     queryClient.invalidateQueries({ queryKey: ["home"] });
     queryClient.invalidateQueries({ queryKey: ["ranking"] });
+    queryClient.invalidateQueries({ queryKey: ["participant"] });
     window.scrollTo({ top: 0 });
   };
+
+  if (tab === "admin") {
+    return (
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+        <SafeAreaTopScrim backgroundColor="var(--bg)" />
+        <main className="mx-auto w-full max-w-5xl px-4 pb-16">
+          <AdminView
+            onBack={() => {
+              window.history.replaceState(null, "", location.pathname);
+              setTab("home");
+              window.scrollTo({ top: 0 });
+            }}
+          />
+        </main>
+      </div>
+    );
+  }
 
   if (session) {
     return (
@@ -264,7 +362,7 @@ export function App() {
     return (
       <ResultView
         result={result}
-        myName={name}
+        myName={participant?.name ?? name}
         onHome={() => {
           setResult(null);
           setTab("home");
@@ -276,6 +374,7 @@ export function App() {
         }}
         onGoBelajar={(pageId) => {
           setResult(null);
+          setBelajarTrack(result.track === "snbt" ? "snbt" : "cpns");
           setBelajarPageId(pageId);
           setTab("belajar");
           window.scrollTo({ top: 0 });
@@ -291,7 +390,7 @@ export function App() {
     );
   }
 
-  const goTab = (key: typeof tab) => {
+  const goTab = (key: Tab) => {
     setTab(key);
     if (key === "admin") location.hash = "admin";
     else if (location.hash === "#admin")
@@ -305,19 +404,25 @@ export function App() {
       60,
     );
   };
-  const pendingCount = (access.data ?? []).filter((a) => a.status === "pending").length;
+  const pendingCount =
+    (access.data ?? []).filter((a) => a.status === "pending").length +
+    (participant?.accessStatus === "pending" ? 1 : 0);
   const notifCount = pendingCount + (home.data?.announcement ? 1 : 0);
-  const displayName = name.trim() || "Pejuang Lulus";
-  const initials = displayName.split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? "").join("");
+  const displayName = participant?.name ?? (name.trim() || "Pejuang Lulus");
+  const goBelajar = (track: "cpns" | "snbt") => {
+    setBelajarTrack(track);
+    setBelajarPageId(null);
+    goTab("belajar");
+  };
   const sideItems: { label: string; icon: typeof Home; active: boolean; onClick: () => void }[] = [
-    { label: "Dashboard", icon: LayoutDashboard, active: tab === "home", onClick: () => goTab("home") },
-    { label: "Tryout Saya", icon: ClipboardList, active: tab === "history", onClick: () => goTab("history") },
-    { label: "Belajar", icon: BookOpen, active: tab === "belajar", onClick: () => { setBelajarPageId(null); goTab("belajar"); } },
+    { label: "Dashboard CPNS", icon: LayoutDashboard, active: tab === "home", onClick: () => goTab("home") },
+    { label: "Belajar CPNS", icon: BookOpen, active: tab === "belajar" && belajarTrack === "cpns", onClick: () => goBelajar("cpns") },
     { label: "Formasi CPNS", icon: Briefcase, active: tab === "formasi", onClick: () => goTab("formasi") },
-    { label: "Ranking", icon: Trophy, active: tab === "ranking", onClick: () => goTab("ranking") },
-    { label: "Riwayat", icon: History, active: false, onClick: () => goTab("history") },
-    { label: "Paket", icon: Wallet, active: false, onClick: goPaket },
-    { label: "Pengaturan", icon: Settings, active: tab === "admin", onClick: () => goTab("admin") },
+    { label: "Ranking CPNS", icon: Trophy, active: tab === "ranking", onClick: () => { setRankingSlug("cpns-gratis"); goTab("ranking"); } },
+    { label: "Riwayat Tryout", icon: History, active: tab === "history", onClick: () => goTab("history") },
+    { label: "Akses Semua", icon: Wallet, active: false, onClick: goPaket },
+    { label: "SNBT", icon: GraduationCap, active: tab === "snbt" || (tab === "belajar" && belajarTrack === "snbt"), onClick: () => goTab("snbt") },
+    { label: "Peserta", icon: UserRound, active: tab === "peserta", onClick: () => goTab("peserta") },
   ];
 
   return (
@@ -332,7 +437,7 @@ export function App() {
           <span>
             <span className="block text-lg font-extrabold leading-none">Tryout Lulus</span>
             <span className="mt-1 block text-[11px] font-semibold leading-tight text-[var(--dim)]">
-              CPNS &amp; SNBT, belajar sampai lulus
+              Fokus CPNS, belajar sampai lulus
             </span>
           </span>
         </div>
@@ -359,17 +464,6 @@ export function App() {
               <item.icon size={19} /> {item.label}
             </button>
           ))}
-          <p className="px-4 pb-1 pt-4 text-[11px] font-extrabold uppercase tracking-wider text-[var(--dim)]">Admin</p>
-          <button
-            type="button"
-            aria-current={tab === "admin" ? "page" : undefined}
-            onClick={() => goTab("admin")}
-            className={`flex min-h-11 w-full items-center gap-3 rounded-full px-4 text-sm font-bold ${
-              tab === "admin" ? "bg-[var(--amber-soft)] text-[#1d6ff2]" : "text-[var(--dim)] hover:bg-[var(--surface-2)]"
-            }`}
-          >
-            <ShieldCheck size={19} /> Panel Admin
-          </button>
         </nav>
         <div className="rounded-3xl border border-[var(--border)] bg-[var(--amber-soft)] p-4">
           <p className="flex items-center gap-2 font-extrabold"><Bot size={19} className="text-[#1d6ff2]" /> Asisten Belajar</p>
@@ -378,10 +472,10 @@ export function App() {
           </p>
           <button
             type="button"
-            onClick={() => { setBelajarPageId(null); goTab("belajar"); }}
+            onClick={() => goBelajar("cpns")}
             className="mt-3 min-h-10 rounded-full bg-[#1d6ff2] px-4 text-sm font-extrabold text-white"
           >
-            Buka Menu Belajar
+            Buka Belajar CPNS
           </button>
         </div>
       </aside>
@@ -429,22 +523,33 @@ export function App() {
             ) : (
               <button
                 type="button"
-                aria-label="Pesan admin (nomor WhatsApp belum diatur)"
-                onClick={() => goTab("admin")}
+                aria-label="Bantuan peserta"
+                onClick={() => goTab("peserta")}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--dim)] hover:bg-[var(--surface-2)]"
               >
                 <MessageCircle size={21} />
               </button>
             )}
-            <div className="flex shrink-0 items-center gap-2.5">
-              <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1d6ff2] text-sm font-extrabold text-white">
-                {initials || "TL"}
-              </span>
+            <button
+              type="button"
+              aria-label="Buka menu Peserta"
+              onClick={() => goTab("peserta")}
+              className="flex shrink-0 items-center gap-2.5 rounded-full text-left"
+            >
+              <Avatar name={displayName} photoUrl={participant?.photoUrl} size={40} />
               <span className="hidden sm:block">
                 <span className="block max-w-[140px] truncate text-sm font-extrabold leading-tight">{displayName}</span>
-                <span className="block text-xs font-semibold text-[var(--dim)]">{tab === "admin" ? "Admin" : "Peserta"}</span>
+                <span className="block text-xs font-semibold text-[var(--dim)]">
+                  {participant
+                    ? participant.accessStatus === "active"
+                      ? "Akses Semua aktif"
+                      : participant.accessStatus === "pending"
+                        ? "Menunggu konfirmasi"
+                        : "Peserta"
+                    : "Daftar / Masuk"}
+                </span>
               </span>
-            </div>
+            </button>
           </div>
         </header>
 
@@ -452,13 +557,13 @@ export function App() {
         {tab === "home" && (
           <HomeView
             home={home}
-            track={track}
-            setTrack={setTrack}
             unlocked={unlocked}
             accessData={access.data ?? []}
             userName={displayName}
             history={history}
             codes={codes}
+            participant={participant}
+            participantToken={participantToken}
             searchQuery={searchQuery}
             onStart={setStartPkg}
             onOrder={setOrderPkg}
@@ -468,17 +573,16 @@ export function App() {
               setRankingSlug(slug);
               setTab("ranking");
             }}
-            onGoBelajar={() => {
-              setBelajarPageId(null);
-              setTab("belajar");
-              window.scrollTo({ top: 0 });
-            }}
+            onGoBelajar={() => goBelajar("cpns")}
           />
         )}
         {tab === "belajar" && (
           <div className="mx-auto w-full max-w-3xl">
           <BelajarView
+            track={belajarTrack}
             codes={codes}
+            participantToken={participantToken}
+            unlocked={unlocked}
             packages={home.data?.packages ?? []}
             initialPageId={belajarPageId}
             onOrder={setOrderPkg}
@@ -495,7 +599,7 @@ export function App() {
           <RankingView
             slug={rankingSlug}
             setSlug={setRankingSlug}
-            myName={name}
+            myName={participant?.name ?? name}
             packages={home.data?.packages ?? []}
           />
           </div>
@@ -509,14 +613,51 @@ export function App() {
           />
           </div>
         )}
-        {tab === "admin" && <AdminView />}
+        {tab === "snbt" && (
+          <div className="mx-auto w-full max-w-3xl">
+            <SnbtView
+              packages={home.data?.packages ?? []}
+              unlocked={unlocked}
+              participant={participant}
+              onStart={setStartPkg}
+              onOrder={setOrderPkg}
+              onGoBelajar={() => goBelajar("snbt")}
+              onSeeRanking={(slug) => {
+                setRankingSlug(slug);
+                setTab("ranking");
+                window.scrollTo({ top: 0 });
+              }}
+            />
+          </div>
+        )}
+        {tab === "peserta" && (
+          <div className="mx-auto w-full max-w-3xl">
+            <ParticipantView
+              participant={participant}
+              token={participantToken}
+              packages={home.data?.packages ?? []}
+              waAdmin={home.data?.waAdmin ?? ""}
+              onToken={setToken}
+              onOrder={setOrderPkg}
+              onNavigate={(nextTab) => {
+                if (nextTab === "belajar") goBelajar("cpns");
+                else if (nextTab === "ranking") {
+                  setRankingSlug("cpns-gratis");
+                  goTab("ranking");
+                } else goTab(nextTab);
+              }}
+              onOpenResult={(res) => setResult(res)}
+            />
+          </div>
+        )}
         </main>
       </div>
 
       {startPkg && (
         <StartModal
           pkg={startPkg}
-          name={name}
+          name={participant?.name ?? name}
+          participantToken={participantToken}
           accessCode={codeFor(startPkg.slug)}
           onClose={() => setStartPkg(null)}
           onStarted={(s) => {
@@ -532,11 +673,14 @@ export function App() {
       {orderPkg && home.data && (
         <OrderModal
           pkg={orderPkg}
-          name={name}
+          name={participant?.name ?? name}
+          whatsapp={participant?.whatsapp ?? ""}
+          participantToken={participantToken}
           paymentInfo={home.data.paymentInfo}
           waAdmin={home.data.waAdmin}
           onClose={() => setOrderPkg(null)}
           onCode={addCode}
+          onParticipantToken={setToken}
         />
       )}
 
@@ -548,11 +692,11 @@ export function App() {
           {(
             [
               ["home", "Dashboard", LayoutDashboard],
-              ["belajar", "Belajar", BookOpen],
+              ["belajar", "Belajar CPNS", BookOpen],
               ["formasi", "Formasi", Briefcase],
               ["ranking", "Ranking", Trophy],
-              ["history", "Riwayat", History],
-              ["admin", "Admin", Settings],
+              ["snbt", "SNBT", GraduationCap],
+              ["peserta", "Peserta", UserRound],
             ] as const
           ).map(([key, label, Icon]) => (
             <button
@@ -560,7 +704,7 @@ export function App() {
               type="button"
               aria-label={label}
               aria-current={tab === key ? "page" : undefined}
-              onClick={() => goTab(key)}
+              onClick={() => (key === "belajar" ? goBelajar("cpns") : goTab(key))}
               className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${
                 tab === key ? "text-[#1d6ff2]" : "text-[var(--dim)]"
               }`}
@@ -648,22 +792,22 @@ function MiniCalendar(props: { marked: Set<string> }) {
 // ------------------------------------------------------------------ Home
 function HomeView(props: {
   home: ReturnType<typeof useQuery<HomeData>>;
-  track: "cpns" | "snbt";
-  setTrack: (t: "cpns" | "snbt") => void;
   unlocked: Set<string>;
   accessData: { code: string; status: string; packageTitle: string }[];
   userName: string;
   history: HistoryEntry[];
   codes: string[];
+  participant: Participant | null;
+  participantToken: string;
   searchQuery: string;
-  onNavigate: (tab: "home" | "belajar" | "formasi" | "ranking" | "history" | "admin") => void;
+  onNavigate: (tab: Tab) => void;
   onStart: (p: Pkg) => void;
   onOrder: (p: Pkg) => void;
   onAddCode: (code: string) => void;
   onSeeRanking: (slug: string) => void;
   onGoBelajar: () => void;
 }) {
-  const { home, track } = props;
+  const { home } = props;
   const [codeInput, setCodeInput] = useState("");
   const [codeMsg, setCodeMsg] = useState("");
   const check = useMutation({
@@ -683,11 +827,12 @@ function HomeView(props: {
   });
 
   const belajar = useQuery({
-    queryKey: ["belajar", props.codes.join(",")],
-    queryFn: () => api.getBelajar({ codes: props.codes }),
+    queryKey: ["belajar", props.codes.join(","), props.participantToken],
+    queryFn: () =>
+      api.getBelajar({ codes: props.codes, participantToken: props.participantToken }),
   });
-  const myName = load<string>("tl_name", "");
-  const rankSlugs = [...new Set(props.history.map((h) => h.packageSlug))];
+  const myName = props.participant?.name ?? load<string>("tl_name", "");
+  const rankSlugs = [...new Set(props.history.filter((h) => h.track === "cpns").map((h) => h.packageSlug))];
   const rankings = useQuery({
     queryKey: ["best-rank", rankSlugs.join(","), myName],
     enabled: rankSlugs.length > 0 && myName.trim().length > 0,
@@ -716,14 +861,15 @@ function HomeView(props: {
     );
 
   const data = home.data;
-  const trackPkgs = data.packages.filter((p) => p.track === track);
-  const bundle = data.packages.find((p) => p.track === "bundle");
+  const trackPkgs = data.packages.filter((p) => p.track === "cpns");
+  const accessPkg = data.packages.find((p) => p.slug === "akses-semua");
   const pending = props.accessData.filter((a) => a.status === "pending");
   const progress = load<Record<string, number[]>>("tl_belajar_progress", {});
-  const totalTopics = (belajar.data?.pages ?? []).reduce((n, pg) => n + pg.topics.length, 0);
-  const doneTopics = Object.values(progress).reduce((n, arr) => n + arr.length, 0);
+  const cpnsPages = (belajar.data?.pages ?? []).filter((pg) => pg.track === "cpns");
+  const totalTopics = cpnsPages.reduce((n, pg) => n + pg.topics.length, 0);
+  const doneTopics = cpnsPages.reduce((n, pg) => n + (progress[pg.id]?.length ?? 0), 0);
   const belajarPct = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
-  const hist = props.history;
+  const hist = props.history.filter((h) => h.track === "cpns");
   const pctOf = (h: HistoryEntry) => (h.maxScore ? Math.round((h.score / h.maxScore) * 100) : 0);
   const avgPct = hist.length ? Math.round(hist.reduce((n, h) => n + pctOf(h), 0) / hist.length) : 0;
   const bestPct = hist.length ? Math.max(...hist.map(pctOf)) : 0;
@@ -742,7 +888,7 @@ function HomeView(props: {
   return (
     <div className="grid items-start gap-5 pt-5 xl:grid-cols-[minmax(0,1fr)_330px]">
     <div className="min-w-0">
-      <h1 className="text-xl font-extrabold">Dashboard Peserta</h1>
+      <h1 className="text-xl font-extrabold">Dashboard CPNS</h1>
       {data.announcement && (
         <div className="mt-4 flex items-start gap-2 rounded-2xl bg-[var(--amber-soft)] px-4 py-3 text-sm font-semibold">
           <Sparkles size={18} className="mt-0.5 shrink-0 text-[var(--amber)]" />
@@ -763,12 +909,12 @@ function HomeView(props: {
               {greeting}, {props.userName}!
             </h2>
             <p className="mt-1.5 text-sm font-semibold text-[var(--dim)]">
-              Latihan seperti ujian aslinya, sampai lulus.
+              Fokus SKD CPNS: TWK, TIU, dan TKP seperti ujian aslinya, sampai lulus.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
               {hist.length > 0
                 ? <>Kamu sudah mengikuti <b>{hist.length} tryout</b>{last ? <> · skor terakhir <b>{last.score}/{last.maxScore}</b> ({last.packageTitle})</> : null}.</>
-                : <>Mulai dari tryout gratis, lalu perdalam lewat menu Belajar yang tersinkron dengan soalnya.</>}
+                : <>Mulai dari tryout CPNS gratis, lalu perdalam lewat menu Belajar CPNS yang tersinkron dengan soalnya.</>}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button
@@ -789,10 +935,10 @@ function HomeView(props: {
         </div>
         <div className="grid gap-4">
           <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-soft">
-            <p className="flex items-center gap-2 font-extrabold"><BookOpen size={18} className="text-[#1d6ff2]" /> Materi &amp; Video Belajar</p>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">Materi mendalam + video semua subtes, tersinkron dengan soal tryout.</p>
+            <p className="flex items-center gap-2 font-extrabold"><BookOpen size={18} className="text-[#1d6ff2]" /> Materi &amp; Video CPNS</p>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--dim)]">Materi mendalam + video TWK, TIU, TKP, tersinkron dengan soal tryout CPNS.</p>
             <button type="button" onClick={props.onGoBelajar} className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full border border-blue-200 px-4 text-sm font-extrabold text-[#1d6ff2]">
-              Buka Belajar <ChevronRight size={15} />
+              Buka Belajar CPNS <ChevronRight size={15} />
             </button>
           </div>
           <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-soft">
@@ -808,10 +954,10 @@ function HomeView(props: {
       {/* Statistik */}
       <section aria-label="Statistik belajarmu" className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
         {[
-          { label: "Tryout Diikuti", value: String(hist.length), sub: hist.length ? `Terakhir: ${last?.packageTitle ?? "-"}` : "Belum ada, mulai yang gratis", icon: ClipboardList, spark: hist.slice(0, 8).reverse().map(pctOf), color: "#1d6ff2" },
+          { label: "Tryout CPNS Diikuti", value: String(hist.length), sub: hist.length ? `Terakhir: ${last?.packageTitle ?? "-"}` : "Belum ada, mulai yang gratis", icon: ClipboardList, spark: hist.slice(0, 8).reverse().map(pctOf), color: "#1d6ff2" },
           { label: "Skor Rata-rata", value: hist.length ? `${avgPct}%` : "-", sub: "Dari semua tryout selesai", icon: BarChart3, spark: hist.slice(0, 8).reverse().map(pctOf), color: "#16a34a" },
           { label: "Peringkat Terbaik", value: bestRank ? `#${bestRank}` : "-", sub: hist.length ? `Skor terbaik ${bestPct}% · ${data.stats.totalParticipants} peserta` : "Selesaikan tryout untuk masuk ranking", icon: Trophy, spark: hist.slice(0, 8).reverse().map((h) => h.score), color: "#7c5cf0" },
-          { label: "Materi Selesai", value: `${doneTopics}/${totalTopics || "-"}`, sub: totalTopics ? `${belajarPct}% topik Belajar tuntas` : "Memuat topik Belajar…", icon: BookOpen, spark: [0, doneTopics], color: "#f59e0b" },
+          { label: "Materi Selesai", value: `${doneTopics}/${totalTopics || "-"}`, sub: totalTopics ? `${belajarPct}% topik Belajar CPNS tuntas` : "Memuat topik Belajar CPNS…", icon: BookOpen, spark: [0, doneTopics], color: "#f59e0b" },
         ].map((card) => (
           <div key={card.label} className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-soft">
             <div className="flex items-start justify-between gap-2">
@@ -830,12 +976,12 @@ function HomeView(props: {
         <h2 className="font-extrabold">Tautan Cepat</h2>
         <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
           {[
-            { label: "Tryout CPNS", icon: Landmark, onClick: () => { props.setTrack("cpns"); document.getElementById("paket-tryout")?.scrollIntoView({ behavior: "smooth" }); } },
-            { label: "Tryout SNBT", icon: GraduationCap, onClick: () => { props.setTrack("snbt"); document.getElementById("paket-tryout")?.scrollIntoView({ behavior: "smooth" }); } },
-            { label: "Belajar", icon: BookOpen, onClick: props.onGoBelajar },
-            { label: "Ranking", icon: Trophy, onClick: () => props.onNavigate("ranking") },
+            { label: "Tryout CPNS", icon: Landmark, onClick: () => document.getElementById("paket-tryout")?.scrollIntoView({ behavior: "smooth" }) },
+            { label: "Belajar CPNS", icon: BookOpen, onClick: props.onGoBelajar },
+            { label: "Ranking CPNS", icon: Trophy, onClick: () => props.onNavigate("ranking") },
+            { label: "Menu Peserta", icon: UserRound, onClick: () => props.onNavigate("peserta") },
             { label: "Formasi CPNS", icon: Briefcase, onClick: () => props.onNavigate("formasi") },
-            { label: "Paket Premium", icon: Crown, onClick: () => document.getElementById("paket-tryout")?.scrollIntoView({ behavior: "smooth" }) },
+            { label: "Akses Semua", icon: Crown, onClick: () => document.getElementById("paket-tryout")?.scrollIntoView({ behavior: "smooth" }) },
           ].map((link) => (
             <button key={link.label} type="button" onClick={link.onClick} aria-label={link.label} className="flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] px-2 text-center text-xs font-extrabold shadow-soft">
               <link.icon size={22} className="text-[#1d6ff2]" /> {link.label}
@@ -866,7 +1012,7 @@ function HomeView(props: {
                 })}
               </div>
               {weakest && (
-                <p className="mt-3 text-sm font-semibold">Fokus berikutnya: <b>{weakest.name}</b> — pelajari materinya di menu Belajar.</p>
+                <p className="mt-3 text-sm font-semibold">Fokus berikutnya: <b>{weakest.name}</b> — pelajari materinya di menu Belajar CPNS.</p>
               )}
             </>
           ) : (
@@ -876,85 +1022,62 @@ function HomeView(props: {
           )}
         </div>
         <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-soft">
-          <h2 className="flex items-center gap-2 font-extrabold"><BookOpen size={18} className="text-[#1d6ff2]" /> Progres Belajar</h2>
+          <h2 className="flex items-center gap-2 font-extrabold"><BookOpen size={18} className="text-[#1d6ff2]" /> Progres Belajar CPNS</h2>
           <div className="mt-4 flex items-center gap-4">
-            <Donut pct={belajarPct} label="Progres topik Belajar selesai" />
+            <Donut pct={belajarPct} label="Progres topik Belajar CPNS selesai" />
             <ul className="min-w-0 flex-1 space-y-1.5 text-sm font-semibold">
               <li className="flex justify-between gap-2"><span className="text-[var(--dim)]">Topik selesai</span><span className="tnum font-extrabold">{doneTopics}</span></li>
               <li className="flex justify-between gap-2"><span className="text-[var(--dim)]">Total topik</span><span className="tnum font-extrabold">{totalTopics || "-"}</span></li>
-              <li className="flex justify-between gap-2"><span className="text-[var(--dim)]">Halaman materi</span><span className="tnum font-extrabold">{belajar.data?.pages.length ?? "-"}</span></li>
-              <li className="flex justify-between gap-2"><span className="text-[var(--dim)]">Video pembelajaran</span><span className="tnum font-extrabold">{(belajar.data?.pages ?? []).reduce((n, pg) => n + pg.videoCount, 0) || "-"}</span></li>
+              <li className="flex justify-between gap-2"><span className="text-[var(--dim)]">Halaman materi</span><span className="tnum font-extrabold">{cpnsPages.length || "-"}</span></li>
+              <li className="flex justify-between gap-2"><span className="text-[var(--dim)]">Video pembelajaran</span><span className="tnum font-extrabold">{cpnsPages.reduce((n, pg) => n + pg.videoCount, 0) || "-"}</span></li>
             </ul>
           </div>
           <button type="button" onClick={props.onGoBelajar} className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#1d6ff2] px-4 text-sm font-extrabold text-white">
-            Lanjut Belajar <ArrowRight size={15} />
+            Lanjut Belajar CPNS <ArrowRight size={15} />
           </button>
         </div>
       </section>
 
-      {/* Track switch */}
-      <div
-        role="tablist"
-        aria-label="Pilih jalur ujian"
-        className="mt-5 grid grid-cols-2 gap-1 rounded-2xl bg-[var(--surface-2)] p-1"
-      >
-        {(
-          [
-            ["cpns", "CPNS · SKD", Landmark],
-            ["snbt", "SNBT · UTBK", GraduationCap],
-          ] as const
-        ).map(([key, label, Icon]) => (
-          <button
-            key={key}
-            role="tab"
-            aria-selected={track === key}
-            type="button"
-            onClick={() => props.setTrack(key)}
-            className={`flex min-h-12 items-center justify-center gap-2 rounded-xl text-sm font-extrabold transition ${
-              track === key
-                ? "bg-[#1d6ff2] text-white shadow"
-                : "text-[var(--dim)]"
-            }`}
-          >
-            <Icon size={18} /> {label}
-          </button>
-        ))}
-      </div>
-
-      <p className="mt-4 text-sm text-[var(--dim)]">
-        {track === "cpns"
-          ? "SKD terdiri dari TWK, TIU, dan TKP. Nilai TWK/TIU: benar 5, salah 0. TKP berbobot 1–5 tiap pilihan."
-          : "Fokus tiga kelompok: Penalaran Umum, Kuantitatif, dan Literasi (Bahasa Indonesia & Inggris). Skor akhir berupa estimasi skala 200–1000."}
+      <h2 className="mt-6 flex items-center gap-2 text-lg font-extrabold">
+        <Landmark size={20} className="text-[#1d6ff2]" /> Tryout CPNS · SKD
+      </h2>
+      <p className="mt-1 text-sm text-[var(--dim)]">
+        SKD terdiri dari TWK, TIU, dan TKP. Nilai TWK/TIU: benar 5, salah 0. TKP berbobot 1–5 tiap pilihan.
       </p>
 
       {/* Packages */}
       <section id="paket-tryout" aria-label="Paket tryout" className="mt-4 scroll-mt-24 space-y-4">
         {shownPkgs.length === 0 && (
-          <p className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 text-sm font-semibold text-[var(--dim)] shadow-soft">Tidak ada paket yang cocok dengan pencarian “{props.searchQuery}” di jalur ini.</p>
+          <p className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 text-sm font-semibold text-[var(--dim)] shadow-soft">Tidak ada tryout CPNS yang cocok dengan pencarian “{props.searchQuery}”.</p>
         )}
         {shownPkgs.map((pkg) => (
           <PackageCard
             key={pkg.slug}
             pkg={pkg}
+            accessPrice={accessPkg?.price ?? 50000}
             unlocked={pkg.isFree || props.unlocked.has(pkg.slug)}
             onStart={() => props.onStart(pkg)}
-            onOrder={() => props.onOrder(pkg)}
+            onOrder={() => accessPkg && props.onOrder(accessPkg)}
           />
         ))}
-        {bundle && (
+        {accessPkg && (!query || "akses semua cpns belajar".includes(query)) && (
           <PackageCard
-            pkg={bundle}
+            pkg={accessPkg}
+            descriptionOverride="Sekali bayar untuk semua CPNS: 5 paket Tryout CPNS Lengkap dan menu Belajar CPNS (materi + video TWK, TIU, dan TKP)."
+            displayQuestionCount={550}
+            displaySubtests={["TWK", "TIU", "TKP"]}
+            accessPrice={accessPkg.price}
             unlocked={
               props.unlocked.has("cpns-premium") &&
               props.unlocked.has("snbt-premium")
             }
             onStart={() => {
               const target = data.packages.find(
-                (p) => p.slug === `${track}-premium`,
+                (p) => p.slug === "cpns-premium",
               );
               if (target) props.onStart(target);
             }}
-            onOrder={() => props.onOrder(bundle)}
+            onOrder={() => props.onOrder(accessPkg)}
           />
         )}
       </section>
@@ -962,16 +1085,16 @@ function HomeView(props: {
       <button
         type="button"
         onClick={props.onGoBelajar}
-        aria-label="Buka menu Belajar: materi dan video pembelajaran"
+        aria-label="Buka menu Belajar CPNS: materi dan video pembelajaran"
         className="mt-4 flex w-full items-center gap-3 rounded-3xl bg-[#1d6ff2] p-5 text-left text-white"
       >
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1d6ff2] text-white">
           <BookOpen size={24} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-extrabold">Menu Belajar: materi + video pembelajaran</span>
+          <span className="block font-extrabold">Menu Belajar CPNS: materi + video pembelajaran</span>
           <span className="mt-0.5 block text-sm text-blue-100">
-            Materi mendalam + video pembelajaran semua subtes CPNS &amp; SNBT, tersinkron dengan soal tryout-nya.
+            Materi mendalam + video TWK, TIU, dan TKP, tersinkron dengan soal tryout CPNS-nya.
           </span>
         </span>
         <ArrowRight size={20} className="shrink-0" />
@@ -997,9 +1120,10 @@ function HomeView(props: {
           Sudah punya kode akses?
         </h2>
         <p className="mt-1 text-sm text-[var(--dim)]">
-          Kode akses (token) kamu terima setelah membuat pesanan paket
-          premium/bundle, dan aktif setelah admin mengonfirmasi pembayaran.
-          Masukkan kodenya di sini untuk membuka akses di perangkat ini.
+          Kode akses (token) kamu terima setelah membuat pesanan Akses Semua,
+          dan aktif setelah admin mengonfirmasi pembayaran. Peserta yang sudah
+          daftar juga bisa masuk lewat menu Peserta dengan nama dan nomor
+          WhatsApp yang sama.
         </p>
         <div className="mt-3 flex gap-2">
           <input
@@ -1024,15 +1148,15 @@ function HomeView(props: {
 
       {/* Ranking preview */}
       <RankingPreview
-        slug={`${track}-gratis`}
-        title={`Ranking ${track === "cpns" ? "CPNS" : "SNBT"} Gratis`}
-        onSeeAll={() => props.onSeeRanking(`${track}-gratis`)}
+        slug="cpns-gratis"
+        title="Ranking CPNS Gratis"
+        onSeeAll={() => props.onSeeRanking("cpns-gratis")}
       />
 
       {/* How it works */}
       <section className="mt-6 grid gap-3 sm:grid-cols-3">
         {[
-          [Play, "1. Pilih paket", "Mulai dari yang gratis, atau buka premium untuk soal lebih banyak."],
+          [Play, "1. Pilih tryout", "Mulai dari yang gratis, atau buka Akses Semua sekali bayar untuk semuanya."],
           [Timer, "2. Kerjakan dengan timer", "Tandai soal ragu-ragu, jawaban terkirim otomatis saat waktu habis."],
           [BookOpenCheck, "3. Baca pembahasan", "Lihat skor, posisi ranking, dan pembahasan setiap soal."],
         ].map(([Icon, title, desc]) => {
@@ -1053,8 +1177,7 @@ function HomeView(props: {
       <footer className="mt-8 text-center text-xs leading-relaxed text-[var(--dim)]">
         <p>
           Soal-soal di sini adalah soal latihan orisinal untuk persiapan, bukan
-          soal resmi BKN/SNPMB dan tidak berafiliasi dengan keduanya. Skor SNBT
-          adalah estimasi latihan.
+          soal resmi BKN dan tidak berafiliasi dengan BKN.
         </p>
       </footer>
     </div>
@@ -1068,8 +1191,8 @@ function HomeView(props: {
           {[
             weakest
               ? { title: `Perdalam materi ${weakest.name}`, sub: "Subtes terlemah di tryout terakhirmu", onClick: props.onGoBelajar }
-              : { title: "Baca materi satu subtes", sub: "Mulai dari menu Belajar", onClick: props.onGoBelajar },
-            { title: hist.length ? "Ulangi tryout & naikkan skor" : "Kerjakan tryout gratis pertama", sub: track === "cpns" ? "Jalur CPNS · SKD" : "Jalur SNBT · UTBK", onClick: () => document.getElementById("paket-tryout")?.scrollIntoView({ behavior: "smooth" }) },
+              : { title: "Baca materi satu subtes CPNS", sub: "Mulai dari menu Belajar CPNS", onClick: props.onGoBelajar },
+            { title: hist.length ? "Ulangi tryout & naikkan skor" : "Kerjakan tryout gratis pertama", sub: "Jalur CPNS · SKD", onClick: () => document.getElementById("paket-tryout")?.scrollIntoView({ behavior: "smooth" }) },
             { title: "Cek posisi rankingmu", sub: "Bandingkan dengan peserta lain", onClick: () => props.onNavigate("ranking") },
           ].map((item, i) => (
             <li key={item.title}>
@@ -1112,16 +1235,20 @@ function HomeView(props: {
 
 function PackageCard(props: {
   pkg: Pkg;
+  descriptionOverride?: string;
+  displayQuestionCount?: number;
+  displaySubtests?: string[];
+  accessPrice: number;
   unlocked: boolean;
   onStart: () => void;
   onOrder: () => void;
 }) {
   const { pkg } = props;
-  const isBundle = pkg.track === "bundle";
+  const isAccess = pkg.slug === "akses-semua";
   return (
     <article
       className={`rounded-3xl border p-5 ${
-        isBundle
+        isAccess
           ? "border-blue-300 bg-[var(--amber-soft)]"
           : "border-[var(--border)] bg-[var(--surface)]"
       }`}
@@ -1129,7 +1256,7 @@ function PackageCard(props: {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-lg font-extrabold leading-snug">{pkg.title}</h3>
-          <p className="mt-1 text-sm text-[var(--dim)]">{pkg.description}</p>
+          <p className="mt-1 text-sm text-[var(--dim)]">{props.descriptionOverride ?? pkg.description}</p>
         </div>
         {pkg.isFree ? (
           <span className="shrink-0 rounded-full bg-[var(--green-soft)] px-3 py-1 text-xs font-extrabold text-[var(--green)]">
@@ -1141,42 +1268,48 @@ function PackageCard(props: {
           </span>
         ) : (
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--surface-2)] px-3 py-1 text-xs font-extrabold text-[var(--dim)]">
-            <Lock size={13} /> PREMIUM
+            <Lock size={13} /> AKSES SEMUA
           </span>
         )}
       </div>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
-        {pkg.subtests.map((s) => (
+        {(props.displaySubtests ?? pkg.subtests).map((sub) => (
           <span
-            key={s}
+            key={sub}
             className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-2)] px-2.5 py-1 text-xs font-bold"
           >
-            {subtestIcon(s)} {s}
+            {subtestIcon(sub)} {sub}
           </span>
         ))}
+        {isAccess && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface)] px-2.5 py-1 text-xs font-bold">
+            <BookOpen size={14} /> Materi + video Belajar
+          </span>
+        )}
       </div>
 
       <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <div className="text-sm font-semibold text-[var(--dim)]">
           <span className="inline-flex items-center gap-1">
-            <ListChecks size={16} /> {pkg.questionCount} soal
+            <ListChecks size={16} /> {props.displayQuestionCount ?? pkg.questionCount} soal
           </span>
           {pkg.durationMin > 0 && (
             <span className="ml-3 inline-flex items-center gap-1">
               <Clock size={16} /> {pkg.durationMin} menit
             </span>
           )}
-          {!pkg.isFree && (
+          {isAccess && !props.unlocked && (
             <div className="mt-1">
-              {pkg.comparePrice > pkg.price && (
-                <span className="tnum mr-2 line-through">
-                  {rupiah(pkg.comparePrice)}
-                </span>
-              )}
               <span className="tnum text-xl font-extrabold text-[var(--text)]">
                 {rupiah(pkg.price)}
               </span>
+              <span className="ml-2 font-bold">sekali bayar, akses semua</span>
+            </div>
+          )}
+          {!pkg.isFree && !isAccess && !props.unlocked && (
+            <div className="mt-1 font-bold">
+              Termasuk Akses Semua {rupiah(props.accessPrice)} sekali bayar
             </div>
           )}
         </div>
@@ -1184,7 +1317,7 @@ function PackageCard(props: {
           <button
             type="button"
             onClick={props.onStart}
-            aria-label={`Mulai ${pkg.title}`}
+            aria-label={isAccess ? "Mulai tryout lengkap" : `Mulai ${pkg.title}`}
             className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#1d6ff2] px-5 font-extrabold text-white"
           >
             <Play size={18} /> Mulai Tryout
@@ -1193,10 +1326,10 @@ function PackageCard(props: {
           <button
             type="button"
             onClick={props.onOrder}
-            aria-label={`Beli ${pkg.title}`}
+            aria-label={`Buka Akses Semua ${rupiah(props.accessPrice)} sekali bayar`}
             className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--amber)] px-5 font-extrabold text-white"
           >
-            <Wallet size={18} /> Beli Paket
+            <Wallet size={18} /> Buka Semua · {rupiah(props.accessPrice)}
           </button>
         )}
       </div>
@@ -1249,6 +1382,7 @@ function RankingPreview(props: {
               >
                 {e.rank}
               </span>
+              <Avatar name={e.name} photoUrl={e.photoUrl} size={32} />
               <span className="min-w-0 flex-1 truncate font-bold">{e.name}</span>
               <span className="tnum font-extrabold">
                 {e.score}
@@ -1298,6 +1432,7 @@ function ModalShell(props: {
 function StartModal(props: {
   pkg: Pkg;
   name: string;
+  participantToken: string;
   accessCode: string;
   onClose: () => void;
   onStarted: (s: Session) => void;
@@ -1310,6 +1445,7 @@ function StartModal(props: {
         packageSlug: props.pkg.slug,
         name: name.trim(),
         accessCode: props.accessCode,
+        participantToken: props.participantToken,
       }),
     onSuccess: (res) => {
       props.onStarted({
@@ -1349,10 +1485,16 @@ function StartModal(props: {
         {...FIELDS.startAttempt.name}
         id="start-name"
         value={name}
+        disabled={props.participantToken.length > 0}
         onChange={(e) => setName(e.target.value)}
         placeholder="Contoh: Budi Santoso"
-        className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-3 font-semibold outline-none focus:border-[var(--amber)]"
+        className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-3 font-semibold outline-none focus:border-[var(--amber)] disabled:opacity-70"
       />
+      {props.participantToken && (
+        <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">
+          Nama dan foto mengikuti akun peserta. Ubah di menu Peserta.
+        </p>
+      )}
       {error && <p className="mt-2 text-sm font-semibold text-[var(--red)]">{error}</p>}
       <button
         type="button"
@@ -1433,7 +1575,7 @@ function PaymentMethods(props: { paymentInfo: string }) {
   return (
     <div className="mt-2">
       <p className="text-[var(--dim)]">
-        Transfer sesuai nominal paket ke salah satu tujuan di bawah, atau scan
+        Transfer sesuai nominal Akses Semua ke salah satu tujuan di bawah, atau scan
         QRIS Aanjutawan Store, lalu kirim bukti pembayaran beserta kode
         pesananmu ke WhatsApp admin.
       </p>
@@ -1473,13 +1615,16 @@ function PaymentMethods(props: { paymentInfo: string }) {
 function OrderModal(props: {
   pkg: Pkg;
   name: string;
+  whatsapp: string;
+  participantToken: string;
   paymentInfo: string;
   waAdmin: string;
   onClose: () => void;
   onCode: (code: string) => void;
+  onParticipantToken: (token: string) => void;
 }) {
   const [name, setName] = useState(props.name);
-  const [whatsapp, setWhatsapp] = useState("");
+  const [whatsapp, setWhatsapp] = useState(props.whatsapp);
   const [error, setError] = useState("");
   const [done, setDone] = useState<ApiResponse<typeof api, "createOrder"> | null>(
     null,
@@ -1491,10 +1636,12 @@ function OrderModal(props: {
         packageSlug: props.pkg.slug,
         name: name.trim(),
         whatsapp: whatsapp.trim(),
+        participantToken: props.participantToken,
       }),
     onSuccess: (res) => {
       setDone(res);
       props.onCode(res.code);
+      if (res.participantToken) props.onParticipantToken(res.participantToken);
     },
     onError: (e) => setError(e.message),
   });
@@ -1502,7 +1649,7 @@ function OrderModal(props: {
     mutationFn: (code: string) => api.checkAccess({ code }),
     onSuccess: (res) => {
       if (res.status === "confirmed")
-        setStatusMsg("Sudah dikonfirmasi! Paketmu terbuka, tutup jendela ini dan mulai tryout.");
+        setStatusMsg("Sudah dikonfirmasi! Akses Semua kamu aktif, tutup jendela ini dan mulai tryout.");
       else if (res.status === "rejected")
         setStatusMsg("Pesanan ditolak admin. Hubungi admin untuk info lebih lanjut.");
       else
@@ -1528,8 +1675,8 @@ function OrderModal(props: {
             {done.code}
           </p>
           <p className="mt-1 text-xs text-[var(--dim)]">
-            Simpan token ini. Token yang sama membuka paket premium dan menu
-            Belajar setelah pembayaranmu dikonfirmasi admin.
+            Simpan token ini. Akses Semua aktif di akun peserta kamu setelah
+            pembayaran dikonfirmasi admin.
           </p>
         </div>
         <div className="mt-4 rounded-2xl border border-[var(--border)] p-4 text-sm leading-relaxed">
@@ -1565,7 +1712,7 @@ function OrderModal(props: {
   }
 
   return (
-    <ModalShell title={`Beli ${props.pkg.title}`} onClose={props.onClose}>
+    <ModalShell title="Akses Semua — Sekali Bayar" onClose={props.onClose}>
       <p className="mt-2 text-sm text-[var(--dim)]">{props.pkg.description}</p>
       <div className="mt-3 flex items-baseline gap-2">
         {props.pkg.comparePrice > props.pkg.price && (
@@ -1576,7 +1723,13 @@ function OrderModal(props: {
         <span className="tnum text-2xl font-extrabold">
           {rupiah(props.pkg.price)}
         </span>
+        <span className="text-sm font-bold text-[var(--dim)]">sekali bayar, akses semua</span>
       </div>
+      {!props.participantToken && (
+        <p className="mt-3 rounded-2xl bg-[var(--amber-soft)] px-4 py-3 text-sm font-semibold leading-relaxed">
+          Nama dan nomor WhatsApp di bawah sekaligus mendaftarkan akun peserta kamu.
+        </p>
+      )}
       <label htmlFor="order-name" className="mt-5 block text-sm font-bold">
         Nama lengkap
       </label>
@@ -1584,6 +1737,7 @@ function OrderModal(props: {
         {...FIELDS.createOrder.name}
         id="order-name"
         value={name}
+        disabled={props.participantToken.length > 0}
         onChange={(e) => setName(e.target.value)}
         placeholder="Contoh: Budi Santoso"
         className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-3 font-semibold outline-none focus:border-[var(--amber)]"
@@ -1596,6 +1750,7 @@ function OrderModal(props: {
         id="order-wa"
         inputMode="tel"
         value={whatsapp}
+        disabled={props.participantToken.length > 0}
         onChange={(e) => setWhatsapp(e.target.value)}
         placeholder="Contoh: 081234567890"
         className="tnum mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-3 font-semibold outline-none focus:border-[var(--amber)]"
@@ -1624,8 +1779,8 @@ function OrderModal(props: {
       </details>
       <p className="mt-3 text-center text-xs leading-relaxed text-[var(--dim)]">
         Setelah pesanan dibuat kamu langsung menerima kode akses (token) dan
-        petunjuk pembayaran. Token aktif membuka paket &amp; menu Belajar
-        setelah admin mengonfirmasi pembayaranmu.
+        petunjuk pembayaran. Cukup sekali bayar — Akses Semua aktif di akun
+        peserta setelah admin mengonfirmasi pembayaranmu.
       </p>
     </ModalShell>
   );
@@ -2257,7 +2412,8 @@ function RankingView(props: {
   myName: string;
   packages: Pkg[];
 }) {
-  const examPkgs = props.packages.filter((p) => p.track !== "bundle");
+  const rankingTrack = props.slug.startsWith("snbt") ? "snbt" : "cpns";
+  const examPkgs = props.packages.filter((p) => p.track === rankingTrack);
   const ranking = useQuery({
     queryKey: ["ranking", props.slug],
     queryFn: () => api.getRanking({ packageSlug: props.slug }),
@@ -2266,7 +2422,7 @@ function RankingView(props: {
   return (
     <div className="pt-5">
       <h1 className="flex items-center gap-2 text-2xl font-extrabold">
-        <Trophy size={26} className="text-[var(--amber)]" /> Papan Peringkat
+        <Trophy size={26} className="text-[var(--amber)]" /> Ranking {rankingTrack === "cpns" ? "CPNS" : "SNBT"}
       </h1>
       <p className="mt-1 text-sm text-[var(--dim)]">
         Skor terbaik tiap peserta. Jika skor sama, yang lebih cepat selesai
@@ -2329,6 +2485,7 @@ function RankingView(props: {
                 >
                   {e.rank}
                 </span>
+                <Avatar name={e.name} photoUrl={e.photoUrl} size={40} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-extrabold">
                     {e.name}
@@ -2375,8 +2532,8 @@ function HistoryView(props: {
         <History size={26} className="text-[var(--amber)]" /> Riwayat Tryoutku
       </h1>
       <p className="mt-1 text-sm text-[var(--dim)]">
-        Hasil tryout yang pernah kamu kerjakan di perangkat ini. Ketuk untuk
-        melihat pembahasan lagi.
+        Hasil tryout yang pernah kamu kerjakan. Ketuk untuk melihat
+        pembahasan lagi.
       </p>
       {error && (
         <p className="mt-3 text-sm font-semibold text-[var(--red)]">{error}</p>
@@ -2445,7 +2602,10 @@ type BelajarData = ApiResponse<typeof api, "getBelajar">;
 type BelajarPage = BelajarData["pages"][number];
 
 function BelajarView(props: {
+  track: "cpns" | "snbt";
   codes: string[];
+  participantToken: string;
+  unlocked: Set<string>;
   packages: Pkg[];
   initialPageId: string | null;
   onOrder: (p: Pkg) => void;
@@ -2457,10 +2617,14 @@ function BelajarView(props: {
     setPageId(props.initialPageId);
   }, [props.initialPageId]);
   const belajar = useQuery({
-    queryKey: ["belajar", props.codes.join(",")],
-    queryFn: () => api.getBelajar({ codes: props.codes }),
+    queryKey: ["belajar", props.codes.join(","), props.participantToken],
+    queryFn: () =>
+      api.getBelajar({ codes: props.codes, participantToken: props.participantToken }),
   });
-  const page = belajar.data?.pages.find((p) => p.id === pageId) ?? null;
+  const page =
+    belajar.data?.pages.find(
+      (p) => p.id === pageId && (p.track === props.track || p.track === "umum"),
+    ) ?? null;
 
   if (belajar.isPending)
     return <p className="py-16 text-center text-[var(--dim)]">Memuat menu Belajar…</p>;
@@ -2484,6 +2648,7 @@ function BelajarView(props: {
       <BelajarDetail
         page={page}
         member={data.member}
+        unlocked={props.unlocked}
         packages={props.packages}
         onOrder={props.onOrder}
         onAddCode={props.onAddCode}
@@ -2496,23 +2661,29 @@ function BelajarView(props: {
     );
   }
 
+  const trackLabel = props.track === "cpns" ? "CPNS" : "SNBT";
+  const trackPages = data.pages.filter((p) => p.track === props.track);
   const groups: { label: string; pages: BelajarPage[] }[] = [
-    { label: "Belajar CPNS · SKD", pages: data.pages.filter((p) => p.track === "cpns") },
-    { label: "Belajar SNBT · UTBK", pages: data.pages.filter((p) => p.track === "snbt") },
-    { label: "Sumber Resmi", pages: data.pages.filter((p) => p.track === "umum") },
+    {
+      label: props.track === "cpns" ? "Belajar CPNS · SKD" : "Belajar SNBT · UTBK",
+      pages: trackPages,
+    },
+    ...(props.track === "cpns"
+      ? [{ label: "Sumber Resmi", pages: data.pages.filter((p) => p.track === "umum") }]
+      : []),
   ];
   return (
     <div className="pt-5">
       <h1 className="flex items-center gap-2 text-2xl font-extrabold">
-        <BookOpen size={26} className="text-[var(--amber)]" /> Menu Belajar
+        <BookOpen size={26} className="text-[var(--amber)]" /> Belajar {trackLabel}
       </h1>
       <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
         Materi mendalam per subtes sesuai kisi-kisi resmi, tersinkron dengan
         soal tryout-nya, lengkap dengan checklist topik dan{" "}
-        {data.pages.reduce((n, p) => n + p.videoCount, 0)} video pembelajaran.
+        {trackPages.reduce((n, p) => n + p.videoCount, 0)} video pembelajaran.
         {data.member
-          ? " Akses membermu aktif — semua materi dan video terbuka."
-          : " Daftar topik bisa dilihat semua orang; materi lengkap dan video untuk member paket premium/bundle."}
+          ? ` Akses Semua kamu aktif — materi dan video ${trackLabel} terbuka.`
+          : " Daftar topik bisa dilihat semua orang; materi lengkap dan video terbuka dengan Akses Semua sekali bayar."}
       </p>
       {!data.member && (
         <BelajarLockCard
@@ -2562,10 +2733,10 @@ function BelajarView(props: {
         </section>
       ))}
       <p className="mt-6 text-xs leading-relaxed text-[var(--dim)]">
-        Kisi-kisi CPNS mengacu KepmenPANRB No. 674 Tahun 2026 (SKD 110 soal,
-        100 menit); kisi-kisi SNBT mengacu framework resmi SNPMB (7 subtes, 160
-        soal, 195 menit). Video pembelajaran berasal dari channel YouTube
-        masing-masing pembuatnya.
+        {props.track === "cpns"
+          ? "Kisi-kisi CPNS mengacu KepmenPANRB No. 674 Tahun 2026 (SKD 110 soal, 100 menit)."
+          : "Kisi-kisi SNBT mengacu framework resmi SNPMB (7 subtes, 160 soal, 195 menit)."}{" "}
+        Video pembelajaran berasal dari channel YouTube masing-masing pembuatnya.
       </p>
     </div>
   );
@@ -2591,29 +2762,26 @@ function BelajarLockCard(props: {
     },
     onError: (e) => setMsg(e.message),
   });
-  const buyable = props.packages.filter((p) => !p.isFree);
+  const accessPkg = props.packages.find((p) => p.slug === "akses-semua");
   return (
     <section className="mt-4 rounded-3xl border border-blue-300 bg-[var(--amber-soft)] p-5">
       <h2 className="flex items-center gap-2 font-extrabold">
-        <Lock size={18} /> Materi lengkap &amp; video untuk member
+        <Lock size={18} /> Materi lengkap &amp; video Akses Semua
       </h2>
       <p className="mt-1 text-sm leading-relaxed">
-        Ambil paket premium atau bundle untuk membuka semua materi, checklist
-        kemajuan belajar, dan video pembelajaran di semua subtes.
+        Cukup sekali bayar Akses Semua untuk membuka semua materi, checklist
+        kemajuan belajar, dan video pembelajaran.
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {buyable.map((pkg) => (
-          <button
-            key={pkg.slug}
-            type="button"
-            onClick={() => props.onOrder(pkg)}
-            aria-label={`Beli ${pkg.title} untuk membuka menu Belajar`}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#1d6ff2] px-4 text-sm font-extrabold text-white"
-          >
-            <Wallet size={16} /> {pkg.title.replace("Tryout ", "")} · {rupiah(pkg.price)}
-          </button>
-        ))}
-      </div>
+      {accessPkg && (
+        <button
+          type="button"
+          onClick={() => props.onOrder(accessPkg)}
+          aria-label={`Buka Akses Semua ${rupiah(accessPkg.price)} sekali bayar untuk membuka menu Belajar`}
+          className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#1d6ff2] px-4 text-sm font-extrabold text-white"
+        >
+          <Wallet size={16} /> Akses Semua · {rupiah(accessPkg.price)} sekali bayar
+        </button>
+      )}
       <p className="mt-4 text-sm font-bold">Sudah punya kode akses (token)?</p>
       <p className="mt-0.5 text-xs leading-relaxed">
         Token kamu terima setelah membuat pesanan, dan aktif setelah admin
@@ -2645,6 +2813,7 @@ function BelajarLockCard(props: {
 function BelajarDetail(props: {
   page: BelajarPage;
   member: boolean;
+  unlocked: Set<string>;
   packages: Pkg[];
   onOrder: (p: Pkg) => void;
   onAddCode: (code: string) => void;
@@ -2724,7 +2893,14 @@ function BelajarDetail(props: {
                   <button
                     key={rel.slug}
                     type="button"
-                    onClick={() => props.onStart(pkg)}
+                    onClick={() => {
+                      if (!pkg.isFree && !props.unlocked.has(pkg.slug)) {
+                        const accessPkg = props.packages.find((x) => x.slug === "akses-semua");
+                        if (accessPkg) props.onOrder(accessPkg);
+                        return;
+                      }
+                      props.onStart(pkg);
+                    }}
                     aria-label={`Kerjakan ${pkg.title}: ${rel.questionCount} soal ${rel.subtest}`}
                     className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#1d6ff2] px-4 text-sm font-extrabold text-white"
                   >
@@ -2811,7 +2987,7 @@ function BelajarDetail(props: {
         </ul>
         {!open && (
           <p className="mt-2 text-xs font-semibold text-[var(--dim)]">
-            Checklist kemajuan belajar aktif untuk member.
+            Checklist kemajuan belajar aktif untuk peserta Akses Semua.
           </p>
         )}
       </section>
@@ -2897,6 +3073,678 @@ function BelajarDetail(props: {
   );
 }
 
+// ------------------------------------------------------------------- SNBT
+function SnbtView(props: {
+  packages: Pkg[];
+  unlocked: Set<string>;
+  participant: Participant | null;
+  onStart: (p: Pkg) => void;
+  onOrder: (p: Pkg) => void;
+  onGoBelajar: () => void;
+  onSeeRanking: (slug: string) => void;
+}) {
+  const snbtPkgs = props.packages.filter((p) => p.track === "snbt");
+  const accessPkg = props.packages.find((p) => p.slug === "akses-semua");
+  const accessActive =
+    props.unlocked.has("cpns-premium") && props.unlocked.has("snbt-premium");
+  return (
+    <div className="pt-5">
+      <h1 className="flex items-center gap-2 text-2xl font-extrabold">
+        <GraduationCap size={27} className="text-[var(--amber)]" /> SNBT · UTBK
+      </h1>
+      <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+        Halaman khusus SNBT, terpisah dari fokus CPNS. Latihan Penalaran Umum,
+        Kuantitatif, dan Literasi (Bahasa Indonesia &amp; Inggris), dengan
+        estimasi skor skala 200–1000.
+      </p>
+      <section className="mt-4 space-y-4" aria-label="Tryout SNBT">
+        {snbtPkgs.map((pkg) => (
+          <PackageCard
+            key={pkg.slug}
+            pkg={pkg}
+            accessPrice={accessPkg?.price ?? 50000}
+            unlocked={pkg.isFree || props.unlocked.has(pkg.slug)}
+            onStart={() => props.onStart(pkg)}
+            onOrder={() => accessPkg && props.onOrder(accessPkg)}
+          />
+        ))}
+        {accessPkg && (
+          <PackageCard
+            pkg={accessPkg}
+            descriptionOverride="Sekali bayar untuk semua SNBT: Tryout SNBT Lengkap dan menu Belajar SNBT (materi + video Penalaran Umum, Kuantitatif, dan Literasi)."
+            displayQuestionCount={120}
+            displaySubtests={["Penalaran Umum", "Kuantitatif", "Literasi"]}
+            accessPrice={accessPkg.price}
+            unlocked={accessActive}
+            onStart={() => {
+              const target = props.packages.find((p) => p.slug === "snbt-premium");
+              if (target) props.onStart(target);
+            }}
+            onOrder={() => props.onOrder(accessPkg)}
+          />
+        )}
+      </section>
+      <button
+        type="button"
+        onClick={props.onGoBelajar}
+        aria-label="Buka menu Belajar SNBT: materi dan video pembelajaran"
+        className="mt-4 flex w-full items-center gap-3 rounded-3xl bg-[#1d6ff2] p-5 text-left text-white"
+      >
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
+          <BookOpen size={24} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-extrabold">Belajar SNBT: materi + video</span>
+          <span className="mt-0.5 block text-sm text-blue-100">
+            Materi Penalaran Umum, Kuantitatif, dan Literasi yang tersinkron
+            dengan soal tryout SNBT.
+          </span>
+        </span>
+        <ArrowRight size={20} className="shrink-0" />
+      </button>
+      <RankingPreview
+        slug="snbt-gratis"
+        title="Ranking SNBT Gratis"
+        onSeeAll={() => props.onSeeRanking("snbt-gratis")}
+      />
+      <p className="mt-6 text-center text-xs leading-relaxed text-[var(--dim)]">
+        Soal latihan orisinal untuk persiapan, bukan soal resmi SNPMB dan tidak
+        berafiliasi dengan SNPMB. Skor SNBT adalah estimasi latihan.
+      </p>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Peserta
+function accessStatusLabel(participant: Participant): string {
+  if (participant.accessStatus === "active") return "Akses Semua aktif";
+  if (participant.accessStatus === "pending") return "Menunggu konfirmasi admin";
+  return "Belum membuka Akses Semua";
+}
+
+async function photoToBase64(file: File): Promise<{ dataBase64: string; mimeType: string }> {
+  const bitmap = await createImageBitmap(file).catch(() => null);
+  if (!bitmap) {
+    const raw = await fileToBase64(file);
+    return { dataBase64: raw.dataBase64, mimeType: raw.mimeType };
+  }
+  const maxSide = 512;
+  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Foto tidak terbaca. Coba foto lain.");
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/jpeg", 0.85),
+  );
+  if (!blob) throw new Error("Foto tidak terbaca. Coba foto lain.");
+  const encoded = await fileToBase64(blob);
+  return { dataBase64: encoded.dataBase64, mimeType: "image/jpeg" };
+}
+
+function ParticipantView(props: {
+  participant: Participant | null;
+  token: string;
+  packages: Pkg[];
+  waAdmin: string;
+  onToken: (token: string) => void;
+  onOrder: (p: Pkg) => void;
+  onNavigate: (tab: Tab) => void;
+  onOpenResult: (res: Result) => void;
+}) {
+  const queryClient = useQueryClient();
+  const accessPkg = props.packages.find((p) => p.slug === "akses-semua");
+  const refreshParticipant = () => {
+    queryClient.invalidateQueries({ queryKey: ["participant"] });
+    queryClient.invalidateQueries({ queryKey: ["belajar"] });
+    queryClient.invalidateQueries({ queryKey: ["home"] });
+    queryClient.invalidateQueries({ queryKey: ["ranking"] });
+  };
+
+  if (!props.participant) {
+    return (
+      <ParticipantAuth
+        accessPrice={accessPkg?.price ?? 50000}
+        onToken={(token) => {
+          props.onToken(token);
+          refreshParticipant();
+        }}
+      />
+    );
+  }
+
+  const participant = props.participant;
+  const attempts = participant.attempts;
+  const pctOf = (a: Participant["attempts"][number]) =>
+    a.maxScore ? Math.round((a.score / a.maxScore) * 100) : 0;
+  const avgPct = attempts.length
+    ? Math.round(attempts.reduce((n, a) => n + pctOf(a), 0) / attempts.length)
+    : 0;
+  const bestPct = attempts.length ? Math.max(...attempts.map(pctOf)) : 0;
+  const cpnsAttempts = attempts.filter((a) => a.track === "cpns").length;
+
+  return (
+    <div className="pt-5">
+      <h1 className="flex items-center gap-2 text-2xl font-extrabold">
+        <UserRound size={26} className="text-[var(--amber)]" /> Menu Peserta
+      </h1>
+
+      <ParticipantProfile
+        participant={participant}
+        token={props.token}
+        onChanged={refreshParticipant}
+      />
+
+      <section className="mt-4 rounded-3xl border border-blue-300 bg-[var(--amber-soft)] p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="flex items-center gap-2 font-extrabold">
+              <Crown size={19} className="text-[#1d6ff2]" /> Akses Semua
+            </h2>
+            <p className="mt-1 text-sm font-semibold">{accessStatusLabel(participant)}</p>
+          </div>
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-extrabold ${
+              participant.accessStatus === "active"
+                ? "bg-[var(--green-soft)] text-[var(--green)]"
+                : "bg-[var(--surface)] text-[var(--dim)]"
+            }`}
+          >
+            {participant.accessStatus === "active"
+              ? "AKTIF"
+              : participant.accessStatus === "pending"
+                ? "MENUNGGU"
+                : "BELUM AKTIF"}
+          </span>
+        </div>
+        <ul className="mt-3 space-y-1.5 text-sm font-semibold">
+          {[
+            "5 paket Tryout CPNS Lengkap — total 550 soal (110 soal per paket)",
+            "Menu Belajar CPNS: materi + video TWK, TIU, TKP",
+            "Pembahasan lengkap, skor, dan ranking",
+            "SNBT di tab terpisah dengan akses yang sama",
+          ].map((item) => (
+            <li key={item} className="flex gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[var(--green)]" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        {participant.accessStatus !== "active" && accessPkg && (
+          <button
+            type="button"
+            onClick={() => props.onOrder(accessPkg)}
+            aria-label={`Buka Akses Semua ${rupiah(accessPkg.price)} sekali bayar`}
+            className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#1d6ff2] px-5 font-extrabold text-white"
+          >
+            <Wallet size={18} /> Buka Semua · {rupiah(accessPkg.price)} sekali bayar
+          </button>
+        )}
+        {participant.accessStatus === "pending" && (
+          <p className="mt-3 text-sm leading-relaxed">
+            Pembayaranmu sedang menunggu konfirmasi admin. Setelah dikonfirmasi,
+            Akses Semua aktif otomatis di akun ini.
+          </p>
+        )}
+      </section>
+
+      <section aria-label="Statistik peserta" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          ["Tryout selesai", String(attempts.length)],
+          ["Tryout CPNS", String(cpnsAttempts)],
+          ["Skor rata-rata", attempts.length ? `${avgPct}%` : "-"],
+          ["Skor terbaik", attempts.length ? `${bestPct}%` : "-"],
+        ].map(([label, value]) => (
+          <div key={label} className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-soft">
+            <p className="tnum text-2xl font-extrabold">{value}</p>
+            <p className="mt-0.5 text-xs font-bold text-[var(--dim)]">{label}</p>
+          </div>
+        ))}
+      </section>
+
+      <section aria-label="Menu cepat peserta" className="mt-5">
+        <h2 className="font-extrabold">Menu Cepat</h2>
+        <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+          {[
+            { label: "Tryout CPNS", icon: Landmark, tab: "home" as Tab },
+            { label: "Belajar CPNS", icon: BookOpen, tab: "belajar" as Tab },
+            { label: "Formasi CPNS", icon: Briefcase, tab: "formasi" as Tab },
+            { label: "Ranking CPNS", icon: Trophy, tab: "ranking" as Tab },
+            { label: "Riwayat", icon: History, tab: "history" as Tab },
+            { label: "SNBT", icon: GraduationCap, tab: "snbt" as Tab },
+          ].map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              aria-label={item.label}
+              onClick={() => props.onNavigate(item.tab)}
+              className="flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] px-2 text-center text-xs font-extrabold shadow-soft"
+            >
+              <item.icon size={22} className="text-[#1d6ff2]" /> {item.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <ParticipantOrders participant={participant} waAdmin={props.waAdmin} />
+      <ParticipantAttempts participant={participant} onOpenResult={props.onOpenResult} />
+
+      <section className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-soft">
+        <h2 className="font-extrabold">Bantuan</h2>
+        <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+          Ada kendala pembayaran, akses, atau akun? Hubungi admin lewat WhatsApp.
+        </p>
+        {props.waAdmin ? (
+          <a
+            href={waLink(
+              props.waAdmin,
+              `Halo admin Tryout Lulus, saya ${participant.name} (${participant.whatsapp}) mau bertanya.`,
+            )}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#16a34a] px-4 font-extrabold text-white"
+          >
+            <MessageCircle size={17} /> Chat WhatsApp Admin
+          </a>
+        ) : (
+          <p className="mt-2 text-sm font-semibold">Nomor WhatsApp admin belum diatur.</p>
+        )}
+        <ParticipantLogout token={props.token} onToken={props.onToken} />
+      </section>
+    </div>
+  );
+}
+
+function ParticipantAuth(props: {
+  accessPrice: number;
+  onToken: (token: string) => void;
+}) {
+  const [name, setName] = useState(() => load<string>("tl_name", ""));
+  const [whatsapp, setWhatsapp] = useState("");
+  const [error, setError] = useState("");
+  const [msg, setMsg] = useState("");
+  const register = useMutation({
+    mutationFn: () =>
+      api.registerParticipant({ name: name.trim(), whatsapp: whatsapp.trim() }),
+    onSuccess: (res) => {
+      save("tl_name", res.participant.name);
+      setMsg(
+        res.created
+          ? "Pendaftaran berhasil. Selamat datang di Tryout Lulus!"
+          : "Berhasil masuk. Selamat belajar lagi!",
+      );
+      props.onToken(res.token);
+    },
+    onError: (e) => setError(e.message),
+  });
+  return (
+    <div className="pt-5">
+      <h1 className="flex items-center gap-2 text-2xl font-extrabold">
+        <UserRound size={26} className="text-[var(--amber)]" /> Menu Peserta
+      </h1>
+      <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+        Daftar atau masuk cukup dengan nama dan nomor WhatsApp. Akun peserta
+        menyimpan foto, status Akses Semua, riwayat tryout, dan kode aksesmu.
+      </p>
+      <section className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-soft">
+        <h2 className="font-extrabold">Daftar / Masuk Peserta</h2>
+        <label htmlFor="participant-name" className="mt-4 block text-sm font-bold">
+          Nama lengkap
+        </label>
+        <input
+          {...FIELDS.registerParticipant.name}
+          id="participant-name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Contoh: Budi Santoso"
+          className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-3 font-semibold outline-none focus:border-[var(--amber)]"
+        />
+        <label htmlFor="participant-wa" className="mt-4 block text-sm font-bold">
+          Nomor WhatsApp aktif
+        </label>
+        <input
+          {...FIELDS.registerParticipant.whatsapp}
+          id="participant-wa"
+          inputMode="tel"
+          value={whatsapp}
+          onChange={(e) => setWhatsapp(e.target.value)}
+          placeholder="Contoh: 081234567890"
+          className="tnum mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-3 font-semibold outline-none focus:border-[var(--amber)]"
+        />
+        {error && <p className="mt-2 text-sm font-semibold text-[var(--red)]">{error}</p>}
+        {msg && <p className="mt-2 text-sm font-semibold text-[var(--green)]">{msg}</p>}
+        <button
+          type="button"
+          disabled={register.isPending}
+          onClick={() => {
+            if (!name.trim()) return setError("Isi nama lengkap dulu ya.");
+            if (whatsapp.replace(/\D/g, "").length < 9)
+              return setError("Nomor WhatsApp sepertinya belum lengkap.");
+            setError("");
+            register.mutate();
+          }}
+          className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1d6ff2] font-extrabold text-white disabled:opacity-60"
+        >
+          <UserRound size={18} />
+          {register.isPending ? "Memproses…" : "Daftar / Masuk"}
+        </button>
+        <p className="mt-3 text-center text-xs leading-relaxed text-[var(--dim)]">
+          Nomor baru otomatis terdaftar. Nomor yang sudah terdaftar langsung
+          masuk dengan nama yang sama.
+        </p>
+      </section>
+      <section className="mt-4 rounded-3xl border border-blue-300 bg-[var(--amber-soft)] p-5">
+        <h2 className="flex items-center gap-2 font-extrabold">
+          <Crown size={19} className="text-[#1d6ff2]" /> Akses Semua {rupiah(props.accessPrice)} sekali bayar
+        </h2>
+        <ul className="mt-3 space-y-1.5 text-sm font-semibold">
+          {[
+            "5 paket Tryout CPNS Lengkap — total 550 soal",
+            "Menu Belajar CPNS: materi + video TWK, TIU, TKP",
+            "Foto profil, riwayat, statistik, dan ranking peserta",
+          ].map((item) => (
+            <li key={item} className="flex gap-2">
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[var(--green)]" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function ParticipantProfile(props: {
+  participant: Participant;
+  token: string;
+  onChanged: () => void;
+}) {
+  const { participant } = props;
+  const [name, setName] = useState(participant.name);
+  const [error, setError] = useState("");
+  const [msg, setMsg] = useState("");
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  useEffect(() => setName(participant.name), [participant.name]);
+
+  const rename = useMutation({
+    mutationFn: () =>
+      api.updateParticipantName({ token: props.token, name: name.trim() }),
+    onSuccess: () => {
+      setMsg("Nama berhasil diubah.");
+      setError("");
+      props.onChanged();
+    },
+    onError: (e) => setError(e.message),
+  });
+  const uploadPhoto = useMutation({
+    mutationFn: async (file: File) => {
+      const encoded = await photoToBase64(file);
+      return api.updateParticipantPhoto({ token: props.token, ...encoded });
+    },
+    onSuccess: () => {
+      setMsg("Foto profil berhasil diubah.");
+      setError("");
+      props.onChanged();
+    },
+    onError: (e) => setError(e.message),
+  });
+  const removePhoto = useMutation({
+    mutationFn: () => api.removeParticipantPhoto({ token: props.token }),
+    onSuccess: () => {
+      setMsg("Foto profil dihapus.");
+      setError("");
+      props.onChanged();
+    },
+    onError: (e) => setError(e.message),
+  });
+
+  return (
+    <section className="mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-soft">
+      <div className="flex items-center gap-4">
+        <div className="relative shrink-0">
+          <Avatar name={participant.name} photoUrl={participant.photoUrl} size={84} />
+          <button
+            type="button"
+            aria-label="Ubah foto profil"
+            disabled={uploadPhoto.isPending}
+            onClick={() => fileRef.current?.click()}
+            className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#1d6ff2] text-white shadow disabled:opacity-60"
+          >
+            <Camera size={17} />
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            aria-label="Pilih foto profil baru"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (file) uploadPhoto.mutate(file);
+            }}
+          />
+        </div>
+        <div className="min-w-0">
+          <p className="truncate text-lg font-extrabold">{participant.name}</p>
+          <p className="tnum mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-[var(--dim)]">
+            <Phone size={14} /> {participant.whatsapp}
+          </p>
+          <p className="mt-1 text-xs font-semibold text-[var(--dim)]">
+            Peserta sejak{" "}
+            {new Date(participant.createdAt).toLocaleDateString("id-ID", {
+              dateStyle: "medium",
+            })}
+          </p>
+          <span className="mt-2 inline-block rounded-full bg-[var(--amber-soft)] px-3 py-1 text-xs font-extrabold">
+            {accessStatusLabel(participant)}
+          </span>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          disabled={uploadPhoto.isPending}
+          onClick={() => fileRef.current?.click()}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--surface-2)] px-4 text-sm font-extrabold disabled:opacity-60"
+        >
+          <Camera size={16} /> {uploadPhoto.isPending ? "Mengunggah…" : "Ubah Foto"}
+        </button>
+        {participant.photoUrl && (
+          <button
+            type="button"
+            disabled={removePhoto.isPending}
+            onClick={() => removePhoto.mutate()}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--red-soft)] px-4 text-sm font-extrabold text-[var(--red)] disabled:opacity-60"
+          >
+            <Trash2 size={16} /> Hapus Foto
+          </button>
+        )}
+      </div>
+      <label htmlFor="participant-edit-name" className="mt-5 block text-sm font-bold">
+        Nama peserta
+      </label>
+      <div className="mt-1.5 flex gap-2">
+        <input
+          {...FIELDS.updateParticipantName.name}
+          id="participant-edit-name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-3 font-semibold outline-none focus:border-[var(--amber)]"
+        />
+        <button
+          type="button"
+          disabled={rename.isPending || !name.trim() || name.trim() === participant.name}
+          onClick={() => rename.mutate()}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#1d6ff2] px-4 font-extrabold text-white disabled:opacity-50"
+        >
+          <Pencil size={15} /> Simpan
+        </button>
+      </div>
+      <p className="mt-2 text-xs leading-relaxed text-[var(--dim)]">
+        Nomor WhatsApp adalah identitas akun dan tidak diubah dari sini. Hubungi
+        admin bila nomor kamu berganti.
+      </p>
+      {error && <p className="mt-2 text-sm font-semibold text-[var(--red)]">{error}</p>}
+      {msg && <p className="mt-2 text-sm font-semibold text-[var(--green)]">{msg}</p>}
+    </section>
+  );
+}
+
+function ParticipantOrders(props: { participant: Participant; waAdmin: string }) {
+  const orders = props.participant.orders;
+  return (
+    <section className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-soft">
+      <h2 className="flex items-center gap-2 font-extrabold">
+        <KeyRound size={18} className="text-[#1d6ff2]" /> Pesanan &amp; Kode Akses Saya
+      </h2>
+      {orders.length === 0 ? (
+        <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">
+          Belum ada pesanan. Kode akses Akses Semua kamu akan tampil di sini
+          setelah membuat pesanan.
+        </p>
+      ) : (
+        <ul className="mt-3 space-y-2.5">
+          {orders.map((order) => (
+            <li key={order.code} className="rounded-2xl bg-[var(--surface-2)] p-3.5">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <p className="font-extrabold">{order.packageTitle}</p>
+                  <p className="tnum text-sm font-bold">Kode: {order.code}</p>
+                  <p className="text-xs font-semibold text-[var(--dim)]">
+                    {new Date(order.createdAt).toLocaleString("id-ID", {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    })}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="tnum font-extrabold">{rupiah(order.price)}</p>
+                  <span
+                    className={`mt-1 inline-block rounded-full px-2.5 py-0.5 text-xs font-extrabold ${
+                      order.status === "confirmed"
+                        ? "bg-[var(--green-soft)] text-[var(--green)]"
+                        : order.status === "rejected"
+                          ? "bg-[var(--red-soft)] text-[var(--red)]"
+                          : "bg-[var(--amber-soft)]"
+                    }`}
+                  >
+                    {order.status === "confirmed"
+                      ? "Terkonfirmasi"
+                      : order.status === "rejected"
+                        ? "Ditolak"
+                        : "Menunggu konfirmasi"}
+                  </span>
+                </div>
+              </div>
+              {order.status === "pending" && props.waAdmin && (
+                <a
+                  href={waLink(
+                    props.waAdmin,
+                    `Halo admin, saya ${props.participant.name} sudah memesan ${order.packageTitle} (${rupiah(order.price)}) dengan kode ${order.code}. Berikut bukti pembayarannya.`,
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#16a34a] px-4 text-sm font-extrabold text-white"
+                >
+                  <MessageCircle size={16} /> Kirim Bukti via WhatsApp
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function ParticipantAttempts(props: {
+  participant: Participant;
+  onOpenResult: (res: Result) => void;
+}) {
+  const [error, setError] = useState("");
+  const open = useMutation({
+    mutationFn: (attemptId: number) => api.getResult({ attemptId }),
+    onSuccess: (res) => props.onOpenResult(res),
+    onError: (e) => setError(e.message),
+  });
+  const attempts = props.participant.attempts;
+  return (
+    <section className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-soft">
+      <h2 className="flex items-center gap-2 font-extrabold">
+        <History size={18} className="text-[#1d6ff2]" /> Riwayat Tryout Saya
+      </h2>
+      {error && <p className="mt-2 text-sm font-semibold text-[var(--red)]">{error}</p>}
+      {attempts.length === 0 ? (
+        <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">
+          Belum ada hasil tryout di akun ini. Kerjakan tryout CPNS gratis untuk
+          mulai mengukur kemampuanmu.
+        </p>
+      ) : (
+        <div className="mt-3 space-y-2.5">
+          {attempts.slice(0, 10).map((attempt) => (
+            <button
+              key={attempt.attemptId}
+              type="button"
+              disabled={open.isPending}
+              onClick={() => open.mutate(attempt.attemptId)}
+              aria-label={`Lihat hasil ${attempt.packageTitle} skor ${attempt.score}`}
+              className="flex w-full items-center gap-3 rounded-2xl bg-[var(--surface-2)] p-3.5 text-left disabled:opacity-60"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
+                {attempt.track === "cpns" ? <Landmark size={20} /> : <GraduationCap size={20} />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-extrabold">{attempt.packageTitle}</span>
+                <span className="block text-xs font-semibold text-[var(--dim)]">
+                  {attempt.submittedAt
+                    ? new Date(attempt.submittedAt).toLocaleString("id-ID", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })
+                    : ""}
+                </span>
+              </span>
+              <span className="tnum font-extrabold">
+                {attempt.track === "snbt"
+                  ? snbtEstimate(attempt.score, attempt.maxScore)
+                  : attempt.score}
+                {attempt.track === "cpns" && (
+                  <span className="text-sm font-semibold text-[var(--dim)]">/{attempt.maxScore}</span>
+                )}
+              </span>
+              <ChevronRight size={18} className="shrink-0 text-[var(--dim)]" />
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ParticipantLogout(props: {
+  token: string;
+  onToken: (token: string) => void;
+}) {
+  const logout = useMutation({
+    mutationFn: () => api.logoutParticipant({ token: props.token }),
+    onSuccess: () => props.onToken(""),
+    onError: () => props.onToken(""),
+  });
+  return (
+    <button
+      type="button"
+      disabled={logout.isPending}
+      onClick={() => logout.mutate()}
+      className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--surface-2)] px-4 text-sm font-extrabold disabled:opacity-60"
+    >
+      <LogOut size={16} /> {logout.isPending ? "Keluar…" : "Keluar Akun"}
+    </button>
+  );
+}
+
 // ------------------------------------------------------- Admin preview soal
 function AdminPreview(props: { data: AdminData; password: string }) {
   const examPkgs = props.data.packages.filter((p) => p.track !== "bundle");
@@ -2923,7 +3771,7 @@ function AdminPreview(props: { data: AdminData; password: string }) {
   return (
     <div>
       <p className="text-sm leading-relaxed text-[var(--dim)]">
-        Buka semua soal tiap paket — gratis maupun premium — beserta kunci dan
+        Buka semua soal tiap paket — gratis maupun lengkap — beserta kunci dan
         pembahasannya, tanpa perlu membeli. Paywall untuk pelanggan tetap
         berlaku.
       </p>
@@ -3061,7 +3909,7 @@ function AdminPreview(props: { data: AdminData; password: string }) {
 }
 
 // ----------------------------------------------------------------- Admin
-function AdminView() {
+function AdminView(props: { onBack: () => void }) {
   const queryClient = useQueryClient();
   const [password, setPassword] = useState(
     () => sessionStorage.getItem("tl_admin_pw") ?? "",
@@ -3069,7 +3917,7 @@ function AdminView() {
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [section, setSection] = useState<
-    "orders" | "packages" | "preview" | "settings" | "attempts"
+    "orders" | "participants" | "packages" | "preview" | "settings" | "attempts"
   >("orders");
 
   const status = useQuery({
@@ -3109,6 +3957,7 @@ function AdminView() {
     queryClient.invalidateQueries({ queryKey: ["admin"] });
     queryClient.invalidateQueries({ queryKey: ["home"] });
     queryClient.invalidateQueries({ queryKey: ["ranking"] });
+    queryClient.invalidateQueries({ queryKey: ["participant"] });
     queryClient.invalidateQueries({ queryKey: ["access"] });
   };
 
@@ -3117,6 +3966,13 @@ function AdminView() {
     return (
       <div className="mx-auto max-w-sm pt-10">
         <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-soft p-6">
+          <button
+            type="button"
+            onClick={props.onBack}
+            className="mb-4 inline-flex min-h-11 items-center gap-1 rounded-full bg-[var(--surface-2)] px-4 text-sm font-extrabold"
+          >
+            <ChevronLeft size={16} /> Situs Peserta
+          </button>
           <ShieldCheck size={36} className="text-[var(--amber)]" />
           <h1 className="mt-3 text-xl font-extrabold">Panel Admin</h1>
           {status.isPending ? (
@@ -3126,7 +3982,7 @@ function AdminView() {
               <p className="mt-1 text-sm text-[var(--dim)]">
                 Ini pertama kalinya panel admin dibuka. Buat kata sandi admin
                 pilihanmu sendiri sekarang — kata sandi ini yang dipakai untuk
-                mengatur harga, mengonfirmasi pesanan, dan melihat peserta.
+                mengatur Akses Semua, mengonfirmasi pesanan, dan melihat peserta.
                 Jangan bagikan ke siapa pun.
               </p>
               <label htmlFor="admin-setup-password" className="mt-5 block text-sm font-bold">
@@ -3173,8 +4029,8 @@ function AdminView() {
           ) : (
             <>
               <p className="mt-1 text-sm text-[var(--dim)]">
-                Khusus pengelola. Masukkan kata sandi admin untuk mengatur harga
-                paket, mengonfirmasi pesanan, dan melihat peserta.
+                Khusus pengelola. Masukkan kata sandi admin untuk mengatur
+                Akses Semua, mengonfirmasi pesanan, dan melihat peserta.
               </p>
               <label htmlFor="admin-password" className="mt-5 block text-sm font-bold">
                 Kata sandi admin
@@ -3233,10 +4089,20 @@ function AdminView() {
   const data: AdminData = admin.data;
   return (
     <div className="pt-5">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="flex items-center gap-2 text-2xl font-extrabold">
-          <Settings size={25} className="text-[var(--amber)]" /> Panel Admin
-        </h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={props.onBack}
+            aria-label="Kembali ke situs peserta"
+            className="inline-flex min-h-11 items-center gap-1 rounded-full bg-[var(--surface-2)] px-3.5 text-sm font-extrabold"
+          >
+            <ChevronLeft size={16} /> Situs Peserta
+          </button>
+          <h1 className="flex items-center gap-2 text-2xl font-extrabold">
+            <Settings size={25} className="text-[var(--amber)]" /> Panel Admin
+          </h1>
+        </div>
         <button
           type="button"
           onClick={() => {
@@ -3249,12 +4115,13 @@ function AdminView() {
         </button>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
         {[
           ["Pendapatan terkonfirmasi", rupiah(data.stats.revenue)],
           ["Pesanan menunggu", String(data.stats.ordersPending)],
           ["Pesanan terkonfirmasi", String(data.stats.ordersConfirmed)],
-          ["Peserta / tryout selesai", `${data.stats.totalParticipants} / ${data.stats.totalAttempts}`],
+          ["Peserta terdaftar", String(data.stats.registeredParticipants)],
+          ["Tryout selesai", String(data.stats.totalAttempts)],
         ].map(([label, value]) => (
           <div
             key={label}
@@ -3270,7 +4137,8 @@ function AdminView() {
         {(
           [
             ["orders", `Pesanan (${data.orders.length})`],
-            ["packages", "Paket & Harga"],
+            ["participants", `Peserta (${data.participants.length})`],
+            ["packages", "Akses Semua"],
             ["preview", "Preview Soal"],
             ["settings", "Pengaturan"],
             ["attempts", "Hasil Peserta"],
@@ -3297,6 +4165,7 @@ function AdminView() {
         {section === "orders" && (
           <AdminOrders data={data} password={password} refresh={refresh} />
         )}
+        {section === "participants" && <AdminParticipants data={data} />}
         {section === "packages" && (
           <AdminPackages data={data} password={password} refresh={refresh} />
         )}
@@ -3310,6 +4179,62 @@ function AdminView() {
           <AdminAttempts data={data} password={password} refresh={refresh} />
         )}
       </div>
+    </div>
+  );
+}
+
+function AdminParticipants(props: { data: AdminData }) {
+  if (props.data.participants.length === 0)
+    return (
+      <p className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-soft p-6 text-center text-sm text-[var(--dim)]">
+        Belum ada peserta terdaftar. Peserta yang daftar dengan nama dan nomor
+        WhatsApp akan tampil di sini.
+      </p>
+    );
+  return (
+    <div className="space-y-2.5">
+      {props.data.participants.map((participant) => (
+        <article
+          key={participant.id}
+          className="flex items-center gap-3 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-soft"
+        >
+          <Avatar name={participant.name} photoUrl={participant.photoUrl} size={48} />
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-extrabold">{participant.name}</p>
+            <p className="tnum text-sm font-semibold text-[var(--dim)]">{participant.whatsapp}</p>
+            <p className="text-xs font-semibold text-[var(--dim)]">
+              Daftar {new Date(participant.createdAt).toLocaleDateString("id-ID", { dateStyle: "medium" })}
+              {" · "}{participant.attemptCount} tryout selesai
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col items-end gap-2">
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${
+                participant.accessStatus === "active"
+                  ? "bg-[var(--green-soft)] text-[var(--green)]"
+                  : participant.accessStatus === "pending"
+                    ? "bg-[var(--amber-soft)]"
+                    : "bg-[var(--surface-2)] text-[var(--dim)]"
+              }`}
+            >
+              {participant.accessStatus === "active"
+                ? "Akses aktif"
+                : participant.accessStatus === "pending"
+                  ? "Menunggu"
+                  : "Belum akses"}
+            </span>
+            <a
+              href={waLink(participant.whatsapp, `Halo ${participant.name}, dari admin Tryout Lulus.`)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Chat WhatsApp ${participant.name}`}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--surface-2)] px-3.5 text-sm font-extrabold"
+            >
+              <MessageCircle size={15} /> WhatsApp
+            </a>
+          </div>
+        </article>
+      ))}
     </div>
   );
 }
@@ -3447,11 +4372,13 @@ function AdminPackages(props: {
 }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[var(--dim)]">
-        Ubah harga jual dan harga coret tiap paket, lalu simpan. Harga baru
-        langsung tampil ke peserta.
+      <p className="text-sm leading-relaxed text-[var(--dim)]">
+        Cukup satu pembayaran Akses Semua untuk membuka semuanya. Ubah harga
+        di sini bila perlu; harga baru langsung tampil ke peserta.
       </p>
-      {props.data.packages.map((pkg) => (
+      {props.data.packages
+        .filter((pkg) => pkg.slug === "akses-semua")
+        .map((pkg) => (
         <AdminPackageForm
           key={pkg.slug}
           pkg={pkg}
@@ -3645,7 +4572,7 @@ function AdminSettings(props: {
             aria-label="Pengumuman beranda"
             value={announcement}
             onChange={(e) => setAnnouncement(e.target.value)}
-            placeholder="Contoh: Promo bundle minggu ini!"
+            placeholder="Contoh: Akses Semua sekali bayar!"
             className={inputCls}
           />
         </label>

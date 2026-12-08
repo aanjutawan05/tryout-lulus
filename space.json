@@ -1,5 +1,5 @@
 {
-  "description": "Tryout Lulus — platform tryout online CPNS (TWK, TIU, TKP) dan SNBT (Penalaran Umum, Kuantitatif, Literasi) dengan timer, pembahasan soal, skor dan ranking, serta paket berbayar.",
+  "description": "Tryout Lulus — platform tryout online fokus CPNS (TWK, TIU, TKP) dengan 5 paket lengkap, timer, pembahasan, skor, ranking, menu peserta, dan Akses Semua sekali bayar; SNBT tersedia di tab terpisah.",
   "entry": "client/dist/index.html",
   "managedCronJobs": [],
   "name": "Tryout Lulus",

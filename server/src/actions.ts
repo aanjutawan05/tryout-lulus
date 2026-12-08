@@ -16,7 +16,7 @@ const DEFAULT_PACKAGES = [
     track: "cpns" as const,
     title: "Tryout CPNS Gratis",
     description:
-      "Simulasi mini SKD: TWK, TIU, dan TKP. Cocok untuk mengukur kemampuan awal sebelum ambil paket premium.",
+      "Simulasi mini SKD: TWK, TIU, dan TKP. Cocok untuk mengukur kemampuan awal sebelum membuka Akses Semua.",
     price: 0,
     comparePrice: 0,
     isFree: 1,
@@ -26,11 +26,11 @@ const DEFAULT_PACKAGES = [
   {
     slug: "cpns-premium",
     track: "cpns" as const,
-    title: "Tryout CPNS Premium",
+    title: "Tryout CPNS Paket 1",
     description:
-      "Simulasi SKD format CAT asli: 110 soal (TWK 30, TIU 35, TKP 45) dalam 100 menit, pembahasan lengkap, indikator passing grade, plus menu Belajar berisi materi & video pembelajaran.",
-    price: 29000,
-    comparePrice: 59000,
+      "Paket 1 simulasi SKD format CAT asli: 110 soal (TWK 30, TIU 35, TKP 45) dalam 100 menit, pembahasan lengkap, dan indikator passing grade. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
     isFree: 0,
     active: 1,
     sort: 2,
@@ -50,27 +50,38 @@ const DEFAULT_PACKAGES = [
   {
     slug: "snbt-premium",
     track: "snbt" as const,
-    title: "Tryout SNBT Premium",
+    title: "Tryout SNBT Lengkap",
     description:
-      "120 soal Penalaran Umum, Kuantitatif, dan Literasi (termasuk teks bahasa Inggris) dengan pembahasan lengkap, plus menu Belajar berisi materi & video pembelajaran.",
-    price: 29000,
-    comparePrice: 59000,
+      "120 soal Penalaran Umum, Kuantitatif, dan Literasi (termasuk teks bahasa Inggris) dengan pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
     isFree: 0,
     active: 1,
     sort: 4,
   },
   {
-    slug: "bundle-premium",
+    slug: "akses-semua",
     track: "bundle" as const,
-    title: "Bundle CPNS + SNBT",
+    title: "Akses Semua Tryout Lulus",
     description:
-      "Sekali bayar, membuka Tryout CPNS Premium (110 soal), Tryout SNBT Premium (120 soal), dan menu Belajar sekaligus. Paling hemat untuk dua target.",
-    price: 49000,
-    comparePrice: 118000,
+      "Sekali bayar untuk membuka semua tryout lengkap dan menu Belajar (materi + video pembelajaran).",
+    price: 50000,
+    comparePrice: 0,
     isFree: 0,
     active: 1,
     sort: 5,
   },
+  ...[2, 3, 4, 5].map((n) => ({
+    slug: `cpns-paket-${n}`,
+    track: "cpns" as const,
+    title: `Tryout CPNS Paket ${n}`,
+    description: `Paket ${n} simulasi SKD format CAT asli: 110 soal baru (TWK 30, TIU 35, TKP 45) dalam 100 menit, pembahasan lengkap, dan indikator passing grade. Termasuk dalam Akses Semua.`,
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 5 + n,
+  })),
 ];
 
 const DEFAULT_SETTINGS: Record<string, string> = {
@@ -99,30 +110,11 @@ const DEFAULT_SETTINGS: Record<string, string> = {
 
 async function ensureSeed(ctx: Ctx) {
   const db = ctx.db<typeof schema>();
-  const existing = await db.select().from(schema.packages).limit(1);
-  if (existing.length === 0) {
-    await db.insert(schema.packages).values(DEFAULT_PACKAGES);
-  } else {
-    // Perbarui deskripsi bawaan lama (jumlah soal berubah); deskripsi yang
-    // sudah diubah admin tidak disentuh.
-    const stale: Record<string, string> = {
-      "Simulasi SKD lebih dalam: 45 soal TWK, TIU, TKP dengan pembahasan lengkap dan indikator passing grade.":
-        DEFAULT_PACKAGES[1]?.description ?? "",
-      "45 soal Penalaran Umum, Kuantitatif, dan Literasi (termasuk teks bahasa Inggris) dengan pembahasan lengkap.":
-        DEFAULT_PACKAGES[3]?.description ?? "",
-      "Sekali bayar, membuka Tryout CPNS Premium dan Tryout SNBT Premium sekaligus. Paling hemat untuk dua target.":
-        DEFAULT_PACKAGES[4]?.description ?? "",
-    };
-    const all = await db.select().from(schema.packages);
-    for (const row of all) {
-      const next = stale[row.description];
-      if (next && next !== row.description) {
-        await db
-          .update(schema.packages)
-          .set({ description: next })
-          .where(eq(schema.packages.id, row.id));
-      }
-    }
+  const existing = await db.select().from(schema.packages);
+  const haveSlugs = new Set(existing.map((r) => r.slug));
+  const missingPkgs = DEFAULT_PACKAGES.filter((pkg) => !haveSlugs.has(pkg.slug));
+  if (missingPkgs.length > 0) {
+    await db.insert(schema.packages).values(missingPkgs);
   }
   const rows = await db.select().from(schema.settings);
   const have = new Set(rows.map((r) => r.key));
@@ -184,7 +176,7 @@ type PackageRow = typeof schema.packages.$inferSelect;
 type AttemptRow = typeof schema.attempts.$inferSelect;
 
 function examMeta(slug: string) {
-  if (slug === "bundle-premium") {
+  if (slug === "akses-semua" || slug === "bundle-premium") {
     return {
       questionCount: 230,
       durationMin: 0,
@@ -374,18 +366,218 @@ async function findPackage(ctx: Ctx, slug: string): Promise<PackageRow> {
 }
 
 function unlocksFor(packageSlug: string): string[] {
-  if (packageSlug === "bundle-premium")
-    return ["cpns-premium", "snbt-premium"];
+  if (packageSlug === "akses-semua" || packageSlug === "bundle-premium")
+    return [
+      "cpns-premium",
+      "cpns-paket-2",
+      "cpns-paket-3",
+      "cpns-paket-4",
+      "cpns-paket-5",
+      "snbt-premium",
+    ];
   return [packageSlug];
+}
+
+// ------------------------------------------------------------- peserta
+type ParticipantRow = typeof schema.participants.$inferSelect;
+type OrderRow = typeof schema.orders.$inferSelect;
+
+function normalizeWhatsapp(raw: string): string {
+  let digits = raw.replace(/\D/g, "");
+  if (digits.startsWith("62")) digits = `0${digits.slice(2)}`;
+  else if (digits.startsWith("8")) digits = `0${digits}`;
+  return digits;
+}
+
+function validWhatsapp(raw: string): string {
+  const wa = normalizeWhatsapp(raw);
+  if (!/^08\d{8,11}$/.test(wa)) {
+    throw new Error("Nomor WhatsApp tidak valid. Gunakan nomor aktif, contoh 081234567890.");
+  }
+  return wa;
+}
+
+function sameName(a: string, b: string): boolean {
+  return a.trim().replace(/\s+/g, " ").toLowerCase() ===
+    b.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+async function participantByWhatsapp(ctx: Ctx, whatsapp: string) {
+  const db = ctx.db<typeof schema>();
+  const rows = await db
+    .select()
+    .from(schema.participants)
+    .where(eq(schema.participants.whatsapp, whatsapp))
+    .limit(1);
+  return rows[0] ?? null;
+}
+
+async function participantByToken(ctx: Ctx, token: string) {
+  const clean = token.trim();
+  if (!clean) return null;
+  const db = ctx.db<typeof schema>();
+  const hash = await sha256Hex(clean);
+  const sessions = await db
+    .select()
+    .from(schema.participantSessions)
+    .where(eq(schema.participantSessions.tokenHash, hash))
+    .limit(1);
+  const session = sessions[0];
+  if (!session) return null;
+  const rows = await db
+    .select()
+    .from(schema.participants)
+    .where(eq(schema.participants.id, session.participantId))
+    .limit(1);
+  return rows[0] ?? null;
+}
+
+async function requireParticipant(ctx: Ctx, token: string): Promise<ParticipantRow> {
+  const participant = await participantByToken(ctx, token);
+  if (!participant) throw new Error("Sesi peserta tidak ditemukan. Daftar atau masuk lagi di menu Peserta.");
+  return participant;
+}
+
+async function createParticipantSession(ctx: Ctx, participantId: number): Promise<string> {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  const token = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const db = ctx.db<typeof schema>();
+  await db.insert(schema.participantSessions).values({
+    tokenHash: await sha256Hex(token),
+    participantId,
+  });
+  return token;
+}
+
+async function ordersForParticipant(ctx: Ctx, participant: ParticipantRow): Promise<OrderRow[]> {
+  const db = ctx.db<typeof schema>();
+  const all = await db.select().from(schema.orders).orderBy(desc(schema.orders.id));
+  return all.filter(
+    (o) => o.participantId === participant.id || normalizeWhatsapp(o.whatsapp) === participant.whatsapp,
+  );
+}
+
+function entitlementFromOrders(orders: OrderRow[]) {
+  const unlocks = new Set<string>();
+  let member = false;
+  for (const order of orders) {
+    if (order.status !== "confirmed") continue;
+    member = true;
+    for (const slug of unlocksFor(order.packageSlug)) unlocks.add(slug);
+  }
+  const accessStatus = member
+    ? "active"
+    : orders.some((o) => o.status === "pending")
+      ? "pending"
+      : "none";
+  return { member, unlocks: [...unlocks], accessStatus };
+}
+
+async function participantPhotoUrl(ctx: Ctx, participant: ParticipantRow): Promise<string | null> {
+  if (!participant.photoBlobKey) return null;
+  try {
+    return await ctx.blobs.getUrl(participant.photoBlobKey);
+  } catch {
+    return null;
+  }
+}
+
+const participantOrderSchema = z.object({
+  code: z.string(),
+  packageTitle: z.string(),
+  price: z.number(),
+  status: z.string(),
+  createdAt: z.string(),
+});
+
+const participantAttemptSchema = z.object({
+  attemptId: z.number(),
+  packageSlug: z.string(),
+  packageTitle: z.string(),
+  track: z.string(),
+  score: z.number(),
+  maxScore: z.number(),
+  durationUsedSec: z.number(),
+  submittedAt: z.string().nullable(),
+  subscores: z.array(
+    z.object({ name: z.string(), score: z.number(), maxScore: z.number() }),
+  ),
+});
+
+const participantViewSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  whatsapp: z.string(),
+  photoUrl: z.string().nullable(),
+  member: z.boolean(),
+  accessStatus: z.string(),
+  unlocks: z.array(z.string()),
+  createdAt: z.string(),
+  orders: z.array(participantOrderSchema),
+  attempts: z.array(participantAttemptSchema),
+});
+
+async function participantView(ctx: Ctx, participant: ParticipantRow) {
+  const db = ctx.db<typeof schema>();
+  const orders = await ordersForParticipant(ctx, participant);
+  const entitlement = entitlementFromOrders(orders);
+  const pkgs = await db.select().from(schema.packages);
+  const titleBySlug = new Map(pkgs.map((pkg) => [pkg.slug, pkg.title]));
+  const attemptRows = await db
+    .select()
+    .from(schema.attempts)
+    .where(eq(schema.attempts.participantId, participant.id))
+    .orderBy(desc(schema.attempts.id));
+  return {
+    id: participant.id,
+    name: participant.name,
+    whatsapp: participant.whatsapp,
+    photoUrl: await participantPhotoUrl(ctx, participant),
+    member: entitlement.member,
+    accessStatus: entitlement.accessStatus,
+    unlocks: entitlement.unlocks,
+    createdAt: participant.createdAt.toISOString(),
+    orders: orders.map((o) => ({
+      code: o.code,
+      packageTitle: o.packageTitle,
+      price: o.price,
+      status: o.status,
+      createdAt: o.createdAt.toISOString(),
+    })),
+    attempts: attemptRows
+      .filter((a) => a.status === "submitted")
+      .map((a) => ({
+        attemptId: a.id,
+        packageSlug: a.packageSlug,
+        packageTitle: titleBySlug.get(a.packageSlug) ?? a.packageSlug,
+        track: a.track,
+        score: a.score,
+        maxScore: a.maxScore,
+        durationUsedSec: a.durationUsedSec,
+        submittedAt: a.submittedAt ? a.submittedAt.toISOString() : null,
+        subscores: (JSON.parse(a.subscoresJson) as Subscore[]).map((x) => ({
+          name: x.name,
+          score: x.score,
+          maxScore: x.maxScore,
+        })),
+      })),
+  };
 }
 
 async function hasAccess(
   ctx: Ctx,
   slug: string,
   code: string,
+  participantToken = "",
 ): Promise<boolean> {
   const pkg = await findPackage(ctx, slug);
   if (pkg.isFree === 1) return true;
+  const participant = await participantByToken(ctx, participantToken);
+  if (participant) {
+    const entitlement = entitlementFromOrders(await ordersForParticipant(ctx, participant));
+    if (entitlement.unlocks.includes(slug)) return true;
+  }
   const clean = code.trim().toUpperCase();
   if (!clean) return false;
   const db = ctx.db<typeof schema>();
@@ -450,6 +642,178 @@ export const Actions = {
     },
   }),
 
+  registerParticipant: defineAction({
+    description:
+      "Peserta daftar atau masuk dengan nama dan nomor WhatsApp; nomor baru otomatis terdaftar, nomor lama langsung masuk.",
+    request: z.object({
+      name: z.string().trim().min(1, "Isi nama dulu.").max(60),
+      whatsapp: z.string().trim().min(9, "Nomor WhatsApp tidak valid.").max(20),
+    }),
+    response: z.object({
+      token: z.string(),
+      created: z.boolean(),
+      participant: participantViewSchema,
+    }),
+    async handler(ctx, args) {
+      await ensureSeed(ctx);
+      const whatsapp = validWhatsapp(args.whatsapp);
+      const db = ctx.db<typeof schema>();
+      let participant = await participantByWhatsapp(ctx, whatsapp);
+      let created = false;
+      if (participant) {
+        if (!sameName(participant.name, args.name)) {
+          throw new Error(
+            "Nomor WhatsApp ini sudah terdaftar dengan nama lain. Masukkan nama sesuai pendaftaran, atau hubungi admin bila lupa.",
+          );
+        }
+      } else {
+        const inserted = await db
+          .insert(schema.participants)
+          .values({ name: args.name.trim(), whatsapp })
+          .returning();
+        participant = inserted[0] ?? null;
+        created = true;
+        if (!participant) throw new Error("Gagal mendaftarkan peserta.");
+      }
+      const token = await createParticipantSession(ctx, participant.id);
+      ctx.invalidateQueries();
+      return { token, created, participant: await participantView(ctx, participant) };
+    },
+  }),
+
+  getParticipant: defineAction({
+    description:
+      "Mengambil profil peserta yang sedang masuk: foto, status Akses Semua, pesanan, dan riwayat tryout.",
+    request: z.object({ token: z.string().min(1).max(200) }),
+    response: z.object({ participant: participantViewSchema }),
+    async handler(ctx, args) {
+      const participant = await requireParticipant(ctx, args.token);
+      return { participant: await participantView(ctx, participant) };
+    },
+  }),
+
+  updateParticipantName: defineAction({
+    description: "Peserta mengubah nama tampilannya.",
+    request: z.object({
+      token: z.string().min(1).max(200),
+      name: z.string().trim().min(1, "Isi nama dulu.").max(60),
+    }),
+    response: z.object({ participant: participantViewSchema }),
+    async handler(ctx, args) {
+      const participant = await requireParticipant(ctx, args.token);
+      const db = ctx.db<typeof schema>();
+      const updated = await db
+        .update(schema.participants)
+        .set({ name: args.name.trim(), updatedAt: new Date() })
+        .where(eq(schema.participants.id, participant.id))
+        .returning();
+      const row = updated[0];
+      if (!row) throw new Error("Gagal mengubah nama.");
+      ctx.invalidateQueries();
+      return { participant: await participantView(ctx, row) };
+    },
+  }),
+
+  updateParticipantPhoto: defineAction({
+    description: "Peserta mengganti foto profilnya.",
+    request: z.object({
+      token: z.string().min(1).max(200),
+      dataBase64: z.string().min(1).max(3_000_000),
+      mimeType: z.string().max(50),
+    }),
+    response: z.object({ participant: participantViewSchema }),
+    async handler(ctx, args) {
+      const participant = await requireParticipant(ctx, args.token);
+      const allowed: Record<string, string> = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp",
+      };
+      const ext = allowed[args.mimeType];
+      if (!ext) throw new Error("Foto harus berupa JPG, PNG, atau WebP.");
+      let bytes: Uint8Array;
+      try {
+        const binary = atob(args.dataBase64);
+        bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+      } catch {
+        throw new Error("Foto tidak terbaca. Coba pilih foto lain.");
+      }
+      if (bytes.length === 0 || bytes.length > 2_000_000) {
+        throw new Error("Ukuran foto terlalu besar. Pilih foto lain ya.");
+      }
+      const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8;
+      const isPng =
+        bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+      const isWebp =
+        bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46;
+      if (
+        (args.mimeType === "image/jpeg" && !isJpeg) ||
+        (args.mimeType === "image/png" && !isPng) ||
+        (args.mimeType === "image/webp" && !isWebp)
+      ) {
+        throw new Error("File itu bukan foto yang valid. Pilih foto JPG, PNG, atau WebP.");
+      }
+      const key = `participants/${participant.id}/photo-${Date.now()}.${ext}`;
+      await ctx.blobs.put(key, bytes, { contentType: args.mimeType });
+      const db = ctx.db<typeof schema>();
+      const updated = await db
+        .update(schema.participants)
+        .set({ photoBlobKey: key, updatedAt: new Date() })
+        .where(eq(schema.participants.id, participant.id))
+        .returning();
+      const row = updated[0];
+      if (!row) throw new Error("Gagal menyimpan foto.");
+      if (participant.photoBlobKey && participant.photoBlobKey !== key) {
+        try {
+          await ctx.blobs.delete(participant.photoBlobKey);
+        } catch {
+          /* foto lama gagal dihapus tidak menggagalkan unggahan */
+        }
+      }
+      ctx.invalidateQueries();
+      return { participant: await participantView(ctx, row) };
+    },
+  }),
+
+  removeParticipantPhoto: defineAction({
+    description: "Peserta menghapus foto profilnya.",
+    request: z.object({ token: z.string().min(1).max(200) }),
+    response: z.object({ participant: participantViewSchema }),
+    async handler(ctx, args) {
+      const participant = await requireParticipant(ctx, args.token);
+      const db = ctx.db<typeof schema>();
+      const updated = await db
+        .update(schema.participants)
+        .set({ photoBlobKey: null, updatedAt: new Date() })
+        .where(eq(schema.participants.id, participant.id))
+        .returning();
+      const row = updated[0];
+      if (!row) throw new Error("Gagal menghapus foto.");
+      if (participant.photoBlobKey) {
+        try {
+          await ctx.blobs.delete(participant.photoBlobKey);
+        } catch {
+          /* abaikan */
+        }
+      }
+      ctx.invalidateQueries();
+      return { participant: await participantView(ctx, row) };
+    },
+  }),
+
+  logoutParticipant: defineAction({
+    description: "Peserta keluar dari akunnya di perangkat ini.",
+    request: z.object({ token: z.string().min(1).max(200) }),
+    response: z.object({ ok: z.boolean() }),
+    async handler(ctx, args) {
+      const db = ctx.db<typeof schema>();
+      await db
+        .delete(schema.participantSessions)
+        .where(eq(schema.participantSessions.tokenHash, await sha256Hex(args.token.trim())));
+      return { ok: true };
+    },
+  }),
+
   getRanking: defineAction({
     description:
       "Mengambil papan peringkat (skor terbaik per peserta) untuk satu paket tryout.",
@@ -459,6 +823,7 @@ export const Actions = {
         z.object({
           rank: z.number(),
           name: z.string(),
+          photoUrl: z.string().nullable(),
           score: z.number(),
           maxScore: z.number(),
           durationUsedSec: z.number(),
@@ -488,10 +853,16 @@ export const Actions = {
         seen.add(key);
         best.push(r);
       }
+      const participantRows = await db.select().from(schema.participants);
+      const photoByParticipant = new Map<number, string | null>();
+      for (const participant of participantRows) {
+        photoByParticipant.set(participant.id, await participantPhotoUrl(ctx, participant));
+      }
       return {
         entries: best.slice(0, 50).map((r, i) => ({
           rank: i + 1,
           name: r.name,
+          photoUrl: r.participantId ? (photoByParticipant.get(r.participantId) ?? null) : null,
           score: r.score,
           maxScore: r.maxScore,
           durationUsedSec: r.durationUsedSec,
@@ -509,6 +880,7 @@ export const Actions = {
       packageSlug: z.string().min(1).max(60),
       name: z.string().trim().min(1, "Isi nama peserta dulu.").max(60),
       accessCode: z.string().max(30).default(""),
+      participantToken: z.string().max(200).default(""),
     }),
     response: z.object({
       attemptId: z.number(),
@@ -530,10 +902,16 @@ export const Actions = {
       if (pkg.active !== 1) throw new Error("Paket ini sedang tidak aktif.");
       const exam = EXAMS[args.packageSlug];
       if (!exam) throw new Error("Paket ini bukan paket soal langsung.");
-      const allowed = await hasAccess(ctx, args.packageSlug, args.accessCode);
+      const participant = await participantByToken(ctx, args.participantToken);
+      const allowed = await hasAccess(
+        ctx,
+        args.packageSlug,
+        args.accessCode,
+        args.participantToken,
+      );
       if (!allowed) {
         throw new Error(
-          "Paket premium belum terbuka. Masukkan kode akses dari pesanan yang sudah dikonfirmasi admin.",
+          "Tryout lengkap belum terbuka. Buka Akses Semua sekali bayar, lalu tunggu konfirmasi admin.",
         );
       }
       const db = ctx.db<typeof schema>();
@@ -542,8 +920,9 @@ export const Actions = {
         .values({
           packageId: pkg.id,
           packageSlug: pkg.slug,
+          participantId: participant?.id ?? null,
           track: exam.track,
-          name: args.name.trim(),
+          name: participant?.name ?? args.name.trim(),
         })
         .returning({ id: schema.attempts.id });
       const row = inserted[0];
@@ -637,7 +1016,7 @@ export const Actions = {
 
   createOrder: defineAction({
     description:
-      "Membuat pesanan paket berbayar dan mengembalikan kode pesanan beserta info pembayaran.",
+      "Membuat pesanan Akses Semua sekali bayar dan mengembalikan kode pesanan beserta info pembayaran.",
     request: z.object({
       packageSlug: z.string().min(1).max(60),
       name: z.string().trim().min(1, "Isi nama dulu.").max(60),
@@ -646,6 +1025,7 @@ export const Actions = {
         .trim()
         .min(9, "Nomor WhatsApp tidak valid.")
         .max(20),
+      participantToken: z.string().max(200).default(""),
     }),
     response: z.object({
       code: z.string(),
@@ -653,13 +1033,40 @@ export const Actions = {
       price: z.number(),
       paymentInfo: z.string(),
       waAdmin: z.string(),
+      participantToken: z.string().nullable(),
     }),
     async handler(ctx, args) {
       const pkg = await findPackage(ctx, args.packageSlug);
-      if (pkg.isFree === 1) throw new Error("Paket ini gratis, langsung kerjakan saja.");
-      if (pkg.active !== 1) throw new Error("Paket ini sedang tidak aktif.");
+      if (pkg.slug !== "akses-semua") {
+        throw new Error("Sekarang cukup satu pembayaran Akses Semua untuk membuka semuanya.");
+      }
+      if (pkg.active !== 1) throw new Error("Akses Semua sedang tidak aktif.");
       const settings = await getSettings(ctx);
       const db = ctx.db<typeof schema>();
+      const whatsapp = validWhatsapp(args.whatsapp);
+      let participant = await participantByToken(ctx, args.participantToken);
+      let newToken: string | null = null;
+      if (!participant) {
+        participant = await participantByWhatsapp(ctx, whatsapp);
+        if (participant && !sameName(participant.name, args.name)) {
+          throw new Error(
+            "Nomor WhatsApp ini sudah terdaftar dengan nama lain. Masuk dulu di menu Peserta, atau hubungi admin bila lupa.",
+          );
+        }
+        if (!participant) {
+          const inserted = await db
+            .insert(schema.participants)
+            .values({ name: args.name.trim(), whatsapp })
+            .returning();
+          participant = inserted[0] ?? null;
+          if (!participant) throw new Error("Gagal mendaftarkan peserta.");
+        }
+        newToken = await createParticipantSession(ctx, participant.id);
+      }
+      const existingOrders = await ordersForParticipant(ctx, participant);
+      if (entitlementFromOrders(existingOrders).unlocks.length >= 2) {
+        throw new Error("Akses Semua kamu sudah aktif, tidak perlu membayar lagi.");
+      }
       let code = makeOrderCode();
       for (let attempt = 0; attempt < 5; attempt++) {
         const clash = await db
@@ -675,8 +1082,9 @@ export const Actions = {
         packageId: pkg.id,
         packageSlug: pkg.slug,
         packageTitle: pkg.title,
-        name: args.name.trim(),
-        whatsapp: args.whatsapp.trim(),
+        participantId: participant.id,
+        name: participant.name,
+        whatsapp: participant.whatsapp,
         price: pkg.price,
       });
       ctx.invalidateQueries();
@@ -686,6 +1094,7 @@ export const Actions = {
         price: pkg.price,
         paymentInfo: settings.payment_info ?? "",
         waAdmin: settings.wa_admin ?? "",
+        participantToken: newToken,
       };
     },
   }),
@@ -725,9 +1134,10 @@ export const Actions = {
 
   getBelajar: defineAction({
     description:
-      "Mengambil menu Belajar: daftar topik per subtes untuk semua pengunjung; materi lengkap dan video pembelajaran hanya untuk member paket premium/bundle yang terkonfirmasi.",
+      "Mengambil menu Belajar: daftar topik per subtes untuk semua pengunjung; materi lengkap dan video pembelajaran hanya untuk peserta Akses Semua yang terkonfirmasi.",
     request: z.object({
       codes: z.array(z.string().trim().max(30)).max(10).default([]),
+      participantToken: z.string().max(200).default(""),
     }),
     response: z.object({
       member: z.boolean(),
@@ -776,6 +1186,10 @@ export const Actions = {
       await ensureSeed(ctx);
       const db = ctx.db<typeof schema>();
       let member = false;
+      const participant = await participantByToken(ctx, args.participantToken);
+      if (participant) {
+        member = entitlementFromOrders(await ordersForParticipant(ctx, participant)).member;
+      }
       for (const raw of args.codes) {
         const code = raw.trim().toUpperCase();
         if (!code) continue;
@@ -848,7 +1262,7 @@ export const Actions = {
 
   adminPreviewQuestions: defineAction({
     description:
-      "Admin membuka dan melihat semua soal satu paket (gratis maupun premium) beserta kunci dan pembahasannya, tanpa perlu membeli.",
+      "Admin membuka dan melihat semua soal satu paket (gratis maupun lengkap) beserta kunci dan pembahasannya, tanpa perlu membeli.",
     request: z.object({
       password: z.string().min(1).max(100),
       packageSlug: z.string().min(1).max(60),
@@ -940,7 +1354,7 @@ export const Actions = {
 
   adminGet: defineAction({
     description:
-      "Mengambil data panel admin: semua paket, pesanan, hasil peserta, dan pengaturan.",
+      "Mengambil data panel admin: paket Akses Semua, pesanan, peserta terdaftar, hasil tryout, dan pengaturan.",
     request: z.object({ password: z.string().min(1).max(100) }),
     response: z.object({
       packages: z.array(packageSchema),
@@ -953,6 +1367,17 @@ export const Actions = {
           whatsapp: z.string(),
           price: z.number(),
           status: z.string(),
+          createdAt: z.string(),
+        }),
+      ),
+      participants: z.array(
+        z.object({
+          id: z.number(),
+          name: z.string(),
+          whatsapp: z.string(),
+          photoUrl: z.string().nullable(),
+          accessStatus: z.string(),
+          attemptCount: z.number(),
           createdAt: z.string(),
         }),
       ),
@@ -973,6 +1398,7 @@ export const Actions = {
         ordersConfirmed: z.number(),
         totalAttempts: z.number(),
         totalParticipants: z.number(),
+        registeredParticipants: z.number(),
       }),
       settings: z.object({
         paymentInfo: z.string(),
@@ -1002,6 +1428,27 @@ export const Actions = {
         .select()
         .from(schema.attempts)
         .where(eq(schema.attempts.status, "submitted"));
+      const participantRows = await db
+        .select()
+        .from(schema.participants)
+        .orderBy(desc(schema.participants.id));
+      const participants = [];
+      for (const participant of participantRows) {
+        const participantOrders = orders.filter(
+          (o) =>
+            o.participantId === participant.id ||
+            normalizeWhatsapp(o.whatsapp) === participant.whatsapp,
+        );
+        participants.push({
+          id: participant.id,
+          name: participant.name,
+          whatsapp: participant.whatsapp,
+          photoUrl: await participantPhotoUrl(ctx, participant),
+          accessStatus: entitlementFromOrders(participantOrders).accessStatus,
+          attemptCount: allSubmitted.filter((a) => a.participantId === participant.id).length,
+          createdAt: participant.createdAt.toISOString(),
+        });
+      }
       return {
         packages: pkgs.map(packageView),
         orders: orders.map((o) => ({
@@ -1014,6 +1461,7 @@ export const Actions = {
           status: o.status,
           createdAt: o.createdAt.toISOString(),
         })),
+        participants,
         attempts: submitted.map((a) => ({
           id: a.id,
           packageSlug: a.packageSlug,
@@ -1034,6 +1482,7 @@ export const Actions = {
           totalParticipants: new Set(
             allSubmitted.map((a) => a.name.trim().toLowerCase()),
           ).size,
+          registeredParticipants: participantRows.length,
         },
         settings: {
           paymentInfo: settings.payment_info ?? "",
