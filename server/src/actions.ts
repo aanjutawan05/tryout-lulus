@@ -7,7 +7,9 @@ type Ctx,
 import { desc, eq } from "drizzle-orm";
 import * as schema from "./schema";
 import { EXAMS, type ExamDef } from "./questions";
-import { BELAJAR_PAGES } from "./belajar";
+import { BELAJAR_AI_VIDEOS, BELAJAR_PAGES } from "./belajar";
+import { MATERI_PDF_BASE64, MATERI_PDF_FILENAME } from "./materi-pdf";
+import { buildResultPdfBase64 } from "./result-pdf";
 
 // ------------------------------------------------------------------ seeding
 const DEFAULT_PACKAGES = [
@@ -295,13 +297,14 @@ function scoreExam(exam: ExamDef, answers: (number | null)[]) {
   };
 }
 
-function resultView(row: AttemptRow) {
+function resultView(row: AttemptRow, packageTitle = row.packageSlug) {
   const exam = EXAMS[row.packageSlug];
   const answers = JSON.parse(row.answersJson) as (number | null)[];
   const subscores = JSON.parse(row.subscoresJson) as Subscore[];
   return {
     attemptId: row.id,
     packageSlug: row.packageSlug,
+    packageTitle,
     track: row.track,
     name: row.name,
     score: row.score,
@@ -328,6 +331,7 @@ function resultView(row: AttemptRow) {
 const resultSchema = z.object({
   attemptId: z.number(),
   packageSlug: z.string(),
+  packageTitle: z.string(),
   track: z.string(),
   name: z.string(),
   score: z.number(),
@@ -438,10 +442,14 @@ async function requireParticipant(ctx: Ctx, token: string): Promise<ParticipantR
   return participant;
 }
 
-async function createParticipantSession(ctx: Ctx, participantId: number): Promise<string> {
+function makeSecretToken(): string {
   const bytes = new Uint8Array(32);
   crypto.getRandomValues(bytes);
-  const token = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function createParticipantSession(ctx: Ctx, participantId: number): Promise<string> {
+  const token = makeSecretToken();
   const db = ctx.db<typeof schema>();
   await db.insert(schema.participantSessions).values({
     tokenHash: await sha256Hex(token),
@@ -472,6 +480,52 @@ function entitlementFromOrders(orders: OrderRow[]) {
       ? "pending"
       : "none";
   return { member, unlocks: [...unlocks], accessStatus };
+}
+
+// Hasil tryout hanya boleh dibuka/diunduh pemiliknya: peserta yang login
+// dan tercatat sebagai pemilik attempt, atau pemegang token hasil yang
+// diterbitkan saat sesi tryout dimulai (termasuk peserta tamu/kode akses).
+async function attemptForOwner(
+  ctx: Ctx,
+  attemptId: number,
+  participantToken: string,
+  resultToken: string,
+): Promise<AttemptRow> {
+  const db = ctx.db<typeof schema>();
+  const rows = await db
+    .select()
+    .from(schema.attempts)
+    .where(eq(schema.attempts.id, attemptId))
+    .limit(1);
+  const attempt = rows[0];
+  if (!attempt || attempt.status !== "submitted") {
+    throw new Error("Hasil tryout tidak ditemukan.");
+  }
+  const participant = await participantByToken(ctx, participantToken);
+  const ownByAccount =
+    participant !== null &&
+    attempt.participantId !== null &&
+    attempt.participantId === participant.id;
+  const ownByToken =
+    attempt.resultTokenHash !== null &&
+    resultToken.trim().length > 0 &&
+    (await sha256Hex(resultToken.trim())) === attempt.resultTokenHash;
+  if (!ownByAccount && !ownByToken) {
+    throw new Error(
+      "Hasil ini hanya bisa dibuka oleh peserta yang mengerjakannya. Masuk dengan akun peserta pemilik hasil, atau buka dari riwayat di perangkat yang sama.",
+    );
+  }
+  return attempt;
+}
+
+async function packageTitleFor(ctx: Ctx, slug: string): Promise<string> {
+  const db = ctx.db<typeof schema>();
+  const rows = await db
+    .select()
+    .from(schema.packages)
+    .where(eq(schema.packages.slug, slug))
+    .limit(1);
+  return rows[0]?.title ?? slug;
 }
 
 async function participantPhotoUrl(ctx: Ctx, participant: ParticipantRow): Promise<string | null> {
@@ -589,6 +643,35 @@ async function hasAccess(
   const order = rows[0];
   if (!order || order.status !== "confirmed") return false;
   return unlocksFor(order.packageSlug).includes(slug);
+}
+
+// Keanggotaan menu Belajar: peserta login dengan pesanan terkonfirmasi,
+// atau pemegang kode akses pesanan yang sudah terkonfirmasi.
+async function isBelajarMember(
+  ctx: Ctx,
+  codes: string[],
+  participantToken: string,
+): Promise<boolean> {
+  const participant = await participantByToken(ctx, participantToken);
+  if (
+    participant &&
+    entitlementFromOrders(await ordersForParticipant(ctx, participant)).member
+  ) {
+    return true;
+  }
+  const db = ctx.db<typeof schema>();
+  for (const raw of codes) {
+    const code = raw.trim().toUpperCase();
+    if (!code) continue;
+    const rows = await db
+      .select()
+      .from(schema.orders)
+      .where(eq(schema.orders.code, code))
+      .limit(1);
+    const order = rows[0];
+    if (order && order.status === "confirmed") return true;
+  }
+  return false;
 }
 
 function makeOrderCode(): string {
@@ -884,6 +967,7 @@ export const Actions = {
     }),
     response: z.object({
       attemptId: z.number(),
+      resultToken: z.string(),
       packageSlug: z.string(),
       packageTitle: z.string(),
       track: z.string(),
@@ -915,12 +999,14 @@ export const Actions = {
         );
       }
       const db = ctx.db<typeof schema>();
+      const resultToken = makeSecretToken();
       const inserted = await db
         .insert(schema.attempts)
         .values({
           packageId: pkg.id,
           packageSlug: pkg.slug,
           participantId: participant?.id ?? null,
+          resultTokenHash: await sha256Hex(resultToken),
           track: exam.track,
           name: participant?.name ?? args.name.trim(),
         })
@@ -929,6 +1015,7 @@ export const Actions = {
       if (!row) throw new Error("Gagal memulai tryout.");
       return {
         attemptId: row.id,
+        resultToken,
         packageSlug: pkg.slug,
         packageTitle: pkg.title,
         track: exam.track,
@@ -948,6 +1035,7 @@ export const Actions = {
       "Mengirim jawaban tryout, menghitung skor di server, dan mengembalikan hasil beserta pembahasan.",
     request: z.object({
       attemptId: z.number().int().positive(),
+      resultToken: z.string().max(200).default(""),
       answers: z.array(z.number().int().min(0).max(4).nullable()).max(200),
     }),
     response: resultSchema,
@@ -960,7 +1048,18 @@ export const Actions = {
         .limit(1);
       const attempt = rows[0];
       if (!attempt) throw new Error("Sesi tryout tidak ditemukan.");
-      if (attempt.status === "submitted") return resultView(attempt);
+      if (
+        attempt.resultTokenHash !== null &&
+        (await sha256Hex(args.resultToken.trim())) !== attempt.resultTokenHash
+      ) {
+        throw new Error("Sesi tryout ini bukan milikmu.");
+      }
+      if (attempt.status === "submitted") {
+        return resultView(
+          attempt,
+          await packageTitleFor(ctx, attempt.packageSlug),
+        );
+      }
       const exam = EXAMS[attempt.packageSlug];
       if (!exam) throw new Error("Paket soal tidak ditemukan.");
       const answers = exam.questions.map((_, i) => args.answers[i] ?? null);
@@ -991,26 +1090,67 @@ export const Actions = {
       const row = updated[0];
       if (!row) throw new Error("Gagal menyimpan hasil.");
       ctx.invalidateQueries();
-      return resultView(row);
+      return resultView(row, await packageTitleFor(ctx, row.packageSlug));
     },
   }),
 
   getResult: defineAction({
-    description: "Mengambil hasil dan pembahasan dari sesi tryout yang sudah terkirim.",
-    request: z.object({ attemptId: z.number().int().positive() }),
+    description:
+      "Mengambil hasil dan pembahasan tryout milik peserta yang login atau pemegang token hasil sesi tersebut.",
+    request: z.object({
+      attemptId: z.number().int().positive(),
+      participantToken: z.string().max(200).default(""),
+      resultToken: z.string().max(200).default(""),
+    }),
     response: resultSchema,
     async handler(ctx, args) {
-      const db = ctx.db<typeof schema>();
-      const rows = await db
-        .select()
-        .from(schema.attempts)
-        .where(eq(schema.attempts.id, args.attemptId))
-        .limit(1);
-      const attempt = rows[0];
-      if (!attempt || attempt.status !== "submitted") {
-        throw new Error("Hasil tryout tidak ditemukan.");
-      }
-      return resultView(attempt);
+      const attempt = await attemptForOwner(
+        ctx,
+        args.attemptId,
+        args.participantToken,
+        args.resultToken,
+      );
+      return resultView(
+        attempt,
+        await packageTitleFor(ctx, attempt.packageSlug),
+      );
+    },
+  }),
+
+  downloadResultPdf: defineAction({
+    description:
+      "Membuat PDF hasil tryout (skor, jawaban, kunci, dan pembahasan) untuk diunduh peserta pemilik hasil tersebut.",
+    request: z.object({
+      attemptId: z.number().int().positive(),
+      participantToken: z.string().max(200).default(""),
+      resultToken: z.string().max(200).default(""),
+    }),
+    response: z.object({
+      filename: z.string(),
+      dataBase64: z.string(),
+    }),
+    async handler(ctx, args) {
+      const attempt = await attemptForOwner(
+        ctx,
+        args.attemptId,
+        args.participantToken,
+        args.resultToken,
+      );
+      const view = resultView(
+        attempt,
+        await packageTitleFor(ctx, attempt.packageSlug),
+      );
+      const safeName =
+        view.name
+          .normalize("NFKD")
+          .replace(/[^\w\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "-")
+          .slice(0, 40) || "Peserta";
+      return {
+        filename: `Hasil-${view.packageSlug}-${safeName}.pdf`,
+        dataBase64: buildResultPdfBase64(view),
+      };
     },
   }),
 
@@ -1141,6 +1281,11 @@ export const Actions = {
     }),
     response: z.object({
       member: z.boolean(),
+      materiPdf: z.object({
+        title: z.string(),
+        description: z.string(),
+        available: z.boolean(),
+      }),
       pages: z.array(
         z.object({
           id: z.string(),
@@ -1179,31 +1324,25 @@ export const Actions = {
             }),
           ),
           links: z.array(z.object({ label: z.string(), url: z.string() })),
+          aiVideo: z
+            .object({
+              title: z.string(),
+              description: z.string(),
+              clips: z.array(
+                z.object({ key: z.string(), label: z.string() }),
+              ),
+            })
+            .nullable(),
         }),
       ),
     }),
     async handler(ctx, args) {
       await ensureSeed(ctx);
-      const db = ctx.db<typeof schema>();
-      let member = false;
-      const participant = await participantByToken(ctx, args.participantToken);
-      if (participant) {
-        member = entitlementFromOrders(await ordersForParticipant(ctx, participant)).member;
-      }
-      for (const raw of args.codes) {
-        const code = raw.trim().toUpperCase();
-        if (!code) continue;
-        const rows = await db
-          .select()
-          .from(schema.orders)
-          .where(eq(schema.orders.code, code))
-          .limit(1);
-        const order = rows[0];
-        if (order && order.status === "confirmed") {
-          member = true;
-          break;
-        }
-      }
+      const member = await isBelajarMember(
+        ctx,
+        args.codes,
+        args.participantToken,
+      );
       // Sinkronisasi halaman Belajar dengan soal tryout: subtes soal yang
       // dilatih halaman ini, beserta jumlah soalnya di tiap paket.
       const PAGE_SUBTEST: Record<string, string> = {
@@ -1235,8 +1374,15 @@ export const Actions = {
       };
       return {
         member,
+        materiPdf: {
+          title: "Materi Lengkap (PDF)",
+          description:
+            "30 halaman A4 berisi materi TWK, TIU, TKP, semua subtes SNBT, info Formasi CPNS 2026, dan daftar video belajar. Simpan untuk belajar di rumah.",
+          available: member,
+        },
         pages: BELAJAR_PAGES.map((page) => {
           const open = member || page.id === "sumber-resmi";
+          const aiVideo = BELAJAR_AI_VIDEOS[page.id];
           return {
             id: page.id,
             track: page.track,
@@ -1254,8 +1400,47 @@ export const Actions = {
               ? page.videos.map((v) => ({ ...v, note: v.note ?? null }))
               : [],
             links: open ? page.links : [],
+            // Video AI: judul terlihat semua pengunjung, daftar klip hanya
+            // untuk member — pola kunci yang sama dengan video YouTube.
+            aiVideo: aiVideo
+              ? {
+                  title: aiVideo.title,
+                  description: aiVideo.description,
+                  clips: open ? aiVideo.clips : [],
+                }
+              : null,
           };
         }),
+      };
+    },
+  }),
+
+  downloadMateriPdf: defineAction({
+    description:
+      "Mengunduh PDF Materi Lengkap Tryout Lulus untuk peserta Akses Semua yang terkonfirmasi.",
+    request: z.object({
+      codes: z.array(z.string().trim().max(30)).max(10).default([]),
+      participantToken: z.string().max(200).default(""),
+    }),
+    response: z.object({
+      filename: z.string(),
+      dataBase64: z.string(),
+    }),
+    async handler(ctx, args) {
+      await ensureSeed(ctx);
+      const member = await isBelajarMember(
+        ctx,
+        args.codes,
+        args.participantToken,
+      );
+      if (!member) {
+        throw new Error(
+          "PDF Materi Lengkap khusus peserta Akses Semua. Aktifkan akses dulu untuk mengunduhnya.",
+        );
+      }
+      return {
+        filename: MATERI_PDF_FILENAME,
+        dataBase64: MATERI_PDF_BASE64,
       };
     },
   }),

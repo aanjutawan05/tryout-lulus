@@ -61,6 +61,7 @@ export const attempts = sqliteTable("attempts", {
   packageId: integer("package_id").notNull(),
   packageSlug: text("package_slug").notNull(),
   participantId: integer("participant_id"),
+  resultTokenHash: text("result_token_hash"),
   track: text("track").notNull(),
   name: text("name").notNull(),
   answersJson: text("answers_json").notNull().default("[]"),

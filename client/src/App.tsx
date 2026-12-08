@@ -28,7 +28,9 @@ Circle,
 Clock,
 Copy,
 Crown,
+Download,
 ExternalLink,
+FileText,
 Flag,
 GraduationCap,
 History,
@@ -63,6 +65,34 @@ import type { Actions } from "../../server/src/actions";
 import { api, type ApiResponse } from "./api";
 import heroTutor from "./assets/hero-tutor.webp";
 import qrisPoster from "./assets/qris-pembayaran.png";
+import tiuKlip1 from "./assets/videos/tiu-deret-angka-klip-1.mp4";
+import tiuKlip2 from "./assets/videos/tiu-deret-angka-klip-2.mp4";
+import tiuKlip3 from "./assets/videos/tiu-deret-angka-klip-3.mp4";
+import tiuKlip4 from "./assets/videos/tiu-deret-angka-klip-4.mp4";
+import tiuKlip5 from "./assets/videos/tiu-deret-angka-klip-5.mp4";
+import tiuKlip6 from "./assets/videos/tiu-deret-angka-klip-6.mp4";
+import twkKlip1 from "./assets/videos/twk-pancasila-klip-1.mp4";
+import twkKlip2 from "./assets/videos/twk-pancasila-klip-2.mp4";
+import twkKlip3 from "./assets/videos/twk-pancasila-klip-3.mp4";
+import twkKlip4 from "./assets/videos/twk-pancasila-klip-4.mp4";
+import twkKlip5 from "./assets/videos/twk-pancasila-klip-5.mp4";
+import twkKlip6 from "./assets/videos/twk-pancasila-klip-6.mp4";
+
+/** Berkas video pembelajaran AI; kunci klip datang dari server (member saja). */
+const AI_VIDEO_FILES: Record<string, string> = {
+  "tiu-deret-angka-klip-1": tiuKlip1,
+  "tiu-deret-angka-klip-2": tiuKlip2,
+  "tiu-deret-angka-klip-3": tiuKlip3,
+  "tiu-deret-angka-klip-4": tiuKlip4,
+  "tiu-deret-angka-klip-5": tiuKlip5,
+  "tiu-deret-angka-klip-6": tiuKlip6,
+  "twk-pancasila-klip-1": twkKlip1,
+  "twk-pancasila-klip-2": twkKlip2,
+  "twk-pancasila-klip-3": twkKlip3,
+  "twk-pancasila-klip-4": twkKlip4,
+  "twk-pancasila-klip-5": twkKlip5,
+  "twk-pancasila-klip-6": twkKlip6,
+};
 import { FormasiView } from "./Formasi";
 
 const FIELDS = actionFields<typeof Actions>();
@@ -85,6 +115,7 @@ type Session = ExamStart & {
 
 type HistoryEntry = {
   attemptId: number;
+  resultToken?: string;
   packageSlug: string;
   packageTitle: string;
   score: number;
@@ -140,6 +171,68 @@ function waLink(number: string, text: string) {
 function snbtEstimate(score: number, maxScore: number) {
   if (maxScore === 0) return 200;
   return Math.round(200 + 800 * (score / maxScore));
+}
+
+/** Simpan PDF base64 dari server sebagai berkas unduhan di perangkat peserta. */
+function savePdfDownload(filename: string, dataBase64: string) {
+  const binary = atob(dataBase64);
+  const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+  const url = URL.createObjectURL(
+    new Blob([bytes], { type: "application/pdf" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function DownloadResultButton(props: {
+  attemptId: number;
+  participantToken: string;
+  resultToken?: string;
+  label?: string;
+  ariaLabel: string;
+  className?: string;
+}) {
+  const [error, setError] = useState("");
+  const download = useMutation({
+    mutationFn: () =>
+      api.downloadResultPdf({
+        attemptId: props.attemptId,
+        participantToken: props.participantToken,
+        resultToken: props.resultToken ?? "",
+      }),
+    onSuccess: (res) => {
+      setError("");
+      savePdfDownload(res.filename, res.dataBase64);
+    },
+    onError: (e) => setError(e.message),
+  });
+  return (
+    <span className="flex w-full flex-col items-stretch gap-1">
+      <button
+        type="button"
+        disabled={download.isPending}
+        onClick={() => download.mutate()}
+        aria-label={props.ariaLabel}
+        className={
+          props.className ??
+          "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#1d6ff2] px-4 text-sm font-extrabold text-white disabled:opacity-60"
+        }
+      >
+        <Download size={16} />
+        {download.isPending ? "Menyiapkan PDF…" : (props.label ?? "Unduh Hasil")}
+      </button>
+      {error && (
+        <span className="max-w-xs text-xs font-semibold leading-relaxed text-[var(--red)]">
+          {error}
+        </span>
+      )}
+    </span>
+  );
 }
 
 function subtestIcon(name: string) {
@@ -207,6 +300,7 @@ export function App() {
     load<Session | null>("tl_session", null),
   );
   const [result, setResult] = useState<Result | null>(null);
+  const [resultToken, setResultToken] = useState("");
   const [startPkg, setStartPkg] = useState<Pkg | null>(null);
   const [orderPkg, setOrderPkg] = useState<Pkg | null>(null);
   const [rankingSlug, setRankingSlug] = useState("cpns-gratis");
@@ -244,8 +338,10 @@ export function App() {
     setName(participant.name);
     save("tl_name", participant.name);
     setHistory((prev) => {
+      const prevById = new Map(prev.map((h) => [h.attemptId, h]));
       const serverEntries: HistoryEntry[] = participant.attempts.map((a) => ({
         attemptId: a.attemptId,
+        resultToken: prevById.get(a.attemptId)?.resultToken,
         packageSlug: a.packageSlug,
         packageTitle: a.packageTitle,
         score: a.score,
@@ -299,13 +395,15 @@ export function App() {
     });
   };
 
-  const finishResult = (res: Result, packageTitle: string) => {
+  const finishResult = (res: Result, packageTitle: string, token: string) => {
     setSession(null);
     save("tl_session", null);
     setResult(res);
+    setResultToken(token);
     setHistory((prev) => {
       const entry: HistoryEntry = {
         attemptId: res.attemptId,
+        resultToken: token,
         packageSlug: res.packageSlug,
         packageTitle,
         score: res.score,
@@ -353,7 +451,7 @@ export function App() {
           setSession(s);
           save("tl_session", s);
         }}
-        onFinish={(res) => finishResult(res, session.packageTitle)}
+        onFinish={(res) => finishResult(res, session.packageTitle, session.resultToken ?? "")}
       />
     );
   }
@@ -362,6 +460,8 @@ export function App() {
     return (
       <ResultView
         result={result}
+        participantToken={participantToken}
+        resultToken={resultToken}
         myName={participant?.name ?? name}
         onHome={() => {
           setResult(null);
@@ -608,7 +708,11 @@ export function App() {
           <div className="mx-auto w-full max-w-3xl">
           <HistoryView
             history={history}
-            onOpen={(res) => setResult(res)}
+            participantToken={participantToken}
+            onOpen={(res, token) => {
+              setResult(res);
+              setResultToken(token);
+            }}
             onGoHome={() => setTab("home")}
           />
           </div>
@@ -646,7 +750,10 @@ export function App() {
                   goTab("ranking");
                 } else goTab(nextTab);
               }}
-              onOpenResult={(res) => setResult(res)}
+              onOpenResult={(res) => {
+                setResult(res);
+                setResultToken("");
+              }}
             />
           </div>
         )}
@@ -1806,6 +1913,7 @@ function ExamView(props: {
     mutationFn: () =>
       api.submitAttempt({
         attemptId: session.attemptId,
+        resultToken: session.resultToken ?? "",
         answers: session.answers,
       }),
     onSuccess: (res) => props.onFinish(res),
@@ -2086,6 +2194,8 @@ function ExamView(props: {
 // ---------------------------------------------------------------- Result
 function ResultView(props: {
   result: Result;
+  participantToken: string;
+  resultToken: string;
   myName: string;
   onHome: () => void;
   onRanking: () => void;
@@ -2246,6 +2356,21 @@ function ResultView(props: {
             })}
           </div>
         </section>
+
+        <div className="mt-4">
+          <DownloadResultButton
+            attemptId={result.attemptId}
+            participantToken={props.participantToken}
+            resultToken={props.resultToken}
+            label="Unduh Hasil (PDF)"
+            ariaLabel={`Unduh hasil ${result.packageTitle} sebagai PDF berisi skor, jawaban, kunci, dan pembahasan`}
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1d6ff2] px-4 font-extrabold text-white disabled:opacity-60"
+          />
+          <p className="mt-2 text-center text-xs font-semibold text-[var(--dim)]">
+            PDF berisi skor per subtes, jawabanmu, kunci jawaban, dan
+            pembahasan semua soal — simpan sebagai bahan belajar di rumah.
+          </p>
+        </div>
 
         <div className="mt-4 grid grid-cols-3 gap-2">
           <button
@@ -2517,13 +2642,19 @@ function RankingView(props: {
 // --------------------------------------------------------------- History
 function HistoryView(props: {
   history: HistoryEntry[];
-  onOpen: (res: Result) => void;
+  participantToken: string;
+  onOpen: (res: Result, resultToken: string) => void;
   onGoHome: () => void;
 }) {
   const [error, setError] = useState("");
   const open = useMutation({
-    mutationFn: (attemptId: number) => api.getResult({ attemptId }),
-    onSuccess: (res) => props.onOpen(res),
+    mutationFn: (h: HistoryEntry) =>
+      api.getResult({
+        attemptId: h.attemptId,
+        participantToken: props.participantToken,
+        resultToken: h.resultToken ?? "",
+      }),
+    onSuccess: (res, h) => props.onOpen(res, h.resultToken ?? ""),
     onError: (e) => setError(e.message),
   });
   return (
@@ -2533,7 +2664,7 @@ function HistoryView(props: {
       </h1>
       <p className="mt-1 text-sm text-[var(--dim)]">
         Hasil tryout yang pernah kamu kerjakan. Ketuk untuk melihat
-        pembahasan lagi.
+        pembahasan lagi, atau unduh PDF-nya sebagai bahan belajar di rumah.
       </p>
       {error && (
         <p className="mt-3 text-sm font-semibold text-[var(--red)]">{error}</p>
@@ -2556,40 +2687,54 @@ function HistoryView(props: {
       ) : (
         <div className="mt-5 space-y-2.5">
           {props.history.map((h) => (
-            <button
+            <div
               key={h.attemptId}
-              type="button"
-              disabled={open.isPending}
-              onClick={() => open.mutate(h.attemptId)}
-              aria-label={`Lihat hasil ${h.packageTitle} skor ${h.score}`}
-              className="flex w-full items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-soft p-4 text-left disabled:opacity-60"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-soft p-4"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface-2)]">
-                {h.track === "cpns" ? <Landmark size={20} /> : <GraduationCap size={20} />}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-extrabold">
-                  {h.packageTitle}
+              <button
+                type="button"
+                disabled={open.isPending}
+                onClick={() => open.mutate(h)}
+                aria-label={`Lihat hasil ${h.packageTitle} skor ${h.score}`}
+                className="flex w-full items-center gap-3 text-left disabled:opacity-60"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface-2)]">
+                  {h.track === "cpns" ? <Landmark size={20} /> : <GraduationCap size={20} />}
                 </span>
-                <span className="block text-xs font-semibold text-[var(--dim)]">
-                  {new Date(h.submittedAt).toLocaleString("id-ID", {
-                    dateStyle: "medium",
-                    timeStyle: "short",
-                  })}
-                </span>
-              </span>
-              <span className="tnum text-lg font-extrabold">
-                {h.track === "snbt"
-                  ? snbtEstimate(h.score, h.maxScore)
-                  : h.score}
-                {h.track === "cpns" && (
-                  <span className="text-sm font-semibold text-[var(--dim)]">
-                    /{h.maxScore}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-extrabold">
+                    {h.packageTitle}
                   </span>
-                )}
-              </span>
-              <ChevronRight size={18} className="shrink-0 text-[var(--dim)]" />
-            </button>
+                  <span className="block text-xs font-semibold text-[var(--dim)]">
+                    {new Date(h.submittedAt).toLocaleString("id-ID", {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                    })}
+                  </span>
+                </span>
+                <span className="tnum text-lg font-extrabold">
+                  {h.track === "snbt"
+                    ? snbtEstimate(h.score, h.maxScore)
+                    : h.score}
+                  {h.track === "cpns" && (
+                    <span className="text-sm font-semibold text-[var(--dim)]">
+                      /{h.maxScore}
+                    </span>
+                  )}
+                </span>
+                <ChevronRight size={18} className="shrink-0 text-[var(--dim)]" />
+              </button>
+              <div className="mt-3">
+                <DownloadResultButton
+                  attemptId={h.attemptId}
+                  participantToken={props.participantToken}
+                  resultToken={h.resultToken}
+                  label="Unduh Hasil (PDF)"
+                  ariaLabel={`Unduh hasil ${h.packageTitle} sebagai PDF`}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-[var(--surface-2)] px-4 text-sm font-extrabold text-[#1d6ff2] disabled:opacity-60"
+                />
+              </div>
+            </div>
           ))}
         </div>
       )}
@@ -2600,6 +2745,57 @@ function HistoryView(props: {
 // ---------------------------------------------------------------- Belajar
 type BelajarData = ApiResponse<typeof api, "getBelajar">;
 type BelajarPage = BelajarData["pages"][number];
+
+function MateriPdfCard(props: {
+  materiPdf: BelajarData["materiPdf"];
+  codes: string[];
+  participantToken: string;
+}) {
+  const [error, setError] = useState("");
+  const download = useMutation({
+    mutationFn: () =>
+      api.downloadMateriPdf({
+        codes: props.codes,
+        participantToken: props.participantToken,
+      }),
+    onSuccess: (res) => {
+      setError("");
+      savePdfDownload(res.filename, res.dataBase64);
+    },
+    onError: (e) => setError(e.message),
+  });
+  return (
+    <section className="mt-4 rounded-3xl border border-blue-300 bg-[var(--amber-soft)] p-5">
+      <h2 className="flex items-center gap-2 font-extrabold">
+        <FileText size={19} className="text-[#1d6ff2]" /> {props.materiPdf.title}
+      </h2>
+      <p className="mt-1 text-sm leading-relaxed">{props.materiPdf.description}</p>
+      {props.materiPdf.available ? (
+        <button
+          type="button"
+          disabled={download.isPending}
+          onClick={() => download.mutate()}
+          aria-label="Unduh Materi Lengkap PDF 30 halaman"
+          className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#1d6ff2] px-4 text-sm font-extrabold text-white disabled:opacity-60"
+        >
+          <Download size={16} />
+          {download.isPending ? "Menyiapkan PDF…" : "Unduh Materi Lengkap (PDF)"}
+        </button>
+      ) : (
+        <p className="mt-3 flex items-start gap-2 text-sm font-semibold leading-relaxed">
+          <Lock size={16} className="mt-0.5 shrink-0 text-[var(--amber)]" />
+          <span>
+            PDF materi lengkap khusus peserta Akses Semua, sama seperti materi
+            mendalam dan video pembelajaran.
+          </span>
+        </p>
+      )}
+      {error && (
+        <p className="mt-2 text-sm font-semibold text-[var(--red)]">{error}</p>
+      )}
+    </section>
+  );
+}
 
 function BelajarView(props: {
   track: "cpns" | "snbt";
@@ -2648,6 +2844,9 @@ function BelajarView(props: {
       <BelajarDetail
         page={page}
         member={data.member}
+        materiPdf={data.materiPdf}
+        codes={props.codes}
+        participantToken={props.participantToken}
         unlocked={props.unlocked}
         packages={props.packages}
         onOrder={props.onOrder}
@@ -2685,6 +2884,11 @@ function BelajarView(props: {
           ? ` Akses Semua kamu aktif — materi dan video ${trackLabel} terbuka.`
           : " Daftar topik bisa dilihat semua orang; materi lengkap dan video terbuka dengan Akses Semua sekali bayar."}
       </p>
+      <MateriPdfCard
+        materiPdf={data.materiPdf}
+        codes={props.codes}
+        participantToken={props.participantToken}
+      />
       {!data.member && (
         <BelajarLockCard
           packages={props.packages}
@@ -2810,9 +3014,102 @@ function BelajarLockCard(props: {
   );
 }
 
+function AiVideoSection(props: {
+  aiVideo: NonNullable<BelajarPage["aiVideo"]>;
+}) {
+  const { aiVideo } = props;
+  const [active, setActive] = useState(0);
+  const [started, setStarted] = useState(false);
+  const clip = aiVideo.clips[active];
+  const src = clip ? AI_VIDEO_FILES[clip.key] : undefined;
+  return (
+    <section className="mt-5">
+      <h2 className="flex items-center gap-2 text-lg font-extrabold">
+        <Sparkles size={20} className="text-[var(--amber)]" /> Video Pembelajaran AI
+      </h2>
+      <article className="mt-3 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-soft">
+        <div className="p-4 pb-3">
+          <h3 className="font-extrabold leading-snug">{aiVideo.title}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+            {aiVideo.description}
+          </p>
+        </div>
+        {aiVideo.clips.length === 0 ? (
+          <p className="mx-4 mb-4 flex items-start gap-2 rounded-xl bg-[var(--amber-soft)] px-3.5 py-3 text-sm font-semibold leading-relaxed">
+            <Lock size={16} className="mt-0.5 shrink-0 text-[var(--amber)]" />
+            <span>
+              Video AI ini khusus peserta Akses Semua. Aktifkan akses di bawah
+              untuk memutar Klip 1–6.
+            </span>
+          </p>
+        ) : (
+          <>
+            <div className="mx-auto w-full max-w-[340px] px-4">
+              <div className="aspect-[9/16] w-full overflow-hidden rounded-2xl bg-black">
+                {src && clip && (
+                  <video
+                    key={clip.key}
+                    src={src}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    autoPlay={started}
+                    aria-label={`${aiVideo.title} — ${clip.label}`}
+                    onPlay={() => setStarted(true)}
+                    onEnded={() => {
+                      if (active < aiVideo.clips.length - 1) {
+                        setActive(active + 1);
+                      } else {
+                        setStarted(false);
+                      }
+                    }}
+                    className="h-full w-full object-cover"
+                  />
+                )}
+              </div>
+            </div>
+            <div
+              className="flex flex-wrap justify-center gap-2 p-4"
+              role="group"
+              aria-label={`Pilih klip ${aiVideo.title}`}
+            >
+              {aiVideo.clips.map((c, idx) => (
+                <button
+                  key={c.key}
+                  type="button"
+                  onClick={() => {
+                    setActive(idx);
+                    setStarted(true);
+                  }}
+                  aria-label={`Putar ${c.label} ${aiVideo.title}`}
+                  aria-pressed={idx === active}
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-extrabold ${
+                    idx === active
+                      ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                      : "bg-[var(--surface-2)]"
+                  }`}
+                >
+                  <Play size={14} /> {c.label}
+                </button>
+              ))}
+            </div>
+            <p className="px-4 pb-4 text-center text-xs font-semibold text-[var(--dim)]">
+              {clip ? `${clip.label} dari ${aiVideo.clips.length}` : ""} · klip
+              berikutnya diputar otomatis
+            </p>
+          </>
+        )}
+      </article>
+    </section>
+  );
+}
+
 function BelajarDetail(props: {
   page: BelajarPage;
   member: boolean;
+  materiPdf: BelajarData["materiPdf"];
+  codes: string[];
+  participantToken: string;
   unlocked: Set<string>;
   packages: Pkg[];
   onOrder: (p: Pkg) => void;
@@ -2857,6 +3154,12 @@ function BelajarDetail(props: {
           </div>
         ))}
       </div>
+
+      <MateriPdfCard
+        materiPdf={props.materiPdf}
+        codes={props.codes}
+        participantToken={props.participantToken}
+      />
 
       {open && page.intro && (
         <section className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-soft p-5">
@@ -2991,6 +3294,8 @@ function BelajarDetail(props: {
           </p>
         )}
       </section>
+
+      {page.aiVideo && <AiVideoSection key={page.id} aiVideo={page.aiVideo} />}
 
       {open && page.videos.length > 0 && (
         <section className="mt-5">
@@ -3329,7 +3634,7 @@ function ParticipantView(props: {
       </section>
 
       <ParticipantOrders participant={participant} waAdmin={props.waAdmin} />
-      <ParticipantAttempts participant={participant} onOpenResult={props.onOpenResult} />
+      <ParticipantAttempts participant={participant} token={props.token} onOpenResult={props.onOpenResult} />
 
       <section className="mt-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-soft">
         <h2 className="font-extrabold">Bantuan</h2>
@@ -3662,11 +3967,13 @@ function ParticipantOrders(props: { participant: Participant; waAdmin: string })
 
 function ParticipantAttempts(props: {
   participant: Participant;
+  token: string;
   onOpenResult: (res: Result) => void;
 }) {
   const [error, setError] = useState("");
   const open = useMutation({
-    mutationFn: (attemptId: number) => api.getResult({ attemptId }),
+    mutationFn: (attemptId: number) =>
+      api.getResult({ attemptId, participantToken: props.token }),
     onSuccess: (res) => props.onOpenResult(res),
     onError: (e) => setError(e.message),
   });
@@ -3676,6 +3983,9 @@ function ParticipantAttempts(props: {
       <h2 className="flex items-center gap-2 font-extrabold">
         <History size={18} className="text-[#1d6ff2]" /> Riwayat Tryout Saya
       </h2>
+      <p className="mt-1 text-sm text-[var(--dim)]">
+        Unduh PDF hasil tryoutmu sebagai bahan belajar di rumah.
+      </p>
       {error && <p className="mt-2 text-sm font-semibold text-[var(--red)]">{error}</p>}
       {attempts.length === 0 ? (
         <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">
@@ -3685,38 +3995,51 @@ function ParticipantAttempts(props: {
       ) : (
         <div className="mt-3 space-y-2.5">
           {attempts.slice(0, 10).map((attempt) => (
-            <button
+            <div
               key={attempt.attemptId}
-              type="button"
-              disabled={open.isPending}
-              onClick={() => open.mutate(attempt.attemptId)}
-              aria-label={`Lihat hasil ${attempt.packageTitle} skor ${attempt.score}`}
-              className="flex w-full items-center gap-3 rounded-2xl bg-[var(--surface-2)] p-3.5 text-left disabled:opacity-60"
+              className="rounded-2xl bg-[var(--surface-2)] p-3.5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
-                {attempt.track === "cpns" ? <Landmark size={20} /> : <GraduationCap size={20} />}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-extrabold">{attempt.packageTitle}</span>
-                <span className="block text-xs font-semibold text-[var(--dim)]">
-                  {attempt.submittedAt
-                    ? new Date(attempt.submittedAt).toLocaleString("id-ID", {
-                        dateStyle: "medium",
-                        timeStyle: "short",
-                      })
-                    : ""}
+              <button
+                type="button"
+                disabled={open.isPending}
+                onClick={() => open.mutate(attempt.attemptId)}
+                aria-label={`Lihat hasil ${attempt.packageTitle} skor ${attempt.score}`}
+                className="flex w-full items-center gap-3 text-left disabled:opacity-60"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--surface)]">
+                  {attempt.track === "cpns" ? <Landmark size={20} /> : <GraduationCap size={20} />}
                 </span>
-              </span>
-              <span className="tnum font-extrabold">
-                {attempt.track === "snbt"
-                  ? snbtEstimate(attempt.score, attempt.maxScore)
-                  : attempt.score}
-                {attempt.track === "cpns" && (
-                  <span className="text-sm font-semibold text-[var(--dim)]">/{attempt.maxScore}</span>
-                )}
-              </span>
-              <ChevronRight size={18} className="shrink-0 text-[var(--dim)]" />
-            </button>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-extrabold">{attempt.packageTitle}</span>
+                  <span className="block text-xs font-semibold text-[var(--dim)]">
+                    {attempt.submittedAt
+                      ? new Date(attempt.submittedAt).toLocaleString("id-ID", {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        })
+                      : ""}
+                  </span>
+                </span>
+                <span className="tnum font-extrabold">
+                  {attempt.track === "snbt"
+                    ? snbtEstimate(attempt.score, attempt.maxScore)
+                    : attempt.score}
+                  {attempt.track === "cpns" && (
+                    <span className="text-sm font-semibold text-[var(--dim)]">/{attempt.maxScore}</span>
+                  )}
+                </span>
+                <ChevronRight size={18} className="shrink-0 text-[var(--dim)]" />
+              </button>
+              <div className="mt-3">
+                <DownloadResultButton
+                  attemptId={attempt.attemptId}
+                  participantToken={props.token}
+                  label="Unduh Hasil (PDF)"
+                  ariaLabel={`Unduh hasil ${attempt.packageTitle} sebagai PDF`}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-[var(--surface)] px-4 text-sm font-extrabold text-[#1d6ff2] disabled:opacity-60"
+                />
+              </div>
+            </div>
           ))}
         </div>
       )}

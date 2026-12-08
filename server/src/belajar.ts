@@ -37,6 +37,39 @@ export type BelajarPage = {
   syncNote?: string;
 };
 
+/**
+ * Video pembelajaran AI buatan Tryout Lulus (tutor AI, 6 klip ±10 detik per
+ * video). Berkas MP4-nya aset klien (client/src/assets/videos/); daftar klip
+ * hanya dikirim server ke peserta Akses Semua, sama seperti video YouTube
+ * dan materi mendalam. Kunci klip dipetakan klien ke berkas asetnya.
+ */
+export type BelajarAiVideo = {
+  title: string;
+  description: string;
+  clips: { key: string; label: string }[];
+};
+
+export const BELAJAR_AI_VIDEOS: Record<string, BelajarAiVideo> = {
+  tiu: {
+    title: "TIU — Deret Angka",
+    description:
+      "Video pembelajaran AI Tryout Lulus: tutor menjelaskan cara membaca pola deret angka dengan gaya cerita santai. Putar Klip 1–6 berurutan (total ±1 menit).",
+    clips: [1, 2, 3, 4, 5, 6].map((n) => ({
+      key: `tiu-deret-angka-klip-${n}`,
+      label: `Klip ${n}`,
+    })),
+  },
+  twk: {
+    title: "TWK — Pancasila & UUD 1945",
+    description:
+      "Video pembelajaran AI Tryout Lulus: tutor menjelaskan Pancasila dan UUD 1945 dengan gaya cerita santai. Putar Klip 1–6 berurutan (total ±1 menit).",
+    clips: [1, 2, 3, 4, 5, 6].map((n) => ({
+      key: `twk-pancasila-klip-${n}`,
+      label: `Klip ${n}`,
+    })),
+  },
+};
+
 export const BELAJAR_PAGES: BelajarPage[] = [
   {
     id: "twk",
