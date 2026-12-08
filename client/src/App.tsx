@@ -1117,11 +1117,19 @@ function HomeView(props: {
   const totalTopics = cpnsPages.reduce((n, pg) => n + pg.topics.length, 0);
   const doneTopics = cpnsPages.reduce((n, pg) => n + (progress[pg.id]?.length ?? 0), 0);
   const belajarPct = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
-  const hist = props.history.filter((h) => h.track === "cpns");
+  // Riwayat diurutkan dari yang paling baru. Statistik Dashboard tetap
+  // khusus CPNS (hist/last), tetapi "skor terakhir" dan Pengingat memakai
+  // tryout paling baru dari semua jalur (termasuk SKB) supaya nama paketnya
+  // tidak tertukar dengan tryout CPNS yang lebih lama.
+  const sortedHistory = [...props.history].sort((a, b) =>
+    b.submittedAt.localeCompare(a.submittedAt),
+  );
+  const hist = sortedHistory.filter((h) => h.track === "cpns");
   const pctOf = (h: HistoryEntry) => (h.maxScore ? Math.round((h.score / h.maxScore) * 100) : 0);
   const avgPct = hist.length ? Math.round(hist.reduce((n, h) => n + pctOf(h), 0) / hist.length) : 0;
   const bestPct = hist.length ? Math.max(...hist.map(pctOf)) : 0;
   const last = hist[0];
+  const lastOverall = sortedHistory[0];
   const hour = new Date().getHours();
   const greeting = hour < 11 ? "Selamat pagi" : hour < 15 ? "Selamat siang" : hour < 19 ? "Selamat sore" : "Selamat malam";
   const query = props.searchQuery.trim().toLowerCase();
@@ -1171,8 +1179,8 @@ function HomeView(props: {
               Fokus SKD CPNS: TWK, TIU, dan TKP seperti ujian aslinya, sampai lulus.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
-              {hist.length > 0
-                ? <>Kamu sudah mengikuti <b>{hist.length} tryout</b>{last ? <> · skor terakhir <b>{last.score}/{last.maxScore}</b> ({last.packageTitle})</> : null}.</>
+              {sortedHistory.length > 0
+                ? <>Kamu sudah mengikuti <b>{sortedHistory.length} tryout</b>{lastOverall ? <> · skor terakhir <b>{lastOverall.score}/{lastOverall.maxScore}</b> ({lastOverall.packageTitle})</> : null}.</>
                 : <>Mulai dari tryout CPNS gratis, lalu perdalam lewat menu Belajar CPNS yang tersinkron dengan soalnya.</>}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -1220,8 +1228,8 @@ function HomeView(props: {
       {/* Statistik */}
       <section aria-label="Statistik belajarmu" className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
         {[
-          { label: "Tryout CPNS Diikuti", value: String(hist.length), sub: hist.length ? `Terakhir: ${last?.packageTitle ?? "-"}` : "Belum ada, mulai yang gratis", icon: ClipboardList, spark: hist.slice(0, 8).reverse().map(pctOf), color: "#1d6ff2" },
-          { label: "Skor Rata-rata", value: hist.length ? `${avgPct}%` : "-", sub: "Dari semua tryout selesai", icon: BarChart3, spark: hist.slice(0, 8).reverse().map(pctOf), color: "#16a34a" },
+          { label: "Tryout CPNS Diikuti", value: String(hist.length), sub: hist.length ? `Terakhir CPNS: ${last?.packageTitle ?? "-"}` : "Belum ada, mulai yang gratis", icon: ClipboardList, spark: hist.slice(0, 8).reverse().map(pctOf), color: "#1d6ff2" },
+          { label: "Skor Rata-rata", value: hist.length ? `${avgPct}%` : "-", sub: "Dari semua tryout CPNS selesai", icon: BarChart3, spark: hist.slice(0, 8).reverse().map(pctOf), color: "#16a34a" },
           { label: "Peringkat Terbaik", value: bestRank ? `#${bestRank}` : "-", sub: hist.length ? `Skor terbaik ${bestPct}% · ${data.stats.totalParticipants} peserta` : "Selesaikan tryout untuk masuk ranking", icon: Trophy, spark: hist.slice(0, 8).reverse().map((h) => h.score), color: "#7c5cf0" },
           { label: "Materi Selesai", value: `${doneTopics}/${totalTopics || "-"}`, sub: totalTopics ? `${belajarPct}% topik Belajar CPNS tuntas` : "Memuat topik Belajar CPNS…", icon: BookOpen, spark: [0, doneTopics], color: "#f59e0b" },
         ].map((card) => (
@@ -1262,7 +1270,7 @@ function HomeView(props: {
           <h2 className="flex items-center gap-2 font-extrabold"><BarChart3 size={18} className="text-[#1d6ff2]" /> Performa per Subtes</h2>
           {last?.subscores?.length ? (
             <>
-              <p className="mt-1 text-xs font-semibold text-[var(--dim)]">Dari tryout terakhir: {last.packageTitle}</p>
+              <p className="mt-1 text-xs font-semibold text-[var(--dim)]">Dari tryout CPNS terakhir: {last.packageTitle}</p>
               <div className="mt-4 flex h-36 items-end gap-3" role="img" aria-label={last.subscores.map((x) => `${x.name} ${x.score} dari ${x.maxScore}`).join(", ")}>
                 {last.subscores.map((x) => {
                   const pct = x.maxScore ? Math.round((x.score / x.maxScore) * 100) : 0;
@@ -1461,7 +1469,7 @@ function HomeView(props: {
         <ol className="mt-3 space-y-3">
           {[
             weakest
-              ? { title: `Perdalam materi ${weakest.name}`, sub: "Subtes terlemah di tryout terakhirmu", onClick: props.onGoBelajar }
+              ? { title: `Perdalam materi ${weakest.name}`, sub: "Subtes terlemah di tryout CPNS terakhirmu", onClick: props.onGoBelajar }
               : { title: "Baca materi satu subtes CPNS", sub: "Mulai dari menu Belajar CPNS", onClick: props.onGoBelajar },
             { title: hist.length ? "Ulangi tryout & naikkan skor" : "Kerjakan tryout gratis pertama", sub: "Jalur CPNS · SKD", onClick: () => document.getElementById("paket-tryout")?.scrollIntoView({ behavior: "smooth" }) },
             { title: "Cek posisi rankingmu", sub: "Bandingkan dengan peserta lain", onClick: () => props.onNavigate("ranking") },
@@ -1487,12 +1495,12 @@ function HomeView(props: {
               Pesanan {pend.packageTitle} menunggu konfirmasi admin (kode {pend.code}).
             </li>
           ))}
-          {last && (
+          {lastOverall && (
             <li className="rounded-2xl bg-[var(--surface-2)] px-3.5 py-3">
-              Tryout terakhir: {last.packageTitle} · skor {last.score}/{last.maxScore}.
+              Tryout terakhir: {lastOverall.packageTitle} · skor {lastOverall.score}/{lastOverall.maxScore}.
             </li>
           )}
-          {!data.announcement && pending.length === 0 && !last && (
+          {!data.announcement && pending.length === 0 && !lastOverall && (
             <li className="rounded-2xl bg-[var(--surface-2)] px-3.5 py-3 text-[var(--dim)]">
               Belum ada pengingat. Mulai tryout gratis pertamamu hari ini.
             </li>
