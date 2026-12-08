@@ -15,6 +15,7 @@ import { SKB_BATCH5_EXAMS } from "./questions-skb-batch5";
 import { SKB_BATCH6_EXAMS } from "./questions-skb-batch6";
 import { SKB_BATCH7_EXAMS } from "./questions-skb-batch7";
 import { SKB_BATCH8_EXAMS } from "./questions-skb-batch8";
+import { SKB_BATCH9_EXAMS } from "./questions-skb-batch9";
 
 type Raw = [string, string[], number, string];
 
@@ -684,4 +685,6 @@ export const SKB_EXAMS: Record<string, ExamDef> = {
   ...SKB_BATCH7_EXAMS,
   // Batch 8 — Pangan & Kelautan (questions-skb-batch8.ts)
   ...SKB_BATCH8_EXAMS,
+  // Batch 9 — Koperasi + Generasi Unggul (questions-skb-batch9.ts)
+  ...SKB_BATCH9_EXAMS,
 };

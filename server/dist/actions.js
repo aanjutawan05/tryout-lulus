@@ -12612,7 +12612,7 @@ var POPT_KHUSUS = [
 ];
 var POPT_FREE = [
   ["OPT adalah \u2026", ["Organisme Pengganggu Tumbuhan", "Organisasi Petani", "Obat Tanaman", "Organisme Tanah", "Operasi Terpadu"], 0, "OPT."],
-  ["DPI adalah \u2026", ["Dampak Perubahan Iklim", "Daftar Pestisida", "Daerah Intensif", "Dosis Ideal", "Data Produksi"], 0, "Dampak Perubahan Iklim."],
+  ["DPI adalah \u2026", ["Dampak Perubahan Iklim", "Daftar Pestisida", "Daerah Intensif", "Dosis Ideal", "Data Produksi"], 0, "DPI adalah Dampak Perubahan Iklim. Menurut definisi resmi Petunjuk Teknis Perlindungan Tanaman Pangan dari Gangguan OPT dan DPI (Kementan, 2018) dan Petunjuk Teknis Pengamatan dan Pelaporan OPT-DPI 2021, DPI adalah dampak sebagai akibat perubahan rata-rata unsur iklim (kenaikan temperatur, perubahan pola curah hujan dan angin) dan perubahan variabilitas iklim, meliputi banjir, kekeringan, bencana alam, dan gangguan fisiologis tanaman; penanganannya melalui PPDPI (Penerapan Penanganan Dampak Perubahan Iklim). Jadi DPI bukan daftar pestisida."],
   ["OPT mencakup organisme berupa \u2026", ["Hama penyakit gulma", "Serangga saja", "Jamur saja", "Gulma saja", "Tikus saja"], 0, "Hama penyakit gulma."],
   ["Karantina tumbuhan mencegah \u2026", ["Masuk OPT karantina", "Impor benih sakit", "Harga pupuk", "Pelatihan saja", "Irigasi"], 0, "Cegah OPTK."],
   ["Varietas tahan bermanfaat \u2026", ["Kurangi serangan OPT", "Tambah serangan", "Hilang kebutuhan air", "Tambah gulma", "Tanpa pengaruh"], 0, "Kurangi OPT."],
@@ -12653,7 +12653,7 @@ var SKB_BATCH8_EXAMS = {
   "skb-pengendali-opt": { track: "skb", durationMin: 90, questions: [...mk7(UMUM7, POPT_UMUM), ...mk7(KHUSUS7, POPT_KHUSUS)] }
 };
 
-// src/questions-skb.ts
+// src/questions-skb-batch9.ts
 function shuffled8(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
@@ -12680,6 +12680,300 @@ var mk8 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => 
 });
 var UMUM8 = "Kemampuan Umum";
 var KHUSUS8 = "Kemampuan Khusus";
+var KOP_UMUM = [
+  ["Menurut UU 25/1992, koperasi adalah \u2026", ["Badan usaha yang beranggotakan orang-seorang atau badan hukum koperasi dengan melandaskan kegiatannya berdasarkan prinsip koperasi dan asas kekeluargaan", "Perusahaan perseorangan yang modalnya dari satu pemilik", "Badan usaha milik negara yang sahamnya diperjualbelikan di bursa", "Perkumpulan dagang yang keuntungan dibagi menurut besar modal", "Lembaga keuangan yang hanya melayani nasabah bukan anggota"], 0, "UU 25/1992: koperasi beranggotakan orang/badan hukum koperasi, berprinsip koperasi, berasas kekeluargaan."],
+  ["Asas koperasi menurut UU 25/1992 adalah \u2026", ["Kekeluargaan", "Individualisme", "Persaingan bebas", "Kapitalisme", "Sentralisme"], 0, "Asas koperasi adalah kekeluargaan."],
+  ["Berikut ini yang termasuk prinsip koperasi adalah \u2026", ["Keanggotaan bersifat sukarela dan terbuka", "Keanggotaan wajib bagi semua warga", "Pengelolaan ditentukan pemilik modal terbesar", "SHU dibagi menurut besar simpanan saja", "Koperasi bergantung pada bantuan pemerintah"], 0, "Prinsip koperasi: keanggotaan sukarela dan terbuka."],
+  ["Prinsip pengelolaan koperasi dilakukan secara \u2026", ["Demokratis, satu anggota satu suara", "Oleh anggota dengan modal terbesar", "Oleh pemerintah daerah", "Oleh pengurus tanpa rapat anggota", "Berdasarkan jumlah simpanan sukarela"], 0, "Pengelolaan demokratis: satu anggota satu suara."],
+  ["Pembagian sisa hasil usaha (SHU) kepada anggota dilakukan \u2026", ["Secara adil sebanding dengan besarnya jasa usaha masing-masing anggota", "Sama rata tanpa memperhatikan jasa usaha", "Menurut besar modal yang disetor saja", "Hanya untuk pengurus dan pengawas", "Seluruhnya untuk dana cadangan"], 0, "SHU dibagi adil sebanding jasa usaha anggota."],
+  ["Prinsip balas jasa terhadap modal dalam koperasi bersifat \u2026", ["Terbatas", "Tidak terbatas mengikuti pasar", "Sebesar-besarnya untuk pemodal", "Ditentukan bank sentral", "Sama dengan dividen saham"], 0, "Balas jasa modal dalam koperasi terbatas."],
+  ["Kemandirian sebagai prinsip koperasi berarti koperasi \u2026", ["Mampu berdiri sendiri tanpa bergantung pada pihak lain", "Tidak boleh bekerja sama dengan koperasi lain", "Menolak semua bantuan pemerintah", "Tidak memerlukan anggota", "Bebas dari pengawasan"], 0, "Kemandirian berarti mampu berdiri sendiri; kerja sama antar koperasi tetap prinsip tersendiri."],
+  ["Pendidikan perkoperasian sebagai prinsip koperasi bertujuan \u2026", ["Meningkatkan pengetahuan anggota, pengurus, pengawas, dan karyawan tentang koperasi", "Mengganti pendidikan formal anggota", "Melatih anggota bersaing dengan koperasi lain", "Menghapus rapat anggota", "Menyiapkan koperasi menjadi perusahaan terbuka"], 0, "Pendidikan perkoperasian meningkatkan pemahaman insan koperasi."],
+  ["Perangkat organisasi koperasi terdiri atas \u2026", ["Rapat Anggota, Pengurus, dan Pengawas", "Direksi, Komisaris, dan Pemegang Saham", "Ketua, Bendahara, dan Kasir", "Rapat Anggota dan Manajer saja", "Pengurus dan karyawan"], 0, "Perangkat organisasi: Rapat Anggota, Pengurus, Pengawas."],
+  ["Pemegang kekuasaan tertinggi dalam koperasi adalah \u2026", ["Rapat Anggota", "Pengurus", "Pengawas", "Manajer", "Pemerintah"], 0, "Rapat Anggota pemegang kekuasaan tertinggi."],
+  ["Pengurus koperasi dipilih dari dan oleh \u2026", ["Anggota dalam Rapat Anggota", "Pemerintah daerah", "Pengawas", "Karyawan koperasi", "Bank pemberi pinjaman"], 0, "Pengurus dipilih dari dan oleh anggota dalam Rapat Anggota."],
+  ["Tugas Pengawas koperasi sebagai perangkat organisasi antara lain \u2026", ["Melakukan pengawasan terhadap pelaksanaan kebijakan dan pengelolaan koperasi", "Mengelola usaha koperasi sehari-hari", "Menetapkan anggaran dasar sendiri", "Mengesahkan badan hukum koperasi", "Menentukan harga jual produk"], 0, "Pengawas mengawasi kebijakan dan pengelolaan; pengelolaan harian tugas Pengurus."],
+  ["Modal sendiri koperasi berasal dari \u2026", ["Simpanan pokok, simpanan wajib, dana cadangan, dan hibah", "Pinjaman bank dan obligasi", "Simpanan sukarela anggota saja", "Anggaran pendapatan belanja daerah", "Saham yang dijual ke publik"], 0, "Modal sendiri: simpanan pokok, wajib, dana cadangan, hibah."],
+  ["Simpanan pokok anggota koperasi bersifat \u2026", ["Dibayar sekali saat masuk menjadi anggota dan tidak dapat diambil selama masih menjadi anggota", "Dibayar tiap bulan sesuai kemampuan", "Dapat ditarik kapan saja seperti tabungan", "Hanya untuk anggota pendiri", "Merupakan pinjaman anggota kepada koperasi berbunga pasar"], 0, "Simpanan pokok dibayar sekali saat masuk, tidak diambil selama menjadi anggota."],
+  ["Simpanan wajib anggota koperasi adalah \u2026", ["Simpanan yang wajib dibayar anggota dalam waktu dan kesempatan tertentu, tidak dapat diambil selama masih menjadi anggota", "Tabungan bebas yang dapat ditarik setiap hari", "Iuran sukarela untuk kegiatan sosial", "Dana cadangan dari SHU", "Pinjaman dari koperasi lain"], 0, "Simpanan wajib dibayar berkala dan tidak diambil selama menjadi anggota."],
+  ["Dana cadangan koperasi dibentuk dari \u2026", ["Penyisihan SHU untuk memupuk modal sendiri dan menutup kerugian", "Simpanan pokok anggota baru", "Pinjaman pemerintah", "Hasil penjualan aset anggota", "Iuran pendaftaran"], 0, "Dana cadangan dari penyisihan SHU."],
+  ["Modal pinjaman koperasi dapat berasal dari \u2026", ["Anggota, koperasi lain, bank dan lembaga keuangan lain, penerbitan obligasi, dan sumber lain yang sah", "Hanya dari simpanan pokok", "Hanya dari dana cadangan", "Penjualan saham ke publik", "Pajak anggota"], 0, "UU 25/1992 mengatur sumber modal pinjaman koperasi."],
+  ["SHU koperasi adalah \u2026", ["Pendapatan koperasi yang diperoleh dalam satu tahun buku dikurangi biaya, penyusutan, dan kewajiban lain termasuk pajak", "Seluruh simpanan anggota", "Keuntungan sebelum dikurangi biaya", "Dana cadangan tahun sebelumnya", "Pinjaman yang belum dibayar"], 0, "SHU = pendapatan dikurangi biaya, penyusutan, kewajiban, pajak dalam satu tahun buku."],
+  ["Jenis koperasi berdasarkan kesamaan kegiatan dan kepentingan ekonomi anggotanya antara lain \u2026", ["Koperasi konsumen, produsen, jasa, simpan pinjam, dan serba usaha", "Koperasi terbuka dan tertutup saja", "Koperasi negara dan swasta", "Koperasi primer dan sekunder saja", "Koperasi besar dan kecil saja"], 0, "Jenis koperasi: konsumen, produsen, jasa, simpan pinjam, serba usaha."],
+  ["Koperasi primer adalah koperasi yang didirikan oleh dan beranggotakan \u2026", ["Orang-seorang", "Badan hukum koperasi", "Pemerintah daerah", "Perusahaan swasta", "Lembaga keuangan"], 0, "Koperasi primer beranggotakan orang-seorang; sekunder beranggotakan badan hukum koperasi."],
+  ["Koperasi sekunder adalah koperasi yang didirikan oleh dan beranggotakan \u2026", ["Badan hukum koperasi", "Orang-seorang", "Karyawan satu perusahaan", "Warga satu desa", "Nasabah bank"], 0, "Koperasi sekunder beranggotakan badan hukum koperasi."],
+  ["Koperasi memperoleh status badan hukum setelah \u2026", ["Akta pendiriannya disahkan oleh Pemerintah (Menteri yang membidangi koperasi)", "Rapat anggota pertama selesai", "Mendapat pinjaman bank", "Memiliki kantor sendiri", "Anggotanya mencapai seratus orang"], 0, "Status badan hukum setelah akta pendirian disahkan Pemerintah."],
+  ["Anggaran dasar koperasi sekurang-kurangnya memuat antara lain \u2026", ["Nama dan tempat kedudukan, maksud dan tujuan, ketentuan keanggotaan, perangkat organisasi, dan permodalan", "Harga jual semua produk", "Nama nasabah pinjaman", "Jadwal piket karyawan", "Daftar pemasok barang"], 0, "AD memuat identitas, tujuan, keanggotaan, perangkat organisasi, permodalan, dll."],
+  ["Rapat Anggota Tahunan (RAT) koperasi diselenggarakan \u2026", ["Paling sedikit satu kali dalam satu tahun buku", "Setiap bulan", "Hanya saat koperasi merugi", "Lima tahun sekali", "Hanya atas permintaan pemerintah"], 0, "RAT paling sedikit sekali setahun."],
+  ["Dalam RAT, Pengurus menyampaikan \u2026", ["Laporan pertanggungjawaban pengelolaan koperasi termasuk laporan keuangan", "Rencana pembubaran koperasi", "Daftar harga pasar", "Permohonan pinjaman anggota", "Usulan perubahan undang-undang"], 0, "RAT membahas laporan pertanggungjawaban Pengurus."],
+  ["Fungsi dan peran koperasi menurut UU 25/1992 antara lain \u2026", ["Membangun dan mengembangkan potensi ekonomi anggota dan masyarakat untuk meningkatkan kesejahteraan ekonomi dan sosialnya", "Menggantikan peran bank sentral", "Mengatur harga kebutuhan pokok nasional", "Menarik pajak dari anggota", "Mengawasi perusahaan swasta"], 0, "Koperasi membangun potensi ekonomi anggota dan masyarakat."],
+  ["Koperasi simpan pinjam adalah koperasi yang kegiatan usahanya \u2026", ["Menghimpun simpanan dan menyalurkan pinjaman kepada anggota", "Menjual barang konsumsi kepada umum", "Memproduksi barang untuk anggota", "Menyediakan jasa transportasi", "Mengelola pasar tradisional"], 0, "KSP menghimpun simpanan dan menyalurkan pinjaman kepada anggota."],
+  ["Pembubaran koperasi dapat dilakukan berdasarkan \u2026", ["Keputusan Rapat Anggota atau keputusan Pemerintah sesuai ketentuan peraturan perundang-undangan", "Keputusan pengurus sendiri", "Permintaan satu orang anggota", "Keputusan bank pemberi pinjaman", "Hasil audit internal"], 0, "Pembubaran berdasarkan keputusan Rapat Anggota atau Pemerintah."],
+  ["PP 7/2021 mengatur tentang \u2026", ["Kemudahan, perlindungan, dan pemberdayaan koperasi dan usaha mikro, kecil, dan menengah", "Pengawasan koperasi oleh pemerintah daerah", "Pajak penghasilan koperasi", "Pembentukan kementerian koperasi", "Standar akuntansi koperasi"], 0, "PP 7/2021: kemudahan, perlindungan, pemberdayaan koperasi dan UMKM."],
+  ["Perizinan berusaha koperasi saat ini dilakukan melalui \u2026", ["Sistem perizinan berusaha berbasis risiko (OSS)", "Surat izin manual dari camat", "Persetujuan rapat anggota saja", "Izin dari bank Indonesia", "Tanpa perizinan sama sekali"], 0, "Perizinan berusaha berbasis risiko melalui OSS."],
+  ["Permenkop UKM 9/2020 mengatur tentang \u2026", ["Pengawasan koperasi", "Pembentukan koperasi desa", "Pajak koperasi", "Standar laporan keuangan", "Pemilihan pengurus koperasi"], 0, "Permenkop UKM 9/2020 tentang Pengawasan Koperasi."],
+  ["Pengawasan koperasi oleh Pemerintah bertujuan antara lain \u2026", ["Memastikan koperasi berjalan sesuai peraturan perundang-undangan dan prinsip koperasi serta melindungi anggota dan masyarakat", "Mengambil alih pengelolaan koperasi", "Menentukan pengurus koperasi", "Menetapkan harga produk koperasi", "Menggantikan peran Rapat Anggota"], 0, "Pengawasan pemerintah memastikan kepatuhan dan melindungi anggota/masyarakat."],
+  ["Pengawasan koperasi oleh Pemerintah dilakukan oleh \u2026", ["Menteri, gubernur, dan bupati/wali kota sesuai kewenangan wilayahnya", "Kepolisian", "Bank Indonesia", "Dewan Perwakilan Rakyat", "Pengurus koperasi lain"], 0, "Pengawasan pemerintah oleh Menteri/gubernur/bupati-wali kota sesuai kewenangan."],
+  ["Pengawas Koperasi sebagai jabatan fungsional bertugas \u2026", ["Melakukan pengawasan koperasi sesuai ketentuan peraturan perundang-undangan", "Menjadi pengurus koperasi yang diawasi", "Memberi pinjaman kepada koperasi", "Mengesahkan akta pendirian semua koperasi", "Menjadi anggota setiap koperasi"], 0, "Jabatan fungsional Pengawas Koperasi melakukan pengawasan koperasi."],
+  ["Perbedaan Pengawas (perangkat organisasi) dan Pengawas Koperasi (jabatan fungsional) adalah \u2026", ["Pengawas perangkat organisasi berasal dari anggota dan mengawasi internal koperasi, sedangkan Pengawas Koperasi adalah aparatur pemerintah yang melakukan pengawasan eksternal", "Keduanya sama persis", "Pengawas perangkat organisasi adalah pegawai kementerian", "Pengawas Koperasi dipilih dalam RAT", "Pengawas perangkat organisasi memberi sanksi administratif"], 0, "Pengawas internal dari anggota; Pengawas Koperasi aparatur pemerintah (eksternal)."],
+  ["Manajemen perkoperasian yang baik ditandai antara lain oleh \u2026", ["Perencanaan, pengorganisasian, pelaksanaan, dan pengendalian yang transparan dan akuntabel kepada anggota", "Keputusan sepihak pengurus tanpa laporan", "Tidak adanya pencatatan keuangan", "Pembagian SHU tanpa RAT", "Pengelolaan tanpa anggaran dasar"], 0, "Manajemen baik: POAC transparan dan akuntabel."],
+  ["Tata kelola koperasi yang baik (good cooperative governance) menekankan \u2026", ["Transparansi, akuntabilitas, tanggung jawab, kemandirian, dan kewajaran", "Kerahasiaan laporan dari anggota", "Dominasi pengurus atas anggota", "Keuntungan sebesar-besarnya tanpa aturan", "Penghindaran audit"], 0, "Prinsip tata kelola: transparansi, akuntabilitas, tanggung jawab, kemandirian, kewajaran."],
+  ["Rencana kerja dan rencana anggaran pendapatan dan belanja koperasi ditetapkan oleh \u2026", ["Rapat Anggota", "Pengawas", "Manajer", "Pemerintah daerah", "Akuntan publik"], 0, "Rencana kerja dan RAPBK ditetapkan Rapat Anggota."],
+  ["Laporan keuangan koperasi sekurang-kurangnya terdiri atas \u2026", ["Neraca, perhitungan hasil usaha, dan penjelasan atas dokumen tersebut", "Daftar anggota dan daftar hadir RAT", "Buku kas harian saja", "Rekening koran bank", "Daftar inventaris kantor"], 0, "Laporan keuangan: neraca, perhitungan hasil usaha, penjelasan."],
+  ["Audit laporan keuangan koperasi bertujuan \u2026", ["Memberikan opini atas kewajaran penyajian laporan keuangan", "Menentukan besar SHU anggota", "Mengganti RAT", "Menetapkan pengurus baru", "Menghitung pajak anggota"], 0, "Audit memberi opini kewajaran laporan keuangan."],
+  ["Nomor Induk Koperasi (NIK) berfungsi sebagai \u2026", ["Identitas resmi koperasi dalam pendataan dan pembinaan koperasi", "Nomor rekening koperasi", "Nomor pajak pengurus", "Kode pinjaman anggota", "Nomor izin usaha perdagangan"], 0, "NIK adalah identitas resmi koperasi untuk pendataan/pembinaan."],
+  ["Keanggotaan koperasi bersifat \u2026", ["Sukarela dan terbuka bagi setiap warga negara Indonesia yang mampu melakukan tindakan hukum dan memenuhi syarat AD", "Wajib bagi seluruh warga desa", "Hanya untuk pegawai negeri", "Diturunkan dari orang tua", "Ditentukan pemerintah"], 0, "Keanggotaan sukarela dan terbuka sesuai syarat AD."],
+  ["Anggota koperasi berkewajiban antara lain \u2026", ["Mematuhi AD/ART dan keputusan Rapat Anggota serta berpartisipasi dalam kegiatan usaha koperasi", "Menjadi pengurus secara bergiliran wajib", "Menjamin pinjaman anggota lain", "Membayar pajak koperasi", "Mengawasi pemerintah"], 0, "Kewajiban anggota: patuh AD/ART/keputusan RA dan berpartisipasi."],
+  ["Anggota koperasi berhak antara lain \u2026", ["Menghadiri, menyatakan pendapat, dan memberikan suara dalam Rapat Anggota serta memperoleh SHU sesuai jasa usaha", "Menentukan sendiri besar SHU-nya", "Mengambil simpanan pokok kapan saja", "Menunjuk pengurus tanpa rapat", "Menolak semua keputusan RAT"], 0, "Hak anggota termasuk suara di RA dan SHU sesuai jasa usaha."],
+  ["Seorang anggota yang berhenti dari koperasi berhak \u2026", ["Memperoleh kembali simpanan pokok dan wajibnya sesuai ketentuan AD/ART setelah kewajiban diselesaikan", "Mengambil dana cadangan koperasi", "Membawa aset koperasi", "Menuntut SHU tahun berikutnya", "Membubarkan koperasi"], 0, "Anggota berhenti memperoleh kembali simpanan pokok/wajib sesuai AD/ART."],
+  ["Penggabungan (merger) koperasi adalah \u2026", ["Dua koperasi atau lebih bergabung menjadi satu koperasi dengan tetap mempertahankan salah satu badan hukum", "Satu koperasi memecah diri menjadi dua", "Koperasi berubah menjadi PT", "Koperasi dibubarkan pemerintah", "Anggota berpindah koperasi"], 0, "Merger: bergabung mempertahankan salah satu badan hukum."],
+  ["Peleburan koperasi berbeda dari penggabungan karena \u2026", ["Dua koperasi atau lebih melebur membentuk koperasi baru dan badan hukum lama bubar", "Tidak memerlukan Rapat Anggota", "Hanya untuk koperasi simpan pinjam", "Dilakukan pemerintah sepihak", "Anggota kehilangan simpanannya"], 0, "Peleburan membentuk koperasi baru; badan hukum lama bubar."],
+  ["Koperasi yang tidak aktif dan tidak melaksanakan RAT berturut-turut dapat \u2026", ["Dibina dan bila memenuhi ketentuan dapat dibubarkan oleh Pemerintah", "Otomatis menjadi perusahaan daerah", "Mendapat tambahan modal wajib", "Berubah menjadi koperasi sekunder", "Dibebaskan dari pengawasan"], 0, "Koperasi tidak aktif dibina dan dapat dibubarkan sesuai ketentuan."],
+  ["Sanksi administratif dalam pengawasan koperasi dapat berupa antara lain \u2026", ["Teguran tertulis, pembekuan kegiatan usaha, hingga pencabutan izin sesuai ketentuan", "Pidana penjara langsung oleh pengawas", "Penyitaan aset anggota", "Pembubaran tanpa prosedur", "Denda kepada seluruh anggota"], 0, "Sanksi administratif bertahap sesuai ketentuan; bukan pidana oleh pengawas."],
+  ["Kebijakan pengawasan koperasi diarahkan untuk \u2026", ["Mewujudkan koperasi yang sehat, kuat, mandiri, dan tangguh serta melindungi anggota dan masyarakat", "Mengurangi jumlah koperasi", "Menjadikan koperasi milik pemerintah", "Menghapus prinsip demokrasi koperasi", "Memusatkan usaha pada koperasi besar saja"], 0, "Pengawasan mewujudkan koperasi sehat, kuat, mandiri, tangguh."]
+];
+var KOP_KHUSUS = [
+  ["Pemeriksaan koperasi oleh Pengawas Koperasi bertujuan \u2026", ["Menilai kepatuhan, kelembagaan, usaha, dan keuangan koperasi serta memberikan rekomendasi perbaikan", "Mencari kesalahan untuk menghukum anggota", "Mengambil alih usaha koperasi", "Menentukan besar pinjaman anggota", "Mengganti audit akuntan publik dalam semua hal"], 0, "Pemeriksaan menilai kepatuhan dan kinerja serta memberi rekomendasi."],
+  ["Ruang lingkup pemeriksaan koperasi meliputi antara lain \u2026", ["Kelembagaan, usaha, dan keuangan koperasi", "Hanya kas kecil", "Hanya daftar anggota", "Kehidupan pribadi pengurus", "Harga pasar produk anggota"], 0, "Ruang lingkup: kelembagaan, usaha, keuangan."],
+  ["Pemeriksaan kelembagaan koperasi memeriksa antara lain \u2026", ["Badan hukum, AD/ART, keanggotaan, perangkat organisasi, dan pelaksanaan RAT", "Kualitas produk dagangan saja", "Cuaca di lokasi koperasi", "Kendaraan pribadi pengurus", "Iklan koperasi di media sosial"], 0, "Kelembagaan: badan hukum, AD/ART, anggota, perangkat, RAT."],
+  ["Pemeriksaan usaha koperasi memeriksa antara lain \u2026", ["Kegiatan usaha, pelayanan kepada anggota, dan kepatuhan perizinan usaha", "Hobi anggota", "Jumlah kendaraan pengurus", "Warna gedung kantor", "Jadwal libur karyawan saja"], 0, "Usaha: kegiatan, pelayanan anggota, perizinan."],
+  ["Pemeriksaan keuangan koperasi memeriksa antara lain \u2026", ["Laporan keuangan, permodalan, simpanan, pinjaman, dan SHU", "Keuangan pribadi anggota", "Anggaran pemerintah daerah", "Harga saham di bursa", "Rekening pribadi pengawas"], 0, "Keuangan: laporan, modal, simpanan, pinjaman, SHU."],
+  ["Tahap awal pemeriksaan koperasi adalah \u2026", ["Perencanaan pemeriksaan berdasarkan data dan risiko koperasi", "Langsung memberi sanksi", "Menyusun laporan hasil pemeriksaan", "Memantau tindak lanjut", "Membubarkan koperasi"], 0, "Pemeriksaan diawali perencanaan berbasis data/risiko."],
+  ["Surat tugas pemeriksaan berfungsi \u2026", ["Memberi kewenangan resmi kepada tim pemeriksa untuk melakukan pemeriksaan", "Mengganti izin usaha koperasi", "Menetapkan SHU", "Mengangkat pengurus baru", "Memberi pinjaman kepada koperasi"], 0, "Surat tugas adalah dasar kewenangan tim pemeriksa."],
+  ["Pertemuan awal (entry meeting) dengan pengurus koperasi bertujuan \u2026", ["Menjelaskan maksud, ruang lingkup, jadwal, dan kebutuhan data pemeriksaan", "Mengumumkan sanksi", "Membagi SHU", "Memilih pengurus baru", "Menutup pemeriksaan"], 0, "Entry meeting menjelaskan maksud dan kebutuhan data."],
+  ["Kertas kerja pemeriksaan adalah \u2026", ["Catatan dan bukti yang dikumpulkan pemeriksa untuk mendukung temuan dan kesimpulan", "Formulir pendaftaran anggota", "Laporan keuangan koperasi", "Berita acara RAT", "Daftar hadir pengurus"], 0, "Kertas kerja mendukung temuan dan kesimpulan pemeriksaan."],
+  ["Teknik pemeriksaan yang tepat untuk memastikan saldo simpanan anggota adalah \u2026", ["Konfirmasi dan penelusuran ke buku simpanan serta bukti transaksi", "Menebak dari laporan pengurus", "Melihat gedung kantor", "Bertanya kepada tetangga", "Menghitung jumlah anggota saja"], 0, "Saldo simpanan dikonfirmasi dan ditelusur ke bukti."],
+  ["Pengujian dokumen dalam pemeriksaan dilakukan dengan \u2026", ["Memeriksa keaslian, kelengkapan, dan kesesuaian dokumen dengan transaksi dan ketentuan", "Memfotokopi semua dokumen tanpa membaca", "Membuang dokumen lama", "Mengubah isi dokumen", "Menandatangani dokumen atas nama pengurus"], 0, "Pengujian dokumen: keaslian, kelengkapan, kesesuaian."],
+  ["Wawancara dalam pemeriksaan berguna untuk \u2026", ["Memperoleh penjelasan dan klarifikasi dari pengurus, pengawas, karyawan, atau anggota", "Menggantikan semua bukti dokumen", "Menentukan sanksi pidana", "Memilih anggota baru", "Menetapkan harga produk"], 0, "Wawancara untuk klarifikasi, melengkapi bukti dokumen."],
+  ["Observasi lapangan dalam pemeriksaan contohnya \u2026", ["Melihat langsung kegiatan usaha, persediaan barang, dan pelayanan kepada anggota", "Membaca laporan tahun lalu saja", "Menghubungi koperasi lain", "Memeriksa media sosial pengurus", "Menghitung suara RAT"], 0, "Observasi melihat langsung kegiatan dan persediaan."],
+  ["Pengambilan sampel transaksi dalam pemeriksaan bertujuan \u2026", ["Menguji sebagian transaksi yang mewakili populasi secara efisien", "Menghindari pemeriksaan sama sekali", "Memilih transaksi yang paling bagus saja", "Menghapus transaksi bermasalah", "Menentukan anggota teladan"], 0, "Sampel mewakili populasi untuk pengujian efisien."],
+  ["Independensi pemeriksa koperasi berarti \u2026", ["Tidak memihak dan bebas dari benturan kepentingan dengan koperasi yang diperiksa", "Bekerja tanpa surat tugas", "Tidak perlu mengikuti standar pemeriksaan", "Boleh menjadi pengurus koperasi yang diperiksa", "Menolak semua data dari koperasi"], 0, "Independensi: tidak memihak, bebas benturan kepentingan."],
+  ["Apabila pemeriksa memiliki hubungan keluarga dengan pengurus koperasi yang diperiksa, tindakan yang tepat adalah \u2026", ["Mengungkapkan benturan kepentingan dan mengundurkan diri dari tim pemeriksaan", "Tetap memeriksa dan merahasiakannya", "Meminta imbalan dari pengurus", "Mempercepat pemeriksaan tanpa pengujian", "Mengubah temuan menjadi baik"], 0, "Benturan kepentingan diungkapkan dan pemeriksa mundur."],
+  ["Kerahasiaan data hasil pemeriksaan harus dijaga karena \u2026", ["Data koperasi dan anggota bersifat rahasia dan hanya digunakan untuk keperluan pengawasan sesuai ketentuan", "Data tidak penting", "Agar pengurus tidak tahu hasil pemeriksaan selamanya", "Untuk dijual kepada pihak lain", "Agar laporan tidak perlu dibuat"], 0, "Data pemeriksaan rahasia, digunakan sesuai ketentuan pengawasan."],
+  ["Penilaian kesehatan koperasi simpan pinjam menilai aspek antara lain \u2026", ["Permodalan, kualitas aktiva produktif, manajemen, efisiensi, likuiditas, kemandirian dan pertumbuhan, serta jatidiri koperasi", "Warna kantor dan seragam karyawan", "Jumlah kendaraan dinas", "Popularitas pengurus", "Luas lahan parkir"], 0, "Aspek kesehatan KSP: permodalan, KAP, manajemen, efisiensi, likuiditas, kemandirian-pertumbuhan, jatidiri."],
+  ["Aspek permodalan dalam penilaian kesehatan koperasi menilai \u2026", ["Kecukupan modal sendiri terhadap total aset dan risiko usaha", "Besar gaji pengurus", "Jumlah anggota baru", "Harga sewa kantor", "Banyaknya produk dagangan"], 0, "Permodalan menilai kecukupan modal sendiri."],
+  ["Kualitas aktiva produktif koperasi simpan pinjam berkaitan dengan \u2026", ["Kualitas pinjaman yang disalurkan, termasuk pinjaman bermasalah", "Kualitas gedung kantor", "Kualitas seragam karyawan", "Kualitas iklan koperasi", "Kualitas kendaraan operasional"], 0, "KAP menilai kualitas pinjaman termasuk bermasalah."],
+  ["Pinjaman bermasalah (kredit macet) yang tinggi menunjukkan \u2026", ["Risiko kerugian dan menurunnya kesehatan koperasi", "Koperasi pasti sehat", "SHU pasti naik", "Modal sendiri bertambah", "Anggota semakin sejahtera otomatis"], 0, "Pinjaman bermasalah tinggi menaikkan risiko kerugian."],
+  ["Aspek likuiditas koperasi menilai kemampuan \u2026", ["Memenuhi kewajiban jangka pendek, termasuk penarikan simpanan anggota", "Membeli aset tetap baru", "Membayar gaji pengurus besar", "Membuka cabang baru", "Memberi pinjaman tanpa batas"], 0, "Likuiditas: kemampuan memenuhi kewajiban jangka pendek."],
+  ["Aspek efisiensi koperasi simpan pinjam menilai antara lain \u2026", ["Perbandingan biaya operasional terhadap pendapatan dan volume usaha", "Jumlah rapat pengurus", "Kecepatan kendaraan operasional", "Banyaknya anggota yang hadir RAT", "Luas gudang"], 0, "Efisiensi membandingkan biaya operasional dengan pendapatan/volume usaha."],
+  ["Aspek jatidiri koperasi dalam penilaian kesehatan menilai \u2026", ["Partisipasi anggota dan manfaat ekonomi yang diterima anggota dari koperasi", "Logo dan nama koperasi", "Sejarah pendirian koperasi", "Jumlah cabang koperasi", "Usia pengurus"], 0, "Jatidiri: partisipasi dan manfaat ekonomi anggota."],
+  ["Predikat kesehatan koperasi simpan pinjam pada umumnya dinyatakan sebagai \u2026", ["Sehat, cukup sehat, dalam pengawasan, atau dalam pengawasan khusus", "Lulus atau tidak lulus ujian", "Baik atau buruk tanpa tingkatan", "A, B, C seperti akreditasi sekolah", "Layak atau tidak layak menjadi bank"], 0, "Predikat KSP: sehat, cukup sehat, dalam pengawasan, dalam pengawasan khusus."],
+  ["Koperasi dengan predikat dalam pengawasan khusus memerlukan \u2026", ["Pembinaan dan pengawasan lebih intensif serta perbaikan segera atas kelemahannya", "Pembubaran seketika tanpa prosedur", "Tambahan pinjaman tanpa syarat", "Penghapusan kewajiban RAT", "Penggantian seluruh anggota"], 0, "Dalam pengawasan khusus perlu pembinaan intensif dan perbaikan segera."],
+  ["Rasio modal sendiri terhadap total aset yang terlalu rendah menunjukkan \u2026", ["Ketergantungan tinggi pada modal pinjaman dan risiko yang lebih besar", "Koperasi sangat mandiri", "Likuiditas pasti aman", "SHU pasti besar", "Anggota tidak perlu menabung"], 0, "Modal sendiri rendah berarti bergantung pada pinjaman."],
+  ["Cadangan risiko pinjaman dibentuk untuk \u2026", ["Menutup kemungkinan kerugian akibat pinjaman yang tidak tertagih", "Membayar SHU pengurus", "Membeli peralatan kantor", "Menambah simpanan sukarela", "Membiayai RAT"], 0, "Cadangan risiko menutup kerugian pinjaman tak tertagih."],
+  ["Tanda bahaya (red flag) kecurangan dalam koperasi antara lain \u2026", ["Dokumen transaksi tidak lengkap, pencatatan ganda, dan penguasaan kas oleh satu orang tanpa pengendalian", "RAT dihadiri banyak anggota", "Laporan keuangan diaudit", "Simpanan anggota tercatat rapi", "Pengawas aktif memeriksa"], 0, "Red flag: dokumen tidak lengkap, pencatatan ganda, kas dikuasai satu orang."],
+  ["Pengendalian internal yang baik dalam pengelolaan kas koperasi antara lain \u2026", ["Pemisahan tugas antara penerima kas, pencatat, dan penyimpan kas serta rekonsiliasi berkala", "Satu orang menguasai semua proses kas", "Tidak ada bukti penerimaan kas", "Kas disimpan di rumah pengurus", "Pencatatan dilakukan setahun sekali"], 0, "Pengendalian kas: pemisahan tugas dan rekonsiliasi."],
+  ["Rekonsiliasi kas dan bank bertujuan \u2026", ["Memastikan saldo catatan koperasi sesuai dengan saldo kas fisik dan rekening bank", "Menambah saldo kas", "Menghapus selisih tanpa penjelasan", "Menentukan SHU", "Memilih bank baru"], 0, "Rekonsiliasi mencocokkan catatan dengan kas fisik dan bank."],
+  ["Temuan pemeriksaan yang baik dirumuskan dengan unsur \u2026", ["Kondisi, kriteria, sebab, dan akibat", "Nama pemeriksa dan tanggal lahir", "Harga pasar dan cuaca", "Pendapat pribadi pemeriksa saja", "Daftar anggota dan alamatnya"], 0, "Temuan: kondisi, kriteria, sebab, akibat."],
+  ["Kondisi dalam temuan pemeriksaan adalah \u2026", ["Keadaan sebenarnya yang ditemukan di koperasi", "Ketentuan yang seharusnya dipatuhi", "Penyebab terjadinya masalah", "Dampak masalah bagi koperasi", "Saran perbaikan pemeriksa"], 0, "Kondisi adalah keadaan sebenarnya yang ditemukan."],
+  ["Kriteria dalam temuan pemeriksaan adalah \u2026", ["Ketentuan atau standar yang seharusnya dipatuhi koperasi", "Keadaan sebenarnya di lapangan", "Akibat kerugian koperasi", "Nama pengurus yang bertanggung jawab", "Jadwal tindak lanjut"], 0, "Kriteria adalah ketentuan/standar yang seharusnya."],
+  ["Rekomendasi hasil pemeriksaan yang baik harus \u2026", ["Spesifik, dapat dilaksanakan, terukur, dan memiliki batas waktu tindak lanjut", "Umum dan tidak jelas penanggung jawabnya", "Selalu berupa sanksi pidana", "Ditujukan kepada anggota seluruhnya tanpa kecuali", "Tidak perlu ditindaklanjuti"], 0, "Rekomendasi spesifik, terukur, dapat dilaksanakan, berbatas waktu."],
+  ["Laporan Hasil Pemeriksaan (LHP) koperasi sekurang-kurangnya memuat \u2026", ["Pendahuluan, hasil pemeriksaan/temuan, kesimpulan, dan rekomendasi", "Daftar harga produk koperasi", "Biografi pengurus", "Rencana liburan karyawan", "Iklan koperasi"], 0, "LHP memuat pendahuluan, temuan, kesimpulan, rekomendasi."],
+  ["Sebelum LHP diterbitkan, temuan pemeriksaan sebaiknya \u2026", ["Dikonfirmasikan kepada pengurus koperasi untuk memperoleh tanggapan (exit meeting)", "Diumumkan ke media massa", "Dirahasiakan dari koperasi selamanya", "Diubah sesuai keinginan pengurus", "Dihapus bila pengurus keberatan"], 0, "Temuan dikonfirmasikan dan ditanggapi pengurus sebelum LHP terbit."],
+  ["Kesimpulan dalam LHP berisi \u2026", ["Penilaian menyeluruh atas kondisi koperasi berdasarkan hasil pemeriksaan", "Daftar nama anggota baru", "Jadwal pemeriksaan tahun depan saja", "Permohonan pinjaman koperasi", "Ucapan terima kasih pemeriksa"], 0, "Kesimpulan adalah penilaian menyeluruh kondisi koperasi."],
+  ["LHP disampaikan kepada \u2026", ["Koperasi yang diperiksa dan pihak berwenang sesuai ketentuan pengawasan", "Seluruh masyarakat melalui media sosial", "Bank pesaing koperasi", "Anggota koperasi lain", "Tidak disampaikan kepada siapa pun"], 0, "LHP disampaikan ke koperasi dan pihak berwenang sesuai ketentuan."],
+  ["Pemantauan tindak lanjut hasil pemeriksaan bertujuan \u2026", ["Memastikan rekomendasi dilaksanakan koperasi dalam batas waktu yang ditentukan", "Mengulang pemeriksaan dari awal setiap minggu", "Menambah temuan baru tanpa pemeriksaan", "Mengganti pengurus koperasi", "Menentukan SHU tahun berikutnya"], 0, "Pemantauan TL memastikan rekomendasi dilaksanakan tepat waktu."],
+  ["Bukti tindak lanjut rekomendasi yang dapat diterima antara lain \u2026", ["Dokumen perbaikan, bukti setor, berita acara, dan laporan pelaksanaan yang dapat diverifikasi", "Janji lisan pengurus saja", "Foto kantor koperasi", "Ucapan terima kasih anggota", "Iklan di koran"], 0, "Bukti TL harus dokumen yang dapat diverifikasi."],
+  ["Status tindak lanjut rekomendasi pada umumnya dikategorikan \u2026", ["Selesai, dalam proses, atau belum ditindaklanjuti", "Lulus dan tidak lulus", "Baik dan buruk", "Aktif dan pasif", "Baru dan lama"], 0, "Status TL: selesai, dalam proses, belum ditindaklanjuti."],
+  ["Apabila koperasi tidak menindaklanjuti rekomendasi tanpa alasan yang sah, Pengawas Koperasi dapat \u2026", ["Mengusulkan pembinaan lebih lanjut atau sanksi administratif sesuai ketentuan", "Langsung mempidanakan pengurus", "Mengambil alih simpanan anggota", "Membubarkan koperasi hari itu juga", "Menjual aset koperasi"], 0, "Tidak menindaklanjuti dapat berujung pembinaan/sanksi administratif sesuai ketentuan."],
+  ["Pemeriksaan khusus (investigatif) dilakukan apabila \u2026", ["Ada dugaan penyimpangan atau pengaduan yang perlu ditelusuri lebih mendalam", "Koperasi baru berdiri", "RAT berjalan lancar", "SHU meningkat", "Anggota bertambah"], 0, "Pemeriksaan khusus menelusuri dugaan penyimpangan/pengaduan."],
+  ["Pengaduan masyarakat tentang koperasi ditindaklanjuti dengan \u2026", ["Verifikasi dan penelaahan, lalu pemeriksaan bila ditemukan indikasi penyimpangan", "Langsung membubarkan koperasi", "Mengabaikannya", "Mengumumkan nama pengadu ke publik", "Memberi sanksi tanpa pemeriksaan"], 0, "Pengaduan diverifikasi, diperiksa bila ada indikasi."],
+  ["Analisis laporan keuangan koperasi dengan rasio likuiditas contohnya membandingkan \u2026", ["Aset lancar dengan kewajiban lancar", "SHU dengan jumlah anggota", "Modal sendiri dengan gaji pengurus", "Pinjaman dengan harga pasar", "Simpanan pokok dengan simpanan wajib saja"], 0, "Rasio likuiditas membandingkan aset lancar dan kewajiban lancar."],
+  ["Koperasi simpan pinjam yang menyalurkan pinjaman jauh melebihi simpanan dan modalnya berisiko \u2026", ["Kekurangan likuiditas saat anggota menarik simpanan", "Kelebihan kas", "SHU selalu naik", "Tidak ada risiko", "Modal sendiri bertambah otomatis"], 0, "Pinjaman berlebih berisiko kekurangan likuiditas."],
+  ["Penilaian manajemen koperasi antara lain melihat \u2026", ["Kualitas tata kelola, kepatuhan RAT, dan kemampuan pengurus mengelola usaha", "Penampilan pengurus", "Jumlah kendaraan pengurus", "Popularitas di media sosial", "Usia rata-rata anggota"], 0, "Manajemen dinilai dari tata kelola, RAT, kemampuan pengurus."],
+  ["Hasil penilaian kesehatan koperasi digunakan antara lain untuk \u2026", ["Dasar pembinaan, pengawasan, dan penetapan tindak lanjut perbaikan koperasi", "Menentukan harga kebutuhan pokok", "Memilih kepala daerah", "Menghitung pajak anggota", "Menetapkan upah minimum"], 0, "Hasil penilaian kesehatan dasar pembinaan dan tindak lanjut."],
+  ["Etika Pengawas Koperasi dalam pemeriksaan antara lain \u2026", ["Jujur, objektif, tidak menerima gratifikasi, dan menjaga kerahasiaan data", "Menerima hadiah dari pengurus agar temuan diringankan", "Mengancam pengurus untuk keuntungan pribadi", "Membocorkan data anggota", "Memalsukan kertas kerja"], 0, "Etika pemeriksa: jujur, objektif, anti gratifikasi, rahasia data."]
+];
+var KOP_FREE = [
+  ["Asas koperasi adalah \u2026", ["Kekeluargaan", "Individualisme", "Persaingan bebas", "Kapitalisme", "Sentralisme"], 0, "Asas kekeluargaan."],
+  ["Kekuasaan tertinggi koperasi berada pada \u2026", ["Rapat Anggota", "Pengurus", "Pengawas", "Manajer", "Pemerintah"], 0, "Rapat Anggota."],
+  ["Perangkat organisasi koperasi adalah \u2026", ["Rapat Anggota, Pengurus, Pengawas", "Direksi dan Komisaris", "Ketua dan Kasir", "Manajer dan Karyawan", "Pengurus saja"], 0, "RA, Pengurus, Pengawas."],
+  ["Simpanan pokok dibayar \u2026", ["Sekali saat masuk menjadi anggota", "Setiap bulan", "Setiap hari", "Saat keluar saja", "Saat meminjam"], 0, "Sekali saat masuk."],
+  ["SHU dibagi kepada anggota sebanding dengan \u2026", ["Jasa usaha anggota", "Besar modal saja", "Usia anggota", "Jabatan di koperasi", "Lama tinggal"], 0, "Sebanding jasa usaha."],
+  ["UU tentang Perkoperasian adalah \u2026", ["UU 25/1992", "UU 20/2023", "UU 41/1999", "UU 18/2009", "UU 21/2019"], 0, "UU 25/1992 Perkoperasian."],
+  ["Permenkop UKM 9/2020 mengatur \u2026", ["Pengawasan koperasi", "Pajak koperasi", "Pembentukan desa", "Standar akuntansi", "Pemilihan pengurus"], 0, "Pengawasan koperasi."],
+  ["Koperasi primer beranggotakan \u2026", ["Orang-seorang", "Badan hukum koperasi", "Pemerintah", "Perusahaan", "Bank"], 0, "Orang-seorang."],
+  ["RAT diselenggarakan paling sedikit \u2026", ["Satu kali dalam satu tahun buku", "Setiap bulan", "Lima tahun sekali", "Saat merugi saja", "Atas permintaan bank"], 0, "Sekali setahun."],
+  ["Modal sendiri koperasi berasal dari \u2026", ["Simpanan pokok, wajib, dana cadangan, hibah", "Pinjaman bank", "Obligasi", "Saham publik", "APBD"], 0, "Simpanan pokok/wajib, cadangan, hibah."],
+  ["Pengawas perangkat organisasi bertugas \u2026", ["Mengawasi pelaksanaan kebijakan dan pengelolaan koperasi", "Mengelola usaha harian", "Mengesahkan badan hukum", "Menetapkan harga", "Memberi pinjaman"], 0, "Mengawasi kebijakan dan pengelolaan."],
+  ["Koperasi simpan pinjam usahanya \u2026", ["Menghimpun simpanan dan menyalurkan pinjaman kepada anggota", "Menjual barang konsumsi", "Memproduksi barang", "Jasa transportasi", "Mengelola pasar"], 0, "Simpanan dan pinjaman anggota."],
+  ["Pemeriksaan koperasi meliputi \u2026", ["Kelembagaan, usaha, dan keuangan", "Kas kecil saja", "Daftar anggota saja", "Pribadi pengurus", "Harga pasar"], 0, "Kelembagaan, usaha, keuangan."],
+  ["Kertas kerja pemeriksaan berfungsi \u2026", ["Mendukung temuan dan kesimpulan pemeriksaan", "Mengganti laporan keuangan", "Formulir anggota", "Berita acara RAT", "Daftar hadir"], 0, "Mendukung temuan/kesimpulan."],
+  ["Temuan pemeriksaan dirumuskan dengan unsur \u2026", ["Kondisi, kriteria, sebab, akibat", "Nama dan alamat", "Harga dan cuaca", "Pendapat pribadi", "Jadwal libur"], 0, "Kondisi-kriteria-sebab-akibat."],
+  ["LHP memuat antara lain \u2026", ["Temuan, kesimpulan, dan rekomendasi", "Daftar harga", "Biografi pengurus", "Iklan koperasi", "Jadwal piket"], 0, "Temuan, kesimpulan, rekomendasi."],
+  ["Pemantauan tindak lanjut bertujuan \u2026", ["Memastikan rekomendasi dilaksanakan tepat waktu", "Mengulang pemeriksaan tiap minggu", "Mengganti pengurus", "Menentukan SHU", "Menambah anggota"], 0, "Memastikan rekomendasi dilaksanakan."],
+  ["Likuiditas koperasi menilai kemampuan \u2026", ["Memenuhi kewajiban jangka pendek", "Membeli aset tetap", "Membuka cabang", "Memberi pinjaman tanpa batas", "Membayar gaji besar"], 0, "Kewajiban jangka pendek."],
+  ["Pinjaman bermasalah tinggi menunjukkan \u2026", ["Risiko kerugian meningkat", "Koperasi pasti sehat", "SHU pasti naik", "Modal bertambah", "Tidak ada risiko"], 0, "Risiko kerugian meningkat."],
+  ["Predikat kesehatan KSP antara lain \u2026", ["Sehat, cukup sehat, dalam pengawasan, dalam pengawasan khusus", "Lulus/tidak lulus", "A/B/C", "Layak/tidak layak bank", "Baik/buruk saja"], 0, "Sehat s.d. dalam pengawasan khusus."],
+  ["Jatidiri koperasi dinilai dari \u2026", ["Partisipasi dan manfaat ekonomi anggota", "Logo koperasi", "Sejarah koperasi", "Jumlah cabang", "Usia pengurus"], 0, "Partisipasi dan manfaat anggota."],
+  ["Pengendalian kas yang baik antara lain \u2026", ["Pemisahan tugas penerima, pencatat, penyimpan kas", "Satu orang menguasai kas", "Tanpa bukti penerimaan", "Kas di rumah pengurus", "Catatan setahun sekali"], 0, "Pemisahan tugas kas."],
+  ["Rekomendasi pemeriksaan harus \u2026", ["Spesifik, terukur, dapat dilaksanakan, berbatas waktu", "Umum tanpa penanggung jawab", "Selalu pidana", "Tidak perlu ditindaklanjuti", "Rahasia selamanya"], 0, "Spesifik dan berbatas waktu."],
+  ["Pemeriksa yang berbenturan kepentingan harus \u2026", ["Mengungkapkan dan mengundurkan diri dari tim", "Tetap memeriksa diam-diam", "Meminta imbalan", "Mengubah temuan", "Mempercepat tanpa pengujian"], 0, "Ungkapkan dan mundur."]
+];
+var KB_UMUM = [
+  ["Pengendalian penduduk bertujuan \u2026", ["Mewujudkan penduduk tumbuh seimbang dan keluarga berkualitas", "Menghentikan semua kelahiran", "Memindahkan penduduk ke kota", "Menambah jumlah penduduk secepatnya", "Melarang pasangan memiliki anak"], 0, "Pengendalian penduduk mewujudkan tumbuh seimbang dan keluarga berkualitas."],
+  ["TFR (Total Fertility Rate) adalah \u2026", ["Rata-rata jumlah anak yang dilahirkan seorang perempuan selama masa reproduksinya", "Jumlah kelahiran dalam satu tahun di suatu wilayah", "Persentase pasangan yang memakai kontrasepsi", "Jumlah kematian bayi per seribu kelahiran", "Rata-rata usia kawin pertama perempuan"], 0, "TFR rata-rata anak per perempuan selama masa reproduksi."],
+  ["Tingkat fertilitas pengganti (replacement level) berada pada TFR sekitar \u2026", ["2,1", "1,0", "3,5", "4,0", "0,5"], 0, "Replacement level TFR sekitar 2,1."],
+  ["CPR (Contraceptive Prevalence Rate) menunjukkan \u2026", ["Persentase pasangan usia subur yang menggunakan alat/cara kontrasepsi", "Jumlah anak rata-rata per keluarga", "Persentase kelahiran di fasilitas kesehatan", "Jumlah penyuluh KB per desa", "Persentase remaja yang menikah"], 0, "CPR persentase PUS berkontrasepsi."],
+  ["Unmet need KB adalah \u2026", ["Kebutuhan ber-KB yang tidak terpenuhi pada pasangan usia subur yang ingin menunda/membatasi kelahiran tetapi tidak memakai kontrasepsi", "Kelebihan stok alat kontrasepsi", "Pasangan yang tidak ingin punya anak sama sekali", "Kebutuhan penyuluh tambahan", "Kegagalan alat kontrasepsi"], 0, "Unmet need: ingin menunda/membatasi tetapi tidak berkontrasepsi."],
+  ["Pasangan Usia Subur (PUS) adalah pasangan suami istri dengan istri berusia \u2026", ["15\u201349 tahun", "20\u201335 tahun", "10\u201319 tahun", "25\u201345 tahun", "17\u201340 tahun"], 0, "PUS istri berusia 15\u201349 tahun."],
+  ["Bonus demografi adalah kondisi ketika \u2026", ["Penduduk usia produktif jauh lebih besar daripada usia tidak produktif sehingga rasio ketergantungan rendah", "Jumlah bayi baru lahir meningkat tajam", "Penduduk lansia lebih banyak dari usia produktif", "Semua penduduk bekerja di sektor formal", "Angka kelahiran mencapai nol"], 0, "Bonus demografi: usia produktif dominan, ketergantungan rendah."],
+  ["Rasio ketergantungan yang rendah berarti \u2026", ["Beban penduduk usia produktif menanggung penduduk tidak produktif lebih ringan", "Semua penduduk bergantung pada pemerintah", "Jumlah anak sangat banyak", "Tidak ada penduduk lansia", "Pengangguran pasti nol"], 0, "Rasio ketergantungan rendah meringankan beban usia produktif."],
+  ["Komponen perubahan jumlah penduduk adalah \u2026", ["Kelahiran, kematian, dan migrasi", "Pernikahan, perceraian, dan adopsi", "Pendidikan, pekerjaan, dan pendapatan", "Kelahiran dan pernikahan saja", "Migrasi masuk saja"], 0, "Perubahan penduduk: kelahiran, kematian, migrasi."],
+  ["Piramida penduduk ekspansif ditandai \u2026", ["Dasar lebar karena kelahiran tinggi dan penduduk muda banyak", "Dasar sempit dan puncak lebar", "Bentuk seperti granat seimbang", "Penduduk lansia terbanyak", "Tidak ada penduduk anak"], 0, "Piramida ekspansif berdasar lebar, penduduk muda banyak."],
+  ["Stunting adalah kondisi \u2026", ["Anak terlalu pendek untuk usianya akibat kekurangan gizi kronis dan infeksi berulang", "Anak terlalu gemuk untuk usianya", "Anak terlambat masuk sekolah", "Bayi lahir prematur saja", "Anak tidak mau makan sayur"], 0, "Stunting: pendek untuk usia akibat gizi kronis/infeksi berulang."],
+  ["1000 Hari Pertama Kehidupan (HPK) dihitung sejak \u2026", ["Janin dalam kandungan sampai anak berusia dua tahun", "Anak lahir sampai masuk sekolah dasar", "Ibu hamil trimester ketiga saja", "Anak usia 2\u20135 tahun", "Remaja sampai menikah"], 0, "1000 HPK sejak janin sampai usia dua tahun."],
+  ["Metode kontrasepsi jangka panjang (MKJP) meliputi \u2026", ["IUD, implan, MOW, dan MOP", "Pil, suntik, dan kondom", "Pil dan kondom saja", "Senggama terputus dan kalender", "Suntik dan pil saja"], 0, "MKJP: IUD, implan, MOW, MOP."],
+  ["IUD (AKDR) adalah alat kontrasepsi yang \u2026", ["Dipasang di dalam rahim dan efektif jangka panjang", "Ditanam di bawah kulit lengan", "Diminum setiap hari", "Disuntikkan setiap bulan", "Dipakai saat berhubungan saja"], 0, "IUD dipasang dalam rahim, jangka panjang."],
+  ["Implan (AKBK) adalah alat kontrasepsi yang \u2026", ["Ditanam di bawah kulit lengan atas dan efektif beberapa tahun", "Dipasang dalam rahim", "Diminum harian", "Dipakai pria saat berhubungan", "Disuntikkan tiap tiga bulan"], 0, "Implan ditanam bawah kulit lengan atas."],
+  ["MOW (Metode Operasi Wanita) adalah kontrasepsi \u2026", ["Mantap/permanen melalui pengikatan atau pemotongan saluran telur", "Sementara dengan pil harian", "Jangka pendek dengan kondom", "Alami dengan kalender", "Suntik tiga bulanan"], 0, "MOW kontrasepsi mantap wanita (tubektomi)."],
+  ["MOP (Metode Operasi Pria) dikenal juga sebagai \u2026", ["Vasektomi", "Tubektomi", "Sirkumsisi", "Kastrasi", "Implan pria"], 0, "MOP adalah vasektomi."],
+  ["Kontrasepsi suntik dan pil termasuk metode \u2026", ["Hormonal jangka pendek yang memerlukan pemakaian teratur/berkala", "Mantap permanen", "Alami tanpa obat", "Penghalang (barier)", "Jangka panjang sekali pasang"], 0, "Pil/suntik hormonal jangka pendek, perlu teratur."],
+  ["Kondom selain mencegah kehamilan juga berfungsi \u2026", ["Mencegah penularan infeksi menular seksual termasuk HIV", "Menambah kesuburan", "Menggantikan imunisasi", "Mencegah stunting", "Menunda menopause"], 0, "Kondom juga mencegah IMS/HIV."],
+  ["Efektivitas kontrasepsi MKJP umumnya lebih tinggi karena \u2026", ["Tidak bergantung pada kepatuhan pemakaian harian/berkala pengguna", "Mengandung hormon paling kuat", "Hanya untuk pasangan muda", "Tidak memerlukan tenaga kesehatan", "Selalu gratis di semua tempat"], 0, "MKJP tidak bergantung kepatuhan harian sehingga sangat efektif."],
+  ["Konseling KB yang baik harus menjamin \u2026", ["Pilihan berdasarkan informasi lengkap (informed choice) tanpa paksaan", "Klien memilih metode yang ditentukan penyuluh", "Klien tidak perlu tahu efek samping", "Semua klien memakai MKJP", "Klien menandatangani tanpa penjelasan"], 0, "Konseling menjamin informed choice tanpa paksaan."],
+  ["ABPK dalam konseling KB adalah \u2026", ["Alat Bantu Pengambilan Keputusan ber-KB", "Anggaran Bantuan Program Keluarga", "Alat ukur tekanan darah", "Buku catatan kelahiran", "Aplikasi pendaftaran akseptor"], 0, "ABPK = Alat Bantu Pengambilan Keputusan ber-KB."],
+  ["KB pascapersalinan (KBPP) bertujuan \u2026", ["Memulai kontrasepsi segera setelah melahirkan untuk mencegah kehamilan yang terlalu dekat", "Menunda imunisasi bayi", "Menghentikan ASI", "Menambah jumlah anak segera", "Mengganti pemeriksaan nifas"], 0, "KBPP mencegah kehamilan terlalu dekat setelah melahirkan."],
+  ["Jarak kehamilan yang terlalu dekat berisiko \u2026", ["Meningkatkan risiko kesehatan ibu dan bayi, termasuk bayi berat lahir rendah dan stunting", "Tidak berpengaruh apa pun", "Selalu membuat bayi lebih sehat", "Menurunkan risiko anemia ibu", "Mempercepat pemulihan ibu"], 0, "Jarak terlalu dekat berisiko bagi ibu dan bayi."],
+  ["Efek samping yang perlu dijelaskan pada akseptor implan antara lain \u2026", ["Perubahan pola haid", "Kehamilan kembar pasti", "Kemandulan permanen", "Kenaikan tinggi badan", "Hilangnya ASI selalu"], 0, "Implan dapat mengubah pola haid; dijelaskan saat konseling."],
+  ["Akseptor pil KB yang lupa minum pil sebaiknya \u2026", ["Segera minum pil yang terlupa dan mengikuti petunjuk penggunaan serta berkonsultasi bila perlu", "Berhenti total tanpa pengganti", "Minum semua pil sekaligus", "Tidak perlu melakukan apa pun", "Mengganti dengan kondom selamanya tanpa konseling"], 0, "Pil terlupa segera diminum sesuai petunjuk; konsultasi bila perlu."],
+  ["Delapan fungsi keluarga meliputi antara lain \u2026", ["Fungsi agama, sosial budaya, cinta kasih, perlindungan, reproduksi, sosialisasi dan pendidikan, ekonomi, serta pembinaan lingkungan", "Fungsi pajak, keamanan negara, dan peradilan", "Fungsi produksi, distribusi, dan konsumsi saja", "Fungsi politik dan militer", "Fungsi hiburan saja"], 0, "8 fungsi keluarga sesuai pembangunan keluarga BKKBN."],
+  ["Fungsi reproduksi keluarga yang sehat berarti \u2026", ["Mengatur kelahiran dan menjaga kesehatan reproduksi demi keturunan yang berkualitas", "Memiliki anak sebanyak-banyaknya", "Menunda perkawinan selamanya", "Menghindari layanan kesehatan", "Hanya tugas istri"], 0, "Fungsi reproduksi mengatur kelahiran dan kesehatan reproduksi."],
+  ["Fungsi sosialisasi dan pendidikan keluarga adalah \u2026", ["Menanamkan nilai, norma, dan pendidikan dasar kepada anak dalam keluarga", "Menyerahkan seluruh pendidikan anak kepada sekolah", "Mengajarkan anak bekerja sejak balita", "Membatasi pergaulan anak sepenuhnya", "Hanya memberi nafkah"], 0, "Keluarga menanamkan nilai/norma dan pendidikan dasar."],
+  ["Ketahanan keluarga adalah \u2026", ["Kemampuan keluarga mengelola sumber daya dan masalah untuk mencapai kesejahteraan dan keharmonisan", "Jumlah anggota keluarga yang banyak", "Keluarga yang tidak pernah menghadapi masalah", "Keluarga dengan penghasilan tertinggi", "Keluarga yang tinggal di kota"], 0, "Ketahanan keluarga: kemampuan mengelola sumber daya/masalah menuju sejahtera harmonis."],
+  ["Keluarga inti (nuclear family) terdiri atas \u2026", ["Ayah, ibu, dan anak", "Kakek, nenek, dan cucu saja", "Seluruh kerabat besar", "Ayah dan anak saja selalu", "Tetangga satu rukun warga"], 0, "Keluarga inti: ayah, ibu, anak."],
+  ["Siklus hidup keluarga dimulai dari \u2026", ["Pembentukan keluarga melalui perkawinan, dilanjutkan kelahiran anak, membesarkan, hingga anak mandiri dan masa tua", "Kelahiran anak pertama saja", "Anak masuk sekolah", "Orang tua pensiun", "Anak menikah"], 0, "Siklus hidup keluarga dari perkawinan sampai masa tua."],
+  ["Pembangunan keluarga diarahkan untuk mewujudkan keluarga yang \u2026", ["Berkualitas, sejahtera, sehat, maju, mandiri, dan harmonis", "Beranak banyak tanpa perencanaan", "Bergantung pada bantuan pemerintah", "Tinggal di perkotaan semua", "Bebas dari nilai agama"], 0, "Pembangunan keluarga mewujudkan keluarga berkualitas dan sejahtera."],
+  ["Norma Keluarga Kecil Bahagia Sejahtera (NKKBS) menekankan \u2026", ["Keluarga dengan jumlah anak yang direncanakan sesuai kemampuan dan kesejahteraan", "Keluarga tanpa anak", "Keluarga besar dengan banyak anak", "Anak hanya satu tanpa kecuali", "Menunda perkawinan sampai usia tua"], 0, "NKKBS: jumlah anak direncanakan sesuai kemampuan/kesejahteraan."],
+  ["Peran ayah dalam pengasuhan anak antara lain \u2026", ["Terlibat aktif mengasuh, mendidik, dan memberi teladan bersama ibu", "Hanya mencari nafkah tanpa terlibat pengasuhan", "Menyerahkan anak sepenuhnya kepada ibu", "Hanya memberi hukuman", "Tidak perlu hadir dalam kegiatan BKB"], 0, "Ayah terlibat aktif dalam pengasuhan bersama ibu."],
+  ["Advokasi dalam program Bangga Kencana adalah \u2026", ["Upaya memengaruhi pemangku kepentingan agar mendukung kebijakan dan program pembangunan keluarga/KB", "Penyuluhan langsung kepada akseptor saja", "Pemberian alat kontrasepsi gratis", "Pencatatan data keluarga", "Pelatihan kader posyandu"], 0, "Advokasi memengaruhi pemangku kepentingan mendukung program."],
+  ["KIE adalah singkatan dari \u2026", ["Komunikasi, Informasi, dan Edukasi", "Keluarga Indonesia Emas", "Konseling Ibu dan Anak", "Kegiatan Informasi Ekonomi", "Komunitas Ibu Energik"], 0, "KIE = Komunikasi, Informasi, dan Edukasi."],
+  ["Komunikasi interpersonal dalam penyuluhan KB ditandai \u2026", ["Interaksi dua arah yang empatik antara penyuluh dan klien/keluarga", "Ceramah satu arah tanpa tanya jawab", "Penyebaran brosur tanpa penjelasan", "Pengumuman melalui pengeras suara saja", "Perintah tanpa mendengarkan klien"], 0, "Komunikasi interpersonal dua arah dan empatik."],
+  ["Sasaran utama KIE program KB antara lain \u2026", ["Pasangan usia subur, remaja, keluarga, dan tokoh masyarakat", "Hanya pegawai pemerintah", "Hanya ibu hamil", "Hanya lansia", "Hanya tenaga kesehatan"], 0, "Sasaran KIE: PUS, remaja, keluarga, tokoh masyarakat."],
+  ["Media KIE yang efektif dipilih berdasarkan \u2026", ["Karakteristik sasaran, pesan yang disampaikan, dan ketersediaan media", "Media termahal", "Selera penyuluh saja", "Media yang paling rumit", "Tanpa mempertimbangkan sasaran"], 0, "Media dipilih sesuai sasaran dan pesan."],
+  ["Pesan KIE yang baik harus \u2026", ["Jelas, benar, mudah dipahami, dan sesuai kebutuhan sasaran", "Panjang dan penuh istilah asing", "Menakut-nakuti sasaran", "Menjanjikan hasil pasti", "Sama untuk semua sasaran tanpa penyesuaian"], 0, "Pesan KIE jelas, benar, mudah dipahami, sesuai sasaran."],
+  ["Tokoh agama dan tokoh masyarakat dilibatkan dalam program KB karena \u2026", ["Pengaruh dan keteladanannya membantu penerimaan program di masyarakat", "Mereka menentukan alat kontrasepsi klien", "Menggantikan peran tenaga kesehatan", "Wajib menjadi akseptor", "Menentukan jumlah anak setiap keluarga"], 0, "Tokoh berpengaruh membantu penerimaan program."],
+  ["Penyuluhan kelompok kecil efektif untuk \u2026", ["Diskusi mendalam dan saling berbagi pengalaman antar peserta", "Menyampaikan pengumuman massal", "Mengganti konseling individu selamanya", "Menghindari pertanyaan peserta", "Menilai kesehatan peserta"], 0, "Kelompok kecil untuk diskusi mendalam."],
+  ["Kunjungan rumah oleh penyuluh KB bertujuan antara lain \u2026", ["Memberi KIE dan konseling secara personal serta memantau kondisi keluarga binaan", "Memeriksa rumah untuk memberi sanksi", "Menagih iuran warga", "Mendata aset untuk pajak", "Mengawasi kegiatan ibadah keluarga"], 0, "Kunjungan rumah untuk KIE personal dan pemantauan keluarga binaan."],
+  ["Bangga Kencana adalah program \u2026", ["Pembangunan Keluarga, Kependudukan, dan Keluarga Berencana", "Pembangunan kota dan desa", "Bantuan pangan keluarga", "Beasiswa anak keluarga miskin", "Pembangunan jalan keluarga"], 0, "Bangga Kencana: Pembangunan Keluarga, Kependudukan, dan KB."],
+  ["Kemendukbangga/BKKBN adalah kementerian/lembaga yang menangani \u2026", ["Kependudukan dan pembangunan keluarga", "Kesehatan rumah sakit", "Pendidikan dasar", "Pertanian dan pangan", "Koperasi dan UMKM"], 0, "Kemendukbangga/BKKBN menangani kependudukan dan pembangunan keluarga."],
+  ["Kesehatan reproduksi remaja perlu dijaga antara lain dengan \u2026", ["Pendidikan kesehatan reproduksi yang benar dan perilaku hidup sehat", "Pernikahan usia dini", "Menghindari semua informasi", "Pergaulan bebas", "Mengonsumsi NAPZA"], 0, "Kesehatan reproduksi remaja dijaga dengan pendidikan benar dan hidup sehat."],
+  ["Pendewasaan usia perkawinan (PUP) menganjurkan usia kawin pertama minimal \u2026", ["21 tahun bagi perempuan dan 25 tahun bagi laki-laki", "16 tahun bagi perempuan dan 18 tahun bagi laki-laki", "18 tahun bagi keduanya tanpa anjuran lebih", "30 tahun bagi keduanya", "Tidak ada anjuran usia"], 0, "PUP menganjurkan minimal 21 tahun perempuan, 25 tahun laki-laki."],
+  ["Perkawinan anak berisiko antara lain \u2026", ["Putus sekolah, risiko kesehatan ibu dan bayi, serta kemiskinan", "Kesejahteraan pasti meningkat", "Pendidikan anak lebih tinggi", "Kesehatan reproduksi lebih baik", "Tidak ada risiko"], 0, "Perkawinan anak berisiko putus sekolah, kesehatan, kemiskinan."],
+  ["Data kependudukan yang akurat penting bagi penyuluh KB untuk \u2026", ["Menentukan sasaran, merencanakan kegiatan, dan mengevaluasi program di wilayah binaan", "Menentukan harga alat kontrasepsi", "Memilih kepala desa", "Menghitung pajak warga", "Menentukan kurikulum sekolah"], 0, "Data akurat untuk sasaran, perencanaan, evaluasi program."]
+];
+var KB_KHUSUS = [
+  ["BKB adalah singkatan dari \u2026", ["Bina Keluarga Balita", "Bina Keluarga Bahagia", "Badan Keluarga Berencana", "Bina Kesehatan Balita", "Buku Keluarga Balita"], 0, "BKB = Bina Keluarga Balita."],
+  ["Sasaran kelompok BKB adalah keluarga yang memiliki anak usia \u2026", ["0\u20136 tahun (balita)", "7\u201312 tahun", "13\u201318 tahun", "Di atas 60 tahun", "Usia sekolah menengah"], 0, "BKB untuk keluarga beranak 0\u20136 tahun."],
+  ["Tujuan BKB adalah \u2026", ["Meningkatkan pengetahuan dan keterampilan orang tua dalam pengasuhan dan pembinaan tumbuh kembang anak", "Memberi imunisasi kepada balita", "Mengobati anak sakit", "Mengganti pendidikan anak usia dini formal sepenuhnya", "Memberi bantuan tunai keluarga"], 0, "BKB meningkatkan keterampilan pengasuhan tumbuh kembang anak."],
+  ["KKA dalam kegiatan BKB adalah \u2026", ["Kartu Kembang Anak untuk memantau perkembangan anak", "Kartu Keluarga Akseptor", "Kartu Kesehatan Ayah", "Katalog Kegiatan Anak", "Kartu Kredit Anak"], 0, "KKA = Kartu Kembang Anak."],
+  ["Stimulasi tumbuh kembang anak usia dini dilakukan melalui \u2026", ["Bermain, berbicara, dan berinteraksi yang sesuai tahap usia anak", "Memberi gawai tanpa batas", "Membiarkan anak tanpa interaksi", "Latihan fisik berat", "Hafalan pelajaran sekolah dasar"], 0, "Stimulasi melalui bermain dan interaksi sesuai usia."],
+  ["Pencegahan stunting pada balita antara lain melalui \u2026", ["ASI eksklusif, MP-ASI bergizi, imunisasi, sanitasi bersih, dan pemantauan pertumbuhan", "Memberi makanan manis berlebihan", "Menghindari posyandu", "Menunda imunisasi", "Memberi susu kental manis sebagai pengganti ASI"], 0, "Cegah stunting: ASI, MP-ASI bergizi, imunisasi, sanitasi, pantau tumbuh."],
+  ["BKR adalah singkatan dari \u2026", ["Bina Keluarga Remaja", "Bina Keluarga Rukun", "Badan Konseling Remaja", "Bina Kesehatan Remaja", "Buku Keluarga Remaja"], 0, "BKR = Bina Keluarga Remaja."],
+  ["Sasaran BKR adalah keluarga yang memiliki anak remaja usia \u2026", ["10\u201324 tahun", "0\u20136 tahun", "25\u201340 tahun", "Di atas 60 tahun", "7\u20139 tahun saja"], 0, "BKR untuk keluarga beranak remaja 10\u201324 tahun."],
+  ["Triad KRR (Kesehatan Reproduksi Remaja) meliputi masalah \u2026", ["Seksualitas, NAPZA, dan HIV/AIDS", "Stunting, anemia, dan obesitas", "Pernikahan, perceraian, dan adopsi", "Merokok, alkohol, dan judi saja", "Putus sekolah, pengangguran, dan kemiskinan"], 0, "Triad KRR: seksualitas, NAPZA, HIV/AIDS."],
+  ["Peran orang tua dalam BKR antara lain \u2026", ["Berkomunikasi terbuka dan membimbing remaja menghadapi perubahan fisik, psikologis, dan sosial", "Melarang remaja bertanya tentang kesehatan reproduksi", "Menyerahkan remaja sepenuhnya kepada sekolah", "Menikahkan remaja segera", "Mengawasi tanpa memberi kepercayaan sama sekali"], 0, "Orang tua berkomunikasi terbuka dan membimbing remaja."],
+  ["Generasi Berencana (GenRe) adalah program untuk \u2026", ["Remaja agar merencanakan pendidikan, karier, dan perkawinan dengan matang", "Lansia agar tetap produktif", "Balita agar tumbuh optimal", "Pasangan usia subur memakai MKJP", "Kader agar membuat laporan"], 0, "GenRe menyiapkan remaja merencanakan masa depan."],
+  ["BKL adalah singkatan dari \u2026", ["Bina Keluarga Lansia", "Bina Keluarga Lestari", "Badan Kesehatan Lansia", "Bina Kesejahteraan Lingkungan", "Buku Keluarga Lansia"], 0, "BKL = Bina Keluarga Lansia."],
+  ["Sasaran BKL adalah keluarga yang memiliki anggota lanjut usia berusia \u2026", ["60 tahun ke atas", "40 tahun ke atas", "50 tahun ke atas", "70 tahun ke atas saja", "Di bawah 60 tahun"], 0, "Lansia berusia 60 tahun ke atas."],
+  ["Lansia tangguh adalah lansia yang \u2026", ["Sehat, aktif, mandiri, dan produktif dalam kehidupan keluarga dan masyarakat", "Tidak pernah sakit sama sekali", "Tinggal sendiri tanpa keluarga", "Berhenti berkegiatan sosial", "Bergantung sepenuhnya pada anak"], 0, "Lansia tangguh: sehat, aktif, mandiri, produktif."],
+  ["Dimensi lansia tangguh meliputi antara lain \u2026", ["Spiritual, intelektual, fisik, emosional, sosial kemasyarakatan, profesional vokasional, dan lingkungan", "Ekonomi saja", "Fisik saja", "Keturunan dan harta", "Usia dan jenis kelamin"], 0, "7 dimensi lansia tangguh."],
+  ["Kegiatan BKL antara lain \u2026", ["Penyuluhan kesehatan lansia, pemeriksaan kesehatan berkala, dan kegiatan sosial keagamaan", "Pemberian alat kontrasepsi", "Pelatihan usaha balita", "Pendataan PUS saja", "Konseling pranikah remaja"], 0, "BKL: penyuluhan dan pemeriksaan kesehatan lansia, kegiatan sosial."],
+  ["Kemandirian ekonomi keluarga dapat ditingkatkan melalui \u2026", ["Usaha produktif keluarga, keterampilan, dan pengelolaan keuangan keluarga yang baik", "Berutang konsumtif terus-menerus", "Menambah jumlah anak", "Berhenti bekerja", "Menjual aset produktif"], 0, "Kemandirian ekonomi melalui usaha produktif dan pengelolaan keuangan."],
+  ["UPPKA adalah \u2026", ["Usaha Peningkatan Pendapatan Keluarga Akseptor", "Unit Pelayanan Program Keluarga Akseptor", "Usaha Pemasaran Produk Keluarga Akseptor", "Unit Pendataan Penduduk Keluarga Akseptor", "Usaha Perdagangan Pasar Keluarga Akseptor"], 0, "UPPKA = Usaha Peningkatan Pendapatan Keluarga Akseptor."],
+  ["Kelompok UPPKA bertujuan \u2026", ["Meningkatkan pendapatan keluarga akseptor melalui usaha ekonomi produktif berkelompok", "Memberi pinjaman tanpa usaha", "Mengganti program KB", "Mengelola posyandu", "Mendata keluarga miskin saja"], 0, "UPPKA meningkatkan pendapatan akseptor lewat usaha produktif."],
+  ["Pengelolaan keuangan keluarga yang baik antara lain \u2026", ["Membuat anggaran, menabung, dan memprioritaskan kebutuhan pokok", "Menghabiskan penghasilan untuk keinginan", "Tidak mencatat pengeluaran", "Berutang untuk gaya hidup", "Menabung bila ada sisa saja tanpa rencana"], 0, "Keuangan keluarga: anggaran, tabungan, prioritas kebutuhan."],
+  ["PIK Remaja adalah \u2026", ["Pusat Informasi dan Konseling Remaja", "Pusat Imunisasi Keluarga Remaja", "Program Informasi Kesehatan Remaja", "Pusat Industri Kreatif Remaja", "Pelayanan Ibu dan Keluarga Remaja"], 0, "PIK Remaja = Pusat Informasi dan Konseling Remaja."],
+  ["PIK Remaja dikelola oleh \u2026", ["Remaja sendiri dengan pendampingan, melalui pendidik sebaya dan konselor sebaya", "Hanya oleh guru", "Hanya oleh penyuluh KB", "Orang tua remaja saja", "Tenaga kesehatan rumah sakit"], 0, "PIK Remaja dikelola remaja: pendidik dan konselor sebaya."],
+  ["Pendidik sebaya dalam PIK Remaja bertugas \u2026", ["Memberikan informasi dan edukasi kesehatan reproduksi kepada teman sebaya", "Mengobati remaja sakit", "Menentukan hukuman bagi remaja", "Mengelola dana desa", "Mendata PUS"], 0, "Pendidik sebaya memberi informasi/edukasi ke sebaya."],
+  ["Konselor sebaya dalam PIK Remaja bertugas \u2026", ["Memberikan konseling awal kepada remaja dan merujuk bila diperlukan", "Memberi resep obat", "Menikahkan remaja", "Menentukan alat kontrasepsi remaja", "Mengawasi ujian sekolah"], 0, "Konselor sebaya memberi konseling awal dan rujukan."],
+  ["Materi PIK Remaja antara lain \u2026", ["Kesehatan reproduksi, Triad KRR, pendewasaan usia perkawinan, dan keterampilan hidup", "Akuntansi koperasi", "Teknik pertanian", "Hukum pidana", "Perbankan syariah"], 0, "Materi PIK R: kespro, Triad KRR, PUP, life skill."],
+  ["Pendataan keluarga bertujuan \u2026", ["Memperoleh data keluarga yang akurat sebagai dasar perencanaan dan sasaran program pembangunan keluarga", "Menentukan pajak keluarga", "Memilih penerima bantuan tanpa kriteria", "Mengawasi kegiatan keluarga", "Menentukan jumlah anak keluarga"], 0, "Pendataan keluarga dasar perencanaan dan sasaran program."],
+  ["Data hasil pendataan keluarga digunakan antara lain untuk \u2026", ["Menentukan keluarga sasaran program, termasuk keluarga berisiko stunting", "Menjual data kepada perusahaan", "Menentukan harga tanah", "Memilih kepala keluarga", "Menghitung suara pemilihan umum"], 0, "Data pendataan untuk sasaran program termasuk risiko stunting."],
+  ["Keluarga berisiko stunting antara lain ditandai \u2026", ["Memiliki ibu hamil/balita dengan kondisi risiko seperti gizi kurang, sanitasi buruk, atau akses air bersih terbatas", "Memiliki penghasilan tinggi", "Tinggal di perkotaan", "Anak bersekolah di sekolah swasta", "Memiliki kendaraan pribadi"], 0, "Risiko stunting: gizi kurang, sanitasi/air bersih buruk pada ibu hamil/balita."],
+  ["Petugas pendataan keluarga harus menjaga \u2026", ["Kerahasiaan dan kebenaran data keluarga yang dikumpulkan", "Data untuk kepentingan pribadi", "Data agar sesuai keinginan petugas", "Kerahasiaan dengan tidak mencatat apa pun", "Data hanya untuk keluarga kaya"], 0, "Pendataan menjaga kerahasiaan dan kebenaran data."],
+  ["Pencatatan dan pelaporan program KB bertujuan \u2026", ["Memantau capaian program, peserta KB, dan kegiatan penyuluhan secara berkala", "Mengganti pendataan keluarga", "Menentukan gaji kader", "Mengawasi keuangan desa", "Menilai kinerja guru"], 0, "Pencatatan/pelaporan memantau capaian program berkala."],
+  ["Data peserta KB aktif digunakan untuk menghitung \u2026", ["Cakupan peserta KB terhadap pasangan usia subur", "Angka kematian bayi", "Jumlah lansia tangguh", "Tingkat pengangguran", "Angka partisipasi sekolah"], 0, "Peserta KB aktif terhadap PUS menunjukkan cakupan KB."],
+  ["Laporan bulanan penyuluh KB antara lain memuat \u2026", ["Kegiatan penyuluhan, pembinaan kelompok, dan capaian peserta KB di wilayah binaan", "Keuangan pribadi penyuluh", "Jadwal libur penyuluh", "Daftar harga pasar", "Kegiatan keluarga penyuluh"], 0, "Laporan bulanan memuat kegiatan dan capaian wilayah binaan."],
+  ["Data yang tidak akurat dalam pelaporan akan menyebabkan \u2026", ["Perencanaan dan evaluasi program menjadi tidak tepat sasaran", "Program otomatis berhasil", "Kader mendapat penghargaan", "Sasaran program bertambah", "Tidak berpengaruh apa pun"], 0, "Data tidak akurat membuat perencanaan/evaluasi meleset."],
+  ["IMP adalah singkatan dari \u2026", ["Institusi Masyarakat Pedesaan/Perkotaan", "Ikatan Masyarakat Peduli", "Institusi Medis Pemerintah", "Ikatan Muslim Pedesaan", "Institusi Manajemen Program"], 0, "IMP = Institusi Masyarakat Pedesaan/Perkotaan."],
+  ["IMP di tingkat desa/kelurahan dikenal sebagai \u2026", ["PPKBD (Pembantu Pembina Keluarga Berencana Desa/Kelurahan)", "Posyandu", "Karang Taruna", "PKK saja", "Badan Permusyawaratan Desa"], 0, "IMP desa/kelurahan adalah PPKBD."],
+  ["Sub-PPKBD berada di tingkat \u2026", ["Dusun/RW di bawah PPKBD", "Kecamatan", "Kabupaten", "Provinsi", "Nasional"], 0, "Sub-PPKBD di tingkat dusun/RW."],
+  ["Peran IMP/kader KB antara lain \u2026", ["Menggerakkan dan membina masyarakat dalam program pembangunan keluarga dan KB di wilayahnya", "Memberi pelayanan medis kontrasepsi", "Menentukan kebijakan nasional", "Mengelola anggaran kabupaten", "Mengawasi rumah sakit"], 0, "IMP menggerakkan dan membina masyarakat program Bangga Kencana."],
+  ["Pembinaan IMP oleh penyuluh KB dilakukan melalui \u2026", ["Pertemuan berkala, pelatihan, pendampingan, dan evaluasi kegiatan kader", "Pemberian sanksi tanpa pembinaan", "Penggantian kader setiap bulan", "Larangan berkegiatan", "Penyerahan seluruh tugas penyuluh"], 0, "Pembinaan IMP: pertemuan, pelatihan, pendampingan, evaluasi."],
+  ["Kader yang aktif dan terlatih penting karena \u2026", ["Menjadi penghubung penyuluh dengan keluarga dan penggerak kegiatan di masyarakat", "Menggantikan tenaga kesehatan", "Menentukan alat kontrasepsi akseptor", "Mengelola dana program sendiri", "Menilai kinerja penyuluh"], 0, "Kader penghubung dan penggerak di masyarakat."],
+  ["Penyuluh Keluarga Berencana adalah jabatan fungsional yang bertugas \u2026", ["Melakukan penyuluhan, pelayanan, penggerakan, dan pembinaan program pembangunan keluarga, kependudukan, dan KB", "Mengobati pasien di rumah sakit", "Mengajar di sekolah dasar", "Mengawasi koperasi", "Mengelola keuangan desa"], 0, "Penyuluh KB: penyuluhan, pelayanan, penggerakan, pembinaan Bangga Kencana."],
+  ["Wilayah binaan penyuluh KB umumnya adalah \u2026", ["Desa/kelurahan atau beberapa desa/kelurahan yang menjadi tanggung jawabnya", "Seluruh provinsi", "Satu rumah sakit", "Satu sekolah", "Seluruh Indonesia"], 0, "Wilayah binaan penyuluh KB desa/kelurahan tanggung jawabnya."],
+  ["Rencana kerja penyuluh KB disusun berdasarkan \u2026", ["Data wilayah binaan, sasaran program, dan target capaian yang ditetapkan", "Keinginan pribadi penyuluh", "Jadwal libur nasional saja", "Permintaan satu keluarga", "Tanpa data apa pun"], 0, "Rencana kerja berbasis data wilayah dan target."],
+  ["Evaluasi kegiatan penyuluhan dilakukan untuk \u2026", ["Menilai keberhasilan kegiatan dan memperbaiki perencanaan berikutnya", "Memberi hukuman kepada peserta", "Menghentikan program", "Menambah laporan tanpa guna", "Menentukan alat kontrasepsi peserta"], 0, "Evaluasi menilai keberhasilan dan memperbaiki rencana."],
+  ["Penyuluh KB menemukan PUS yang ingin ber-KB tetapi takut efek samping. Tindakan tepat adalah \u2026", ["Memberi konseling lengkap tentang pilihan metode, manfaat, dan efek samping, lalu merujuk ke fasilitas kesehatan bila memilih", "Memaksa memakai MKJP", "Mengabaikan ketakutannya", "Memberi alat kontrasepsi tanpa penjelasan", "Melarang ber-KB"], 0, "Konseling lengkap dan rujukan fasilitas kesehatan."],
+  ["Penyuluh KB menemukan remaja putus sekolah dan berisiko menikah dini. Tindakan tepat antara lain \u2026", ["Memberi KIE pendewasaan usia perkawinan dan menghubungkan dengan PIK Remaja serta layanan pendidikan/keterampilan", "Mendorong segera menikah", "Mengabaikannya", "Memberi sanksi kepada keluarga", "Menyembunyikan informasi"], 0, "KIE PUP dan hubungkan ke PIK Remaja/layanan pendidikan."],
+  ["Keluarga dengan balita stunting di wilayah binaan perlu \u2026", ["Didampingi, diberi edukasi gizi dan pengasuhan, serta dirujuk/dihubungkan ke posyandu dan fasilitas kesehatan", "Diberi sanksi", "Dibiarkan saja", "Dipindahkan dari desa", "Dilarang mengikuti BKB"], 0, "Dampingi, edukasi gizi/pengasuhan, hubungkan posyandu/faskes."],
+  ["Koordinasi penyuluh KB dengan pemerintah desa penting untuk \u2026", ["Mendapat dukungan kebijakan, sarana, dan penggerakan masyarakat dalam program Bangga Kencana", "Menentukan kepala desa", "Mengelola dana desa sendiri", "Mengganti peran perangkat desa", "Menentukan pajak warga"], 0, "Koordinasi desa untuk dukungan program."],
+  ["Tim Pendamping Keluarga (TPK) berperan dalam \u2026", ["Pendampingan keluarga berisiko stunting, termasuk calon pengantin, ibu hamil, dan keluarga balita", "Pengawasan koperasi", "Pelayanan persalinan di rumah sakit", "Pendidikan anak usia dini formal", "Pengelolaan BUMDes"], 0, "TPK mendampingi keluarga berisiko stunting."],
+  ["Calon pengantin perlu mendapat pendampingan dan pemeriksaan kesehatan sebelum menikah untuk \u2026", ["Menyiapkan kehamilan sehat dan mencegah stunting pada anak kelak", "Menentukan tanggal pernikahan", "Memilih tempat resepsi", "Menghitung mahar", "Menentukan jumlah anak pasti"], 0, "Pendampingan catin menyiapkan kehamilan sehat, cegah stunting."],
+  ["Keberhasilan penyuluh KB di wilayah binaan antara lain ditunjukkan \u2026", ["Meningkatnya peserta KB, kelompok kegiatan aktif, dan keluarga berkualitas di wilayah binaan", "Banyaknya laporan yang dibuat tanpa kegiatan", "Jumlah kunjungan ke kantor kabupaten", "Besarnya anggaran yang dihabiskan", "Banyaknya brosur yang dicetak"], 0, "Keberhasilan: peserta KB naik, kelompok aktif, keluarga berkualitas."]
+];
+var KB_FREE = [
+  ["TFR adalah \u2026", ["Rata-rata anak per perempuan selama masa reproduksi", "Jumlah kelahiran setahun", "Persentase PUS ber-KB", "Kematian bayi per seribu", "Usia kawin pertama"], 0, "Rata-rata anak per perempuan."],
+  ["MKJP meliputi \u2026", ["IUD, implan, MOW, MOP", "Pil dan suntik", "Kondom saja", "Kalender", "Senggama terputus"], 0, "IUD, implan, MOW, MOP."],
+  ["IUD dipasang di \u2026", ["Dalam rahim", "Bawah kulit lengan", "Diminum harian", "Disuntik bulanan", "Dipakai saat berhubungan"], 0, "Dalam rahim."],
+  ["Implan ditanam di \u2026", ["Bawah kulit lengan atas", "Dalam rahim", "Perut", "Paha", "Diminum"], 0, "Bawah kulit lengan atas."],
+  ["MOP dikenal sebagai \u2026", ["Vasektomi", "Tubektomi", "Sirkumsisi", "Kastrasi", "Implan"], 0, "Vasektomi."],
+  ["Kondom juga mencegah \u2026", ["IMS termasuk HIV", "Stunting", "Anemia", "Menopause", "Kemandulan"], 0, "Mencegah IMS/HIV."],
+  ["PUS adalah pasangan dengan istri berusia \u2026", ["15\u201349 tahun", "20\u201335 tahun", "10\u201319 tahun", "25\u201345 tahun", "17\u201340 tahun"], 0, "15\u201349 tahun."],
+  ["Unmet need KB adalah \u2026", ["Ingin menunda/membatasi kelahiran tetapi tidak berkontrasepsi", "Kelebihan stok kontrasepsi", "Kegagalan kontrasepsi", "Kebutuhan penyuluh", "Pasangan tanpa anak"], 0, "Kebutuhan KB tak terpenuhi."],
+  ["BKB adalah \u2026", ["Bina Keluarga Balita", "Bina Keluarga Bahagia", "Badan KB", "Bina Kesehatan Balita", "Buku Keluarga Balita"], 0, "Bina Keluarga Balita."],
+  ["BKR adalah \u2026", ["Bina Keluarga Remaja", "Bina Keluarga Rukun", "Badan Konseling Remaja", "Bina Kesehatan Remaja", "Buku Keluarga Remaja"], 0, "Bina Keluarga Remaja."],
+  ["BKL adalah \u2026", ["Bina Keluarga Lansia", "Bina Keluarga Lestari", "Badan Kesehatan Lansia", "Bina Kesejahteraan Lingkungan", "Buku Keluarga Lansia"], 0, "Bina Keluarga Lansia."],
+  ["Triad KRR meliputi \u2026", ["Seksualitas, NAPZA, HIV/AIDS", "Stunting, anemia, obesitas", "Merokok, alkohol, judi", "Putus sekolah dan kemiskinan", "Pernikahan dan perceraian"], 0, "Seksualitas, NAPZA, HIV/AIDS."],
+  ["PIK Remaja adalah \u2026", ["Pusat Informasi dan Konseling Remaja", "Pusat Imunisasi Keluarga", "Program Informasi Kesehatan", "Pusat Industri Kreatif", "Pelayanan Ibu Keluarga"], 0, "Pusat Informasi dan Konseling Remaja."],
+  ["UPPKA bertujuan \u2026", ["Meningkatkan pendapatan keluarga akseptor", "Memberi pinjaman tanpa usaha", "Mengelola posyandu", "Mendata keluarga miskin", "Mengganti program KB"], 0, "Pendapatan keluarga akseptor."],
+  ["IMP adalah \u2026", ["Institusi Masyarakat Pedesaan/Perkotaan", "Ikatan Masyarakat Peduli", "Institusi Medis Pemerintah", "Ikatan Muslim Pedesaan", "Institusi Manajemen Program"], 0, "Institusi Masyarakat Pedesaan/Perkotaan."],
+  ["PPKBD berada di tingkat \u2026", ["Desa/kelurahan", "Kecamatan", "Kabupaten", "Provinsi", "Nasional"], 0, "Desa/kelurahan."],
+  ["Stunting adalah \u2026", ["Anak terlalu pendek untuk usianya akibat gizi kronis", "Anak terlalu gemuk", "Bayi prematur saja", "Anak terlambat sekolah", "Anak tidak suka sayur"], 0, "Pendek untuk usia, gizi kronis."],
+  ["1000 HPK dihitung sejak \u2026", ["Janin sampai anak usia dua tahun", "Lahir sampai sekolah dasar", "Usia 2\u20135 tahun", "Trimester ketiga saja", "Remaja sampai menikah"], 0, "Janin s.d. dua tahun."],
+  ["KIE adalah \u2026", ["Komunikasi, Informasi, dan Edukasi", "Keluarga Indonesia Emas", "Konseling Ibu Anak", "Kegiatan Informasi Ekonomi", "Komunitas Ibu Energik"], 0, "Komunikasi, Informasi, Edukasi."],
+  ["PUP menganjurkan usia kawin pertama minimal \u2026", ["21 tahun perempuan, 25 tahun laki-laki", "16 dan 18 tahun", "18 tahun keduanya", "30 tahun keduanya", "Tanpa anjuran"], 0, "21 perempuan, 25 laki-laki."],
+  ["Delapan fungsi keluarga antara lain \u2026", ["Agama, cinta kasih, perlindungan, reproduksi, ekonomi", "Pajak dan peradilan", "Produksi dan distribusi saja", "Politik dan militer", "Hiburan saja"], 0, "Fungsi keluarga BKKBN."],
+  ["Pendataan keluarga bertujuan \u2026", ["Data akurat dasar perencanaan dan sasaran program", "Menentukan pajak", "Mengawasi keluarga", "Menentukan jumlah anak", "Menjual data"], 0, "Dasar perencanaan/sasaran."],
+  ["Penyuluh KB bertugas \u2026", ["Penyuluhan, penggerakan, dan pembinaan Bangga Kencana", "Mengobati pasien", "Mengajar SD", "Mengawasi koperasi", "Mengelola keuangan desa"], 0, "Penyuluhan/penggerakan/pembinaan."],
+  ["Bonus demografi adalah \u2026", ["Usia produktif jauh lebih besar, rasio ketergantungan rendah", "Bayi lahir meningkat tajam", "Lansia terbanyak", "Semua bekerja formal", "Kelahiran nol"], 0, "Produktif dominan, ketergantungan rendah."]
+];
+var SKB_BATCH9_EXAMS = {
+  "skb-pengawas-koperasi-gratis": { track: "skb", durationMin: 25, questions: mk8(UMUM8, KOP_FREE) },
+  "skb-pengawas-koperasi": { track: "skb", durationMin: 90, questions: [...mk8(UMUM8, KOP_UMUM), ...mk8(KHUSUS8, KOP_KHUSUS)] },
+  "skb-penyuluh-kb-gratis": { track: "skb", durationMin: 25, questions: mk8(UMUM8, KB_FREE) },
+  "skb-penyuluh-kb": { track: "skb", durationMin: 90, questions: [...mk8(UMUM8, KB_UMUM), ...mk8(KHUSUS8, KB_KHUSUS)] }
+};
+
+// src/questions-skb.ts
+function shuffled9(stem, items, answer) {
+  let seed = 0;
+  for (let i = 0;i < stem.length; i++)
+    seed = seed * 31 + stem.charCodeAt(i) >>> 0;
+  const order = items.map((_, i) => i);
+  for (let i = order.length - 1;i > 0; i--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed = seed >>> 0;
+    const j = (seed >>> 8) % (i + 1);
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return {
+    items: order.map((i) => items[i]),
+    answer: order.indexOf(answer)
+  };
+}
+var mk9 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled9(stem, options, answer);
+  return { subtest, stem, options: s.items, answer: s.answer, explanation };
+});
+var UMUM9 = "Kemampuan Umum";
+var KHUSUS9 = "Kemampuan Khusus";
 var POLHUT_UMUM = [
   ["Tiga unsur yang harus ada agar api dapat menyala (segitiga api) adalah \u2026", ["Bahan bakar, oksigen, dan sumber panas", "Air, angin, dan bahan bakar", "Oksigen, karbon dioksida, dan panas", "Bahan bakar, air, dan tanah", "Panas, asap, dan bara"], 0, "Segitiga api terdiri atas bahan bakar, oksigen, dan sumber panas; memutus salah satu unsur akan memadamkan api."],
   ["Kebakaran yang membakar lapisan bahan organik di bawah permukaan tanah gambut disebut kebakaran \u2026", ["Tajuk", "Permukaan", "Bawah tanah", "Serasah", "Pohon berdiri"], 2, "Kebakaran bawah tanah membakar gambut/bahan organik di bawah permukaan dan sulit dipadamkan karena membara lama."],
@@ -13204,42 +13498,42 @@ var SKB_EXAMS = {
   "skb-polhut-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk8(UMUM8, POLHUT_FREE)
+    questions: mk9(UMUM9, POLHUT_FREE)
   },
   "skb-polhut": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk8(UMUM8, POLHUT_UMUM), ...mk8(KHUSUS8, POLHUT_KHUSUS)]
+    questions: [...mk9(UMUM9, POLHUT_UMUM), ...mk9(KHUSUS9, POLHUT_KHUSUS)]
   },
   "skb-perawat-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk8(UMUM8, PERAWAT_FREE)
+    questions: mk9(UMUM9, PERAWAT_FREE)
   },
   "skb-perawat": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk8(UMUM8, PERAWAT_UMUM), ...mk8(KHUSUS8, PERAWAT_KHUSUS)]
+    questions: [...mk9(UMUM9, PERAWAT_UMUM), ...mk9(KHUSUS9, PERAWAT_KHUSUS)]
   },
   "skb-apoteker-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk8(UMUM8, APOTEKER_FREE)
+    questions: mk9(UMUM9, APOTEKER_FREE)
   },
   "skb-apoteker": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk8(UMUM8, APOTEKER_UMUM), ...mk8(KHUSUS8, APOTEKER_KHUSUS)]
+    questions: [...mk9(UMUM9, APOTEKER_UMUM), ...mk9(KHUSUS9, APOTEKER_KHUSUS)]
   },
   "skb-dosen-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk8(KHUSUS8, DOSEN_FREE)
+    questions: mk9(KHUSUS9, DOSEN_FREE)
   },
   "skb-dosen": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk8(KHUSUS8, DOSEN_KHUSUS), ...mk8(UMUM8, DOSEN_UMUM)]
+    questions: [...mk9(KHUSUS9, DOSEN_KHUSUS), ...mk9(UMUM9, DOSEN_UMUM)]
   },
   ...SKB_BATCH2_EXAMS,
   ...SKB_BATCH3_EXAMS,
@@ -13247,11 +13541,12 @@ var SKB_EXAMS = {
   ...SKB_BATCH5_EXAMS,
   ...SKB_BATCH6_EXAMS,
   ...SKB_BATCH7_EXAMS,
-  ...SKB_BATCH8_EXAMS
+  ...SKB_BATCH8_EXAMS,
+  ...SKB_BATCH9_EXAMS
 };
 
 // src/questions.ts
-function shuffled9(stem, items, answer) {
+function shuffled10(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
     seed = seed * 31 + stem.charCodeAt(i) >>> 0;
@@ -13272,12 +13567,12 @@ function shuffled9(stem, items, answer) {
     order
   };
 }
-var mk9 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled9(stem, options, answer);
+var mk10 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled10(stem, options, answer);
   return { subtest, stem, options: s.items, answer: s.answer, explanation };
 });
 var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled9(stem, options, answer);
+  const s = shuffled10(stem, options, answer);
   return {
     subtest,
     passage,
@@ -13290,7 +13585,7 @@ var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanat
 var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
   const weights = opts.map((o) => o[1]);
   const best = weights.indexOf(Math.max(...weights));
-  const s = shuffled9(stem, opts, best);
+  const s = shuffled10(stem, opts, best);
   return {
     subtest: "TKP",
     stem,
@@ -13300,7 +13595,7 @@ var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
     explanation
   };
 });
-var TWK = mk9("TWK", [
+var TWK = mk10("TWK", [
   [
     "Bunyi sila ketiga Pancasila adalah \u2026",
     ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia", "Ketuhanan Yang Maha Esa"],
@@ -13440,7 +13735,7 @@ var TWK = mk9("TWK", [
     "Indonesia Raya diperdengarkan secara instrumental pada Kongres Pemuda II, 28 Oktober 1928."
   ]
 ]);
-var TIU = mk9("TIU", [
+var TIU = mk10("TIU", [
   [
     "Sinonim kata \u201Cabsah\u201D adalah \u2026",
     ["Batal", "Sah", "Ragu", "Palsu", "Lama"],
@@ -13835,7 +14130,7 @@ var TKP = tkp([
     "Anti-radikalisme dan intoleransi: jangan menyebar hasutan, ingatkan, dan laporkan melalui jalur yang ada."
   ]
 ]);
-var PU = mk9("Penalaran Umum", [
+var PU = mk10("Penalaran Umum", [
   [
     "Pola bilangan: 4, 9, 16, 25, 36, \u2026 Bilangan berikutnya adalah \u2026",
     ["42", "45", "48", "49", "64"],
@@ -13975,7 +14270,7 @@ var PU = mk9("Penalaran Umum", [
     "Pola Fibonacci: tiap bilangan jumlah dua sebelumnya. 13 + 21 = 34."
   ]
 ]);
-var KUANTITATIF = mk9("Kuantitatif", [
+var KUANTITATIF = mk10("Kuantitatif", [
   [
     "Jika 3x + 7 = 25, nilai x adalah \u2026",
     ["4", "5", "6", "7", "8"],
@@ -14269,7 +14564,7 @@ var LITERASI = [
     ]
   ])
 ];
-var TWK_EXTRA = mk9("TWK", [
+var TWK_EXTRA = mk10("TWK", [
   [
     "Piagam Jakarta dirumuskan pada tanggal \u2026",
     ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "28 Oktober 1928"],
@@ -14361,7 +14656,7 @@ var TWK_EXTRA = mk9("TWK", [
     "Pasal 36A mengatur lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
   ]
 ]);
-var TIU_EXTRA = mk9("TIU", [
+var TIU_EXTRA = mk10("TIU", [
   [
     "Sinonim kata \u201Ceksklusif\u201D adalah \u2026",
     ["Umum", "Khusus", "Terbuka", "Biasa", "Murah"],
@@ -14815,7 +15110,7 @@ var TKP_EXTRA = tkp([
     "Anti-radikalisme: cegah penyebaran paham kekerasan melalui jalur resmi."
   ]
 ]);
-var PU_EXTRA = mk9("Penalaran Umum", [
+var PU_EXTRA = mk10("Penalaran Umum", [
   [
     "Pola: 3, 7, 15, 31, 63, \u2026 Berikutnya adalah \u2026",
     ["95", "111", "127", "128", "135"],
@@ -14967,7 +15262,7 @@ var PU_EXTRA = mk9("Penalaran Umum", [
     "Dadu 6 kemungkinan \xD7 koin 2 kemungkinan = 12 hasil."
   ]
 ]);
-var KUANTITATIF_EXTRA = mk9("Kuantitatif", [
+var KUANTITATIF_EXTRA = mk10("Kuantitatif", [
   [
     "Jika 2x \u2212 5 = 11, nilai x adalah \u2026",
     ["6", "7", "8", "9", "16"],
@@ -15312,7 +15607,7 @@ var EXAMS = {
       {
         track: "cpns",
         durationMin: 100,
-        questions: [...mk9("TWK", extra.twk), ...mk9("TIU", extra.tiu), ...tkp(extra.tkp)],
+        questions: [...mk10("TWK", extra.twk), ...mk10("TIU", extra.tiu), ...tkp(extra.tkp)],
         targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
       }
     ];
@@ -18750,10 +19045,10 @@ var SKB_BATCH8_BELAJAR_PAGES = [
     sections: [
       {
         heading: "Regulasi OPT/DPI dan budidaya tanaman sehat",
-        body: "OPT (Organisme Pengganggu Tumbuhan) meliputi hama, penyakit, dan gulma; DPI adalah Dampak Perubahan Iklim. Karantina tumbuhan menurut UU 21/2019 mencegah masuk dan menyebarnya OPT karantina (OPTK). Budidaya tanaman sehat menjadi dasar pengendalian: varietas tahan, benih sehat bebas penyakit, sanitasi sisa tanaman sakit dan gulma inang, rotasi memutus siklus OPT spesifik inang, tumpangsari, jarak tanam untuk sirkulasi udara/cahaya, pemupukan tidak berlebihan nitrogen, serta pengairan/drainase seimbang. Perubahan iklim menggeser musim, memicu kekeringan/banjir, ledakan hama, dan penyakit baru sehingga adaptasi varietas, jadwal tanam, dan pengelolaan air diperlukan.",
-        points: ["OPT: hama, penyakit, gulma.", "DPI: Dampak Perubahan Iklim.", "N berlebih membuat tanaman rentan OPT."],
+        body: "OPT (Organisme Pengganggu Tumbuhan) meliputi hama, penyakit, dan gulma; DPI adalah Dampak Perubahan Iklim \u2014 menurut definisi resmi Petunjuk Teknis Perlindungan Tanaman Pangan dari Gangguan OPT dan DPI (Kementan, 2018) dan Petunjuk Teknis Pengamatan dan Pelaporan OPT-DPI 2021, DPI adalah dampak sebagai akibat perubahan rata-rata unsur iklim (kenaikan temperatur, perubahan pola curah hujan dan angin) dan perubahan variabilitas iklim, meliputi banjir, kekeringan, bencana alam, dan gangguan fisiologis tanaman, yang penanganannya melalui PPDPI (Penerapan Penanganan Dampak Perubahan Iklim). DPI bukan daftar pestisida. Karantina tumbuhan menurut UU 21/2019 mencegah masuk dan menyebarnya OPT karantina (OPTK). Budidaya tanaman sehat menjadi dasar pengendalian: varietas tahan, benih sehat bebas penyakit, sanitasi sisa tanaman sakit dan gulma inang, rotasi memutus siklus OPT spesifik inang, tumpangsari, jarak tanam untuk sirkulasi udara/cahaya, pemupukan tidak berlebihan nitrogen, serta pengairan/drainase seimbang. Perubahan iklim menggeser musim, memicu kekeringan/banjir, ledakan hama, dan penyakit baru sehingga adaptasi varietas, jadwal tanam, dan pengelolaan air diperlukan.",
+        points: ["OPT: hama, penyakit, gulma.", "DPI: Dampak Perubahan Iklim (banjir, kekeringan, bencana alam, gangguan fisiologis; ditangani lewat PPDPI) \u2014 bukan daftar pestisida.", "N berlebih membuat tanaman rentan OPT."],
         sync: "Soal tryout menguji regulasi, budidaya sehat, dan DPI.",
-        examples: [{ question: "DPI dalam perlindungan tanaman adalah \u2026", options: ["Dampak Perubahan Iklim", "Daftar Pestisida Indonesia", "Daerah Pengendalian Intensif", "Dosis Pestisida Ideal"], answerIndex: 0, explanation: "DPI = Dampak Perubahan Iklim." }]
+        examples: [{ question: "DPI dalam perlindungan tanaman adalah \u2026", options: ["Dampak Perubahan Iklim", "Daftar Pestisida Indonesia", "Daerah Pengendalian Intensif", "Dosis Pestisida Ideal"], answerIndex: 0, explanation: "DPI = Dampak Perubahan Iklim: dampak akibat perubahan rata-rata unsur iklim (kenaikan temperatur, perubahan pola curah hujan dan angin) dan variabilitas iklim, meliputi banjir, kekeringan, bencana alam, dan gangguan fisiologis; ditangani melalui PPDPI. Bukan daftar pestisida." }]
       },
       {
         heading: "Pengenalan OPT penting dan gejala serangan",
@@ -18777,8 +19072,139 @@ var SKB_BATCH8_BELAJAR_PAGES = [
   }
 ];
 
-// src/belajar-skb.ts
+// src/belajar-skb-batch9.ts
 var SUMBER8 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
+var LINKS8 = [
+  { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+  { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+];
+var INFO8 = (formasi) => [
+  { label: "Formasi 2026", value: formasi },
+  { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+  { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+  { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
+];
+var SKB_BATCH9_BELAJAR_PAGES = [
+  {
+    id: "skb-pengawas-koperasi",
+    track: "skb",
+    title: "SKB Pengawas Koperasi Ahli Pertama",
+    subtitle: "SKB \xB7 Koperasi \xB7 B/5457/2024 no. 279",
+    info: INFO8("586 formasi Pengawas Koperasi Ahli Pertama di Kementerian Koperasi (dari total Kemenkop 986)"),
+    intro: "Materi pokok Pengawas Koperasi Ahli Pertama (B/5457/2024 no. 279): Kemampuan Umum kebijakan pengawasan koperasi dan manajemen perkoperasian. Kemampuan Khusus meliputi pemeriksaan koperasi; penilaian kesehatan koperasi; penyusunan laporan hasil pemeriksaan; serta pemantauan tindak lanjut hasil pemeriksaan. Regulasi pendukung: UU 25/1992 tentang Perkoperasian, PP 7/2021 tentang kemudahan, perlindungan, dan pemberdayaan koperasi dan UMKM, serta Permenkop UKM 9/2020 tentang Pengawasan Koperasi. Metode SKB CAT 100% baru terverifikasi untuk jabatan farmasi di Kemenkop \u2014 apakah berlaku untuk semua jabatan Kemenkop termasuk Pengawas Koperasi belum terverifikasi, jadi cek pengumuman resmi Kemenkop dan jangan menganggapnya pasti. " + SUMBER8,
+    tips: [
+      "Kuasai UU 25/1992: prinsip koperasi, perangkat organisasi, permodalan, SHU, dan RAT.",
+      "Bedakan Pengawas perangkat organisasi (internal, dari anggota) dan Pengawas Koperasi jabatan fungsional (aparatur pemerintah, eksternal).",
+      "Pahami alur pemeriksaan: perencanaan, surat tugas, entry meeting, pengujian, kertas kerja, exit meeting, LHP, pemantauan tindak lanjut.",
+      "Hafalkan aspek penilaian kesehatan KSP dan predikatnya: sehat, cukup sehat, dalam pengawasan, dalam pengawasan khusus."
+    ],
+    topics: [
+      "Umum: Kebijakan Pengawasan Koperasi",
+      "Umum: Prinsip dan Perangkat Organisasi Koperasi",
+      "Umum: Permodalan, SHU, dan RAT",
+      "Umum: Manajemen dan Tata Kelola Perkoperasian",
+      "Khusus: Pemeriksaan Koperasi",
+      "Khusus: Penilaian Kesehatan Koperasi",
+      "Khusus: Penyusunan Laporan Hasil Pemeriksaan",
+      "Khusus: Pemantauan Tindak Lanjut Hasil Pemeriksaan"
+    ],
+    videos: [],
+    links: LINKS8,
+    syncNote: "Tryout SKB Pengawas Koperasi Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 279, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Kebijakan pengawasan dan dasar perkoperasian",
+        body: "Menurut UU 25/1992, koperasi adalah badan usaha beranggotakan orang-seorang atau badan hukum koperasi, melandaskan kegiatan pada prinsip koperasi dan asas kekeluargaan. Prinsipnya: keanggotaan sukarela dan terbuka, pengelolaan demokratis (satu anggota satu suara), pembagian SHU adil sebanding jasa usaha, balas jasa modal terbatas, kemandirian, pendidikan perkoperasian, dan kerja sama antar koperasi. Perangkat organisasi terdiri atas Rapat Anggota (kekuasaan tertinggi), Pengurus, dan Pengawas. Modal sendiri berasal dari simpanan pokok, simpanan wajib, dana cadangan, dan hibah; SHU adalah pendapatan satu tahun buku dikurangi biaya, penyusutan, dan kewajiban termasuk pajak. PP 7/2021 mengatur kemudahan, perlindungan, dan pemberdayaan koperasi dan UMKM, termasuk perizinan berusaha berbasis risiko. Permenkop UKM 9/2020 mengatur pengawasan koperasi oleh Pemerintah (Menteri, gubernur, bupati/wali kota sesuai kewenangan) untuk mewujudkan koperasi sehat, kuat, mandiri, dan tangguh serta melindungi anggota dan masyarakat. Bedakan Pengawas perangkat organisasi yang berasal dari anggota (pengawasan internal) dengan Pengawas Koperasi jabatan fungsional aparatur pemerintah (pengawasan eksternal).",
+        points: ["Asas kekeluargaan; satu anggota satu suara.", "Modal sendiri: simpanan pokok, wajib, dana cadangan, hibah.", "Permenkop UKM 9/2020 tentang Pengawasan Koperasi."],
+        sync: "Soal tryout menguji prinsip, perangkat organisasi, permodalan, SHU, dan regulasi pengawasan.",
+        examples: [{ question: "Pemegang kekuasaan tertinggi dalam koperasi adalah \u2026", options: ["Rapat Anggota", "Pengurus", "Pengawas", "Manajer"], answerIndex: 0, explanation: "Rapat Anggota adalah pemegang kekuasaan tertinggi koperasi." }]
+      },
+      {
+        heading: "Manajemen perkoperasian dan tata kelola",
+        body: "Manajemen perkoperasian yang baik menjalankan perencanaan, pengorganisasian, pelaksanaan, dan pengendalian secara transparan dan akuntabel kepada anggota. Rencana kerja dan rencana anggaran pendapatan dan belanja koperasi ditetapkan Rapat Anggota; RAT diselenggarakan paling sedikit sekali dalam satu tahun buku untuk membahas laporan pertanggungjawaban Pengurus termasuk laporan keuangan (neraca, perhitungan hasil usaha, dan penjelasannya). Tata kelola yang baik menekankan transparansi, akuntabilitas, tanggung jawab, kemandirian, dan kewajaran. Anggota berkewajiban mematuhi AD/ART dan keputusan Rapat Anggota serta berpartisipasi dalam usaha koperasi, dan berhak bersuara dalam Rapat Anggota serta memperoleh SHU sesuai jasa usaha. Pengendalian internal yang baik memisahkan tugas penerima, pencatat, dan penyimpan kas serta melakukan rekonsiliasi kas dan bank berkala.",
+        points: ["RAT minimal sekali setahun; laporan pertanggungjawaban Pengurus.", "Tata kelola: transparansi, akuntabilitas, tanggung jawab, kemandirian, kewajaran.", "Kas: pisahkan tugas dan rekonsiliasi berkala."],
+        sync: "Soal tryout berbentuk kasus RAT, hak-kewajiban anggota, dan pengendalian kas."
+      },
+      {
+        heading: "Pemeriksaan dan penilaian kesehatan koperasi",
+        body: "Pemeriksaan koperasi menilai kepatuhan, kelembagaan (badan hukum, AD/ART, keanggotaan, perangkat organisasi, RAT), usaha (kegiatan, pelayanan anggota, perizinan), dan keuangan (laporan keuangan, permodalan, simpanan, pinjaman, SHU). Tahapnya: perencanaan berbasis data/risiko, surat tugas, entry meeting, pengumpulan bukti melalui pengujian dokumen, wawancara, observasi, konfirmasi, dan pengambilan sampel, dicatat dalam kertas kerja pemeriksaan, lalu exit meeting untuk konfirmasi temuan. Pemeriksa wajib independen, bebas benturan kepentingan, menjaga kerahasiaan data, dan menolak gratifikasi. Penilaian kesehatan koperasi simpan pinjam menilai permodalan, kualitas aktiva produktif (termasuk pinjaman bermasalah), manajemen, efisiensi, likuiditas, kemandirian dan pertumbuhan, serta jatidiri koperasi (partisipasi dan manfaat ekonomi anggota), dengan predikat sehat, cukup sehat, dalam pengawasan, atau dalam pengawasan khusus.",
+        points: ["Ruang lingkup: kelembagaan, usaha, keuangan.", "Temuan dirumuskan kondisi\u2013kriteria\u2013sebab\u2013akibat.", "Predikat KSP: sehat s.d. dalam pengawasan khusus."],
+        sync: "Soal tryout menguji tahapan pemeriksaan, teknik bukti, dan aspek kesehatan KSP.",
+        examples: [{ question: "Aspek jatidiri koperasi dalam penilaian kesehatan menilai \u2026", options: ["Partisipasi dan manfaat ekonomi anggota", "Logo koperasi", "Jumlah cabang", "Usia pengurus"], answerIndex: 0, explanation: "Jatidiri koperasi dinilai dari partisipasi dan manfaat ekonomi anggota." }]
+      },
+      {
+        heading: "Laporan hasil pemeriksaan dan pemantauan tindak lanjut",
+        body: "Laporan Hasil Pemeriksaan (LHP) sekurang-kurangnya memuat pendahuluan, hasil pemeriksaan/temuan, kesimpulan (penilaian menyeluruh kondisi koperasi), dan rekomendasi. Temuan yang baik memuat kondisi (keadaan sebenarnya), kriteria (ketentuan yang seharusnya), sebab, dan akibat; rekomendasi harus spesifik, dapat dilaksanakan, terukur, dan berbatas waktu. Sebelum LHP diterbitkan, temuan dikonfirmasikan kepada pengurus (exit meeting) untuk memperoleh tanggapan. Pemantauan tindak lanjut memastikan rekomendasi dilaksanakan dalam batas waktu, diverifikasi dari bukti dokumen perbaikan yang dapat diuji, dengan status selesai, dalam proses, atau belum ditindaklanjuti. Koperasi yang tidak menindaklanjuti tanpa alasan sah dapat diusulkan pembinaan lebih lanjut atau sanksi administratif sesuai ketentuan, misalnya teguran tertulis hingga pembekuan kegiatan usaha.",
+        points: ["LHP: pendahuluan, temuan, kesimpulan, rekomendasi.", "Status tindak lanjut: selesai, dalam proses, belum ditindaklanjuti.", "Bukti tindak lanjut harus dapat diverifikasi."],
+        sync: "Soal tryout menguji isi LHP, rumusan temuan-rekomendasi, dan pemantauan tindak lanjut."
+      }
+    ]
+  },
+  {
+    id: "skb-penyuluh-kb",
+    track: "skb",
+    title: "SKB Penyuluh Keluarga Berencana Ahli Pertama",
+    subtitle: "SKB \xB7 Generasi Unggul \xB7 B/5457/2024 no. 365",
+    info: INFO8("Bagian dari 1.049 formasi Kemendukbangga/BKKBN"),
+    intro: "Materi pokok Penyuluh Keluarga Berencana Ahli Pertama (B/5457/2024 no. 365): Kompetensi Umum Pengendalian Penduduk; Alat dan Metode Kontrasepsi; Pembangunan Keluarga; Konsep Dasar Keluarga; serta Advokasi, Komunikasi Informasi dan Edukasi, dan Komunikasi Interpersonal. Kompetensi Khusus meliputi Tumbuh Kembang Anak dan BKB; Generasi Remaja dan BKR; BKL; Kemandirian Ekonomi Keluarga; PIK Remaja; Pendataan Keluarga; Pencatatan dan Pelaporan Keluarga; Pembinaan IMP; dan Penyuluh KB. " + SUMBER8,
+    tips: [
+      "Kuasai indikator kependudukan: TFR, CPR, unmet need, PUS, bonus demografi, dan replacement level 2,1.",
+      "Bedakan MKJP (IUD, implan, MOW, MOP) dan metode jangka pendek (pil, suntik, kondom) beserta konseling informed choice.",
+      "Hafalkan kelompok kegiatan BKB (0\u20136 tahun), BKR (remaja 10\u201324 tahun), BKL (lansia 60+), PIK Remaja, dan UPPKA.",
+      "Pahami pendataan keluarga, pencatatan-pelaporan, pembinaan IMP (PPKBD/sub-PPKBD), dan tugas penyuluh KB di wilayah binaan."
+    ],
+    topics: [
+      "Umum: Pengendalian Penduduk",
+      "Umum: Alat dan Metode Kontrasepsi",
+      "Umum: Pembangunan Keluarga",
+      "Umum: Konsep Dasar Keluarga",
+      "Umum: Advokasi, KIE, dan Komunikasi Interpersonal",
+      "Khusus: Tumbuh Kembang Anak dan BKB",
+      "Khusus: Generasi Remaja dan BKR",
+      "Khusus: BKL (Bina Keluarga Lansia)",
+      "Khusus: Kemandirian Ekonomi Keluarga",
+      "Khusus: PIK Remaja",
+      "Khusus: Pendataan Keluarga",
+      "Khusus: Pencatatan dan Pelaporan Keluarga",
+      "Khusus: Pembinaan IMP",
+      "Khusus: Penyuluh KB"
+    ],
+    videos: [],
+    links: LINKS8,
+    syncNote: "Tryout SKB Penyuluh Keluarga Berencana Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 365, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Pengendalian penduduk dan kontrasepsi",
+        body: "Pengendalian penduduk mewujudkan penduduk tumbuh seimbang dan keluarga berkualitas. Indikator penting: TFR (rata-rata anak per perempuan selama masa reproduksi; replacement level sekitar 2,1), CPR (persentase pasangan usia subur berkontrasepsi), unmet need (ingin menunda/membatasi kelahiran tetapi tidak berkontrasepsi), dan PUS (istri 15\u201349 tahun). Bonus demografi terjadi ketika usia produktif jauh lebih besar daripada usia tidak produktif sehingga rasio ketergantungan rendah. Metode kontrasepsi jangka panjang (MKJP) meliputi IUD dalam rahim, implan bawah kulit lengan atas, MOW (tubektomi), dan MOP (vasektomi); metode jangka pendek meliputi pil, suntik hormonal, dan kondom yang juga mencegah IMS/HIV. Konseling KB menjamin pilihan berdasarkan informasi lengkap (informed choice) tanpa paksaan, dibantu ABPK; KB pascapersalinan mencegah kehamilan terlalu dekat yang berisiko bagi ibu dan bayi.",
+        points: ["Replacement level TFR sekitar 2,1.", "MKJP: IUD, implan, MOW, MOP.", "Konseling menjamin informed choice tanpa paksaan."],
+        sync: "Soal tryout menguji TFR/CPR/unmet need, MKJP, dan konseling KB.",
+        examples: [{ question: "Yang termasuk MKJP adalah \u2026", options: ["IUD, implan, MOW, dan MOP", "Pil dan suntik", "Kondom saja", "Metode kalender"], answerIndex: 0, explanation: "MKJP meliputi IUD, implan, MOW, dan MOP." }]
+      },
+      {
+        heading: "Pembangunan keluarga, konsep dasar keluarga, advokasi dan KIE",
+        body: "Pembangunan keluarga mewujudkan keluarga berkualitas, sejahtera, sehat, maju, mandiri, dan harmonis melalui delapan fungsi keluarga: agama, sosial budaya, cinta kasih, perlindungan, reproduksi, sosialisasi dan pendidikan, ekonomi, serta pembinaan lingkungan. Keluarga inti terdiri atas ayah, ibu, dan anak; siklus hidup keluarga berjalan dari perkawinan, kelahiran dan pembesaran anak, anak mandiri, sampai masa tua. Ketahanan keluarga adalah kemampuan mengelola sumber daya dan masalah menuju kesejahteraan dan keharmonisan. Advokasi memengaruhi pemangku kepentingan agar mendukung program Bangga Kencana (Pembangunan Keluarga, Kependudukan, dan Keluarga Berencana); KIE (Komunikasi, Informasi, dan Edukasi) menyampaikan pesan yang jelas, benar, dan sesuai sasaran; komunikasi interpersonal bersifat dua arah dan empatik, misalnya melalui kunjungan rumah dan konseling.",
+        points: ["8 fungsi keluarga dari agama sampai pembinaan lingkungan.", "Advokasi untuk pemangku kepentingan; KIE untuk sasaran program.", "Komunikasi interpersonal dua arah dan empatik."],
+        sync: "Soal tryout menguji fungsi keluarga, ketahanan keluarga, advokasi, dan KIE."
+      },
+      {
+        heading: "BKB, BKR, BKL, kemandirian ekonomi, dan PIK Remaja",
+        body: "BKB (Bina Keluarga Balita) membina keluarga beranak 0\u20136 tahun agar terampil mengasuh dan menstimulasi tumbuh kembang anak, dipantau dengan Kartu Kembang Anak; pencegahan stunting melalui ASI eksklusif, MP-ASI bergizi, imunisasi, sanitasi bersih, dan pemantauan pertumbuhan dalam 1000 Hari Pertama Kehidupan. BKR (Bina Keluarga Remaja) membina keluarga beranak remaja 10\u201324 tahun, termasuk menghadapi Triad KRR (seksualitas, NAPZA, HIV/AIDS) dan pendewasaan usia perkawinan (anjuran minimal 21 tahun perempuan, 25 tahun laki-laki). BKL (Bina Keluarga Lansia) membina keluarga berlansia 60 tahun ke atas menuju lansia tangguh yang sehat, aktif, mandiri, dan produktif dalam tujuh dimensi. Kemandirian ekonomi keluarga ditingkatkan antara lain melalui UPPKA (Usaha Peningkatan Pendapatan Keluarga Akseptor). PIK Remaja (Pusat Informasi dan Konseling Remaja) dikelola remaja melalui pendidik sebaya dan konselor sebaya.",
+        points: ["BKB 0\u20136 tahun; BKR remaja 10\u201324 tahun; BKL lansia 60+.", "Triad KRR: seksualitas, NAPZA, HIV/AIDS.", "PIK Remaja: pendidik sebaya dan konselor sebaya."],
+        sync: "Soal tryout menguji sasaran dan kegiatan BKB/BKR/BKL, UPPKA, dan PIK Remaja.",
+        examples: [{ question: "Sasaran kelompok BKB adalah keluarga yang memiliki anak usia \u2026", options: ["0\u20136 tahun", "10\u201324 tahun", "60 tahun ke atas", "7\u201312 tahun"], answerIndex: 0, explanation: "BKB untuk keluarga beranak balita 0\u20136 tahun." }]
+      },
+      {
+        heading: "Pendataan, pencatatan-pelaporan, pembinaan IMP, dan penyuluh KB",
+        body: "Pendataan keluarga memperoleh data akurat sebagai dasar perencanaan dan penentuan sasaran program, termasuk keluarga berisiko stunting, dengan menjaga kerahasiaan dan kebenaran data. Pencatatan dan pelaporan memantau capaian program, peserta KB aktif terhadap PUS, dan kegiatan penyuluhan secara berkala; data tidak akurat membuat perencanaan dan evaluasi tidak tepat sasaran. IMP (Institusi Masyarakat Pedesaan/Perkotaan) di tingkat desa/kelurahan adalah PPKBD dan di dusun/RW adalah sub-PPKBD; kadernya menggerakkan dan membina masyarakat, dibina penyuluh melalui pertemuan berkala, pelatihan, pendampingan, dan evaluasi. Penyuluh KB adalah jabatan fungsional yang melakukan penyuluhan, pelayanan, penggerakan, dan pembinaan program Bangga Kencana di wilayah binaan desa/kelurahan, menyusun rencana kerja berbasis data, berkoordinasi dengan pemerintah desa dan Tim Pendamping Keluarga untuk keluarga berisiko stunting.",
+        points: ["PPKBD di desa/kelurahan; sub-PPKBD di dusun/RW.", "Data akurat menentukan ketepatan sasaran program.", "Penyuluh KB bekerja di wilayah binaan desa/kelurahan."],
+        sync: "Soal tryout berbentuk kasus pendataan, pelaporan, pembinaan kader, dan tugas penyuluh."
+      }
+    ]
+  }
+];
+
+// src/belajar-skb.ts
+var SUMBER9 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
 var SKB_BELAJAR_PAGES = [
   {
     id: "skb-polhut",
@@ -18791,7 +19217,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
     ],
-    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER8,
+    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER9,
     tips: [
       "Kuasai peraturan inti: UU 41/1999 Kehutanan, UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan, UU 5/1990 Konservasi, PP 23/2021 Penyelenggaraan Kehutanan.",
       "Latih soal studi kasus: penindakan di tempat kejadian, dokumen angkutan hasil hutan (SKSHH), dan prosedur yustisi.",
@@ -18913,7 +19339,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Catatan angka formasi", value: "Angka rincian per instansi; sumber lain menyebut headline berbeda \u2014 pakai rincian ini dengan catatan selisih sumber" }
     ],
-    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER8,
+    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER9,
     tips: [
       "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
       "Hafalkan prinsip etik: otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan, veracity, fidelity.",
@@ -19046,7 +19472,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
       { label: "Catatan jumlah soal", value: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin bila sudah terkonfirmasi" }
     ],
-    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER8,
+    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER9,
     tips: [
       "Kuasai regulasi inti: UU 17/2023, PP 28/2024 (termasuk pengecualian obat keras tertentu Pasal 922), Permenkes 72/2016 dan 74/2016.",
       "Latih perhitungan farmasi: dosis mg/kgBB, konversi sirup mg/5 ml, pengenceran C1V1=C2V2, jumlah obat.",
@@ -19176,7 +19602,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Metode Kemendiktisaintek", value: "CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5)" },
       { label: "Metode Kemenag", value: "CAT 50% + Praktik & Sikap Kerja Berwawasan Moderasi Beragama 40% + Wawancara Moderasi Beragama 10%" }
     ],
-    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER8,
+    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER9,
     tips: [
       "Kuasai Tri Dharma dan etika akademik: plagiarisme, integritas, konflik kepentingan, penilaian objektif.",
       "Latih penalaran: silogisme, deret, persentase, korelasi vs kausalitas, berpikir kritis-kreatif-strategis.",
@@ -19296,6 +19722,7 @@ SKB_BELAJAR_PAGES.push(...SKB_BATCH5_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH6_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH7_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH8_BELAJAR_PAGES);
+SKB_BELAJAR_PAGES.push(...SKB_BATCH9_BELAJAR_PAGES);
 
 // src/belajar.ts
 var BELAJAR_AI_VIDEOS = {
@@ -22054,6 +22481,50 @@ var DEFAULT_PACKAGES = [
     isFree: 0,
     active: 1,
     sort: 104
+  },
+  {
+    slug: "skb-pengawas-koperasi-gratis",
+    track: "skb",
+    title: "SKB Pengawas Koperasi Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 279 (kebijakan pengawasan koperasi dan manajemen perkoperasian) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 105
+  },
+  {
+    slug: "skb-pengawas-koperasi",
+    track: "skb",
+    title: "SKB Pengawas Koperasi Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 279 (pemeriksaan, penilaian kesehatan, laporan hasil pemeriksaan, dan pemantauan tindak lanjut), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 106
+  },
+  {
+    slug: "skb-penyuluh-kb-gratis",
+    track: "skb",
+    title: "SKB Penyuluh KB Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 365 (pengendalian penduduk, kontrasepsi, dan pembangunan keluarga) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 107
+  },
+  {
+    slug: "skb-penyuluh-kb",
+    track: "skb",
+    title: "SKB Penyuluh Keluarga Berencana Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 365 (BKB, BKR, BKL, PIK Remaja, pendataan, pencatatan-pelaporan, dan pembinaan IMP), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 108
   }
 ];
 var DEFAULT_SETTINGS = {
@@ -22382,7 +22853,9 @@ function unlocksFor(packageSlug) {
       "skb-pengendali-hama-penyakit-ikan",
       "skb-penyuluh-pertanian",
       "skb-medik-veteriner",
-      "skb-pengendali-opt"
+      "skb-pengendali-opt",
+      "skb-pengawas-koperasi",
+      "skb-penyuluh-kb"
     ];
   return [packageSlug];
 }

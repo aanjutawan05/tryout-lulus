@@ -974,7 +974,7 @@ const POPT_KHUSUS: Raw[] = [
 ];
 const POPT_FREE: Raw[] = [
   ["OPT adalah …", ["Organisme Pengganggu Tumbuhan", "Organisasi Petani", "Obat Tanaman", "Organisme Tanah", "Operasi Terpadu"], 0, "OPT."],
-  ["DPI adalah …", ["Dampak Perubahan Iklim", "Daftar Pestisida", "Daerah Intensif", "Dosis Ideal", "Data Produksi"], 0, "Dampak Perubahan Iklim."],
+  ["DPI adalah …", ["Dampak Perubahan Iklim", "Daftar Pestisida", "Daerah Intensif", "Dosis Ideal", "Data Produksi"], 0, "DPI adalah Dampak Perubahan Iklim. Menurut definisi resmi Petunjuk Teknis Perlindungan Tanaman Pangan dari Gangguan OPT dan DPI (Kementan, 2018) dan Petunjuk Teknis Pengamatan dan Pelaporan OPT-DPI 2021, DPI adalah dampak sebagai akibat perubahan rata-rata unsur iklim (kenaikan temperatur, perubahan pola curah hujan dan angin) dan perubahan variabilitas iklim, meliputi banjir, kekeringan, bencana alam, dan gangguan fisiologis tanaman; penanganannya melalui PPDPI (Penerapan Penanganan Dampak Perubahan Iklim). Jadi DPI bukan daftar pestisida."],
   ["OPT mencakup organisme berupa …", ["Hama penyakit gulma", "Serangga saja", "Jamur saja", "Gulma saja", "Tikus saja"], 0, "Hama penyakit gulma."],
   ["Karantina tumbuhan mencegah …", ["Masuk OPT karantina", "Impor benih sakit", "Harga pupuk", "Pelatihan saja", "Irigasi"], 0, "Cegah OPTK."],
   ["Varietas tahan bermanfaat …", ["Kurangi serangan OPT", "Tambah serangan", "Hilang kebutuhan air", "Tambah gulma", "Tanpa pengaruh"], 0, "Kurangi OPT."],

@@ -1,7 +1,7 @@
 {
   "inputs": {
     "src/actions.ts": {
-      "bytes": 110604,
+      "bytes": 112479,
       "imports": [
         {
           "path": "../node_modules/@hatch/space-sdk/dist/index.js",
@@ -238,91 +238,6 @@
       ],
       "format": "esm"
     },
-    "src/belajar-cpns.ts": {
-      "bytes": 64913,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "src/belajar-skb.ts": {
-      "bytes": 49442,
-      "imports": [
-        {
-          "path": "src/belajar-skb-batch2.ts",
-          "kind": "import-statement",
-          "original": "./belajar-skb-batch2"
-        },
-        {
-          "path": "src/belajar-skb-batch3.ts",
-          "kind": "import-statement",
-          "original": "./belajar-skb-batch3"
-        },
-        {
-          "path": "src/belajar-skb-batch4.ts",
-          "kind": "import-statement",
-          "original": "./belajar-skb-batch4"
-        },
-        {
-          "path": "src/belajar-skb-batch5.ts",
-          "kind": "import-statement",
-          "original": "./belajar-skb-batch5"
-        },
-        {
-          "path": "src/belajar-skb-batch6.ts",
-          "kind": "import-statement",
-          "original": "./belajar-skb-batch6"
-        },
-        {
-          "path": "src/belajar-skb-batch7.ts",
-          "kind": "import-statement",
-          "original": "./belajar-skb-batch7"
-        },
-        {
-          "path": "src/belajar-skb-batch8.ts",
-          "kind": "import-statement",
-          "original": "./belajar-skb-batch8"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/@hatch/space-sdk/dist/server-contract.js": {
-      "bytes": 4743,
-      "imports": [
-        {
-          "path": "../node_modules/zod/index.js",
-          "kind": "import-statement",
-          "original": "zod"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/@hatch/space-sdk/dist/saved_products_action.js": {
-      "bytes": 15088,
-      "imports": [
-        {
-          "path": "../node_modules/drizzle-orm/index.js",
-          "kind": "import-statement",
-          "original": "drizzle-orm"
-        },
-        {
-          "path": "../node_modules/@hatch/space-sdk/dist/saved_product_lists.js",
-          "kind": "import-statement",
-          "original": "./saved_product_lists"
-        },
-        {
-          "path": "../node_modules/@hatch/space-sdk/dist/server-contract.js",
-          "kind": "import-statement",
-          "original": "./server-contract"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/@hatch/space-sdk/dist/saved_product_lists.js": {
-      "bytes": 4095,
-      "imports": [
-      ],
-      "format": "esm"
-    },
     "../node_modules/drizzle-orm/subquery.js": {
       "bytes": 524,
       "imports": [
@@ -420,18 +335,92 @@
       ],
       "format": "esm"
     },
-    "../node_modules/zod/index.js": {
-      "bytes": 121,
+    "../node_modules/@hatch/space-sdk/dist/server-contract.js": {
+      "bytes": 4743,
       "imports": [
         {
-          "path": "../node_modules/zod/v4/classic/external.js",
+          "path": "../node_modules/zod/index.js",
           "kind": "import-statement",
-          "original": "./v4/classic/external.js"
+          "original": "zod"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/@hatch/space-sdk/dist/saved_products_action.js": {
+      "bytes": 15088,
+      "imports": [
+        {
+          "path": "../node_modules/drizzle-orm/index.js",
+          "kind": "import-statement",
+          "original": "drizzle-orm"
         },
         {
-          "path": "../node_modules/zod/v4/classic/external.js",
+          "path": "../node_modules/@hatch/space-sdk/dist/saved_product_lists.js",
           "kind": "import-statement",
-          "original": "./v4/classic/external.js"
+          "original": "./saved_product_lists"
+        },
+        {
+          "path": "../node_modules/@hatch/space-sdk/dist/server-contract.js",
+          "kind": "import-statement",
+          "original": "./server-contract"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/@hatch/space-sdk/dist/saved_product_lists.js": {
+      "bytes": 4095,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-cpns-extra.ts": {
+      "bytes": 40465,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-skb.ts": {
+      "bytes": 146218,
+      "imports": [
+        {
+          "path": "src/questions-skb-batch2.ts",
+          "kind": "import-statement",
+          "original": "./questions-skb-batch2"
+        },
+        {
+          "path": "src/questions-skb-batch3.ts",
+          "kind": "import-statement",
+          "original": "./questions-skb-batch3"
+        },
+        {
+          "path": "src/questions-skb-batch4.ts",
+          "kind": "import-statement",
+          "original": "./questions-skb-batch4"
+        },
+        {
+          "path": "src/questions-skb-batch5.ts",
+          "kind": "import-statement",
+          "original": "./questions-skb-batch5"
+        },
+        {
+          "path": "src/questions-skb-batch6.ts",
+          "kind": "import-statement",
+          "original": "./questions-skb-batch6"
+        },
+        {
+          "path": "src/questions-skb-batch7.ts",
+          "kind": "import-statement",
+          "original": "./questions-skb-batch7"
+        },
+        {
+          "path": "src/questions-skb-batch8.ts",
+          "kind": "import-statement",
+          "original": "./questions-skb-batch8"
+        },
+        {
+          "path": "src/questions-skb-batch9.ts",
+          "kind": "import-statement",
+          "original": "./questions-skb-batch9"
         }
       ],
       "format": "esm"
@@ -544,6 +533,121 @@
       ],
       "format": "esm"
     },
+    "../node_modules/drizzle-orm/sql/sql.js": {
+      "bytes": 12420,
+      "imports": [
+        {
+          "path": "../node_modules/drizzle-orm/entity.js",
+          "kind": "import-statement",
+          "original": "../entity.js"
+        },
+        {
+          "path": "../node_modules/drizzle-orm/pg-core/columns/enum.js",
+          "kind": "import-statement",
+          "original": "../pg-core/columns/enum.js"
+        },
+        {
+          "path": "../node_modules/drizzle-orm/subquery.js",
+          "kind": "import-statement",
+          "original": "../subquery.js"
+        },
+        {
+          "path": "../node_modules/drizzle-orm/tracing.js",
+          "kind": "import-statement",
+          "original": "../tracing.js"
+        },
+        {
+          "path": "../node_modules/drizzle-orm/view-common.js",
+          "kind": "import-statement",
+          "original": "../view-common.js"
+        },
+        {
+          "path": "../node_modules/drizzle-orm/column.js",
+          "kind": "import-statement",
+          "original": "../column.js"
+        },
+        {
+          "path": "../node_modules/drizzle-orm/table.js",
+          "kind": "import-statement",
+          "original": "../table.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/belajar-cpns.ts": {
+      "bytes": 64913,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/belajar-skb.ts": {
+      "bytes": 49626,
+      "imports": [
+        {
+          "path": "src/belajar-skb-batch2.ts",
+          "kind": "import-statement",
+          "original": "./belajar-skb-batch2"
+        },
+        {
+          "path": "src/belajar-skb-batch3.ts",
+          "kind": "import-statement",
+          "original": "./belajar-skb-batch3"
+        },
+        {
+          "path": "src/belajar-skb-batch4.ts",
+          "kind": "import-statement",
+          "original": "./belajar-skb-batch4"
+        },
+        {
+          "path": "src/belajar-skb-batch5.ts",
+          "kind": "import-statement",
+          "original": "./belajar-skb-batch5"
+        },
+        {
+          "path": "src/belajar-skb-batch6.ts",
+          "kind": "import-statement",
+          "original": "./belajar-skb-batch6"
+        },
+        {
+          "path": "src/belajar-skb-batch7.ts",
+          "kind": "import-statement",
+          "original": "./belajar-skb-batch7"
+        },
+        {
+          "path": "src/belajar-skb-batch8.ts",
+          "kind": "import-statement",
+          "original": "./belajar-skb-batch8"
+        },
+        {
+          "path": "src/belajar-skb-batch9.ts",
+          "kind": "import-statement",
+          "original": "./belajar-skb-batch9"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/drizzle-orm/table.utils.js": {
+      "bytes": 109,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/index.js": {
+      "bytes": 121,
+      "imports": [
+        {
+          "path": "../node_modules/zod/v4/classic/external.js",
+          "kind": "import-statement",
+          "original": "./v4/classic/external.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/classic/external.js",
+          "kind": "import-statement",
+          "original": "./v4/classic/external.js"
+        }
+      ],
+      "format": "esm"
+    },
     "../node_modules/drizzle-orm/sqlite-core/table.js": {
       "bytes": 1836,
       "imports": [
@@ -597,9 +701,40 @@
       ],
       "format": "esm"
     },
-    "src/belajar-skb-batch3.ts": {
-      "bytes": 64743,
+    "../node_modules/drizzle-orm/sql/expressions/conditions.js": {
+      "bytes": 4573,
       "imports": [
+        {
+          "path": "../node_modules/drizzle-orm/column.js",
+          "kind": "import-statement",
+          "original": "../../column.js"
+        },
+        {
+          "path": "../node_modules/drizzle-orm/entity.js",
+          "kind": "import-statement",
+          "original": "../../entity.js"
+        },
+        {
+          "path": "../node_modules/drizzle-orm/table.js",
+          "kind": "import-statement",
+          "original": "../../table.js"
+        },
+        {
+          "path": "../node_modules/drizzle-orm/sql/sql.js",
+          "kind": "import-statement",
+          "original": "../sql.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/drizzle-orm/sql/expressions/select.js": {
+      "bytes": 203,
+      "imports": [
+        {
+          "path": "../node_modules/drizzle-orm/sql/sql.js",
+          "kind": "import-statement",
+          "original": "../sql.js"
+        }
       ],
       "format": "esm"
     },
@@ -609,20 +744,14 @@
       ],
       "format": "esm"
     },
-    "src/belajar-skb-batch4.ts": {
-      "bytes": 31793,
-      "imports": [
-      ],
-      "format": "esm"
-    },
     "src/belajar-skb-batch8.ts": {
-      "bytes": 45057,
+      "bytes": 45925,
       "imports": [
       ],
       "format": "esm"
     },
-    "src/belajar-skb-batch6.ts": {
-      "bytes": 27609,
+    "src/belajar-skb-batch9.ts": {
+      "bytes": 17298,
       "imports": [
       ],
       "format": "esm"
@@ -639,49 +768,52 @@
       ],
       "format": "esm"
     },
-    "src/questions-cpns-extra.ts": {
-      "bytes": 40465,
+    "src/belajar-skb-batch4.ts": {
+      "bytes": 31793,
       "imports": [
       ],
       "format": "esm"
     },
-    "src/questions-skb.ts": {
-      "bytes": 146066,
+    "src/belajar-skb-batch6.ts": {
+      "bytes": 27609,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/belajar-skb-batch3.ts": {
+      "bytes": 64743,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "../node_modules/drizzle-orm/pg-core/columns/enum.js": {
+      "bytes": 2494,
       "imports": [
         {
-          "path": "src/questions-skb-batch2.ts",
+          "path": "../node_modules/drizzle-orm/entity.js",
           "kind": "import-statement",
-          "original": "./questions-skb-batch2"
+          "original": "../../entity.js"
         },
         {
-          "path": "src/questions-skb-batch3.ts",
+          "path": "../node_modules/drizzle-orm/pg-core/columns/common.js",
           "kind": "import-statement",
-          "original": "./questions-skb-batch3"
+          "original": "./common.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/drizzle-orm/tracing.js": {
+      "bytes": 898,
+      "imports": [
+        {
+          "path": "../node_modules/drizzle-orm/tracing-utils.js",
+          "kind": "import-statement",
+          "original": "./tracing-utils.js"
         },
         {
-          "path": "src/questions-skb-batch4.ts",
+          "path": "../node_modules/drizzle-orm/version.js",
           "kind": "import-statement",
-          "original": "./questions-skb-batch4"
-        },
-        {
-          "path": "src/questions-skb-batch5.ts",
-          "kind": "import-statement",
-          "original": "./questions-skb-batch5"
-        },
-        {
-          "path": "src/questions-skb-batch6.ts",
-          "kind": "import-statement",
-          "original": "./questions-skb-batch6"
-        },
-        {
-          "path": "src/questions-skb-batch7.ts",
-          "kind": "import-statement",
-          "original": "./questions-skb-batch7"
-        },
-        {
-          "path": "src/questions-skb-batch8.ts",
-          "kind": "import-statement",
-          "original": "./questions-skb-batch8"
+          "original": "./version.js"
         }
       ],
       "format": "esm"
@@ -893,351 +1025,6 @@
       ],
       "format": "esm"
     },
-    "../node_modules/drizzle-orm/sql/sql.js": {
-      "bytes": 12420,
-      "imports": [
-        {
-          "path": "../node_modules/drizzle-orm/entity.js",
-          "kind": "import-statement",
-          "original": "../entity.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/pg-core/columns/enum.js",
-          "kind": "import-statement",
-          "original": "../pg-core/columns/enum.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/subquery.js",
-          "kind": "import-statement",
-          "original": "../subquery.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/tracing.js",
-          "kind": "import-statement",
-          "original": "../tracing.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/view-common.js",
-          "kind": "import-statement",
-          "original": "../view-common.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/column.js",
-          "kind": "import-statement",
-          "original": "../column.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/table.js",
-          "kind": "import-statement",
-          "original": "../table.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/drizzle-orm/table.utils.js": {
-      "bytes": 109,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "../node_modules/drizzle-orm/pg-core/columns/enum.js": {
-      "bytes": 2494,
-      "imports": [
-        {
-          "path": "../node_modules/drizzle-orm/entity.js",
-          "kind": "import-statement",
-          "original": "../../entity.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/pg-core/columns/common.js",
-          "kind": "import-statement",
-          "original": "./common.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/drizzle-orm/tracing.js": {
-      "bytes": 898,
-      "imports": [
-        {
-          "path": "../node_modules/drizzle-orm/tracing-utils.js",
-          "kind": "import-statement",
-          "original": "./tracing-utils.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/version.js",
-          "kind": "import-statement",
-          "original": "./version.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/drizzle-orm/sql/expressions/conditions.js": {
-      "bytes": 4573,
-      "imports": [
-        {
-          "path": "../node_modules/drizzle-orm/column.js",
-          "kind": "import-statement",
-          "original": "../../column.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/entity.js",
-          "kind": "import-statement",
-          "original": "../../entity.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/table.js",
-          "kind": "import-statement",
-          "original": "../../table.js"
-        },
-        {
-          "path": "../node_modules/drizzle-orm/sql/sql.js",
-          "kind": "import-statement",
-          "original": "../sql.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/drizzle-orm/sql/expressions/select.js": {
-      "bytes": 203,
-      "imports": [
-        {
-          "path": "../node_modules/drizzle-orm/sql/sql.js",
-          "kind": "import-statement",
-          "original": "../sql.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/util.js": {
-      "bytes": 22018,
-      "imports": [
-        {
-          "path": "../node_modules/zod/v4/core/core.js",
-          "kind": "import-statement",
-          "original": "./core.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/to-json-schema.js": {
-      "bytes": 17006,
-      "imports": [
-        {
-          "path": "../node_modules/zod/v4/core/registries.js",
-          "kind": "import-statement",
-          "original": "./registries.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "src/questions-skb-batch3.ts": {
-      "bytes": 236232,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "src/questions-skb-batch5.ts": {
-      "bytes": 217874,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "src/questions-skb-batch4.ts": {
-      "bytes": 148471,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "src/questions-skb-batch6.ts": {
-      "bytes": 139408,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "src/questions-skb-batch7.ts": {
-      "bytes": 184867,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "src/questions-skb-batch8.ts": {
-      "bytes": 193163,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "src/questions-skb-batch2.ts": {
-      "bytes": 140287,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/registries.js": {
-      "bytes": 1512,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/core.js": {
-      "bytes": 2578,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/regexes.js": {
-      "bytes": 9078,
-      "imports": [
-        {
-          "path": "../node_modules/zod/v4/core/util.js",
-          "kind": "import-statement",
-          "original": "./util.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/parse.js": {
-      "bytes": 4444,
-      "imports": [
-        {
-          "path": "../node_modules/zod/v4/core/core.js",
-          "kind": "import-statement",
-          "original": "./core.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/errors.js",
-          "kind": "import-statement",
-          "original": "./errors.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/util.js",
-          "kind": "import-statement",
-          "original": "./util.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/checks.js": {
-      "bytes": 20005,
-      "imports": [
-        {
-          "path": "../node_modules/zod/v4/core/core.js",
-          "kind": "import-statement",
-          "original": "./core.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/regexes.js",
-          "kind": "import-statement",
-          "original": "./regexes.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/util.js",
-          "kind": "import-statement",
-          "original": "./util.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/errors.js": {
-      "bytes": 6413,
-      "imports": [
-        {
-          "path": "../node_modules/zod/v4/core/core.js",
-          "kind": "import-statement",
-          "original": "./core.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/util.js",
-          "kind": "import-statement",
-          "original": "./util.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/api.js": {
-      "bytes": 28054,
-      "imports": [
-        {
-          "path": "../node_modules/zod/v4/core/checks.js",
-          "kind": "import-statement",
-          "original": "./checks.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/registries.js",
-          "kind": "import-statement",
-          "original": "./registries.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/schemas.js",
-          "kind": "import-statement",
-          "original": "./schemas.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/util.js",
-          "kind": "import-statement",
-          "original": "./util.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/versions.js": {
-      "bytes": 70,
-      "imports": [
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/schemas.js": {
-      "bytes": 83322,
-      "imports": [
-        {
-          "path": "../node_modules/zod/v4/core/checks.js",
-          "kind": "import-statement",
-          "original": "./checks.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/core.js",
-          "kind": "import-statement",
-          "original": "./core.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/doc.js",
-          "kind": "import-statement",
-          "original": "./doc.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/parse.js",
-          "kind": "import-statement",
-          "original": "./parse.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/regexes.js",
-          "kind": "import-statement",
-          "original": "./regexes.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/util.js",
-          "kind": "import-statement",
-          "original": "./util.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/versions.js",
-          "kind": "import-statement",
-          "original": "./versions.js"
-        },
-        {
-          "path": "../node_modules/zod/v4/core/util.js",
-          "kind": "import-statement",
-          "original": "./util.js"
-        }
-      ],
-      "format": "esm"
-    },
-    "../node_modules/zod/v4/core/doc.js": {
-      "bytes": 1088,
-      "imports": [
-      ],
-      "format": "esm"
-    },
     "../node_modules/drizzle-orm/tracing-utils.js": {
       "bytes": 113,
       "imports": [
@@ -1442,11 +1229,246 @@
         }
       ],
       "format": "esm"
+    },
+    "../node_modules/zod/v4/core/util.js": {
+      "bytes": 22018,
+      "imports": [
+        {
+          "path": "../node_modules/zod/v4/core/core.js",
+          "kind": "import-statement",
+          "original": "./core.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/to-json-schema.js": {
+      "bytes": 17006,
+      "imports": [
+        {
+          "path": "../node_modules/zod/v4/core/registries.js",
+          "kind": "import-statement",
+          "original": "./registries.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/registries.js": {
+      "bytes": 1512,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/core.js": {
+      "bytes": 2578,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/regexes.js": {
+      "bytes": 9078,
+      "imports": [
+        {
+          "path": "../node_modules/zod/v4/core/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/parse.js": {
+      "bytes": 4444,
+      "imports": [
+        {
+          "path": "../node_modules/zod/v4/core/core.js",
+          "kind": "import-statement",
+          "original": "./core.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/errors.js",
+          "kind": "import-statement",
+          "original": "./errors.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/checks.js": {
+      "bytes": 20005,
+      "imports": [
+        {
+          "path": "../node_modules/zod/v4/core/core.js",
+          "kind": "import-statement",
+          "original": "./core.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/regexes.js",
+          "kind": "import-statement",
+          "original": "./regexes.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/errors.js": {
+      "bytes": 6413,
+      "imports": [
+        {
+          "path": "../node_modules/zod/v4/core/core.js",
+          "kind": "import-statement",
+          "original": "./core.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/api.js": {
+      "bytes": 28054,
+      "imports": [
+        {
+          "path": "../node_modules/zod/v4/core/checks.js",
+          "kind": "import-statement",
+          "original": "./checks.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/registries.js",
+          "kind": "import-statement",
+          "original": "./registries.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/schemas.js",
+          "kind": "import-statement",
+          "original": "./schemas.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/versions.js": {
+      "bytes": 70,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/schemas.js": {
+      "bytes": 83322,
+      "imports": [
+        {
+          "path": "../node_modules/zod/v4/core/checks.js",
+          "kind": "import-statement",
+          "original": "./checks.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/core.js",
+          "kind": "import-statement",
+          "original": "./core.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/doc.js",
+          "kind": "import-statement",
+          "original": "./doc.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/parse.js",
+          "kind": "import-statement",
+          "original": "./parse.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/regexes.js",
+          "kind": "import-statement",
+          "original": "./regexes.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/versions.js",
+          "kind": "import-statement",
+          "original": "./versions.js"
+        },
+        {
+          "path": "../node_modules/zod/v4/core/util.js",
+          "kind": "import-statement",
+          "original": "./util.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../node_modules/zod/v4/core/doc.js": {
+      "bytes": 1088,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-skb-batch3.ts": {
+      "bytes": 236232,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-skb-batch5.ts": {
+      "bytes": 217874,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-skb-batch6.ts": {
+      "bytes": 139408,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-skb-batch7.ts": {
+      "bytes": 184867,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-skb-batch9.ts": {
+      "bytes": 76560,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-skb-batch8.ts": {
+      "bytes": 193686,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-skb-batch4.ts": {
+      "bytes": 148471,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/questions-skb-batch2.ts": {
+      "bytes": 140287,
+      "imports": [
+      ],
+      "format": "esm"
     }
   },
   "outputs": {
     "./actions.js": {
-      "bytes": 70890737,
+      "bytes": 70986506,
       "inputs": {
         "../node_modules/zod/v4/core/core.js": {
           "bytesInOutput": 1935
@@ -1623,13 +1645,16 @@
           "bytesInOutput": 184024
         },
         "src/questions-skb-batch8.ts": {
-          "bytesInOutput": 192320
+          "bytesInOutput": 192843
+        },
+        "src/questions-skb-batch9.ts": {
+          "bytesInOutput": 75766
         },
         "src/questions-skb.ts": {
-          "bytesInOutput": 143887
+          "bytesInOutput": 143910
         },
         "src/questions.ts": {
-          "bytesInOutput": 94000
+          "bytesInOutput": 94015
         },
         "src/belajar-cpns.ts": {
           "bytesInOutput": 63375
@@ -1653,10 +1678,13 @@
           "bytesInOutput": 39721
         },
         "src/belajar-skb-batch8.ts": {
-          "bytesInOutput": 44442
+          "bytesInOutput": 45316
+        },
+        "src/belajar-skb-batch9.ts": {
+          "bytesInOutput": 16716
         },
         "src/belajar-skb.ts": {
-          "bytesInOutput": 48013
+          "bytesInOutput": 48066
         },
         "src/belajar.ts": {
           "bytesInOutput": 64533
@@ -1725,7 +1753,7 @@
           "bytesInOutput": 11571
         },
         "src/actions.ts": {
-          "bytesInOutput": 99226
+          "bytesInOutput": 100963
         }
       },
       "imports": [

@@ -4358,6 +4358,25 @@ const SKB_JOBS: {
     freeSlug: "skb-pengendali-opt-gratis",
     fullSlug: "skb-pengendali-opt",
   },
+  {
+    pageId: "skb-pengawas-koperasi",
+    bidang: "Koperasi",
+    jabatan: "Pengawas Koperasi Ahli Pertama",
+    formasi: "586 formasi di Kementerian Koperasi (dari total Kemenkop 986)",
+    metode: "Materi pokok B/5457/2024 no. 279: kebijakan pengawasan koperasi dan manajemen perkoperasian; pemeriksaan koperasi, penilaian kesehatan koperasi, penyusunan laporan hasil pemeriksaan, dan pemantauan tindak lanjut hasil pemeriksaan. Regulasi pendukung UU 25/1992, PP 7/2021, dan Permenkop UKM 9/2020 tentang Pengawasan Koperasi.",
+    freeSlug: "skb-pengawas-koperasi-gratis",
+    fullSlug: "skb-pengawas-koperasi",
+    note: "Metode SKB CAT 100% baru terverifikasi untuk jabatan farmasi di Kemenkop — apakah berlaku untuk semua jabatan Kemenkop termasuk Pengawas Koperasi belum terverifikasi. Cek pengumuman resmi Kemenkop.",
+  },
+  {
+    pageId: "skb-penyuluh-kb",
+    bidang: "Generasi Unggul",
+    jabatan: "Penyuluh Keluarga Berencana Ahli Pertama",
+    formasi: "Bagian dari 1.049 formasi Kemendukbangga/BKKBN",
+    metode: "Materi pokok B/5457/2024 no. 365: pengendalian penduduk, alat dan metode kontrasepsi, pembangunan keluarga, konsep dasar keluarga, advokasi/KIE/komunikasi interpersonal; tumbuh kembang anak dan BKB, generasi remaja dan BKR, BKL, kemandirian ekonomi keluarga, PIK Remaja, pendataan keluarga, pencatatan dan pelaporan keluarga, pembinaan IMP, dan penyuluh KB.",
+    freeSlug: "skb-penyuluh-kb-gratis",
+    fullSlug: "skb-penyuluh-kb",
+  },
 ];
 
 function SkbView(props: {

@@ -1222,6 +1222,55 @@ const DEFAULT_PACKAGES = [
     active: 1,
     sort: 104,
   },
+  // SKB Batch 9 (terakhir) — Koperasi + Generasi Unggul (B/5457/2024).
+  {
+    slug: "skb-pengawas-koperasi-gratis",
+    track: "skb" as const,
+    title: "SKB Pengawas Koperasi Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 279 (kebijakan pengawasan koperasi dan manajemen perkoperasian) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 105,
+  },
+  {
+    slug: "skb-pengawas-koperasi",
+    track: "skb" as const,
+    title: "SKB Pengawas Koperasi Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 279 (pemeriksaan, penilaian kesehatan, laporan hasil pemeriksaan, dan pemantauan tindak lanjut), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 106,
+  },
+  {
+    slug: "skb-penyuluh-kb-gratis",
+    track: "skb" as const,
+    title: "SKB Penyuluh KB Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 365 (pengendalian penduduk, kontrasepsi, dan pembangunan keluarga) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 107,
+  },
+  {
+    slug: "skb-penyuluh-kb",
+    track: "skb" as const,
+    title: "SKB Penyuluh Keluarga Berencana Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 365 (BKB, BKR, BKL, PIK Remaja, pendataan, pencatatan-pelaporan, dan pembinaan IMP), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 108,
+  },
 ];
 
 const DEFAULT_SETTINGS: Record<string, string> = {
@@ -1624,6 +1673,8 @@ function unlocksFor(packageSlug: string): string[] {
       "skb-penyuluh-pertanian",
       "skb-medik-veteriner",
       "skb-pengendali-opt",
+      "skb-pengawas-koperasi",
+      "skb-penyuluh-kb",
     ];
   return [packageSlug];
 }
