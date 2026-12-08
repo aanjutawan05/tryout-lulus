@@ -11699,7 +11699,7 @@ var SKB_BATCH7_EXAMS = {
   "skb-pranata-informasi-diplomatik": { track: "skb", durationMin: 90, questions: [...mk6(UMUM6, PID_UMUM), ...mk6(KHUSUS6, PID_KHUSUS)] }
 };
 
-// src/questions-skb.ts
+// src/questions-skb-batch8.ts
 function shuffled7(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
@@ -11726,6 +11726,960 @@ var mk7 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => 
 });
 var UMUM7 = "Kemampuan Umum";
 var KHUSUS7 = "Kemampuan Khusus";
+var AKA_UMUM = [
+  ["Akuakultur adalah kegiatan \u2026", ["Pembudidayaan organisme perairan dalam lingkungan terkendali", "Penangkapan ikan di laut lepas", "Pengolahan ikan menjadi produk kaleng", "Perdagangan hasil perikanan antarnegara", "Konservasi terumbu karang tanpa budidaya"], 0, "Akuakultur adalah budidaya organisme perairan terkendali."],
+  ["Tujuan utama pedoman pembudidayaan ikan yang baik adalah \u2026", ["Menghasilkan produk budidaya yang aman, bermutu, dan berkelanjutan", "Memaksimalkan padat tebar tanpa batas", "Mengurangi pencatatan produksi", "Menghilangkan kebutuhan pakan", "Menyeragamkan harga ikan"], 0, "Pedoman budidaya baik menjamin keamanan, mutu, keberlanjutan."],
+  ["CBIB adalah singkatan dari \u2026", ["Cara Budidaya Ikan yang Baik", "Cara Beternak Ikan Besar", "Standar Benih Ikan Berkualitas", "Sertifikat Budidaya Ikan Berkelanjutan", "Cara Budidaya Intensif Berbasis"], 0, "CBIB = Cara Budidaya Ikan yang Baik."],
+  ["CPIB adalah singkatan dari \u2026", ["Cara Pembenihan Ikan yang Baik", "Cara Pengolahan Ikan Beku", "Standar Pakan Ikan Berkualitas", "Cara Pemasaran Ikan Budidaya", "Sertifikat Perikanan Budidaya"], 0, "CPIB = Cara Pembenihan Ikan yang Baik."],
+  ["Komoditas ikan air tawar yang banyak dibudidayakan di Indonesia antara lain \u2026", ["Lele, nila, patin, dan gurami", "Tuna, cakalang, dan tongkol", "Kerapu, kakap, dan bawal bintang saja", "Udang windu dan rumput laut saja", "Salmon dan trout"], 0, "Lele, nila, patin, gurami adalah komoditas air tawar utama."],
+  ["Komoditas budidaya air payau yang umum di tambak adalah \u2026", ["Udang vaname dan bandeng", "Lele dan gurami", "Nila dan patin", "Kerapu dan kakap putih", "Ikan mas dan mujair"], 0, "Tambak air payau umumnya udang vaname dan bandeng."],
+  ["Budidaya ikan di laut (marikultur) contohnya \u2026", ["Kerapu dan kakap di keramba jaring apung", "Lele di kolam terpal", "Patin di kolam tanah", "Gurami di kolam pekarangan", "Nila di sawah"], 0, "Marikultur contohnya kerapu/kakap di KJA laut."],
+  ["Parameter kualitas air yang paling dasar dipantau dalam budidaya ikan adalah \u2026", ["Oksigen terlarut, pH, suhu, dan amonia", "Warna kolam dan bentuk kolam", "Kedalaman lumpur saja", "Kecepatan angin saja", "Harga pakan"], 0, "DO, pH, suhu, amonia adalah parameter dasar."],
+  ["DO dalam kualitas air budidaya berarti \u2026", ["Oksigen terlarut (dissolved oxygen)", "Kekeruhan air", "Kadar garam", "Suhu air", "Kandungan kapur"], 0, "DO = dissolved oxygen."],
+  ["Kadar oksigen terlarut yang terlalu rendah menyebabkan ikan \u2026", ["Stres, nafsu makan turun, dan dapat mati", "Tumbuh lebih cepat", "Berwarna lebih cerah", "Tidak perlu pakan", "Kebal penyakit"], 0, "DO rendah membuat ikan stres hingga mati."],
+  ["pH air yang umumnya sesuai untuk budidaya ikan air tawar adalah sekitar \u2026", ["6,5\u20138,5", "2\u20133", "4\u20135", "10\u201312", "13\u201314"], 0, "Kisaran pH layak umumnya 6,5\u20138,5."],
+  ["Amonia dalam air budidaya terutama berasal dari \u2026", ["Sisa pakan dan kotoran ikan yang terurai", "Air hujan", "Kapur pertanian", "Pupuk kandang kering", "Pasir dasar kolam"], 0, "Amonia berasal dari sisa pakan dan ekskresi."],
+  ["Amonia pada kadar tinggi bersifat \u2026", ["Racun bagi ikan, merusak insang", "Sumber energi ikan", "Penambah oksigen", "Obat penyakit ikan", "Penjernih air"], 0, "Amonia tinggi toksik bagi ikan."],
+  ["Padat tebar adalah \u2026", ["Jumlah atau biomassa ikan per satuan volume/luas wadah", "Berat pakan per hari", "Kedalaman kolam", "Jumlah kolam dalam satu kawasan", "Umur ikan saat panen"], 0, "Padat tebar = kepadatan ikan per wadah."],
+  ["Padat tebar yang melebihi daya dukung wadah akan \u2026", ["Menurunkan kualitas air dan pertumbuhan ikan", "Selalu menaikkan produksi tanpa risiko", "Mengurangi kebutuhan oksigen", "Membuat ikan kebal penyakit", "Menurunkan kebutuhan pakan"], 0, "Padat tebar berlebih menurunkan kualitas air."],
+  ["FCR (feed conversion ratio) menunjukkan \u2026", ["Jumlah pakan yang dibutuhkan untuk menghasilkan satu satuan pertambahan bobot ikan", "Harga pakan per kilogram", "Kadar protein pakan", "Jumlah ikan per kolam", "Lama pemeliharaan"], 0, "FCR = pakan dibagi pertambahan biomassa."],
+  ["FCR yang lebih kecil berarti \u2026", ["Penggunaan pakan lebih efisien", "Pakan lebih boros", "Ikan lebih lambat tumbuh", "Harga jual lebih tinggi", "Kualitas air lebih buruk"], 0, "FCR kecil berarti pakan efisien."],
+  ["Protein dalam pakan ikan berfungsi terutama untuk \u2026", ["Pertumbuhan dan pembentukan jaringan tubuh", "Sumber warna sisik saja", "Menambah oksigen air", "Mengawetkan pakan", "Menurunkan pH air"], 0, "Protein untuk pertumbuhan jaringan."],
+  ["Pemberian pakan yang berlebihan (overfeeding) menyebabkan \u2026", ["Sisa pakan membusuk dan menurunkan kualitas air", "Ikan selalu tumbuh maksimal", "Air menjadi jernih", "Oksigen meningkat", "Penyakit hilang"], 0, "Overfeeding mencemari air."],
+  ["Benih ikan yang baik ditandai antara lain oleh \u2026", ["Ukuran seragam, gerak aktif, dan bebas penyakit", "Ukuran sangat beragam", "Gerak lemah dan mengapung", "Warna pucat dan luka", "Berasal dari induk tidak jelas"], 0, "Benih baik seragam, aktif, sehat."],
+  ["Aklimatisasi benih sebelum ditebar bertujuan \u2026", ["Menyesuaikan benih dengan suhu dan kualitas air wadah baru", "Memberi pakan pertama", "Menghitung jumlah benih", "Mengobati penyakit", "Mempercepat panen"], 0, "Aklimatisasi menyesuaikan kondisi air."],
+  ["Waktu penebaran benih yang dianjurkan umumnya \u2026", ["Pagi atau sore hari saat suhu air tidak terlalu tinggi", "Tengah hari saat terik", "Saat hujan deras", "Tengah malam tanpa cahaya", "Kapan saja tanpa aklimatisasi"], 0, "Tebar pagi/sore menghindari stres suhu."],
+  ["Karantina benih baru sebelum masuk unit budidaya bertujuan \u2026", ["Mencegah masuknya penyakit dari luar", "Mempercepat pertumbuhan", "Menghemat pakan", "Menambah padat tebar", "Mengubah warna ikan"], 0, "Karantina mencegah penyakit masuk."],
+  ["Biosekuriti dalam unit budidaya berarti \u2026", ["Upaya mencegah masuk dan menyebarnya penyakit", "Penggunaan antibiotik terus-menerus", "Penebaran benih sebanyak-banyaknya", "Penggantian air setiap jam", "Pemberian pakan alami saja"], 0, "Biosekuriti mencegah penyakit masuk/menyebar."],
+  ["Pengapuran kolam tanah bertujuan antara lain \u2026", ["Menstabilkan pH dan membunuh hama/penyakit di dasar kolam", "Menambah salinitas", "Mendinginkan air", "Memberi pakan ikan", "Menggelapkan air"], 0, "Kapur menstabilkan pH dan disinfeksi dasar."],
+  ["Pemupukan kolam bertujuan \u2026", ["Menumbuhkan pakan alami seperti plankton", "Membunuh semua plankton", "Menambah amonia", "Mengeringkan kolam", "Mengubah ikan jadi steril"], 0, "Pupuk menumbuhkan plankton pakan alami."],
+  ["Plankton dalam kolam budidaya berperan sebagai \u2026", ["Pakan alami dan penghasil oksigen melalui fotosintesis", "Penyebab utama kematian ikan", "Pengganti aerator sepenuhnya", "Sumber penyakit saja", "Pengikat amonia utama"], 0, "Plankton pakan alami dan fotosintesis."],
+  ["Aerator dalam budidaya intensif berfungsi \u2026", ["Menambah oksigen terlarut dalam air", "Mendinginkan air", "Memberi pakan otomatis", "Menjernihkan air dari lumpur", "Menghitung biomassa"], 0, "Aerator menambah DO."],
+  ["Sistem resirkulasi (RAS) dalam akuakultur adalah \u2026", ["Sistem budidaya yang menyaring dan menggunakan kembali air", "Sistem tanpa air", "Budidaya di sungai mengalir", "Budidaya tanpa pakan", "Sistem panen bertahap"], 0, "RAS mendaur ulang air dengan filtrasi."],
+  ["Biofilter dalam sistem resirkulasi berfungsi \u2026", ["Mengubah amonia menjadi nitrit lalu nitrat oleh bakteri nitrifikasi", "Menyaring ikan kecil", "Menambah garam", "Mendinginkan air", "Membunuh plankton"], 0, "Biofilter nitrifikasi amonia."],
+  ["Siklus nitrogen dalam kolam: amonia diubah bakteri menjadi \u2026", ["Nitrit kemudian nitrat", "Oksigen kemudian karbon", "Garam kemudian kapur", "Protein kemudian lemak", "Sulfida kemudian metana"], 0, "Nitrifikasi: amonia\u2192nitrit\u2192nitrat."],
+  ["Nitrit pada kadar tinggi berbahaya karena \u2026", ["Mengganggu pengikatan oksigen oleh darah ikan", "Menambah nafsu makan", "Menjernihkan air", "Menambah protein pakan", "Mengawetkan ikan"], 0, "Nitrit mengganggu transport oksigen darah."],
+  ["Salinitas adalah ukuran \u2026", ["Kadar garam terlarut dalam air", "Kekeruhan air", "Kadar oksigen", "Suhu air", "Kadar kapur"], 0, "Salinitas = kadar garam."],
+  ["Ikan yang hidup di air payau contohnya \u2026", ["Bandeng dan nila (toleran salinitas)", "Gurami saja", "Lele saja", "Ikan mas saja", "Patin saja"], 0, "Bandeng/nila toleran air payau."],
+  ["Keramba jaring apung (KJA) adalah wadah budidaya berupa \u2026", ["Jaring yang digantung pada rakit apung di perairan", "Kolam beton di darat", "Tambak tanah berpematang", "Akuarium kaca", "Sawah beririgasi"], 0, "KJA jaring pada rakit apung."],
+  ["Minapadi adalah sistem budidaya ikan yang dipadukan dengan \u2026", ["Tanaman padi di sawah", "Peternakan ayam", "Perkebunan kelapa sawit", "Tambak udang", "Hutan mangrove"], 0, "Minapadi ikan+padi."],
+  ["Polikultur berarti \u2026", ["Membudidayakan lebih dari satu jenis organisme dalam satu wadah", "Membudidayakan satu jenis saja", "Budidaya tanpa pakan", "Budidaya di banyak lokasi", "Panen berkali-kali"], 0, "Polikultur banyak jenis satu wadah."],
+  ["Monokultur berarti \u2026", ["Membudidayakan satu jenis organisme dalam satu wadah", "Banyak jenis dalam satu wadah", "Budidaya bergantian musim", "Budidaya tanpa benih", "Budidaya di laut dan tawar sekaligus"], 0, "Monokultur satu jenis."],
+  ["Induk ikan yang baik untuk pembenihan harus \u2026", ["Sehat, matang gonad, dan berasal dari sumber terpercaya", "Berukuran paling kecil", "Baru ditangkap dari alam tanpa seleksi", "Sakit agar cepat memijah", "Tidak diketahui asal-usulnya"], 0, "Induk sehat matang gonad terseleksi."],
+  ["Pemijahan buatan pada ikan dapat dibantu dengan \u2026", ["Penyuntikan hormon perangsang pemijahan", "Pemberian antibiotik", "Pengapuran kolam", "Penambahan garam dapur berlebihan", "Pengeringan wadah"], 0, "Hormon merangsang pemijahan."],
+  ["Larva ikan pada awal kehidupan umumnya diberi pakan \u2026", ["Pakan alami berukuran sangat kecil seperti rotifera/artemia", "Pelet besar", "Daun singkong", "Ikan rucah utuh", "Tidak diberi pakan sama sekali"], 0, "Larva makan pakan alami kecil."],
+  ["Pendederan adalah tahap \u2026", ["Pemeliharaan benih dari ukuran kecil hingga ukuran siap tebar pembesaran", "Pemijahan induk", "Panen ikan konsumsi", "Pengolahan hasil panen", "Pemasaran benih"], 0, "Pendederan membesarkan benih awal."],
+  ["Pembesaran adalah tahap budidaya untuk \u2026", ["Memelihara ikan hingga ukuran konsumsi/panen", "Memijahkan induk", "Menetaskan telur", "Memelihara larva", "Mengemas benih"], 0, "Pembesaran hingga panen."],
+  ["Survival rate (SR) menunjukkan \u2026", ["Persentase ikan yang hidup dari jumlah awal tebar", "Kecepatan tumbuh ikan", "Efisiensi pakan", "Kadar protein pakan", "Harga jual ikan"], 0, "SR = persentase hidup."],
+  ["Pertumbuhan ikan dipengaruhi antara lain oleh \u2026", ["Kualitas pakan, kualitas air, padat tebar, dan kesehatan", "Warna wadah saja", "Nama pemilik kolam", "Jarak ke pasar saja", "Bentuk kemasan pakan"], 0, "Pertumbuhan dipengaruhi pakan, air, kepadatan, kesehatan."],
+  ["Sampling ikan secara berkala bertujuan \u2026", ["Memantau pertumbuhan dan menyesuaikan jumlah pakan", "Mengurangi jumlah ikan", "Mengobati penyakit", "Mengganti air", "Menentukan harga pasar"], 0, "Sampling untuk pantau tumbuh dan ransum."],
+  ["Pencatatan (recording) dalam budidaya penting untuk \u2026", ["Menelusuri produksi, biaya, dan masalah selama pemeliharaan", "Memperindah laporan saja", "Mengganti pengamatan lapangan", "Menghindari pajak", "Menambah padat tebar"], 0, "Recording untuk ketertelusuran produksi."],
+  ["Ketertelusuran (traceability) produk budidaya berarti \u2026", ["Produk dapat dilacak asal-usul dan proses produksinya", "Produk diberi label warna", "Produk dijual lebih mahal", "Produk dikemas vakum", "Produk dibekukan"], 0, "Traceability melacak asal produk."],
+  ["Residu antibiotik pada ikan konsumsi berbahaya karena \u2026", ["Dapat menimbulkan resistansi dan risiko kesehatan konsumen", "Menambah rasa ikan", "Mengawetkan ikan lebih lama secara aman", "Menambah protein", "Tidak berpengaruh apa pun"], 0, "Residu antibiotik berisiko kesehatan."],
+  ["Penggunaan bahan kimia terlarang dalam budidaya harus \u2026", ["Dihindari karena membahayakan konsumen dan lingkungan", "Dilakukan diam-diam", "Ditingkatkan menjelang panen", "Diganti dengan dosis lebih besar", "Dilakukan hanya malam hari"], 0, "Bahan terlarang harus dihindari."]
+];
+var AKA_KHUSUS = [
+  ["Analisis kelayakan lokasi kawasan perikanan budidaya mempertimbangkan \u2026", ["Kualitas dan ketersediaan air, akses, dan kesesuaian tata ruang", "Kedekatan dengan mal saja", "Harga tanah termurah saja", "Jumlah penduduk saja", "Warna tanah"], 0, "Kelayakan lokasi: air, akses, tata ruang."],
+  ["Daya dukung kawasan budidaya adalah \u2026", ["Kemampuan lingkungan menampung kegiatan budidaya tanpa kerusakan", "Jumlah kolam terbanyak yang bisa dibangun", "Kapasitas gudang pakan", "Jumlah tenaga kerja", "Luas lahan kosong"], 0, "Daya dukung lingkungan kawasan."],
+  ["Sarana produksi budidaya ikan meliputi \u2026", ["Benih, pakan, pupuk, dan obat-obatan", "Jalan dan jembatan saja", "Pasar dan pelabuhan", "Kantor dan kendaraan dinas", "Listrik dan telepon saja"], 0, "Sarana produksi: benih, pakan, pupuk, obat."],
+  ["Prasarana budidaya ikan meliputi \u2026", ["Irigasi, jalan produksi, listrik, dan instalasi air", "Benih dan pakan", "Induk ikan", "Plankton", "Kemasan produk"], 0, "Prasarana: irigasi, jalan, listrik, air."],
+  ["Saluran irigasi tambak yang baik harus \u2026", ["Mampu memasok dan membuang air sesuai kebutuhan tanpa mencemari sumber air", "Selalu terbuka ke laut", "Lebih tinggi dari pematang", "Tanpa pintu air", "Digunakan untuk limbah rumah tangga"], 0, "Irigasi tambak terkendali."],
+  ["Pintu air pada tambak berfungsi \u2026", ["Mengatur masuk-keluarnya air tambak", "Menangkap ikan panen", "Menahan gelombang laut", "Menyimpan pakan", "Mengukur salinitas"], 0, "Pintu air mengatur sirkulasi tambak."],
+  ["Pengelolaan kawasan budidaya terpadu bertujuan \u2026", ["Mengatur zonasi, infrastruktur bersama, dan pengendalian pencemaran antarunit", "Menyeragamkan pemilik usaha", "Menghapus perizinan", "Memusatkan panen satu hari", "Melarang budidaya kecil"], 0, "Kawasan terpadu mengatur zonasi dan limbah."],
+  ["Limbah air budidaya intensif sebaiknya \u2026", ["Diolah/dienapkan sebelum dibuang agar tidak mencemari perairan", "Dibuang langsung sebanyak-banyaknya", "Dialirkan ke kolam tetangga", "Dicampur bahan kimia", "Ditimbun di pematang"], 0, "Limbah budidaya perlu pengolahan."],
+  ["Unit pembenihan ikan air tawar umumnya memproduksi benih \u2026", ["Lele, nila, patin, gurami, ikan mas", "Kerapu dan kakap", "Udang vaname saja", "Bandeng saja", "Rumput laut"], 0, "Pembenihan tawar komoditas air tawar."],
+  ["Pembenihan ikan air payau contohnya memproduksi \u2026", ["Nener bandeng dan benur udang", "Benih lele", "Benih gurami", "Benih kerapu saja", "Benih ikan mas"], 0, "Air payau: nener dan benur."],
+  ["Pembenihan ikan laut (hatchery laut) contohnya memproduksi benih \u2026", ["Kerapu, kakap putih, bawal bintang", "Lele dan patin", "Gurami dan nila", "Ikan mas dan mujair", "Bandeng saja"], 0, "Hatchery laut: kerapu, kakap, bawal."],
+  ["Hatchery adalah unit usaha yang berfungsi \u2026", ["Memproduksi benih melalui pemijahan dan pemeliharaan larva", "Membesarkan ikan konsumsi", "Mengolah ikan beku", "Memasarkan ikan hidup", "Membuat pakan"], 0, "Hatchery memproduksi benih."],
+  ["Induk ikan laut untuk pembenihan biasanya dipelihara dalam \u2026", ["Bak beton/bak fiber besar atau keramba dengan kualitas air terjaga", "Kolam sawah dangkal", "Akuarium kecil", "Tambak tanpa air", "Karung basah"], 0, "Induk laut di bak/KJA terkendali."],
+  ["Telur ikan yang baik untuk ditetaskan ditandai \u2026", ["Bening, mengapung/melayang sesuai jenis, dan terbuahi", "Keruh dan tenggelam semua", "Berjamur", "Berbau busuk", "Pecah sebagian besar"], 0, "Telur terbuahi bening."],
+  ["Penetasan telur ikan memerlukan \u2026", ["Oksigen cukup, suhu stabil, dan air bersih", "Air keruh berlumpur", "Suhu sangat tinggi", "Tanpa aerasi sama sekali", "Cahaya matahari langsung terik"], 0, "Penetasan butuh oksigen dan suhu stabil."],
+  ["Rotifera dan artemia dalam pembenihan berperan sebagai \u2026", ["Pakan alami larva ikan", "Obat penyakit", "Pupuk kolam", "Bahan pengemas benih", "Induk pengganti"], 0, "Rotifera/artemia pakan larva."],
+  ["Grading benih adalah kegiatan \u2026", ["Memisahkan benih berdasarkan ukuran agar seragam", "Memberi pakan benih", "Menghitung harga benih", "Mengemas benih", "Mengobati benih sakit"], 0, "Grading menyeragamkan ukuran."],
+  ["Benih yang ukurannya tidak seragam berisiko \u2026", ["Kanibalisme dan persaingan pakan", "Tumbuh lebih merata", "Kebal penyakit", "Tidak perlu grading", "Panen lebih cepat"], 0, "Ukuran timpang memicu kanibalisme."],
+  ["Pengemasan benih untuk transportasi jarak jauh umumnya menggunakan \u2026", ["Kantong plastik berisi air dan oksigen", "Karung kering", "Kardus tanpa air", "Ember terbuka tanpa aerasi", "Botol kaca tertutup rapat tanpa oksigen"], 0, "Transportasi benih dengan oksigen."],
+  ["Sertifikasi CBIB/CPIB bertujuan \u2026", ["Menjamin proses budidaya/pembenihan memenuhi standar keamanan dan mutu", "Menentukan harga jual", "Memberi izin menangkap ikan", "Mengatur ekspor saja", "Mengganti perizinan usaha"], 0, "Sertifikasi menjamin standar proses."],
+  ["Data proses produksi budidaya yang perlu diinventarisasi antara lain \u2026", ["Padat tebar, jumlah pakan, mortalitas, dan hasil panen", "Nama keluarga pemilik", "Warna kendaraan pengangkut", "Jadwal libur pekerja saja", "Harga tanah kawasan"], 0, "Data produksi: tebar, pakan, mortalitas, panen."],
+  ["Analisis data produksi berguna untuk \u2026", ["Menilai efisiensi usaha dan merencanakan siklus berikutnya", "Menghapus catatan lama", "Menentukan cuaca", "Mengganti tenaga kerja", "Menambah utang usaha"], 0, "Analisis data untuk efisiensi dan perencanaan."],
+  ["Produktivitas kolam dinyatakan antara lain dalam \u2026", ["Kilogram ikan per meter persegi per siklus", "Jumlah pekerja per kolam", "Harga pakan per sak", "Kedalaman kolam", "Jarak kolam ke jalan"], 0, "Produktivitas kg/m\xB2/siklus."],
+  ["Biomassa ikan dalam wadah dihitung dari \u2026", ["Jumlah ikan dikali bobot rata-rata ikan", "Luas kolam dikali kedalaman", "Jumlah pakan dikali harga", "Umur ikan dikali suhu", "Padat tebar dibagi FCR"], 0, "Biomassa = jumlah \xD7 bobot rata-rata."],
+  ["Jumlah pakan harian umumnya ditentukan berdasarkan \u2026", ["Persentase biomassa ikan dan tahap pertumbuhannya", "Harga jual ikan", "Jumlah kolam tetangga", "Musim hujan saja", "Warna air saja"], 0, "Ransum dari persentase biomassa."],
+  ["Data pakan yang perlu dianalisis meliputi \u2026", ["Jenis, jumlah, kandungan nutrisi, dan FCR", "Merek kemasan saja", "Warna pelet saja", "Nama toko pakan saja", "Ukuran sak saja"], 0, "Analisis pakan: jenis, jumlah, nutrisi, FCR."],
+  ["Kandungan protein pakan ikan karnivora umumnya \u2026", ["Lebih tinggi dibanding ikan herbivora", "Lebih rendah dibanding herbivora", "Nol", "Sama untuk semua jenis", "Tidak berpengaruh"], 0, "Karnivora butuh protein lebih tinggi."],
+  ["Pakan buatan (pelet) yang baik ditandai \u2026", ["Nutrisi seimbang, tidak mudah hancur di air, dan disukai ikan", "Cepat hancur dan keruh", "Berbau tengik", "Mengandung bahan terlarang", "Ukuran tidak sesuai mulut ikan"], 0, "Pelet baik nutrisi seimbang dan stabil."],
+  ["Penyimpanan pakan ikan yang benar adalah \u2026", ["Di tempat kering, sejuk, terhindar dari hama dan sinar matahari langsung", "Di lantai basah", "Di luar ruangan terkena hujan", "Dicampur bahan kimia", "Di dekat limbah"], 0, "Pakan disimpan kering dan sejuk."],
+  ["Pakan yang sudah tengik/jamuran sebaiknya \u2026", ["Tidak diberikan karena menurunkan mutu dan membahayakan ikan", "Tetap diberikan lebih banyak", "Dicampur pakan baru", "Dijemur lalu diberikan", "Diberikan menjelang panen"], 0, "Pakan rusak tidak layak diberikan."],
+  ["Pelaku utama sektor kelautan dan perikanan meliputi \u2026", ["Pembudidaya ikan, nelayan, dan pengolah hasil perikanan", "Importir saja", "Perbankan saja", "Wisatawan", "Petugas pelabuhan saja"], 0, "Pelaku utama: pembudidaya, nelayan, pengolah."],
+  ["Perlindungan pelaku utama perikanan budidaya dapat berupa \u2026", ["Asuransi perikanan, akses pembiayaan, dan pendampingan", "Larangan berusaha", "Pajak tambahan", "Pembatasan pasar", "Penghapusan kelompok"], 0, "Perlindungan: asuransi, pembiayaan, pendampingan."],
+  ["Asuransi perikanan bagi pembudidaya bermanfaat untuk \u2026", ["Mengurangi risiko kerugian akibat gagal panen/bencana", "Menjamin harga selalu naik", "Menghilangkan kebutuhan pakan", "Mengganti modal seluruhnya", "Menambah padat tebar"], 0, "Asuransi mengurangi risiko gagal panen."],
+  ["Kelompok pembudidaya ikan (Pokdakan) berfungsi \u2026", ["Wadah kerja sama, belajar, dan akses bantuan/pembiayaan anggota", "Menentukan harga nasional", "Mengganti pemerintah daerah", "Melarang anggota berusaha sendiri", "Mengatur ekspor"], 0, "Pokdakan wadah kerja sama pembudidaya."],
+  ["Koperasi perikanan dapat membantu pembudidaya dalam \u2026", ["Penyediaan sarana produksi dan pemasaran hasil secara bersama", "Menangkap ikan di laut", "Menentukan kurikulum sekolah", "Mengatur cuaca", "Memberi izin tambang"], 0, "Koperasi membantu saprodi dan pemasaran."],
+  ["Pengelolaan usaha perikanan budidaya yang baik mencakup \u2026", ["Perencanaan produksi, pencatatan keuangan, dan pemasaran", "Hanya memberi pakan", "Hanya panen", "Tanpa perhitungan biaya", "Mengabaikan kualitas air"], 0, "Usaha budidaya: produksi, keuangan, pemasaran."],
+  ["Analisis usaha budidaya ikan meliputi perhitungan \u2026", ["Biaya produksi, penerimaan, keuntungan, dan titik impas", "Jumlah tetangga", "Harga tanah saja", "Cuaca tahunan saja", "Jumlah kendaraan"], 0, "Analisis usaha: biaya, penerimaan, laba, BEP."],
+  ["Titik impas (break even point) usaha budidaya adalah kondisi \u2026", ["Penerimaan sama dengan total biaya", "Keuntungan maksimal", "Produksi tertinggi", "Biaya nol", "Harga jual tertinggi"], 0, "BEP penerimaan = biaya."],
+  ["Biaya tetap dalam usaha budidaya contohnya \u2026", ["Penyusutan kolam dan peralatan", "Pakan harian", "Benih per siklus", "Listrik aerator per jam", "Upah panen borongan"], 0, "Biaya tetap: penyusutan sarana."],
+  ["Biaya variabel dalam usaha budidaya contohnya \u2026", ["Pakan, benih, dan listrik operasional", "Penyusutan bangunan", "Sewa lahan tahunan tetap", "Gaji tetap bulanan", "Asuransi tahunan"], 0, "Biaya variabel berubah mengikuti produksi."],
+  ["Komponen biaya terbesar dalam budidaya ikan intensif umumnya \u2026", ["Pakan", "Kemasan", "Transportasi panen", "Alat tulis", "Pakaian kerja"], 0, "Pakan biaya terbesar budidaya intensif."],
+  ["Strategi pemasaran hasil budidaya dapat dilakukan melalui \u2026", ["Kemitraan dengan pengepul, pasar, restoran, dan penjualan daring", "Menimbun hasil panen", "Menjual tanpa sortir ukuran", "Mengabaikan mutu", "Menutup akses pembeli"], 0, "Pemasaran lewat kemitraan dan daring."],
+  ["Sortir ukuran ikan saat panen bertujuan \u2026", ["Menyesuaikan permintaan pasar dan harga berdasarkan ukuran", "Mengurangi jumlah ikan", "Mengobati ikan", "Menambah bobot ikan", "Menghemat air"], 0, "Sortir menyesuaikan pasar dan harga."],
+  ["Penanganan ikan hasil panen yang baik adalah \u2026", ["Menjaga kesegaran dengan air bersih/es dan menghindari kerusakan fisik", "Menjemur di tanah", "Mencampur ikan mati lama", "Menggunakan bahan pengawet terlarang", "Membiarkan tanpa pendinginan lama"], 0, "Penanganan panen menjaga kesegaran."],
+  ["Perizinan berusaha perikanan budidaya saat ini umumnya melalui \u2026", ["Sistem OSS (Online Single Submission)", "Kelurahan saja tanpa sistem", "Pasar ikan", "Koperasi saja", "Tidak perlu izin sama sekali"], 0, "Perizinan berusaha melalui OSS."],
+  ["Dokumen lingkungan untuk usaha budidaya skala tertentu dapat berupa \u2026", ["AMDAL atau UKL-UPL sesuai skala dan dampak usaha", "Surat keterangan domisili saja", "Kartu keluarga", "Ijazah pemilik", "Bukti pembayaran pakan"], 0, "Dokumen lingkungan AMDAL/UKL-UPL."],
+  ["Pengembangan pembenihan ikan perlu memperhatikan \u2026", ["Ketersediaan induk unggul, pakan alami, dan kualitas air", "Jumlah pembeli saja", "Harga kendaraan", "Warna bak pemeliharaan", "Jadwal pasar malam"], 0, "Pembenihan: induk unggul, pakan alami, air."],
+  ["Induk unggul hasil seleksi bermanfaat untuk \u2026", ["Menghasilkan benih tumbuh cepat dan tahan penyakit", "Mengurangi kebutuhan air", "Menghilangkan pakan", "Menambah harga kolam", "Mengubah jenis ikan"], 0, "Induk unggul benih berkualitas."],
+  ["Persilangan (hibridisasi) ikan bertujuan \u2026", ["Menggabungkan sifat unggul dari dua strain/jenis", "Mengurangi jumlah benih", "Membuat ikan steril selalu", "Mengubah ikan jadi herbivora", "Menghilangkan kebutuhan induk"], 0, "Hibridisasi menggabungkan sifat unggul."],
+  ["Evaluasi kinerja unit pembenihan dapat dilihat dari \u2026", ["Jumlah dan mutu benih yang dihasilkan serta SR larva", "Luas kantor", "Jumlah kendaraan", "Harga lahan", "Jumlah pengunjung"], 0, "Kinerja pembenihan dari benih dan SR."]
+];
+var AKA_FREE = [
+  ["Akuakultur berarti \u2026", ["Budidaya organisme perairan terkendali", "Penangkapan ikan laut", "Pengolahan ikan", "Perdagangan ikan", "Konservasi saja"], 0, "Budidaya perairan terkendali."],
+  ["CBIB adalah \u2026", ["Cara Budidaya Ikan yang Baik", "Cara Beternak Ikan", "Standar Benih", "Sertifikat Ekspor", "Cara Budidaya Intensif"], 0, "Cara Budidaya Ikan yang Baik."],
+  ["Ikan air tawar budidaya contohnya \u2026", ["Lele dan nila", "Tuna dan cakalang", "Kerapu dan kakap", "Udang dan bandeng", "Salmon"], 0, "Lele, nila air tawar."],
+  ["DO adalah \u2026", ["Oksigen terlarut", "Kekeruhan", "Salinitas", "Suhu", "pH"], 0, "Dissolved oxygen."],
+  ["pH layak budidaya air tawar sekitar \u2026", ["6,5\u20138,5", "2\u20133", "4\u20135", "10\u201312", "13\u201314"], 0, "pH 6,5\u20138,5."],
+  ["Amonia berasal dari \u2026", ["Sisa pakan dan kotoran ikan", "Air hujan", "Kapur", "Pasir", "Pupuk kering"], 0, "Sisa pakan dan ekskresi."],
+  ["FCR menunjukkan \u2026", ["Pakan per satuan pertambahan bobot", "Harga pakan", "Protein pakan", "Padat tebar", "Umur panen"], 0, "Efisiensi pakan."],
+  ["FCR kecil berarti \u2026", ["Pakan efisien", "Pakan boros", "Tumbuh lambat", "Air buruk", "Harga tinggi"], 0, "FCR kecil efisien."],
+  ["Benih baik ditandai \u2026", ["Seragam, aktif, sehat", "Beragam dan lemah", "Pucat dan luka", "Mengapung lemah", "Asal tidak jelas"], 0, "Seragam aktif sehat."],
+  ["Aklimatisasi bertujuan \u2026", ["Menyesuaikan benih dengan air baru", "Memberi pakan", "Menghitung benih", "Mengobati", "Panen cepat"], 0, "Penyesuaian air."],
+  ["Karantina benih mencegah \u2026", ["Masuknya penyakit", "Pertumbuhan", "Pakan boros", "Padat tebar", "Warna pudar"], 0, "Cegah penyakit masuk."],
+  ["Aerator berfungsi \u2026", ["Menambah oksigen terlarut", "Mendinginkan air", "Memberi pakan", "Menjernihkan lumpur", "Menghitung biomassa"], 0, "Menambah DO."],
+  ["RAS adalah sistem \u2026", ["Resirkulasi air dengan filtrasi", "Tanpa air", "Sungai mengalir", "Tanpa pakan", "Panen bertahap"], 0, "Resirkulasi air."],
+  ["Salinitas adalah \u2026", ["Kadar garam terlarut", "Kekeruhan", "Oksigen", "Suhu", "Kapur"], 0, "Kadar garam."],
+  ["KJA adalah \u2026", ["Keramba jaring apung", "Kolam beton", "Tambak tanah", "Akuarium", "Sawah"], 0, "Jaring apung."],
+  ["Minapadi memadukan ikan dengan \u2026", ["Padi", "Ayam", "Sawit", "Udang", "Mangrove"], 0, "Ikan dan padi."],
+  ["Sistem polikultur dalam budidaya berarti \u2026", ["Banyak jenis satu wadah", "Satu jenis", "Tanpa pakan", "Banyak lokasi", "Panen berulang"], 0, "Banyak jenis."],
+  ["Pendederan adalah \u2026", ["Pemeliharaan benih awal hingga siap tebar", "Pemijahan", "Panen konsumsi", "Pengolahan", "Pemasaran"], 0, "Benih awal."],
+  ["SR menunjukkan \u2026", ["Persentase ikan hidup", "Kecepatan tumbuh", "Efisiensi pakan", "Protein", "Harga"], 0, "Persentase hidup."],
+  ["Sampling bertujuan \u2026", ["Pantau pertumbuhan dan ransum", "Kurangi ikan", "Obati penyakit", "Ganti air", "Tentukan harga"], 0, "Pantau tumbuh."],
+  ["Hatchery berfungsi \u2026", ["Memproduksi benih", "Membesarkan konsumsi", "Mengolah beku", "Memasarkan", "Membuat pakan"], 0, "Produksi benih."],
+  ["Grading benih adalah \u2026", ["Memisah benih menurut ukuran", "Memberi pakan", "Menghitung harga", "Mengemas", "Mengobati"], 0, "Pisah ukuran."],
+  ["Biomassa dihitung dari \u2026", ["Jumlah ikan \xD7 bobot rata-rata", "Luas \xD7 kedalaman", "Pakan \xD7 harga", "Umur \xD7 suhu", "Tebar \xF7 FCR"], 0, "Jumlah kali bobot rata-rata."],
+  ["Biaya terbesar budidaya intensif umumnya \u2026", ["Pakan", "Kemasan", "Transportasi", "Alat tulis", "Pakaian"], 0, "Pakan terbesar."]
+];
+var TKA_UMUM = [
+  ["Tugas teknisi akuakultur di lapangan terutama \u2026", ["Melaksanakan teknis pemeliharaan, pemantauan air, dan pencatatan budidaya", "Menentukan kebijakan nasional", "Mengadili sengketa perikanan", "Menetapkan harga ikan nasional", "Mengatur ekspor ikan"], 0, "Teknisi melaksanakan teknis budidaya harian."],
+  ["Persiapan kolam tanah sebelum tebar meliputi \u2026", ["Pengeringan, perbaikan pematang, pengapuran, dan pemupukan", "Langsung tebar tanpa persiapan", "Pengisian air limbah", "Penebaran ikan dewasa", "Pemberian antibiotik"], 0, "Persiapan kolam: kering, kapur, pupuk."],
+  ["Pengeringan dasar kolam bertujuan \u2026", ["Membunuh hama/penyakit dan mengoksidasi bahan organik dasar", "Menambah lumpur", "Menambah amonia", "Mendinginkan kolam", "Menambah salinitas"], 0, "Pengeringan sanitasi dasar kolam."],
+  ["Retakan tanah dasar kolam saat pengeringan menandakan \u2026", ["Dasar kolam cukup kering", "Kolam bocor parah", "Air terlalu asam", "Ikan siap panen", "Pupuk berlebihan"], 0, "Retakan tanda dasar kering."],
+  ["Kapur yang umum dipakai untuk kolam adalah \u2026", ["Kapur pertanian (dolomit/kalsit)", "Semen", "Gipsum bangunan saja", "Pasir kuarsa", "Arang"], 0, "Kapur pertanian untuk kolam."],
+  ["Dolomit selain menaikkan pH juga menambah unsur \u2026", ["Kalsium dan magnesium", "Nitrogen dan fosfor", "Besi dan seng saja", "Natrium dan klor", "Karbon dan hidrogen"], 0, "Dolomit Ca dan Mg."],
+  ["Pupuk organik untuk kolam contohnya \u2026", ["Pupuk kandang yang sudah matang", "Urea saja", "SP-36 saja", "Kapur dolomit", "Garam dapur"], 0, "Pupuk kandang matang."],
+  ["Warna air kolam hijau muda umumnya menandakan \u2026", ["Plankton tumbuh baik sebagai pakan alami", "Air tercemar berat", "Oksigen nol", "Ikan sakit", "pH sangat rendah"], 0, "Hijau muda plankton baik."],
+  ["Air kolam yang terlalu hijau pekat berisiko \u2026", ["Oksigen turun drastis pada malam hari", "Ikan tumbuh terlalu cepat", "pH selalu stabil", "Penyakit hilang", "Pakan tidak diperlukan"], 0, "Plankton pekat mengonsumsi oksigen malam."],
+  ["Pengukuran oksigen terlarut paling kritis dilakukan pada \u2026", ["Dini hari sebelum matahari terbit", "Tengah hari", "Sore hari saja", "Saat panen saja", "Tidak perlu diukur"], 0, "DO terendah dini hari."],
+  ["Ikan yang megap-megap di permukaan pagi hari menandakan \u2026", ["Kekurangan oksigen terlarut", "Kenyang pakan", "Siap memijah", "Kualitas air sangat baik", "Suhu terlalu rendah saja"], 0, "Megap tanda kekurangan oksigen."],
+  ["Tindakan pertama saat ikan kekurangan oksigen adalah \u2026", ["Menyalakan aerator dan mengurangi/menghentikan pemberian pakan", "Menambah pakan", "Menambah padat tebar", "Memberi antibiotik", "Menguras kolam seluruhnya"], 0, "Aerasi dan stop pakan."],
+  ["Pergantian air kolam bertujuan \u2026", ["Membuang limbah dan menjaga kualitas air", "Menambah amonia", "Mengurangi oksigen", "Membunuh plankton semua", "Menambah lumpur"], 0, "Ganti air menjaga kualitas."],
+  ["Saringan pada saluran masuk air kolam berfungsi \u2026", ["Mencegah masuknya ikan liar, hama, dan kotoran", "Menambah debit air", "Menjernihkan air sepenuhnya", "Memberi pakan alami", "Mengukur pH"], 0, "Saringan mencegah hama masuk."],
+  ["Hama dalam budidaya ikan contohnya \u2026", ["Ikan gabus liar, ular, burung pemakan ikan, dan keong", "Plankton", "Cacing tanah", "Kapur", "Aerator"], 0, "Hama pemangsa dan pesaing."],
+  ["Pencegahan hama burung pada kolam dapat dilakukan dengan \u2026", ["Jaring penutup atau tali penghalau di atas kolam", "Memberi pakan burung", "Mengeringkan kolam saat ada ikan", "Menambah ikan liar", "Menggunakan racun"], 0, "Jaring penghalau burung."],
+  ["Pemberian pakan ikan sebaiknya dilakukan \u2026", ["Pada waktu dan jumlah teratur sesuai kebutuhan ikan", "Sebanyak-banyaknya sekali sehari", "Hanya bila ingat", "Malam hari saja", "Tanpa memperhatikan nafsu makan"], 0, "Pakan teratur sesuai kebutuhan."],
+  ["Tanda ikan masih lapar saat diberi pakan adalah \u2026", ["Menyambar pakan dengan aktif", "Menghindar dari pakan", "Berenang lemah di dasar", "Mengapung miring", "Tidak bergerak"], 0, "Ikan aktif menyambar pakan."],
+  ["Sisa pakan yang tidak dimakan harus \u2026", ["Dikurangi pada pemberian berikutnya dan dibersihkan bila perlu", "Ditambah lagi", "Dibiarkan membusuk", "Dicampur obat", "Diberikan ke kolam lain yang sakit"], 0, "Sisa pakan dikurangi dan dibersihkan."],
+  ["Ukuran pelet harus disesuaikan dengan \u2026", ["Bukaan mulut dan ukuran ikan", "Ukuran kolam", "Harga pakan", "Warna ikan", "Jumlah pekerja"], 0, "Pelet sesuai bukaan mulut."],
+  ["Frekuensi pemberian pakan benih umumnya \u2026", ["Lebih sering dibanding ikan besar", "Sekali seminggu", "Tidak perlu diberi pakan", "Hanya malam hari", "Sebulan sekali"], 0, "Benih makan lebih sering."],
+  ["Pemeliharaan induk ikan memerlukan pakan \u2026", ["Berkualitas tinggi untuk kematangan gonad", "Seadanya tanpa protein", "Hanya daun-daunan", "Tidak diberi pakan", "Pakan sisa ikan sakit"], 0, "Induk butuh pakan berkualitas."],
+  ["Tanda induk betina matang gonad antara lain \u2026", ["Perut membesar lunak dan lubang kelamin kemerahan", "Perut kempis keras", "Sisik rontok", "Mata menonjol", "Sirip rusak"], 0, "Perut besar lunak tanda matang gonad."],
+  ["Induk jantan matang gonad ditandai \u2026", ["Keluarnya sperma putih saat perut diurut lembut ke arah kelamin", "Perut sangat besar", "Warna pucat", "Gerak lemah", "Tidak mau makan"], 0, "Sperma keluar saat diurut lembut."],
+  ["Stripping dalam pembenihan adalah \u2026", ["Pengurutan induk untuk mengeluarkan telur/sperma", "Pembersihan kolam", "Pemotongan sirip", "Pengemasan benih", "Pengeringan wadah"], 0, "Stripping mengeluarkan telur/sperma."],
+  ["Pembuahan buatan dilakukan dengan \u2026", ["Mencampur telur dan sperma secara terkendali", "Menebar induk di sungai", "Memberi hormon saja tanpa induk", "Mengeringkan telur", "Membekukan telur"], 0, "Pembuahan buatan terkendali."],
+  ["Kakaban dalam pemijahan ikan mas berfungsi \u2026", ["Media menempelnya telur ikan", "Pakan induk", "Saringan air", "Penutup kolam", "Alat panen"], 0, "Kakaban media telur menempel."],
+  ["Sarang pemijahan gurami dibuat dari \u2026", ["Serat ijuk/sabut yang digantung di kolam", "Plastik keras", "Batu besar", "Jaring besi", "Kardus"], 0, "Sarang gurami dari ijuk."],
+  ["Telur ikan lele menempel pada \u2026", ["Kakaban/ijuk di dasar atau permukaan wadah pemijahan", "Daun tanaman air saja", "Pasir kering", "Dinding kolam kering", "Tidak menempel sama sekali"], 0, "Telur lele menempel di kakaban."],
+  ["Penanganan larva ikan yang baru menetas harus \u2026", ["Lembut, air bersih, dan oksigen cukup", "Dipindah dengan jaring kasar", "Diberi pelet besar", "Dijemur matahari", "Dicampur ikan dewasa"], 0, "Larva ditangani lembut."],
+  ["Kuning telur pada larva berfungsi sebagai \u2026", ["Cadangan makanan awal sebelum makan dari luar", "Alat berenang", "Pelindung dari penyakit", "Sumber oksigen", "Pemberat tubuh"], 0, "Kuning telur cadangan makanan."],
+  ["Pakan pertama larva setelah kuning telur habis adalah \u2026", ["Pakan alami kecil atau pakan buatan halus sesuai jenis", "Pelet ikan dewasa", "Ikan rucah utuh", "Daun singkong", "Tidak diberi apa-apa"], 0, "Pakan alami kecil untuk larva."],
+  ["Penyiponan dasar bak larva bertujuan \u2026", ["Membuang kotoran dan sisa pakan di dasar", "Menambah oksigen", "Menghitung larva", "Memberi pakan", "Memanaskan air"], 0, "Sipon membuang kotoran dasar."],
+  ["Alat ukur pH air yang umum dipakai teknisi adalah \u2026", ["pH meter atau kertas lakmus/pH test kit", "Termometer", "Refraktometer", "Timbangan", "Secchi disk"], 0, "pH meter/test kit."],
+  ["Refraktometer dalam budidaya tambak digunakan untuk mengukur \u2026", ["Salinitas air", "pH air", "Oksigen terlarut", "Suhu air", "Kekeruhan"], 0, "Refraktometer ukur salinitas."],
+  ["Secchi disk digunakan untuk mengukur \u2026", ["Kecerahan/kekeruhan air", "Salinitas", "pH", "Suhu", "Amonia"], 0, "Secchi disk kecerahan air."],
+  ["Termometer air digunakan untuk mengukur \u2026", ["Suhu air", "Salinitas", "pH", "DO", "Amonia"], 0, "Termometer suhu."],
+  ["Test kit amonia digunakan untuk mengetahui \u2026", ["Kadar amonia dalam air", "Kadar garam", "Suhu air", "Jumlah plankton", "Berat ikan"], 0, "Test kit amonia."],
+  ["Pencatatan harian teknisi budidaya meliputi \u2026", ["Pakan, mortalitas, kualitas air, dan kejadian penting", "Hanya harga jual", "Hanya jumlah pengunjung", "Cuaca saja", "Nama tetangga"], 0, "Catatan harian budidaya."],
+  ["Mortalitas ikan yang meningkat tiba-tiba harus \u2026", ["Segera diperiksa penyebabnya dan dilaporkan", "Diabaikan", "Ditutupi dengan tebar baru", "Diberi pakan lebih banyak", "Dibuang ke kolam lain"], 0, "Mortalitas naik diperiksa segera."],
+  ["Ikan mati di kolam harus segera \u2026", ["Diangkat dan dibuang jauh dari unit budidaya", "Dibiarkan membusuk", "Diberikan sebagai pakan", "Dicampur ikan sehat", "Dijual murah"], 0, "Ikan mati diangkat segera."],
+  ["Peralatan budidaya yang dipakai bergantian antar kolam sebaiknya \u2026", ["Dibersihkan dan didisinfeksi untuk mencegah penularan penyakit", "Langsung dipakai tanpa cuci", "Direndam air kolam sakit", "Disimpan basah kotor", "Dibuang setiap hari"], 0, "Disinfeksi peralatan antar kolam."],
+  ["Bak/kolam bekas ikan sakit sebelum dipakai lagi harus \u2026", ["Dibersihkan dan didisinfeksi", "Langsung ditebar benih", "Diisi air limbah", "Dibiarkan kotor", "Ditambah ikan liar"], 0, "Sanitasi wadah bekas sakit."],
+  ["Panen ikan sebaiknya dilakukan saat \u2026", ["Suhu air tidak terlalu tinggi, pagi atau sore hari", "Tengah hari terik", "Hujan badai", "Ikan baru diberi pakan penuh", "Air sangat keruh"], 0, "Panen pagi/sore."],
+  ["Ikan sebaiknya dipuasakan sebelum panen/transportasi untuk \u2026", ["Mengurangi kotoran dan stres selama penanganan", "Menambah bobot", "Mengubah warna", "Membuat ikan tidur", "Menghemat air kolam"], 0, "Puasa sebelum panen mengurangi kotoran."],
+  ["Transportasi ikan hidup jarak jauh memerlukan \u2026", ["Oksigen cukup, suhu stabil, dan kepadatan sesuai", "Wadah kering", "Kepadatan sangat tinggi tanpa oksigen", "Air panas", "Pakan berlebihan selama perjalanan"], 0, "Transportasi ikan hidup butuh oksigen."],
+  ["Es dalam penanganan ikan panen berfungsi \u2026", ["Menurunkan suhu dan memperlambat pembusukan", "Menambah bobot ikan", "Mengubah rasa jadi asin", "Membunuh semua bakteri selamanya", "Mewarnai ikan"], 0, "Es memperlambat pembusukan."],
+  ["Keselamatan kerja teknisi di unit budidaya meliputi \u2026", ["Penggunaan APD dan kehati-hatian terhadap listrik di area basah", "Bekerja tanpa alas kaki di lumpur berlistrik", "Mengabaikan kabel rusak", "Mencampur bahan kimia sembarangan", "Tidak mencuci tangan setelah menangani ikan sakit"], 0, "APD dan waspada listrik basah."],
+  ["Bahan kimia budidaya harus disimpan \u2026", ["Terpisah dari pakan, berlabel, dan jauh dari jangkauan anak", "Dicampur pakan", "Di dapur", "Tanpa label", "Di kolam"], 0, "Bahan kimia terpisah berlabel."],
+  ["Komunikasi teknisi dengan pembudidaya penting untuk \u2026", ["Menyampaikan kondisi budidaya dan rekomendasi teknis dengan jelas", "Menentukan harga pasar sendiri", "Mengganti pemilik usaha", "Menghindari pencatatan", "Menambah utang"], 0, "Komunikasi teknis yang jelas."]
+];
+var TKA_KHUSUS = [
+  ["Pengelolaan sarana budidaya oleh teknisi mencakup \u2026", ["Pemeliharaan wadah, aerator, pompa, dan peralatan agar siap pakai", "Pembelian lahan baru", "Penetapan tarif listrik", "Pengaturan lalu lintas", "Pembangunan pasar"], 0, "Pemeliharaan sarana budidaya."],
+  ["Pompa air pada unit budidaya berfungsi \u2026", ["Memindahkan air untuk pengisian dan sirkulasi wadah", "Memberi pakan", "Mengukur pH", "Menangkap ikan", "Mengeringkan lumpur"], 0, "Pompa memindahkan air."],
+  ["Kincir air (paddle wheel) pada tambak udang berfungsi \u2026", ["Menambah oksigen dan menggerakkan air tambak", "Memberi pakan otomatis", "Menangkap udang", "Mengukur salinitas", "Mengeringkan tambak"], 0, "Kincir menambah oksigen tambak."],
+  ["Perawatan aerator meliputi \u2026", ["Pemeriksaan kabel, motor, dan kebersihan baling-baling secara berkala", "Membiarkan berkarat", "Merendam motor dalam air", "Melepas pengaman listrik", "Tidak pernah diperiksa"], 0, "Perawatan aerator berkala."],
+  ["Tandon air pada unit pembenihan berfungsi \u2026", ["Menampung dan mengendapkan air sebelum masuk wadah pemeliharaan", "Memelihara induk", "Menyimpan pakan", "Menetaskan telur", "Mengemas benih"], 0, "Tandon mengendapkan air."],
+  ["Filter pasir pada instalasi air pembenihan berfungsi \u2026", ["Menyaring kotoran dan partikel dari air masuk", "Menambah garam", "Memanaskan air", "Membunuh ikan liar", "Menambah plankton"], 0, "Filter pasir menyaring partikel."],
+  ["Sinar UV pada instalasi air hatchery berfungsi \u2026", ["Membunuh mikroorganisme patogen dalam air", "Memanaskan air", "Menambah oksigen", "Memberi cahaya larva", "Mengubah salinitas"], 0, "UV membunuh patogen air."],
+  ["Pengelolaan kawasan budidaya oleh teknisi lapangan meliputi \u2026", ["Pemantauan saluran air bersama dan kebersihan lingkungan kawasan", "Penetapan tata ruang kabupaten", "Penerbitan sertifikat tanah", "Pengaturan ekspor", "Pembangunan pelabuhan"], 0, "Pemantauan saluran dan lingkungan kawasan."],
+  ["Saluran pembuangan kawasan budidaya yang tersumbat menyebabkan \u2026", ["Air limbah menggenang dan mencemari unit budidaya", "Produksi meningkat", "Oksigen bertambah", "Penyakit hilang", "Pakan hemat"], 0, "Saluran tersumbat mencemari kawasan."],
+  ["Pengelolaan perbenihan ikan mencakup tahapan \u2026", ["Pemeliharaan induk, pemijahan, penetasan, dan pendederan benih", "Pembesaran hingga panen konsumsi saja", "Pengolahan ikan beku", "Pemasaran ikan hidup", "Pembuatan pelet"], 0, "Perbenihan: induk sampai pendederan."],
+  ["Seleksi induk ikan untuk pembenihan mempertimbangkan \u2026", ["Kesehatan, umur, ukuran, dan riwayat pertumbuhan", "Warna paling gelap saja", "Ukuran paling kecil", "Asal tidak jelas", "Baru sakit"], 0, "Seleksi induk sehat dan unggul."],
+  ["Rasio induk jantan dan betina saat pemijahan disesuaikan dengan \u2026", ["Karakteristik jenis ikan dan metode pemijahan", "Jumlah kolam tetangga", "Harga benih", "Musim liburan", "Warna wadah"], 0, "Rasio induk sesuai jenis/metode."],
+  ["Hormon pemijahan yang umum digunakan pada ikan adalah \u2026", ["Ovaprim atau HCG sesuai dosis dan jenis ikan", "Antibiotik", "Vitamin C saja", "Kapur", "Garam dapur"], 0, "Ovaprim/HCG hormon pemijahan."],
+  ["Dosis hormon pemijahan harus \u2026", ["Sesuai berat induk dan petunjuk penggunaan", "Sebanyak-banyaknya", "Sama untuk semua ukuran", "Tanpa ditimbang", "Dicampur pakan"], 0, "Dosis hormon sesuai berat induk."],
+  ["Waktu laten setelah penyuntikan hormon adalah \u2026", ["Jeda waktu hingga induk siap memijah/ovulasi", "Waktu panen", "Waktu pemberian pakan", "Waktu pengeringan kolam", "Waktu transportasi benih"], 0, "Waktu laten menuju ovulasi."],
+  ["Pembinaan unit pembenihan rakyat (UPR) bertujuan \u2026", ["Meningkatkan mutu benih dan kemampuan teknis pembenih", "Menutup unit kecil", "Menyeragamkan harga benih nasional", "Melarang pembenihan rakyat", "Mengambil alih usaha warga"], 0, "Pembinaan UPR meningkatkan mutu benih."],
+  ["Materi pembinaan pembenih meliputi \u2026", ["Manajemen induk, pemijahan, pakan larva, dan pencatatan", "Hanya pemasaran", "Hanya perizinan", "Hanya harga pakan", "Hanya pembangunan kolam"], 0, "Pembinaan teknis pembenihan."],
+  ["Unit pembenihan yang baik memiliki \u2026", ["Wadah induk, pemijahan, penetasan, pendederan, dan tandon air", "Hanya satu kolam tanpa sekat", "Tanpa sumber air", "Tanpa peralatan ukur", "Tanpa pencatatan"], 0, "Fasilitas pembenihan lengkap."],
+  ["Bahan baku pakan ikan sumber protein contohnya \u2026", ["Tepung ikan dan tepung kedelai", "Dedak saja", "Jagung saja", "Kapur", "Pasir"], 0, "Tepung ikan/kedelai sumber protein."],
+  ["Bahan baku pakan sumber energi contohnya \u2026", ["Dedak padi, jagung, dan tepung tapioka", "Tepung ikan saja", "Minyak ikan saja", "Vitamin premix", "Mineral"], 0, "Dedak/jagung sumber energi."],
+  ["Tepung ikan yang bermutu baik ditandai \u2026", ["Kadar protein tinggi, tidak tengik, dan bebas cemaran", "Berbau busuk menyengat", "Banyak campuran pasir", "Warna hitam pekat", "Basah dan berjamur"], 0, "Tepung ikan bermutu protein tinggi."],
+  ["Formulasi pakan ikan bertujuan \u2026", ["Memenuhi kebutuhan nutrisi ikan dengan biaya efisien", "Menggunakan bahan termahal", "Mengabaikan protein", "Menambah bahan terlarang", "Membuat pelet sebesar mungkin"], 0, "Formulasi nutrisi efisien biaya."],
+  ["Premix vitamin-mineral dalam pakan berfungsi \u2026", ["Melengkapi kebutuhan vitamin dan mineral ikan", "Sumber protein utama", "Pengikat pelet utama", "Penambah bobot pakan saja", "Pengawet terlarang"], 0, "Premix melengkapi mikronutrisi."],
+  ["Binder dalam pembuatan pelet berfungsi \u2026", ["Mengikat bahan agar pelet tidak mudah hancur di air", "Menambah protein", "Mewarnai pelet", "Membunuh bakteri", "Menambah garam"], 0, "Binder mengikat pelet."],
+  ["Pelet terapung dan pelet tenggelam dipilih berdasarkan \u2026", ["Kebiasaan makan jenis ikan (permukaan atau dasar)", "Warna kolam", "Harga saja", "Ukuran pekerja", "Musim"], 0, "Jenis pelet sesuai kebiasaan makan."],
+  ["Pengelolaan bahan baku pakan meliputi \u2026", ["Penyimpanan kering, FIFO, dan pemeriksaan mutu berkala", "Penyimpanan di lantai basah", "Tanpa label tanggal", "Dicampur bahan kimia", "Dibiarkan berjamur"], 0, "Simpan kering, FIFO, cek mutu."],
+  ["FIFO dalam penyimpanan pakan berarti \u2026", ["Bahan yang masuk lebih dulu digunakan lebih dulu", "Bahan baru digunakan dulu", "Bahan lama dibuang ke kolam", "Semua bahan dicampur", "Tidak ada urutan"], 0, "First in first out."],
+  ["Sertifikasi bidang perikanan budidaya yang relevan bagi teknisi adalah \u2026", ["CBIB untuk budidaya dan CPIB untuk pembenihan", "Sertifikat tanah", "SIM kendaraan", "Sertifikat ekspor saja", "Ijazah umum"], 0, "CBIB dan CPIB."],
+  ["Persiapan sertifikasi CBIB/CPIB meliputi \u2026", ["Penerapan standar, pencatatan, dan kesiapan audit lapangan", "Hanya membayar biaya", "Mengubah data produksi", "Menyembunyikan masalah", "Menutup unit saat audit"], 0, "Persiapan sertifikasi standar dan audit."],
+  ["Audit sertifikasi budidaya memeriksa antara lain \u2026", ["Fasilitas, proses produksi, pencatatan, dan keamanan produk", "Kekayaan pemilik", "Jumlah keluarga pekerja", "Warna bangunan", "Kendaraan pemilik"], 0, "Audit fasilitas, proses, catatan."],
+  ["Ketidaksesuaian hasil audit sertifikasi harus \u2026", ["Diperbaiki sesuai rekomendasi dalam batas waktu", "Diabaikan", "Ditutupi data palsu", "Dibantah tanpa bukti", "Dihapus catatannya"], 0, "Perbaikan ketidaksesuaian audit."],
+  ["Rehabilitasi lingkungan budidaya bertujuan \u2026", ["Memulihkan kualitas lingkungan perairan dan lahan budidaya yang rusak", "Menambah padat tebar", "Mengeringkan semua tambak", "Melarang budidaya selamanya", "Menambah limbah"], 0, "Rehabilitasi memulihkan lingkungan."],
+  ["Penanaman mangrove di sekitar tambak bermanfaat untuk \u2026", ["Menahan abrasi, menyaring limbah, dan habitat biota", "Menambah salinitas", "Menghalangi panen", "Membunuh udang", "Mengeringkan tambak"], 0, "Mangrove pelindung tambak."],
+  ["Silvofishery adalah sistem \u2026", ["Budidaya ikan/udang yang dipadukan dengan hutan mangrove", "Budidaya di hutan pegunungan", "Budidaya tanpa air", "Budidaya ikan hias saja", "Penangkapan ikan di mangrove"], 0, "Silvofishery budidaya+mangrove."],
+  ["Pengendapan lumpur tambak yang berlebihan menyebabkan \u2026", ["Dasar tambak dangkal dan kualitas air menurun", "Udang tumbuh lebih cepat", "Oksigen meningkat", "Penyakit hilang", "Pakan hemat"], 0, "Lumpur berlebih menurunkan kualitas."],
+  ["Pengangkatan lumpur dasar tambak dilakukan untuk \u2026", ["Mengurangi bahan organik dan gas beracun di dasar", "Menambah kedalaman tanpa batas", "Menambah salinitas", "Membunuh plankton semua", "Menghemat air"], 0, "Angkat lumpur kurangi bahan organik."],
+  ["Gas beracun dari dasar tambak yang kaya bahan organik antara lain \u2026", ["Hidrogen sulfida (H2S) berbau telur busuk", "Oksigen", "Nitrogen bebas saja", "Karbon dioksida saja", "Uap air"], 0, "H2S dari dasar tambak."],
+  ["Probiotik dalam budidaya berfungsi \u2026", ["Membantu menguraikan bahan organik dan menekan bakteri patogen", "Mengganti pakan sepenuhnya", "Menambah garam", "Membunuh semua bakteri termasuk yang baik secara permanen", "Mengubah ikan jadi steril"], 0, "Probiotik uraikan organik, tekan patogen."],
+  ["Penggunaan probiotik harus \u2026", ["Sesuai dosis dan petunjuk produk", "Sebanyak-banyaknya setiap jam", "Dicampur antibiotik selalu", "Tanpa memperhatikan kedaluwarsa", "Diberikan hanya saat panen"], 0, "Probiotik sesuai dosis."],
+  ["Air buangan tambak yang mengandung banyak nutrien dapat menyebabkan \u2026", ["Eutrofikasi perairan penerima", "Air menjadi jernih", "Ikan liar bertambah sehat selalu", "Oksigen perairan meningkat permanen", "Tidak ada dampak"], 0, "Nutrien berlebih eutrofikasi."],
+  ["Eutrofikasi adalah \u2026", ["Pengayaan nutrien berlebihan yang memicu ledakan alga", "Kekurangan nutrien", "Penjernihan air alami", "Pengeringan perairan", "Penambahan oksigen"], 0, "Eutrofikasi ledakan alga."],
+  ["Ledakan alga (blooming) berbahaya karena \u2026", ["Oksigen turun saat alga mati dan membusuk", "Ikan kenyang", "Air jernih", "pH stabil", "Pakan hemat"], 0, "Blooming alga menurunkan oksigen."],
+  ["Pemantauan lingkungan budidaya secara berkala meliputi \u2026", ["Kualitas air masuk, air wadah, dan air buangan", "Harga ikan pasar saja", "Jumlah pengunjung", "Cuaca saja", "Warna bangunan"], 0, "Pantau air masuk, wadah, buangan."],
+  ["Tindakan teknisi bila kualitas air sumber memburuk adalah \u2026", ["Mengurangi pergantian air, aerasi, dan melaporkan kondisi", "Memasukkan air tercemar sebanyak-banyaknya", "Menambah pakan", "Menambah tebar", "Mengabaikan"], 0, "Kurangi air masuk buruk, aerasi, lapor."],
+  ["Pengelolaan pakan ikan di lapangan mencakup \u2026", ["Perhitungan ransum, jadwal pemberian, dan evaluasi FCR", "Hanya membeli pakan", "Hanya menyimpan pakan", "Tanpa pencatatan", "Memberi pakan tanpa takaran"], 0, "Ransum, jadwal, evaluasi FCR."],
+  ["Evaluasi FCR per siklus berguna untuk \u2026", ["Menilai efisiensi pakan dan keuntungan usaha", "Menentukan warna ikan", "Menghitung jumlah pekerja", "Mengatur cuaca", "Menambah utang"], 0, "FCR menilai efisiensi."],
+  ["Perbaikan FCR dapat dilakukan dengan \u2026", ["Pakan bermutu, ransum tepat, dan kualitas air terjaga", "Pakan berlebihan", "Padat tebar berlebihan", "Mengabaikan penyakit", "Air kotor"], 0, "Perbaiki mutu pakan dan air."],
+  ["Dokumentasi kegiatan teknisi akuakultur penting untuk \u2026", ["Bukti pelaksanaan tugas dan bahan evaluasi", "Hiasan kantor", "Mengganti pekerjaan lapangan", "Menghindari tanggung jawab", "Menambah biaya"], 0, "Dokumentasi bukti dan evaluasi."],
+  ["Koordinasi teknisi dengan penyuluh perikanan bertujuan \u2026", ["Menyelaraskan pendampingan teknis bagi pembudidaya", "Menentukan harga nasional", "Mengatur ekspor", "Mengganti pemerintah", "Melarang kelompok"], 0, "Koordinasi pendampingan pembudidaya."],
+  ["Pengembangan diri teknisi akuakultur dilakukan melalui \u2026", ["Pelatihan teknis, sertifikasi kompetensi, dan belajar teknologi baru", "Menolak pelatihan", "Mengabaikan perkembangan budidaya", "Hanya pengalaman lama", "Tidak membaca pedoman"], 0, "Pelatihan dan sertifikasi kompetensi."]
+];
+var TKA_FREE = [
+  ["Teknisi akuakultur bertugas \u2026", ["Melaksanakan teknis budidaya harian", "Menetapkan kebijakan nasional", "Mengadili sengketa", "Menetapkan harga nasional", "Mengatur ekspor"], 0, "Teknis budidaya harian."],
+  ["Persiapan kolam meliputi \u2026", ["Pengeringan, pengapuran, pemupukan", "Langsung tebar", "Air limbah", "Tebar dewasa", "Antibiotik"], 0, "Kering, kapur, pupuk."],
+  ["Pengeringan kolam bertujuan \u2026", ["Membunuh hama dan penyakit dasar", "Menambah lumpur", "Menambah amonia", "Mendinginkan", "Menambah garam"], 0, "Sanitasi dasar."],
+  ["Kapur kolam yang umum \u2026", ["Kapur pertanian dolomit", "Semen", "Pasir", "Arang", "Gipsum saja"], 0, "Dolomit."],
+  ["Air hijau muda menandakan \u2026", ["Plankton tumbuh baik", "Tercemar berat", "Oksigen nol", "Ikan sakit", "pH rendah"], 0, "Plankton baik."],
+  ["DO terendah terjadi \u2026", ["Dini hari", "Tengah hari", "Sore", "Saat panen", "Tidak menentu"], 0, "Dini hari."],
+  ["Ikan megap di permukaan tanda \u2026", ["Kekurangan oksigen", "Kenyang", "Siap mijah", "Air sangat baik", "Suhu rendah saja"], 0, "Kurang oksigen."],
+  ["Saringan saluran masuk mencegah \u2026", ["Ikan liar dan hama masuk", "Debit bertambah", "Air jernih total", "Pakan alami", "pH berubah"], 0, "Cegah hama."],
+  ["Ukuran pelet disesuaikan \u2026", ["Bukaan mulut ikan", "Ukuran kolam", "Harga", "Warna ikan", "Jumlah pekerja"], 0, "Bukaan mulut."],
+  ["Kakaban berfungsi \u2026", ["Media telur menempel", "Pakan induk", "Saringan", "Penutup", "Alat panen"], 0, "Media telur."],
+  ["Kuning telur larva adalah \u2026", ["Cadangan makanan awal", "Alat renang", "Pelindung penyakit", "Sumber oksigen", "Pemberat"], 0, "Cadangan makanan."],
+  ["Refraktometer mengukur \u2026", ["Salinitas", "pH", "DO", "Suhu", "Kekeruhan"], 0, "Salinitas."],
+  ["Secchi disk mengukur \u2026", ["Kecerahan air", "Salinitas", "pH", "Suhu", "Amonia"], 0, "Kecerahan."],
+  ["Ikan mati harus \u2026", ["Segera diangkat dan dibuang jauh", "Dibiarkan membusuk", "Jadi pakan", "Dicampur sehat", "Dijual murah"], 0, "Angkat segera."],
+  ["Puasa sebelum panen bertujuan \u2026", ["Mengurangi kotoran dan stres", "Menambah bobot", "Mengubah warna", "Ikan tidur", "Hemat air"], 0, "Kurangi kotoran."],
+  ["Kincir air tambak berfungsi \u2026", ["Menambah oksigen", "Memberi pakan", "Menangkap udang", "Ukur salinitas", "Mengeringkan"], 0, "Tambah oksigen."],
+  ["Tandon air berfungsi \u2026", ["Mengendapkan air sebelum masuk wadah", "Memelihara induk", "Simpan pakan", "Menetaskan telur", "Mengemas benih"], 0, "Endapkan air."],
+  ["Hormon pemijahan contohnya \u2026", ["Ovaprim", "Antibiotik", "Vitamin C saja", "Kapur", "Garam"], 0, "Ovaprim."],
+  ["Sumber protein pakan contohnya \u2026", ["Tepung ikan", "Dedak saja", "Jagung saja", "Kapur", "Pasir"], 0, "Tepung ikan."],
+  ["FIFO berarti \u2026", ["Masuk dulu dipakai dulu", "Baru dipakai dulu", "Lama dibuang ke kolam", "Semua dicampur", "Tanpa urutan"], 0, "First in first out."],
+  ["CBIB untuk \u2026", ["Budidaya ikan", "Pembenihan saja", "Ekspor saja", "Tanah", "Kendaraan"], 0, "Budidaya."],
+  ["Mangrove di tambak bermanfaat \u2026", ["Menahan abrasi dan menyaring limbah", "Menambah garam", "Menghalangi panen", "Membunuh udang", "Mengeringkan"], 0, "Pelindung tambak."],
+  ["Silvofishery adalah \u2026", ["Budidaya dipadu mangrove", "Budidaya pegunungan", "Tanpa air", "Ikan hias saja", "Penangkapan mangrove"], 0, "Budidaya+mangrove."],
+  ["Probiotik berfungsi \u2026", ["Menguraikan organik dan menekan patogen", "Mengganti pakan total", "Menambah garam", "Membunuh semua bakteri permanen", "Mensterilkan ikan"], 0, "Uraikan organik."]
+];
+var TKI_UMUM = [
+  ["Kesehatan ikan dalam budidaya ditentukan oleh interaksi \u2026", ["Ikan (inang), patogen, dan lingkungan", "Harga pakan dan pasar", "Jumlah pekerja dan kolam", "Cuaca dan musim saja", "Warna wadah dan bentuk kolam"], 0, "Segitiga penyakit: inang, patogen, lingkungan."],
+  ["Ikan yang stres lebih mudah terserang penyakit karena \u2026", ["Daya tahan tubuh menurun", "Sisik menebal", "Nafsu makan naik", "Oksigen bertambah", "Air menjadi jernih"], 0, "Stres menurunkan imunitas."],
+  ["Penyebab stres pada ikan budidaya antara lain \u2026", ["Kualitas air buruk, padat tebar tinggi, dan penanganan kasar", "Pakan bermutu", "Air bersih beroksigen", "Padat tebar sesuai", "Penanganan lembut"], 0, "Stres dari air buruk dan kepadatan."],
+  ["Kebijakan pengelolaan kesehatan ikan bertujuan \u2026", ["Mencegah dan mengendalikan penyakit agar produksi aman dan berkelanjutan", "Menggunakan antibiotik sebanyak-banyaknya", "Melarang budidaya", "Menambah impor ikan sakit", "Mengabaikan lingkungan"], 0, "Cegah dan kendalikan penyakit."],
+  ["Pencegahan penyakit ikan lebih diutamakan daripada pengobatan karena \u2026", ["Lebih murah, efektif, dan mengurangi residu obat", "Pengobatan selalu gagal", "Ikan tidak bisa diobati sama sekali", "Pencegahan tidak perlu biaya", "Penyakit tidak menular"], 0, "Pencegahan lebih murah dan aman."],
+  ["Manajemen kesehatan ikan yang baik meliputi \u2026", ["Benih sehat, air baik, pakan bermutu, dan biosekuriti", "Antibiotik harian", "Padat tebar maksimal", "Air kotor", "Tanpa pencatatan"], 0, "Benih, air, pakan, biosekuriti."],
+  ["Lingkungan budidaya yang sehat ditandai \u2026", ["Kualitas air terjaga dan limbah terkendali", "Air berbau busuk", "Lumpur tebal hitam", "Amonia tinggi", "Oksigen rendah"], 0, "Air terjaga, limbah terkendali."],
+  ["Pengelolaan lingkungan budidaya mencakup \u2026", ["Pengaturan air, limbah, dan daya dukung kawasan", "Penetapan harga ikan", "Pengaturan pasar", "Pembangunan mal", "Penjadwalan libur"], 0, "Air, limbah, daya dukung."],
+  ["Penyakit ikan dapat menyebar melalui \u2026", ["Air, benih terinfeksi, peralatan, dan vektor", "Suara", "Cahaya matahari", "Nama kolam", "Harga pakan"], 0, "Penyebaran lewat air, benih, alat, vektor."],
+  ["Vektor penyakit ikan contohnya \u2026", ["Kutu ikan, lintah, dan siput sebagai inang perantara parasit", "Aerator", "Kapur", "Pelet", "Jaring bersih"], 0, "Vektor parasit ikan."],
+  ["Ikan pembawa penyakit tanpa gejala disebut \u2026", ["Carrier", "Induk unggul", "Benih sehat", "Ikan konsumsi", "Ikan hias"], 0, "Carrier pembawa tanpa gejala."],
+  ["Karantina ikan bertujuan \u2026", ["Mencegah penyebaran penyakit antarwilayah/unit", "Mempercepat pertumbuhan", "Menambah harga", "Mengurangi pakan", "Mengubah warna"], 0, "Karantina cegah penyebaran penyakit."],
+  ["Sertifikat kesehatan ikan diperlukan terutama untuk \u2026", ["Lalu lintas benih/induk antarwilayah dan ekspor", "Penjualan di pasar lokal saja", "Pemberian pakan", "Pengapuran kolam", "Panen konsumsi sendiri"], 0, "Sertifikat untuk lalu lintas dan ekspor."],
+  ["Pengawasan penyakit ikan di kawasan budidaya dilakukan melalui \u2026", ["Monitoring dan surveilan berkala", "Menunggu wabah besar", "Hanya laporan pasar", "Tanpa pencatatan", "Pemeriksaan harga"], 0, "Monitoring dan surveilan."],
+  ["Wabah penyakit ikan harus \u2026", ["Segera dilaporkan kepada instansi berwenang", "Disembunyikan", "Dijual cepat ikan sakitnya", "Dipindah ke kolam tetangga", "Diabaikan"], 0, "Wabah dilaporkan segera."],
+  ["Penggunaan obat ikan harus \u2026", ["Sesuai jenis penyakit, dosis, dan petunjuk, serta terdaftar", "Sebanyak-banyaknya", "Tanpa diagnosis", "Obat manusia sembarangan", "Menjelang panen tanpa masa henti"], 0, "Obat sesuai diagnosis dan dosis."],
+  ["Masa henti obat (withdrawal time) adalah \u2026", ["Jeda antara pengobatan terakhir dan panen agar residu hilang", "Waktu ikan berhenti makan", "Waktu pengeringan kolam", "Waktu transportasi", "Waktu pemijahan"], 0, "Withdrawal time sebelum panen."],
+  ["Residu obat pada ikan konsumsi dapat menyebabkan \u2026", ["Risiko kesehatan dan penolakan pasar/ekspor", "Harga naik", "Ikan lebih segar", "Rasa lebih enak", "Tidak ada dampak"], 0, "Residu berisiko dan ditolak pasar."],
+  ["Antibiotik hanya efektif melawan \u2026", ["Bakteri, bukan virus", "Virus", "Jamur saja", "Parasit besar", "Semua penyakit"], 0, "Antibiotik anti bakteri."],
+  ["Penyakit virus pada ikan umumnya dikendalikan dengan \u2026", ["Pencegahan, biosekuriti, dan benih bebas virus", "Antibiotik dosis tinggi", "Kapur berlebihan", "Pakan lebih banyak", "Pengeringan saat ada ikan"], 0, "Virus dikendalikan pencegahan."],
+  ["Vaksinasi ikan bertujuan \u2026", ["Meningkatkan kekebalan terhadap penyakit tertentu", "Mengobati semua penyakit", "Menambah bobot langsung", "Mengganti pakan", "Menjernihkan air"], 0, "Vaksin meningkatkan kekebalan."],
+  ["Imunostimulan dalam budidaya berfungsi \u2026", ["Membantu meningkatkan daya tahan ikan", "Membunuh semua patogen di air", "Mengganti oksigen", "Menambah salinitas", "Mengawetkan pakan"], 0, "Imunostimulan daya tahan."],
+  ["Kualitas benih bebas penyakit penting karena \u2026", ["Benih terinfeksi membawa penyakit ke unit budidaya", "Benih mahal selalu sehat", "Penyakit hanya dari air", "Benih kecil kebal", "Tidak berpengaruh"], 0, "Benih terinfeksi sumber penyakit."],
+  ["SPF pada benih udang berarti \u2026", ["Specific Pathogen Free, bebas patogen tertentu", "Super Protein Feed", "Standar Pakan Fermentasi", "Sistem Produksi Cepat", "Sertifikat Penjualan Bebas"], 0, "SPF bebas patogen spesifik."],
+  ["SPR pada benih udang berarti \u2026", ["Specific Pathogen Resistant, tahan patogen tertentu", "Standar Produksi Rakyat", "Sistem Pakan Ransum", "Sertifikat Panen Raya", "Super Protein Rendah"], 0, "SPR tahan patogen spesifik."],
+  ["Pengelolaan air untuk kesehatan ikan meliputi \u2026", ["Menjaga DO, pH, amonia, dan suhu dalam kisaran layak", "Membiarkan air membusuk", "Menambah limbah", "Mengurangi oksigen", "Mengabaikan suhu"], 0, "Jaga parameter air layak."],
+  ["Perubahan suhu air mendadak dapat menyebabkan ikan \u2026", ["Stres dan rentan penyakit", "Tumbuh lebih cepat selalu", "Kebal penyakit", "Berwarna cerah", "Tidak perlu pakan"], 0, "Suhu mendadak stres."],
+  ["Kepadatan tebar tinggi meningkatkan risiko penyakit karena \u2026", ["Kontak antarikan dan beban limbah meningkat", "Oksigen bertambah", "Air lebih jernih", "Pakan lebih efisien selalu", "Parasit hilang"], 0, "Kepadatan tinggi risiko penyakit."],
+  ["Pakan yang bermutu dan tidak tengik mendukung kesehatan ikan karena \u2026", ["Nutrisi cukup menjaga daya tahan tubuh", "Menambah amonia", "Membunuh patogen air", "Mengubah pH", "Menambah salinitas"], 0, "Nutrisi menjaga imunitas."],
+  ["Kekurangan vitamin pada ikan dapat menyebabkan \u2026", ["Pertumbuhan terganggu dan daya tahan menurun", "Ikan kebal", "Warna lebih cerah selalu", "Panen lebih cepat", "Tidak berpengaruh"], 0, "Defisiensi vitamin ganggu kesehatan."],
+  ["Sanitasi unit budidaya meliputi \u2026", ["Pembersihan wadah, peralatan, dan lingkungan secara berkala", "Penggunaan antibiotik harian", "Penebaran benih sakit", "Pembuangan limbah ke kolam", "Pengabaian ikan mati"], 0, "Sanitasi berkala."],
+  ["Disinfeksi wadah budidaya bertujuan \u2026", ["Membunuh patogen pada permukaan wadah/peralatan", "Menambah plankton", "Memberi pakan", "Menambah oksigen", "Mengubah salinitas"], 0, "Disinfeksi membunuh patogen permukaan."],
+  ["Bahan disinfektan yang umum untuk peralatan budidaya antara lain \u2026", ["Klorin dan iodin sesuai konsentrasi aman", "Bensin", "Minyak tanah", "Deterjen berlebihan tanpa bilas", "Racun serangga"], 0, "Klorin/iodin disinfektan."],
+  ["Penggunaan klorin berlebihan berbahaya karena \u2026", ["Racun bagi ikan dan lingkungan", "Menambah oksigen", "Menambah protein", "Menjernihkan selamanya", "Tidak berbahaya"], 0, "Klorin berlebih toksik."],
+  ["Footbath/celupan kaki di pintu unit budidaya berfungsi \u2026", ["Mencegah patogen terbawa alas kaki masuk unit", "Mencuci ikan", "Memberi pakan", "Mengukur suhu", "Membersihkan kolam"], 0, "Footbath cegah patogen masuk."],
+  ["Pembatasan pengunjung ke unit budidaya bertujuan \u2026", ["Mengurangi risiko masuknya penyakit dari luar", "Mengurangi penjualan", "Menambah biaya", "Menghindari pencatatan", "Menutup usaha"], 0, "Batasi pengunjung cegah penyakit."],
+  ["Pencatatan kesehatan ikan meliputi \u2026", ["Gejala, mortalitas, pengobatan, dan hasil pemeriksaan", "Harga pasar saja", "Jumlah pengunjung", "Cuaca saja", "Nama pekerja saja"], 0, "Catatan kesehatan ikan."],
+  ["Diagnosis penyakit ikan yang tepat memerlukan \u2026", ["Pengamatan gejala, riwayat, dan pemeriksaan laboratorium bila perlu", "Tebakan saja", "Melihat harga ikan", "Bertanya ke pasar", "Menunggu semua mati"], 0, "Diagnosis gejala dan lab."],
+  ["Gejala umum ikan sakit antara lain \u2026", ["Nafsu makan turun, gerak lemah, dan berenang tidak normal", "Menyambar pakan aktif", "Tumbuh cepat", "Warna cerah normal", "Berenang lincah"], 0, "Gejala sakit nafsu turun."],
+  ["Luka pada tubuh ikan dapat menjadi pintu masuk \u2026", ["Bakteri dan jamur penyebab infeksi sekunder", "Oksigen", "Pakan", "Plankton baik", "Vitamin"], 0, "Luka pintu infeksi sekunder."],
+  ["Penanganan ikan yang kasar menyebabkan \u2026", ["Luka, stres, dan rentan infeksi", "Ikan kebal", "Pertumbuhan naik", "Sisik menebal", "Tidak berpengaruh"], 0, "Penanganan kasar melukai ikan."],
+  ["Jaring yang kasar dan kering saat menangkap ikan dapat \u2026", ["Merusak sisik dan lendir pelindung ikan", "Melindungi ikan", "Menambah oksigen", "Mengobati penyakit", "Menambah bobot"], 0, "Jaring kasar rusak lendir."],
+  ["Lendir pada permukaan tubuh ikan berfungsi \u2026", ["Pelindung dari patogen dan gesekan", "Pemberat tubuh", "Alat bernapas utama", "Sumber warna saja", "Penghasil telur"], 0, "Lendir pelindung tubuh."],
+  ["Insang ikan yang rusak menyebabkan \u2026", ["Gangguan pernapasan dan pengambilan oksigen", "Pertumbuhan naik", "Nafsu makan naik", "Kebal penyakit", "Warna cerah"], 0, "Insang rusak ganggu napas."],
+  ["Kebijakan lingkungan budidaya yang berkelanjutan menekankan \u2026", ["Produksi tanpa merusak perairan dan ekosistem sekitar", "Produksi maksimal tanpa peduli limbah", "Penggunaan bahan terlarang", "Penebangan mangrove", "Pembuangan limbah bebas"], 0, "Produksi berkelanjutan."],
+  ["Daya dukung lingkungan yang terlampaui menyebabkan \u2026", ["Kualitas air menurun dan penyakit meningkat", "Produksi selalu naik", "Ikan kebal", "Limbah hilang", "Oksigen naik"], 0, "Daya dukung terlampaui penyakit naik."],
+  ["Koordinasi pengelolaan kesehatan ikan melibatkan \u2026", ["Pembudidaya, teknisi, laboratorium, dan instansi perikanan", "Hanya pasar", "Hanya importir", "Hanya wisatawan", "Tidak ada pihak"], 0, "Koordinasi banyak pihak."],
+  ["Laboratorium kesehatan ikan berperan \u2026", ["Menguji sampel untuk diagnosis dan pemantauan penyakit", "Menjual benih", "Menentukan harga", "Membuat pakan", "Mengatur pasar"], 0, "Lab diagnosis penyakit."],
+  ["Sampel ikan untuk pemeriksaan laboratorium harus \u2026", ["Mewakili populasi, segar, dan dikirim dengan penanganan benar", "Ikan busuk lama", "Satu ekor saja selalu cukup", "Tanpa label", "Dicampur bahan kimia sembarangan"], 0, "Sampel representatif dan segar."],
+  ["Edukasi pembudidaya tentang kesehatan ikan bertujuan \u2026", ["Meningkatkan pencegahan dan pelaporan penyakit sejak dini", "Menambah penggunaan antibiotik", "Menyembunyikan wabah", "Mengurangi pencatatan", "Melarang budidaya"], 0, "Edukasi pencegahan dini."]
+];
+var TKI_KHUSUS = [
+  ["Penyakit bercak putih (white spot) pada udang disebabkan oleh \u2026", ["Virus WSSV", "Bakteri Vibrio", "Jamur", "Parasit kutu", "Kekurangan vitamin"], 0, "White spot virus WSSV."],
+  ["Penyakit koi herpesvirus (KHV) menyerang terutama \u2026", ["Ikan koi dan ikan mas", "Udang vaname", "Lele", "Bandeng", "Rumput laut"], 0, "KHV koi dan mas."],
+  ["Penyakit tilapia lake virus (TiLV) menyerang \u2026", ["Ikan nila", "Ikan mas", "Udang", "Kerapu", "Bandeng"], 0, "TiLV menyerang nila."],
+  ["Vibriosis pada ikan/udang disebabkan oleh bakteri \u2026", ["Vibrio spp.", "Aeromonas saja", "Streptococcus saja", "Virus WSSV", "Jamur Saprolegnia"], 0, "Vibriosis bakteri Vibrio."],
+  ["Penyakit aeromoniasis pada ikan air tawar disebabkan \u2026", ["Bakteri Aeromonas hydrophila", "Virus KHV", "Parasit Trichodina", "Jamur", "Kekurangan oksigen saja"], 0, "Aeromonas hydrophila."],
+  ["Streptococcosis pada nila ditandai antara lain \u2026", ["Mata menonjol dan berenang berputar tidak normal", "Bercak putih di karapas", "Sisik rontok saja", "Insang pucat saja", "Perut kempis"], 0, "Streptococcosis mata menonjol."],
+  ["Penyakit jamur pada telur/ikan ditandai \u2026", ["Benang-benang putih seperti kapas (Saprolegnia)", "Bercak putih karapas", "Mata menonjol", "Perut membesar", "Sirip memerah saja"], 0, "Jamur seperti kapas."],
+  ["Parasit Ichthyophthirius (white spot ikan) ditandai \u2026", ["Bintik putih kecil di tubuh dan sirip ikan", "Bercak besar di karapas udang", "Luka borok dalam", "Perut membesar", "Insang membusuk"], 0, "Ich bintik putih ikan."],
+  ["Trichodina adalah parasit yang menyerang \u2026", ["Kulit dan insang ikan, menyebabkan iritasi dan lendir berlebih", "Saluran pencernaan saja", "Tulang ikan", "Mata saja", "Telur saja"], 0, "Trichodina kulit dan insang."],
+  ["Argulus atau kutu ikan adalah parasit \u2026", ["Krustasea yang menempel dan mengisap darah/cairan ikan", "Virus", "Bakteri", "Jamur", "Cacing usus"], 0, "Argulus kutu ikan."],
+  ["Lernaea atau cacing jangkar menempel pada \u2026", ["Tubuh ikan dengan kepala tertanam di daging", "Insang saja", "Mata saja", "Usus", "Telur"], 0, "Lernaea cacing jangkar."],
+  ["Dactylogyrus adalah cacing parasit yang umumnya menyerang \u2026", ["Insang ikan", "Usus ikan", "Mata ikan", "Sirip saja", "Kulit saja"], 0, "Dactylogyrus insang."],
+  ["Gyrodactylus adalah cacing parasit yang umumnya menyerang \u2026", ["Kulit dan sirip ikan", "Insang saja", "Hati", "Ginjal", "Usus"], 0, "Gyrodactylus kulit sirip."],
+  ["Penyakit insang oleh bakteri Flavobacterium ditandai \u2026", ["Insang membusuk/terkikis dan ikan sulit bernapas", "Bintik putih tubuh", "Mata menonjol", "Perut besar", "Karapas bercak"], 0, "Flavobacterium insang busuk."],
+  ["Edwardsiellosis pada ikan disebabkan bakteri \u2026", ["Edwardsiella spp.", "Vibrio", "Aeromonas saja", "Virus", "Jamur"], 0, "Edwardsiella."],
+  ["Penyakit mycobacteriosis pada ikan bersifat \u2026", ["Kronis dan dapat bersifat zoonosis pada manusia", "Sembuh sendiri sehari", "Hanya menyerang udang", "Tidak menular", "Disebabkan virus"], 0, "Mycobacteriosis kronis zoonosis."],
+  ["AHPND pada udang adalah penyakit \u2026", ["Nekrosis hepatopankreas akut oleh bakteri Vibrio parahaemolyticus", "Virus bercak putih", "Jamur insang", "Parasit kutu", "Kekurangan mineral"], 0, "AHPND Vibrio parahaemolyticus."],
+  ["Penyakit berak putih (white feces) pada udang berkaitan dengan \u2026", ["Gangguan hepatopankreas dan infeksi bakteri", "Virus KHV", "Jamur kapas", "Kutu ikan", "Kekurangan oksigen saja"], 0, "White feces gangguan hepatopankreas."],
+  ["Monitoring penyakit ikan adalah \u2026", ["Pengamatan berkala kondisi kesehatan ikan di unit/kawasan", "Pengobatan massal", "Panen dini", "Pengeringan kolam", "Penjualan ikan sakit"], 0, "Monitoring berkala kesehatan."],
+  ["Surveilan penyakit ikan bertujuan \u2026", ["Mendeteksi dini kemunculan dan penyebaran penyakit", "Menentukan harga benih", "Menghitung keuntungan", "Mengatur pasar", "Menambah padat tebar"], 0, "Surveilan deteksi dini."],
+  ["Surveilan aktif dilakukan dengan \u2026", ["Pengambilan sampel terencana dari populasi ikan", "Menunggu laporan wabah saja", "Melihat harga pasar", "Tanpa sampel", "Hanya wawancara"], 0, "Surveilan aktif sampel terencana."],
+  ["Surveilan pasif mengandalkan \u2026", ["Laporan kasus penyakit dari pembudidaya/petugas lapangan", "Sampel terencana berkala", "Uji laboratorium massal", "Satelit", "Harga ikan"], 0, "Surveilan pasif laporan kasus."],
+  ["Data surveilan penyakit yang dicatat meliputi \u2026", ["Lokasi, jenis ikan, gejala, mortalitas, dan hasil uji", "Nama pembeli saja", "Harga pakan saja", "Cuaca saja", "Jumlah kendaraan"], 0, "Data surveilan lengkap."],
+  ["Biosecurity unit budidaya meliputi \u2026", ["Karantina benih, disinfeksi, pembatasan akses, dan sanitasi", "Antibiotik harian", "Tebar benih sakit", "Pengunjung bebas", "Peralatan tanpa cuci"], 0, "Biosecurity menyeluruh."],
+  ["Zona bersih dan kotor dalam unit pembenihan dipisahkan untuk \u2026", ["Mencegah kontaminasi silang patogen", "Memperindah tata letak", "Menambah biaya", "Mengurangi produksi", "Memisahkan pekerja"], 0, "Cegah kontaminasi silang."],
+  ["Alur kerja di unit pembenihan sebaiknya \u2026", ["Dari area bersih ke area kotor, tidak sebaliknya tanpa sanitasi", "Bebas bolak-balik tanpa cuci", "Dari ikan sakit ke larva", "Tanpa aturan", "Hanya mengikuti pengunjung"], 0, "Alur bersih ke kotor."],
+  ["Penanganan penyakit ikan dimulai dari \u2026", ["Diagnosis penyebab dan perbaikan kualitas air/lingkungan", "Antibiotik langsung tanpa diagnosis", "Panen semua ikan", "Tebar benih baru", "Mengabaikan gejala"], 0, "Diagnosis dan perbaiki lingkungan."],
+  ["Ikan yang sakit parah dan tidak dapat disembuhkan sebaiknya \u2026", ["Dimusnahkan dengan cara aman agar tidak menular", "Dijual murah", "Dipindah ke kolam sehat", "Diberikan sebagai pakan", "Dilepas ke sungai"], 0, "Musnahkan aman cegah penularan."],
+  ["Pengobatan ikan melalui pakan (oral) cocok untuk \u2026", ["Ikan yang masih mau makan dan penyakit bakteri sistemik", "Ikan yang tidak makan sama sekali", "Penyakit virus", "Parasit eksternal saja", "Semua penyakit tanpa diagnosis"], 0, "Oral untuk ikan masih makan."],
+  ["Pengobatan ikan melalui perendaman (bath) cocok untuk \u2026", ["Parasit eksternal dan infeksi permukaan tubuh", "Penyakit virus dalam", "Kekurangan vitamin saja", "Ikan konsumsi menjelang panen tanpa masa henti", "Semua penyakit"], 0, "Bath untuk parasit eksternal."],
+  ["Garam (NaCl) dalam penanganan ikan dapat membantu \u2026", ["Mengurangi stres osmotik dan parasit eksternal tertentu", "Mengobati virus", "Mengganti antibiotik untuk bakteri sistemik", "Menambah oksigen", "Mengawetkan ikan hidup"], 0, "Garam bantu stres dan parasit."],
+  ["Formalin dan bahan kimia pengobatan ikan harus digunakan \u2026", ["Dengan dosis tepat dan kehati-hatian karena beracun", "Sebanyak-banyaknya", "Tanpa aerasi", "Menjelang panen tanpa masa henti", "Dicampur sembarangan"], 0, "Bahan kimia dosis tepat hati-hati."],
+  ["Metode PCR dalam laboratorium kesehatan ikan digunakan untuk \u2026", ["Mendeteksi materi genetik patogen secara spesifik dan sensitif", "Mengukur pH", "Menghitung pakan", "Menimbang ikan", "Mengukur salinitas"], 0, "PCR deteksi genetik patogen."],
+  ["Metode ELISA digunakan untuk mendeteksi \u2026", ["Antigen atau antibodi patogen", "Kadar garam", "Suhu air", "Jumlah plankton", "Berat ikan"], 0, "ELISA antigen/antibodi."],
+  ["Pemeriksaan mikroskopis lendir/insang ikan bertujuan \u2026", ["Mengidentifikasi parasit eksternal", "Mendeteksi virus", "Mengukur residu antibiotik", "Menghitung protein pakan", "Mengukur DO"], 0, "Mikroskop parasit eksternal."],
+  ["Kultur bakteri dari ikan sakit bertujuan \u2026", ["Mengisolasi dan mengidentifikasi bakteri penyebab penyakit", "Mendeteksi virus", "Mengukur pH", "Menghitung benih", "Menguji pakan"], 0, "Kultur isolasi bakteri."],
+  ["Uji sensitivitas antibiotik bertujuan \u2026", ["Menentukan antibiotik yang efektif melawan bakteri penyebab", "Menentukan harga obat", "Mengukur residu", "Mendeteksi virus", "Menghitung dosis pakan"], 0, "Sensitivitas antibiotik efektif."],
+  ["Histopatologi adalah pemeriksaan \u2026", ["Jaringan ikan di bawah mikroskop untuk melihat kerusakan akibat penyakit", "Air kolam", "Pakan ikan", "Harga ikan", "Kualitas kemasan"], 0, "Histopatologi jaringan."],
+  ["Nekropsi ikan adalah \u2026", ["Pembedahan ikan mati/sakit untuk memeriksa organ dalam", "Pengemasan ikan", "Pemberian pakan", "Pengeringan kolam", "Transportasi benih"], 0, "Nekropsi periksa organ."],
+  ["Organ ikan yang diperiksa saat nekropsi antara lain \u2026", ["Insang, hati, ginjal, limpa, dan usus", "Sisik saja", "Sirip saja", "Mata saja", "Kulit saja"], 0, "Organ dalam nekropsi."],
+  ["Substansi uji residu pada produk perikanan meliputi \u2026", ["Residu antibiotik, pestisida, dan logam berat", "Protein dan lemak saja", "Vitamin saja", "Air dan garam saja", "Warna dan bau saja"], 0, "Residu antibiotik, pestisida, logam berat."],
+  ["Logam berat yang dipantau pada produk perikanan antara lain \u2026", ["Merkuri, timbal, dan kadmium", "Besi dan seng saja", "Kalsium dan magnesium", "Natrium dan kalium", "Karbon dan nitrogen"], 0, "Hg, Pb, Cd."],
+  ["Kloramfenikol dan nitrofuran dalam budidaya \u2026", ["Dilarang karena residunya berbahaya bagi konsumen", "Dianjurkan menjelang panen", "Aman tanpa batas", "Pengganti pakan", "Penambah pertumbuhan resmi"], 0, "Kloramfenikol/nitrofuran dilarang."],
+  ["Malachite green dalam budidaya ikan konsumsi \u2026", ["Dilarang karena residu karsinogenik", "Dianjurkan", "Aman untuk panen", "Pengganti garam", "Vitamin ikan"], 0, "Malachite green dilarang."],
+  ["Pengujian residu dilakukan untuk menjamin \u2026", ["Keamanan pangan produk perikanan bagi konsumen", "Harga jual tinggi", "Warna ikan cerah", "Pertumbuhan cepat", "Padat tebar tinggi"], 0, "Jamin keamanan pangan."],
+  ["Monitoring lingkungan budidaya meliputi pengukuran \u2026", ["DO, pH, suhu, amonia, nitrit, dan salinitas berkala", "Harga ikan harian saja", "Jumlah pekerja", "Jarak pasar", "Warna bangunan"], 0, "Pantau parameter air berkala."],
+  ["Hasil monitoring lingkungan digunakan untuk \u2026", ["Tindakan koreksi sebelum ikan stres/sakit", "Menambah limbah", "Mengabaikan masalah", "Menentukan harga nasional", "Menutup unit selamanya"], 0, "Koreksi dini lingkungan."],
+  ["Pencemaran air sumber budidaya dapat berasal dari \u2026", ["Limbah industri, pertanian, dan rumah tangga", "Air hujan bersih", "Plankton sehat", "Kapur pertanian", "Aerator"], 0, "Sumber pencemaran air."],
+  ["Tindakan teknisi menghadapi dugaan pencemaran air sumber adalah \u2026", ["Menghentikan pemasukan air, menguji kualitas, dan melapor", "Memasukkan air tercemar", "Menambah pakan", "Menebar benih baru", "Mengabaikan"], 0, "Stop air tercemar, uji, lapor."],
+  ["Laporan hasil monitoring dan surveilan berguna untuk \u2026", ["Pengambilan keputusan pengendalian penyakit dan lingkungan", "Hiasan arsip", "Menambah utang", "Menghindari tanggung jawab", "Menentukan libur"], 0, "Keputusan pengendalian penyakit."]
+];
+var TKI_FREE = [
+  ["Penyakit ikan timbul dari interaksi \u2026", ["Inang, patogen, lingkungan", "Harga dan pasar", "Pekerja dan kolam", "Cuaca saja", "Warna wadah"], 0, "Segitiga penyakit."],
+  ["Ikan stres mudah sakit karena \u2026", ["Daya tahan menurun", "Sisik menebal", "Nafsu naik", "Oksigen naik", "Air jernih"], 0, "Imunitas turun."],
+  ["Pencegahan penyakit lebih baik karena \u2026", ["Lebih murah dan mengurangi residu", "Pengobatan selalu gagal", "Ikan tak bisa diobati", "Tanpa biaya", "Penyakit tak menular"], 0, "Murah dan aman."],
+  ["Carrier adalah ikan \u2026", ["Pembawa penyakit tanpa gejala", "Induk unggul", "Benih sehat", "Ikan konsumsi", "Ikan hias"], 0, "Pembawa tanpa gejala."],
+  ["Tujuan karantina ikan adalah \u2026", ["Cegah penyebaran penyakit", "Percepat tumbuh", "Tambah harga", "Kurangi pakan", "Ubah warna"], 0, "Cegah penyebaran."],
+  ["Antibiotik efektif melawan \u2026", ["Bakteri", "Virus", "Jamur saja", "Parasit besar", "Semua penyakit"], 0, "Anti bakteri."],
+  ["Tujuan vaksinasi ikan adalah \u2026", ["Meningkatkan kekebalan", "Mengobati semua", "Tambah bobot langsung", "Ganti pakan", "Jernihkan air"], 0, "Kekebalan naik."],
+  ["SPF berarti benih \u2026", ["Bebas patogen tertentu", "Protein tinggi", "Pakan fermentasi", "Produksi cepat", "Penjualan bebas"], 0, "Bebas patogen spesifik."],
+  ["Gejala ikan sakit antara lain \u2026", ["Nafsu makan turun, gerak lemah", "Menyambar aktif", "Tumbuh cepat", "Warna cerah", "Berenang lincah"], 0, "Nafsu turun."],
+  ["Lendir ikan berfungsi \u2026", ["Pelindung dari patogen", "Pemberat", "Bernapas utama", "Warna saja", "Penghasil telur"], 0, "Pelindung tubuh."],
+  ["White spot udang disebabkan \u2026", ["Virus WSSV", "Bakteri Vibrio", "Jamur", "Kutu", "Kekurangan vitamin"], 0, "WSSV."],
+  ["KHV menyerang \u2026", ["Koi dan ikan mas", "Udang", "Lele", "Bandeng", "Rumput laut"], 0, "Koi dan mas."],
+  ["TiLV menyerang \u2026", ["Nila", "Mas", "Udang", "Kerapu", "Bandeng"], 0, "Nila."],
+  ["Jamur ikan ditandai \u2026", ["Benang putih seperti kapas", "Bercak karapas", "Mata menonjol", "Perut besar", "Sirip merah saja"], 0, "Seperti kapas."],
+  ["Argulus adalah \u2026", ["Kutu ikan", "Virus", "Bakteri", "Jamur", "Cacing usus"], 0, "Kutu ikan."],
+  ["Surveilan bertujuan \u2026", ["Deteksi dini penyakit", "Tentukan harga", "Hitung untung", "Atur pasar", "Tambah tebar"], 0, "Deteksi dini."],
+  ["Biosecurity meliputi \u2026", ["Karantina, disinfeksi, sanitasi", "Antibiotik harian", "Tebar sakit", "Pengunjung bebas", "Alat tanpa cuci"], 0, "Karantina dan sanitasi."],
+  ["PCR digunakan untuk \u2026", ["Deteksi genetik patogen", "Ukur pH", "Hitung pakan", "Timbang ikan", "Ukur garam"], 0, "Deteksi patogen."],
+  ["Mikroskop lendir ikan untuk \u2026", ["Identifikasi parasit eksternal", "Deteksi virus", "Ukur residu", "Hitung protein", "Ukur DO"], 0, "Parasit eksternal."],
+  ["Nekropsi adalah \u2026", ["Pembedahan periksa organ dalam", "Pengemasan", "Pemberian pakan", "Pengeringan", "Transportasi"], 0, "Periksa organ."],
+  ["Residu yang diuji meliputi \u2026", ["Antibiotik, pestisida, logam berat", "Protein saja", "Vitamin saja", "Air saja", "Warna saja"], 0, "Residu berbahaya."],
+  ["Logam berat dipantau antara lain \u2026", ["Merkuri, timbal, kadmium", "Besi saja", "Kalsium", "Natrium", "Karbon"], 0, "Hg Pb Cd."],
+  ["Malachite green \u2026", ["Dilarang untuk ikan konsumsi", "Dianjurkan", "Aman panen", "Pengganti garam", "Vitamin"], 0, "Dilarang."],
+  ["Monitoring lingkungan mengukur \u2026", ["DO, pH, suhu, amonia berkala", "Harga saja", "Pekerja", "Jarak pasar", "Warna bangunan"], 0, "Parameter air."]
+];
+var PHPI_UMUM = [
+  ["UU No. 31 Tahun 2004 mengatur tentang \u2026", ["Perikanan", "Karantina Hewan, Ikan, dan Tumbuhan", "Konservasi Sumber Daya Ikan", "Peternakan dan Kesehatan Hewan", "Perlindungan dan Pengelolaan Lingkungan Hidup"], 0, "UU 31/2004 tentang Perikanan."],
+  ["UU Perikanan yang berlaku saat ini adalah UU 31/2004 sebagaimana diubah dengan \u2026", ["UU No. 45 Tahun 2009", "UU No. 21 Tahun 2019", "UU No. 18 Tahun 2009", "UU No. 41 Tahun 2014", "UU No. 6 Tahun 2023 saja tanpa UU 45/2009"], 0, "UU 31/2004 jo. UU 45/2009."],
+  ["Sumber daya ikan menurut UU Perikanan adalah \u2026", ["Semua jenis ikan termasuk biota perairan lainnya", "Hanya ikan konsumsi", "Hanya ikan laut", "Hanya ikan budidaya", "Hanya ikan hias"], 0, "SDI semua biota perairan."],
+  ["Pengelolaan perikanan menurut UU Perikanan bertujuan antara lain \u2026", ["Meningkatkan taraf hidup nelayan/pembudidaya dan kelestarian SDI", "Menguras sumber daya ikan", "Melarang semua penangkapan", "Memusatkan usaha pada asing", "Mengabaikan lingkungan"], 0, "Kesejahteraan dan kelestarian SDI."],
+  ["Wilayah pengelolaan perikanan Indonesia meliputi \u2026", ["Perairan Indonesia, ZEEI, dan laut lepas sesuai ketentuan", "Hanya sungai", "Hanya tambak", "Hanya danau", "Hanya pelabuhan"], 0, "WPP perairan Indonesia dan ZEEI."],
+  ["ZEEI adalah \u2026", ["Zona Ekonomi Eksklusif Indonesia", "Zona Ekspor Ekonomi Indonesia", "Zona Energi Eksklusif Indonesia", "Zona Ekosistem Eksklusif Indonesia", "Zona Ekonomi Eksploitasi Indonesia"], 0, "Zona Ekonomi Eksklusif Indonesia."],
+  ["Usaha perikanan meliputi kegiatan \u2026", ["Penangkapan, pembudidayaan, pengolahan, dan pemasaran ikan", "Hanya penangkapan", "Hanya budidaya", "Hanya ekspor", "Hanya pengolahan"], 0, "Usaha perikanan menyeluruh."],
+  ["Pembudidayaan ikan menurut UU Perikanan adalah kegiatan \u2026", ["Memelihara, membesarkan, dan/atau membiakkan ikan serta memanen hasilnya dalam lingkungan terkontrol", "Menangkap ikan di laut", "Mengolah ikan beku", "Menjual ikan di pasar", "Mengangkut ikan antar pulau"], 0, "Budidaya dalam lingkungan terkontrol."],
+  ["Pengendalian hama dan penyakit ikan dalam UU Perikanan bertujuan \u2026", ["Mencegah penyebaran dan kerugian akibat hama penyakit ikan", "Menambah impor ikan sakit", "Melarang budidaya", "Mengurangi produksi", "Mengabaikan karantina"], 0, "Cegah penyebaran penyakit ikan."],
+  ["UU No. 21 Tahun 2019 mengatur tentang \u2026", ["Karantina Hewan, Ikan, dan Tumbuhan", "Perikanan", "Peternakan", "Kehutanan", "Lingkungan Hidup"], 0, "UU 21/2019 Karantina."],
+  ["Karantina ikan adalah tindakan \u2026", ["Pencegahan masuk dan tersebarnya hama penyakit ikan karantina", "Penangkapan ikan liar", "Pembesaran ikan", "Pengolahan ikan", "Pemasaran ikan"], 0, "Karantina cegah HPIK."],
+  ["HPIK adalah singkatan dari \u2026", ["Hama dan Penyakit Ikan Karantina", "Hasil Perikanan Ikan Konsumsi", "Himpunan Pembudidaya Ikan Kecil", "Harga Pasar Ikan Kerapu", "Hama Penyakit Ikan Kolam"], 0, "Hama dan Penyakit Ikan Karantina."],
+  ["Media pembawa HPIK adalah \u2026", ["Ikan dan produknya serta benda lain yang dapat membawa HPIK", "Hanya air laut", "Hanya pakan", "Hanya kendaraan", "Hanya manusia"], 0, "Media pembawa HPIK."],
+  ["Tindakan karantina ikan meliputi \u2026", ["Pemeriksaan, pengasingan, pengamatan, perlakuan, penahanan, penolakan, pemusnahan, dan pembebasan", "Hanya pemeriksaan dokumen", "Hanya pemusnahan", "Hanya pembebasan", "Penjualan media pembawa"], 0, "Rangkaian tindakan karantina."],
+  ["Tempat pemasukan dan pengeluaran media pembawa karantina ditetapkan di \u2026", ["Pelabuhan, bandar udara, dan pos perbatasan yang ditetapkan pemerintah", "Pasar tradisional", "Kolam pembudidaya", "Gudang swasta bebas", "Sungai mana saja"], 0, "Tempat resmi pemasukan/pengeluaran."],
+  ["PP No. 60 Tahun 2007 mengatur tentang \u2026", ["Konservasi Sumber Daya Ikan", "Karantina Ikan", "PNBP KKP", "Jabatan Fungsional", "Jenis Ikan Dilindungi"], 0, "PP 60/2007 Konservasi SDI."],
+  ["Konservasi sumber daya ikan bertujuan \u2026", ["Melindungi, melestarikan, dan memanfaatkan SDI secara berkelanjutan", "Menguras SDI", "Melarang semua pemanfaatan selamanya", "Memusatkan SDI di akuarium", "Mengimpor ikan asing"], 0, "Konservasi SDI berkelanjutan."],
+  ["Kawasan konservasi perairan bertujuan \u2026", ["Melindungi ekosistem dan keanekaragaman hayati perairan", "Menjadi area tambak intensif", "Pelabuhan bongkar muat", "Area penangkapan bebas", "Tempat pembuangan limbah"], 0, "Kawasan konservasi lindungi ekosistem."],
+  ["Jenis ikan yang dilindungi ditetapkan antara lain melalui \u2026", ["Kepmen KP No. 1 Tahun 2021", "PP 85/2021", "PermenPANRB 46/2022", "UU 21/2019 saja", "Perpres SPBE"], 0, "Kepmen KP 1/2021 jenis dilindungi."],
+  ["Ikan yang dilindungi penuh tidak boleh \u2026", ["Ditangkap, dipelihara, diperdagangkan, dan diekspor kecuali untuk penelitian/konservasi berizin", "Dilihat di alam", "Difoto", "Diteliti berizin", "Dilindungi habitatnya"], 0, "Perlindungan penuh ikan."],
+  ["Contoh biota perairan dilindungi di Indonesia antara lain \u2026", ["Penyu, dugong, dan beberapa jenis hiu/pari serta ikan endemik", "Lele budidaya", "Nila budidaya", "Bandeng tambak", "Udang vaname"], 0, "Penyu, dugong, hiu/pari dilindungi."],
+  ["WOAH adalah organisasi dunia untuk \u2026", ["Kesehatan hewan (World Organisation for Animal Health)", "Perdagangan ikan", "Meteorologi", "Pangan dan pertanian", "Kesehatan manusia"], 0, "WOAH kesehatan hewan dunia."],
+  ["Nama lama WOAH adalah \u2026", ["OIE (Office International des Epizooties)", "FAO", "WHO", "WTO", "UNESCO"], 0, "WOAH dahulu OIE."],
+  ["WOAH menetapkan standar internasional tentang \u2026", ["Kesehatan hewan termasuk hewan akuatik dan perdagangan aman", "Harga ikan dunia", "Kuota tangkap tuna saja", "Tarif pelabuhan", "Standar kemasan saja"], 0, "Standar kesehatan hewan akuatik."],
+  ["Aquatic Animal Health Code diterbitkan oleh \u2026", ["WOAH", "WTO", "FAO saja", "WHO", "IMO"], 0, "Kode kesehatan hewan akuatik WOAH."],
+  ["Penyakit hewan akuatik yang wajib dilaporkan ke WOAH disebut \u2026", ["Notifiable diseases", "Penyakit biasa", "Penyakit endemik saja", "Penyakit tidak menular", "Penyakit gizi"], 0, "Notifiable diseases WOAH."],
+  ["PermenPANRB No. 46 Tahun 2022 berkaitan dengan \u2026", ["Jabatan fungsional Pengendali Hama dan Penyakit Ikan", "SPBE", "Satu Data Indonesia", "PNBP KKP", "Jenis ikan dilindungi"], 0, "PermenPANRB 46/2022 jabatan PHPI."],
+  ["Jabatan fungsional PHPI bertugas di bidang \u2026", ["Pengendalian hama dan penyakit ikan serta keamanan hayati perikanan", "Penangkapan ikan tuna", "Pengolahan ikan kaleng", "Pemasaran hasil perikanan saja", "Pembangunan pelabuhan"], 0, "PHPI pengendalian penyakit ikan."],
+  ["Instansi pembina jabatan PHPI adalah \u2026", ["Kementerian Kelautan dan Perikanan", "Kementerian Pertanian", "BPS", "BSSN", "ANRI"], 0, "Pembina PHPI adalah KKP."],
+  ["Keamanan hayati perikanan (biosecurity perikanan) bertujuan \u2026", ["Mencegah masuk dan menyebarnya hama penyakit ikan", "Menambah impor ikan", "Mengurangi produksi", "Melarang penelitian", "Mengabaikan lingkungan"], 0, "Biosecurity cegah penyakit."],
+  ["Ikan asing invasif berbahaya karena \u2026", ["Mengancam ikan asli dan ekosistem perairan", "Menambah keanekaragaman selalu baik", "Tidak dapat berkembang biak", "Selalu bernilai ekonomi tinggi", "Membersihkan perairan"], 0, "Invasif ancam ikan asli."],
+  ["Contoh ikan asing invasif di perairan Indonesia antara lain \u2026", ["Ikan sapu-sapu dan red devil di beberapa perairan", "Lele lokal", "Gurami", "Bandeng", "Kerapu"], 0, "Sapu-sapu dan red devil invasif."],
+  ["Pelepasan ikan asing ke perairan umum tanpa izin dapat \u2026", ["Merusak ekosistem dan dilarang peraturan", "Selalu dianjurkan", "Menambah stok ikan asli", "Tidak berdampak", "Menghemat pakan"], 0, "Pelepasan ikan asing dilarang."],
+  ["Pengendalian ikan invasif dapat dilakukan melalui \u2026", ["Penangkapan, pemantauan sebaran, dan pencegahan pelepasan baru", "Pelepasan lebih banyak", "Pemberian pakan", "Pembuatan habitat baru", "Pengabaian"], 0, "Kendalikan invasif dan cegah pelepasan."],
+  ["Sertifikasi kesehatan ikan untuk ekspor bertujuan \u2026", ["Memenuhi persyaratan negara tujuan dan menjamin bebas penyakit tertentu", "Menentukan harga", "Mengurangi mutu", "Mengganti karantina negara tujuan selalu", "Tanpa pemeriksaan"], 0, "Sertifikat ekspor penuhi syarat tujuan."],
+  ["Lalu lintas ikan antarwilayah di Indonesia memerlukan \u2026", ["Dokumen karantina dan sertifikat kesehatan sesuai ketentuan", "Tanpa dokumen", "Hanya nota penjualan", "Izin pasar", "Kartu keluarga"], 0, "Dokumen karantina lalu lintas ikan."],
+  ["Pengawasan sumber daya kelautan dan perikanan dilakukan oleh \u2026", ["Pengawas perikanan dan aparat berwenang KKP", "Pasar ikan", "Koperasi saja", "Wisatawan", "Importir"], 0, "Pengawas perikanan KKP."],
+  ["Sanksi pelanggaran UU Perikanan dapat berupa \u2026", ["Pidana dan/atau denda sesuai jenis pelanggaran", "Hanya teguran lisan selalu", "Tidak ada sanksi", "Hadiah", "Penambahan kuota"], 0, "Sanksi pidana/denda perikanan."],
+  ["Penangkapan ikan dengan bahan peledak/racun \u2026", ["Dilarang karena merusak ekosistem dan membahayakan", "Dianjurkan", "Boleh di sungai", "Boleh untuk ikan kecil", "Tidak diatur"], 0, "Bom/racun ikan dilarang."],
+  ["Alat penangkapan ikan yang merusak habitat harus \u2026", ["Dilarang/dibatasi sesuai peraturan", "Digunakan bebas", "Diberi subsidi", "Dipakai di kawasan konservasi", "Diabaikan"], 0, "Alat merusak dilarang."],
+  ["Restocking ikan adalah \u2026", ["Penebaran kembali ikan asli untuk memulihkan stok di perairan", "Penebaran ikan asing invasif", "Panen ikan budidaya", "Pengolahan ikan", "Ekspor ikan"], 0, "Restocking ikan asli."],
+  ["Habitat ikan yang rusak perlu \u2026", ["Direhabilitasi agar fungsi ekosistem pulih", "Dibiarkan", "Ditimbun limbah", "Dijadikan tambak semua", "Diledakkan"], 0, "Rehabilitasi habitat ikan."],
+  ["Mangrove berperan bagi sumber daya ikan sebagai \u2026", ["Daerah asuhan (nursery ground) ikan dan udang", "Tempat pembuangan limbah", "Penghalang perahu saja", "Sumber penyakit", "Tidak berperan"], 0, "Mangrove nursery ground."],
+  ["Terumbu karang berperan sebagai \u2026", ["Habitat dan daerah pemijahan banyak jenis ikan", "Tempat tambak", "Sumber pasir bangunan bebas", "Penghalang kapal saja", "Tidak bermanfaat"], 0, "Karang habitat ikan."],
+  ["Pengelolaan perikanan berbasis ekosistem menekankan \u2026", ["Keseimbangan pemanfaatan ikan dan kesehatan ekosistem", "Tangkapan maksimal tanpa batas", "Budidaya tanpa lingkungan", "Ekspor sebesar-besarnya", "Pengabaian nelayan kecil"], 0, "Ecosystem approach to fisheries."],
+  ["Data statistik perikanan berguna untuk \u2026", ["Perencanaan pengelolaan dan kebijakan perikanan", "Menentukan cuaca", "Mengatur pasar malam", "Menambah utang", "Hiasan laporan"], 0, "Data untuk kebijakan perikanan."],
+  ["Penyuluh perikanan berperan \u2026", ["Mendampingi pelaku utama perikanan dengan pengetahuan dan teknologi", "Mengadili pelanggaran", "Menetapkan harga nasional", "Mengatur ekspor", "Membangun pelabuhan"], 0, "Penyuluh dampingi pelaku utama."],
+  ["Kelompok pembudidaya dan nelayan dibina agar \u2026", ["Mandiri, produktif, dan menerapkan praktik berkelanjutan", "Bergantung bantuan selamanya", "Melanggar aturan", "Mengabaikan lingkungan", "Menutup usaha"], 0, "Pembinaan kemandirian pelaku utama."],
+  ["Keamanan pangan hasil perikanan dijaga melalui \u2026", ["Pengendalian cemaran, residu, dan penyakit sejak produksi", "Penggunaan bahan terlarang", "Pengabaian sanitasi", "Penyimpanan tanpa pendingin lama", "Pencampuran ikan busuk"], 0, "Keamanan pangan sejak produksi."],
+  ["Ketertelusuran produk perikanan penting untuk \u2026", ["Melacak asal produk dan menangani masalah keamanan pangan", "Menambah harga saja", "Mengurangi mutu", "Menghindari pemeriksaan", "Menutup pasar"], 0, "Traceability keamanan pangan."]
+];
+var PHPI_KHUSUS = [
+  ["Fungsi karantina ikan menurut UU 21/2019 adalah \u2026", ["Mencegah masuk, tersebar, dan keluarnya HPIK dari wilayah Indonesia", "Menambah impor ikan", "Mengatur harga ikan", "Membangun tambak", "Melatih nelayan"], 0, "Fungsi karantina cegah HPIK."],
+  ["Tugas pejabat karantina ikan meliputi \u2026", ["Melakukan tindakan karantina terhadap media pembawa HPIK", "Menjual ikan karantina", "Menangkap ikan liar", "Membuat pakan", "Mengatur pasar"], 0, "Pejabat karantina tindak media pembawa."],
+  ["Pemeriksaan karantina ikan meliputi pemeriksaan \u2026", ["Dokumen dan fisik/kesehatan media pembawa", "Harga jual saja", "Kemasan saja", "Kendaraan saja", "Pemilik saja"], 0, "Periksa dokumen dan fisik."],
+  ["Pengasingan media pembawa karantina dilakukan untuk \u2026", ["Mengamati dan mencegah penularan selama masa karantina", "Mempercepat penjualan", "Menambah bobot", "Mengubah warna", "Menghemat pakan"], 0, "Pengasingan amati penularan."],
+  ["Perlakuan karantina terhadap media pembawa dapat berupa \u2026", ["Disinfeksi atau pengobatan sesuai ketentuan", "Pemberian pakan berlebihan", "Pelepasan ke sungai", "Penjualan cepat", "Pengabaian"], 0, "Perlakuan disinfeksi/pengobatan."],
+  ["Penolakan media pembawa karantina dilakukan bila \u2026", ["Tidak memenuhi persyaratan karantina dan tidak dapat diperlakukan", "Harga terlalu murah", "Kemasan kurang menarik", "Pemilik tidak dikenal saja", "Jumlah terlalu sedikit"], 0, "Penolakan bila tak memenuhi syarat."],
+  ["Pemusnahan media pembawa karantina dilakukan bila \u2026", ["Terinfeksi HPIK berbahaya dan tidak dapat dibebaskan dengan aman", "Ikan berukuran kecil", "Dokumen terlambat sehari selalu", "Harga turun", "Kemasan rusak ringan"], 0, "Pemusnahan HPIK berbahaya."],
+  ["Pembebasan media pembawa karantina diberikan bila \u2026", ["Memenuhi persyaratan dan dinyatakan bebas HPIK", "Pemilik membayar lebih", "Tanpa pemeriksaan", "Ikan tampak sehat saja tanpa dokumen", "Jumlah sedikit"], 0, "Pembebasan bila bebas HPIK."],
+  ["SPS Agreement adalah perjanjian WTO tentang \u2026", ["Penerapan tindakan sanitasi dan fitosanitasi dalam perdagangan", "Tarif bea masuk saja", "Kuota ekspor tekstil", "Standar kemasan kayu saja", "Harga komoditas"], 0, "SPS sanitary phytosanitary."],
+  ["Prinsip SPS Agreement antara lain \u2026", ["Tindakan karantina harus berdasarkan bukti ilmiah dan tidak diskriminatif", "Negara bebas melarang tanpa alasan", "Standar harus sama persis semua negara tanpa pengecualian", "Perdagangan tanpa pemeriksaan", "Harga ditentukan WTO"], 0, "SPS berbasis ilmiah nondiskriminatif."],
+  ["Analisis risiko (risk analysis) dalam karantina bertujuan \u2026", ["Menilai kemungkinan masuk dan dampak HPIK untuk menentukan tindakan", "Menentukan harga ikan", "Menghitung keuntungan importir", "Mengatur jadwal kapal", "Menambah kuota"], 0, "Analisis risiko HPIK."],
+  ["Standar WOAH menjadi acuan dalam \u2026", ["Persyaratan kesehatan hewan akuatik perdagangan internasional", "Harga ikan dunia", "Tarif pelabuhan", "Kuota tangkap", "Standar kapal"], 0, "Acuan kesehatan akuatik internasional."],
+  ["PP No. 85 Tahun 2021 mengatur tentang \u2026", ["Jenis dan tarif PNBP yang berlaku pada KKP", "Konservasi SDI", "Karantina ikan", "Jabatan fungsional", "Jenis ikan dilindungi"], 0, "PP 85/2021 PNBP KKP."],
+  ["PNBP adalah singkatan dari \u2026", ["Penerimaan Negara Bukan Pajak", "Pendapatan Nasional Bruto Perikanan", "Program Nasional Budidaya Perikanan", "Pusat Nasional Benih Perikanan", "Peraturan Nasional Baku Perikanan"], 0, "PNBP Penerimaan Negara Bukan Pajak."],
+  ["Jasa karantina ikan yang dikenai PNBP contohnya \u2026", ["Pemeriksaan dan sertifikasi kesehatan ikan sesuai tarif", "Penjualan ikan", "Pemberian pakan", "Penyewaan kolam swasta", "Transportasi ikan milik swasta"], 0, "PNBP jasa karantina."],
+  ["Permen KP No. 11 Tahun 2019 berkaitan dengan \u2026", ["Pemasukan media pembawa HPIK dan/atau ikan hidup ke wilayah Indonesia", "PNBP KKP", "Konservasi SDI", "Jabatan PHPI", "Jenis ikan dilindungi"], 0, "Permen KP 11/2019 pemasukan media pembawa."],
+  ["Permen KP No. 38 Tahun 2019 berkaitan dengan \u2026", ["Pengeluaran media pembawa HPIK dan/atau ikan hidup dari wilayah Indonesia", "Pemasukan ikan", "PNBP", "Konservasi", "Jabatan fungsional"], 0, "Permen KP 38/2019 pengeluaran media pembawa."],
+  ["Permen KP No. 9 Tahun 2019 berkaitan dengan \u2026", ["Lalu lintas media pembawa HPIK dan/atau ikan hidup di wilayah Indonesia", "Ekspor ikan kaleng", "PNBP", "Konservasi karang", "Jabatan PHPI"], 0, "Permen KP 9/2019 lalu lintas domestik."],
+  ["Permen KP No. 32 Tahun 2012 berkaitan dengan \u2026", ["Penggolongan jenis HPIK, media pembawa, dan daerah sebarannya", "PNBP KKP", "Jenis ikan dilindungi", "Jabatan PHPI", "Konservasi SDI"], 0, "Permen KP 32/2012 penggolongan HPIK."],
+  ["Permen KP No. 19 Tahun 2020 berkaitan dengan \u2026", ["Larangan pengeluaran benih bening lobster dari wilayah Indonesia pada masanya", "Pemasukan ikan hidup", "PNBP", "Lalu lintas domestik", "Penggolongan HPIK"], 0, "Permen KP 19/2020 benih lobster."],
+  ["Permen KP No. 8 Tahun 2022 berkaitan dengan \u2026", ["Pengelolaan lobster, kepiting, dan rajungan di wilayah Indonesia", "Karantina tumbuhan", "PNBP", "Jabatan PHPI", "Konservasi SDI"], 0, "Permen KP 8/2022 lobster kepiting rajungan."],
+  ["Kepmen KP No. 55 Tahun 2022 berkaitan dengan \u2026", ["Jenis hama dan penyakit ikan karantina yang ditetapkan", "Jenis ikan dilindungi", "PNBP", "Jabatan PHPI", "Konservasi SDI"], 0, "Kepmen KP 55/2022 jenis HPIK."],
+  ["Kepmen KP No. 17 Tahun 2021 berkaitan dengan \u2026", ["Pengelolaan perikanan lobster/kepiting/rajungan atau penetapan terkait sumber daya ikan sesuai ketentuannya", "PNBP KKP", "Jabatan PHPI", "Karantina tumbuhan", "SPBE"], 0, "Kepmen KP 17/2021 pengelolaan SDI terkait."],
+  ["Daftar HPIK yang ditetapkan pemerintah berguna untuk \u2026", ["Menentukan penyakit yang wajib dicegah dan dikendalikan karantina", "Menentukan harga benih", "Mengatur pakan", "Menambah impor", "Mengurangi pemeriksaan"], 0, "Daftar HPIK acuan pengendalian."],
+  ["HPIK golongan I adalah penyakit yang \u2026", ["Belum ada di Indonesia dan sangat berbahaya sehingga media pembawa terinfeksi dimusnahkan", "Sudah menyebar luas", "Tidak berbahaya", "Hanya menyerang ikan hias", "Tidak perlu tindakan"], 0, "HPIK golongan I belum ada, berbahaya."],
+  ["HPIK golongan II adalah penyakit yang \u2026", ["Sudah ada di sebagian wilayah dan pengendaliannya dengan tindakan karantina tertentu", "Belum ada sama sekali", "Tidak menular", "Hanya penyakit gizi", "Tidak diatur"], 0, "HPIK golongan II sudah ada sebagian."],
+  ["Pemantauan penyakit ikan karantina dilakukan melalui \u2026", ["Surveilan aktif dan pasif di sentra budidaya dan perairan", "Menunggu wabah", "Hanya laporan harga", "Tanpa sampel", "Pemeriksaan pasar saja"], 0, "Pemantauan surveilan penyakit."],
+  ["Daerah bebas penyakit ikan (disease free zone) ditetapkan berdasarkan \u2026", ["Hasil surveilan dan bukti tidak ditemukannya penyakit tertentu", "Klaim pembudidaya saja", "Harga ikan tinggi", "Jumlah kolam banyak", "Tidak ada laporan saja tanpa surveilan"], 0, "Zona bebas berbasis surveilan."],
+  ["Pemetaan sebaran jenis ikan invasif bertujuan \u2026", ["Mengetahui lokasi dan luas penyebaran untuk pengendalian", "Menambah pelepasan invasif", "Menentukan harga ikan", "Mengatur pasar", "Membangun tambak"], 0, "Peta sebaran invasif untuk kendali."],
+  ["Data pemetaan ikan invasif dikumpulkan melalui \u2026", ["Survei lapangan, laporan masyarakat, dan identifikasi spesies", "Tebakan", "Harga pasar", "Cuaca saja", "Jumlah perahu saja"], 0, "Survei dan identifikasi invasif."],
+  ["Identifikasi jenis ikan invasif memerlukan \u2026", ["Kunci identifikasi morfologi dan/atau uji molekuler bila perlu", "Melihat warna saja", "Bertanya penjual saja", "Menimbang ikan", "Mengukur kolam"], 0, "Identifikasi morfologi/molekuler."],
+  ["Pengelolaan laboratorium kesehatan ikan meliputi \u2026", ["Standar mutu, keselamatan kerja, dan ketertelusuran sampel", "Penjualan hasil uji", "Pengabaian limbah lab", "Tanpa pencatatan", "Pemeriksaan tanpa metode baku"], 0, "Lab mutu dan keselamatan."],
+  ["Akreditasi laboratorium bertujuan \u2026", ["Menjamin kompetensi dan keabsahan hasil pengujian", "Menambah harga uji saja", "Mengurangi sampel", "Mengganti metode baku", "Menutup lab lain"], 0, "Akreditasi jaminan kompetensi lab."],
+  ["ISO/IEC 17025 adalah standar untuk \u2026", ["Kompetensi laboratorium pengujian dan kalibrasi", "Manajemen mutu umum saja", "Keamanan pangan", "Lingkungan", "Keselamatan kerja"], 0, "ISO 17025 lab pengujian."],
+  ["Kalibrasi alat laboratorium bertujuan \u2026", ["Memastikan ketepatan pengukuran alat", "Membersihkan alat", "Menambah umur alat saja", "Mengubah metode", "Mengurangi sampel"], 0, "Kalibrasi ketepatan alat."],
+  ["Limbah laboratorium kesehatan ikan harus \u2026", ["Dikelola sebagai limbah B3/infeksius sesuai ketentuan", "Dibuang ke sungai", "Dicampur sampah dapur", "Dibakar terbuka sembarangan", "Diberikan ke kolam"], 0, "Limbah lab dikelola aman."],
+  ["Teknik pengambilan sampel ikan untuk uji penyakit harus \u2026", ["Representatif, aseptik, dan menjaga sampel tetap layak uji", "Sembarangan tanpa label", "Ikan busuk lama", "Satu ekor untuk populasi besar selalu", "Dicampur bahan kimia"], 0, "Sampel representatif aseptik."],
+  ["Sampel ikan untuk uji virus umumnya disimpan/dikirim dalam kondisi \u2026", ["Dingin/beku sesuai metode agar materi genetik terjaga", "Panas matahari", "Kering tanpa wadah", "Dicampur formalin selalu", "Tanpa label"], 0, "Sampel virus dingin/beku."],
+  ["Sampel untuk uji bakteri sebaiknya \u2026", ["Segar, dingin, dan segera diperiksa agar bakteri tetap hidup", "Dibekukan lama selalu", "Dijemur", "Dicampur disinfektan", "Tanpa wadah steril"], 0, "Sampel bakteri segar dingin."],
+  ["Sampel untuk histopatologi diawetkan dengan \u2026", ["Formalin buffer 10% sesuai prosedur", "Air kolam", "Es saja tanpa pengawet", "Alkohol 96% selalu", "Garam dapur"], 0, "Histopatologi formalin buffer."],
+  ["Label sampel laboratorium harus memuat \u2026", ["Identitas sampel, lokasi, tanggal, dan pengirim", "Harga ikan", "Nama pembeli", "Warna wadah saja", "Tidak perlu label"], 0, "Label identitas sampel."],
+  ["Rantai dingin (cold chain) pengiriman sampel bertujuan \u2026", ["Menjaga suhu sampel agar hasil uji valid", "Membekukan semua sampel tanpa kecuali", "Menambah bobot sampel", "Menghemat kemasan", "Mempercepat pengiriman saja"], 0, "Cold chain jaga validitas."],
+  ["Jumlah sampel penyakit ikan ditentukan berdasarkan \u2026", ["Ukuran populasi, prevalensi dugaan, dan tingkat kepercayaan", "Keinginan pengirim saja", "Harga uji saja", "Jumlah wadah tersedia saja", "Satu ekor selalu cukup"], 0, "Sampel statistik populasi."],
+  ["Prevalensi penyakit adalah \u2026", ["Proporsi individu terinfeksi dalam populasi pada waktu tertentu", "Kecepatan penyebaran saja", "Jumlah kematian saja", "Harga pengobatan", "Luas kawasan"], 0, "Prevalensi proporsi terinfeksi."],
+  ["Insidensi penyakit adalah \u2026", ["Jumlah kasus baru dalam periode tertentu", "Total kasus lama", "Proporsi mati", "Jumlah sampel", "Luas sebaran"], 0, "Insidensi kasus baru."],
+  ["Mortalitas akibat penyakit dihitung dari \u2026", ["Jumlah ikan mati dibagi populasi awal dalam periode tertentu", "Jumlah ikan hidup saja", "Harga ikan mati", "Luas kolam", "Jumlah pakan"], 0, "Mortalitas mati/populasi awal."],
+  ["Pengendalian penyakit ikan di kawasan budidaya memerlukan \u2026", ["Koordinasi antar pembudidaya, biosecurity bersama, dan pelaporan cepat", "Menyembunyikan kasus", "Memindah ikan sakit", "Menjual ikan sakit", "Mengabaikan air bersama"], 0, "Koordinasi kawasan pengendalian."],
+  ["Air bersama kawasan budidaya yang tercemar penyakit dapat \u2026", ["Menyebarkan penyakit antar unit budidaya", "Membersihkan unit", "Menambah oksigen", "Mengobati ikan", "Tidak berdampak"], 0, "Air bersama sebarkan penyakit."],
+  ["Tindakan darurat wabah penyakit ikan meliputi \u2026", ["Isolasi unit terdampak, penghentian lalu lintas, dan pemusnahan/disinfeksi sesuai ketentuan", "Penjualan cepat ikan sakit", "Pelepasan ke sungai", "Tebar benih baru di unit sakit", "Pengabaian"], 0, "Darurat wabah isolasi dan stop lalu lintas."],
+  ["Evaluasi pengendalian hama penyakit ikan dilakukan untuk \u2026", ["Menilai efektivitas tindakan dan memperbaiki program berikutnya", "Menambah wabah", "Menghapus data", "Menentukan harga", "Menutup laboratorium"], 0, "Evaluasi efektivitas pengendalian."]
+];
+var PHPI_FREE = [
+  ["UU 31/2004 mengatur \u2026", ["Perikanan", "Karantina", "Konservasi SDI", "Peternakan", "Lingkungan"], 0, "Perikanan."],
+  ["UU 21/2019 mengatur \u2026", ["Karantina Hewan Ikan Tumbuhan", "Perikanan", "Peternakan", "Kehutanan", "Lingkungan"], 0, "Karantina."],
+  ["HPIK adalah \u2026", ["Hama Penyakit Ikan Karantina", "Hasil Perikanan Konsumsi", "Himpunan Pembudidaya", "Harga Pasar Ikan", "Hama Kolam"], 0, "HPIK."],
+  ["PP 60/2007 mengatur \u2026", ["Konservasi Sumber Daya Ikan", "Karantina", "PNBP", "Jabatan", "Ikan dilindungi"], 0, "Konservasi SDI."],
+  ["Kepmen KP 1/2021 tentang \u2026", ["Jenis ikan dilindungi", "PNBP", "Jabatan PHPI", "Karantina tumbuhan", "SPBE"], 0, "Ikan dilindungi."],
+  ["WOAH adalah organisasi \u2026", ["Kesehatan hewan dunia", "Perdagangan ikan", "Meteorologi", "Pangan", "Kesehatan manusia"], 0, "Kesehatan hewan."],
+  ["Nama lama WOAH \u2026", ["OIE", "FAO", "WHO", "WTO", "UNESCO"], 0, "OIE."],
+  ["PermenPANRB 46/2022 tentang \u2026", ["Jabatan PHPI", "SPBE", "Satu Data", "PNBP", "Ikan dilindungi"], 0, "Jabatan PHPI."],
+  ["Ikan invasif berbahaya karena \u2026", ["Mengancam ikan asli", "Selalu baik", "Tak berkembang biak", "Selalu mahal", "Membersihkan air"], 0, "Ancam ikan asli."],
+  ["Contoh invasif \u2026", ["Sapu-sapu dan red devil", "Lele lokal", "Gurami", "Bandeng", "Kerapu"], 0, "Sapu-sapu red devil."],
+  ["Mangrove bagi ikan sebagai \u2026", ["Daerah asuhan", "Tempat limbah", "Penghalang saja", "Sumber penyakit", "Tidak berperan"], 0, "Nursery ground."],
+  ["Bom ikan \u2026", ["Dilarang", "Dianjurkan", "Boleh di sungai", "Boleh ikan kecil", "Tidak diatur"], 0, "Dilarang."],
+  ["SPS Agreement tentang \u2026", ["Sanitasi dan fitosanitasi perdagangan", "Tarif saja", "Kuota tekstil", "Kemasan kayu", "Harga komoditas"], 0, "SPS WTO."],
+  ["PP 85/2021 mengatur \u2026", ["PNBP KKP", "Konservasi", "Karantina", "Jabatan", "Ikan dilindungi"], 0, "PNBP KKP."],
+  ["PNBP adalah \u2026", ["Penerimaan Negara Bukan Pajak", "Pendapatan Perikanan", "Program Budidaya", "Pusat Benih", "Peraturan Baku"], 0, "Penerimaan Negara Bukan Pajak."],
+  ["Permen KP 11/2019 tentang \u2026", ["Pemasukan media pembawa HPIK", "PNBP", "Konservasi", "Jabatan", "Ikan dilindungi"], 0, "Pemasukan media pembawa."],
+  ["Permen KP 38/2019 tentang \u2026", ["Pengeluaran media pembawa HPIK", "Pemasukan", "PNBP", "Konservasi", "Jabatan"], 0, "Pengeluaran media pembawa."],
+  ["Permen KP 9/2019 tentang \u2026", ["Lalu lintas media pembawa domestik", "Ekspor kaleng", "PNBP", "Konservasi karang", "Jabatan"], 0, "Lalu lintas domestik."],
+  ["HPIK golongan I \u2026", ["Belum ada di Indonesia, sangat berbahaya", "Sudah menyebar luas", "Tidak berbahaya", "Hanya ikan hias", "Tanpa tindakan"], 0, "Belum ada berbahaya."],
+  ["Pemetaan invasif bertujuan \u2026", ["Mengetahui sebaran untuk pengendalian", "Tambah pelepasan", "Tentukan harga", "Atur pasar", "Bangun tambak"], 0, "Sebaran untuk kendali."],
+  ["ISO/IEC 17025 standar \u2026", ["Kompetensi laboratorium pengujian", "Mutu umum saja", "Keamanan pangan", "Lingkungan", "K3"], 0, "Lab pengujian."],
+  ["Sampel histopatologi diawetkan \u2026", ["Formalin buffer 10%", "Air kolam", "Es saja", "Alkohol selalu", "Garam"], 0, "Formalin buffer."],
+  ["Prevalensi adalah \u2026", ["Proporsi terinfeksi dalam populasi", "Kecepatan sebar", "Jumlah mati saja", "Harga obat", "Luas kawasan"], 0, "Proporsi terinfeksi."],
+  ["Darurat wabah meliputi \u2026", ["Isolasi dan stop lalu lintas ikan", "Jual ikan sakit", "Lepas ke sungai", "Tebar baru di unit sakit", "Abaikan"], 0, "Isolasi stop lalu lintas."]
+];
+var PENY_UMUM = [
+  ["Penyuluhan pertanian adalah proses \u2026", ["Pembelajaran bagi pelaku utama dan pelaku usaha agar mau dan mampu menolong dirinya meningkatkan produksi dan kesejahteraan", "Penjualan pupuk bersubsidi", "Pengawasan harga pasar", "Penyaluran kredit langsung", "Pembangunan irigasi saja"], 0, "Penyuluhan proses pembelajaran petani."],
+  ["UU yang mengatur sistem penyuluhan pertanian adalah \u2026", ["UU No. 16 Tahun 2006 tentang SP3K", "UU No. 31 Tahun 2004", "UU No. 18 Tahun 2009", "UU No. 21 Tahun 2019", "UU No. 41 Tahun 2009"], 0, "UU 16/2006 SP3K."],
+  ["SP3K adalah singkatan dari \u2026", ["Sistem Penyuluhan Pertanian, Perikanan, dan Kehutanan", "Sistem Produksi Pertanian Pangan Keluarga", "Standar Penyuluhan Petani Kecil", "Sistem Pembiayaan Pertanian Koperasi", "Sistem Pengawasan Pupuk dan Pestisida"], 0, "SP3K penyuluhan pertanian perikanan kehutanan."],
+  ["Pelaku utama dalam penyuluhan pertanian adalah \u2026", ["Petani, pekebun, peternak, dan masyarakat di dalam dan sekitar hutan", "Pedagang besar", "Importir pupuk", "Perbankan", "Penyuluh sendiri"], 0, "Pelaku utama petani dan sejenisnya."],
+  ["Pelaku usaha pertanian adalah \u2026", ["Perorangan/korporasi yang mengelola usaha pertanian", "Petani subsisten saja", "Penyuluh PNS saja", "Pemerintah daerah", "Konsumen akhir"], 0, "Pelaku usaha pengelola usaha tani."],
+  ["Tujuan penyuluhan pertanian antara lain \u2026", ["Meningkatkan pengetahuan, keterampilan, dan sikap petani menuju usahatani produktif dan sejahtera", "Menentukan harga gabah", "Menyalurkan pupuk saja", "Mengatur impor pangan", "Membangun jalan desa"], 0, "Tingkatkan KSA petani."],
+  ["Fungsi penyuluhan pertanian meliputi \u2026", ["Fasilitasi pembelajaran, akses informasi, dan penguatan kelembagaan petani", "Penetapan pajak", "Pengadilan sengketa lahan", "Penerbitan sertifikat tanah", "Pengaturan lalu lintas"], 0, "Fasilitasi belajar dan kelembagaan."],
+  ["Penyuluh pertanian PNS bertugas \u2026", ["Melakukan kegiatan penyuluhan pertanian sesuai wilayah binaan", "Menjual sarana produksi", "Menentukan harga pasar", "Memberi kredit pribadi", "Mengadili petani"], 0, "Penyuluh membina wilayah."],
+  ["Wilayah kerja penyuluh pertanian umumnya disebut \u2026", ["WKPP (Wilayah Kerja Penyuluhan Pertanian)", "WPP", "DAS", "Kawasan industri", "Zona ekonomi"], 0, "WKPP wilayah kerja penyuluh."],
+  ["Balai Penyuluhan Pertanian (BPP) berfungsi sebagai \u2026", ["Pusat pembelajaran dan koordinasi penyuluhan di tingkat kecamatan", "Gudang pupuk nasional", "Pasar induk", "Bank pertanian", "Pabrik pengolahan"], 0, "BPP pusat belajar kecamatan."],
+  ["Ilmu tanah dalam pertanian mempelajari \u2026", ["Sifat fisik, kimia, dan biologi tanah serta kesuburannya", "Harga tanah", "Sertifikat tanah", "Pajak bumi", "Tata kota"], 0, "Ilmu tanah kesuburan."],
+  ["pH tanah yang terlalu asam dapat diperbaiki dengan \u2026", ["Pengapuran", "Pemupukan urea berlebihan", "Penggenangan terus-menerus", "Pembakaran lahan", "Penambahan pasir saja"], 0, "Kapur perbaiki tanah asam."],
+  ["Bahan organik tanah bermanfaat untuk \u2026", ["Memperbaiki struktur, menahan air, dan menyediakan hara", "Menambah keasaman selalu", "Membunuh semua mikroba baik", "Mengeringkan tanah", "Menambah salinitas"], 0, "Bahan organik perbaiki tanah."],
+  ["Unsur hara makro utama tanaman adalah \u2026", ["Nitrogen, fosfor, dan kalium", "Besi, seng, tembaga saja", "Kalsium saja", "Karbon saja", "Oksigen saja"], 0, "NPK hara makro utama."],
+  ["Nitrogen berperan terutama untuk \u2026", ["Pertumbuhan vegetatif daun dan batang", "Pembentukan bunga saja", "Kekerasan buah saja", "Ketahanan kekeringan saja", "Warna akar"], 0, "N pertumbuhan vegetatif."],
+  ["Fosfor berperan terutama untuk \u2026", ["Perakaran, pembungaan, dan pembentukan biji", "Daun hijau saja", "Batang tinggi saja", "Rasa buah saja", "Ketahanan hama saja"], 0, "P akar bunga biji."],
+  ["Kalium berperan terutama untuk \u2026", ["Kualitas hasil, ketahanan penyakit, dan pengaturan air tanaman", "Daun lebat saja", "Akar saja", "Bunga saja", "Tinggi tanaman saja"], 0, "K kualitas dan ketahanan."],
+  ["Pemupukan berimbang berarti \u2026", ["Memberi hara sesuai kebutuhan tanaman dan ketersediaan tanah", "Memberi urea sebanyak-banyaknya", "Semua pupuk sama jumlahnya selalu", "Tanpa pupuk sama sekali", "Hanya pupuk organik"], 0, "Pupuk sesuai kebutuhan."],
+  ["Benih unggul bersertifikat ditandai \u2026", ["Label sertifikasi dan daya tumbuh terjamin", "Kemasan menarik saja", "Harga termurah", "Ukuran terbesar", "Warna paling cerah"], 0, "Benih bersertifikat berlabel."],
+  ["Varietas unggul tanaman memiliki sifat \u2026", ["Produksi tinggi, tahan hama/penyakit, dan adaptif lingkungan tertentu", "Selalu cocok semua tempat", "Tidak perlu pupuk", "Tidak perlu air", "Kebal semua penyakit selamanya"], 0, "Varietas unggul produktif adaptif."],
+  ["Pengolahan tanah bertujuan \u2026", ["Menyiapkan media tanam gembur dan mengendalikan gulma", "Memadatkan tanah", "Menghilangkan bahan organik", "Menambah erosi", "Mengeringkan lahan selamanya"], 0, "Olah tanah media gembur."],
+  ["Irigasi dalam budidaya tanaman berfungsi \u2026", ["Memenuhi kebutuhan air tanaman secara terkendali", "Membuang pupuk", "Menambah hama", "Mengeringkan lahan", "Menambah salinitas selalu"], 0, "Irigasi penuhi air tanaman."],
+  ["Sistem tanam jajar legowo pada padi bertujuan \u2026", ["Meningkatkan populasi dan penerimaan cahaya tanaman", "Mengurangi tanaman", "Menghemat benih saja tanpa hasil", "Menambah gulma", "Mengeringkan sawah"], 0, "Legowo cahaya dan populasi."],
+  ["Rotasi tanaman bermanfaat untuk \u2026", ["Memutus siklus hama/penyakit dan menjaga kesuburan tanah", "Menambah hama", "Menguras hara sama terus", "Menambah erosi", "Mengurangi hasil selalu"], 0, "Rotasi putus siklus hama."],
+  ["Tumpangsari adalah \u2026", ["Menanam dua jenis tanaman atau lebih bersamaan pada lahan sama", "Menanam satu jenis saja", "Menanam bergantian musim", "Menanam di pot", "Menanam tanpa pupuk"], 0, "Tumpangsari banyak jenis bersamaan."],
+  ["Panen yang tepat waktu ditentukan oleh \u2026", ["Kematangan fisiologis dan kadar air hasil", "Harga tertinggi saja", "Ketersediaan truk saja", "Hari libur", "Warna kemasan"], 0, "Panen saat matang fisiologis."],
+  ["Pascapanen meliputi kegiatan \u2026", ["Perontokan, pengeringan, pembersihan, penyimpanan, dan pengemasan", "Penanaman benih", "Pemupukan", "Pengairan", "Penyiangan"], 0, "Pascapanen setelah panen."],
+  ["Pengeringan gabah bertujuan \u2026", ["Menurunkan kadar air agar aman disimpan dan digiling", "Menambah bobot", "Mengubah warna", "Membunuh hama saja", "Menambah protein"], 0, "Keringkan gabah kadar air aman."],
+  ["Kadar air gabah yang aman untuk penyimpanan sekitar \u2026", ["14 persen atau kurang", "25 persen", "30 persen", "40 persen", "50 persen"], 0, "Gabah simpan \u226414%."],
+  ["Penyimpanan hasil pertanian yang baik harus \u2026", ["Kering, bersih, berventilasi, dan bebas hama gudang", "Lembap dan gelap kotor", "Dicampur pestisida terbuka", "Di lantai tanah basah", "Tanpa alas"], 0, "Simpan kering bersih bebas hama."],
+  ["Pengolahan hasil pertanian bertujuan \u2026", ["Menambah nilai, daya simpan, dan mutu produk", "Mengurangi nilai produk", "Mempercepat busuk", "Menghilangkan gizi selalu", "Menambah biaya tanpa manfaat"], 0, "Pengolahan tambah nilai."],
+  ["Contoh pengolahan hasil pertanian adalah \u2026", ["Singkong menjadi tepung mocaf dan kedelai menjadi tempe", "Padi menjadi gabah basah", "Jagung dibiarkan busuk", "Cabai dibuang", "Kopi tanpa pengeringan"], 0, "Mocaf dan tempe olahan."],
+  ["Pemasaran hasil pertanian yang efisien memerlukan \u2026", ["Informasi harga, mutu produk, dan rantai distribusi yang pendek", "Tengkulak berlapis banyak", "Tanpa sortir mutu", "Harga tidak transparan", "Produk rusak"], 0, "Pemasaran efisien informasi dan mutu."],
+  ["Sortasi dan grading hasil pertanian bertujuan \u2026", ["Memisahkan produk berdasarkan mutu/ukuran agar harga lebih baik", "Mengurangi jumlah produk", "Menambah kerusakan", "Menghilangkan label", "Mencampur produk rusak"], 0, "Sortasi grading mutu."],
+  ["Akses informasi dan teknologi bagi petani dapat melalui \u2026", ["Penyuluh, media digital, demplot, dan sekolah lapang", "Rumor pasar saja", "Tanpa sumber jelas", "Iklan pestisida saja", "Tebakan cuaca"], 0, "Akses info teknologi petani."],
+  ["Demplot (demonstrasi plot) dalam penyuluhan bertujuan \u2026", ["Menunjukkan bukti nyata teknologi pada lahan contoh", "Menjual benih", "Menguji harga pasar", "Membangun gudang", "Menyalurkan kredit"], 0, "Demplot bukti teknologi."],
+  ["Sekolah Lapang (SL) adalah metode penyuluhan \u2026", ["Pembelajaran partisipatif petani di lahan selama musim tanam", "Kuliah di kelas saja", "Pelatihan daring saja", "Kunjungan pasar", "Pameran produk"], 0, "SL belajar partisipatif di lahan."],
+  ["Kelembagaan keuangan yang dapat diakses petani antara lain \u2026", ["KUR perbankan, koperasi, dan lembaga keuangan mikro", "Rentenir saja", "Tengkulak saja", "Pasar gelap", "Tidak ada"], 0, "KUR koperasi LKM."],
+  ["KUR adalah singkatan dari \u2026", ["Kredit Usaha Rakyat", "Kredit Umum Rumah", "Koperasi Usaha Rakyat", "Kartu Usaha Rakyat", "Kredit Untuk Renternir"], 0, "Kredit Usaha Rakyat."],
+  ["Alsintan adalah singkatan dari \u2026", ["Alat dan Mesin Pertanian", "Aliansi Petani", "Alat Sistem Tanam", "Asosiasi Mesin Tani", "Alat Irigasi Tanaman"], 0, "Alat dan Mesin Pertanian."],
+  ["Contoh alsintan pra-panen adalah \u2026", ["Traktor, transplanter, dan pompa air", "Mesin penggiling padi saja", "Pengering gabah saja", "Kemasan produk", "Timbangan pasar"], 0, "Traktor transplanter pompa."],
+  ["Combine harvester berfungsi \u2026", ["Memanen, merontokkan, dan membersihkan gabah sekaligus", "Menanam padi", "Memupuk tanaman", "Mengairi sawah", "Menggiling beras saja"], 0, "Combine panen rontok bersih."],
+  ["Sarana produksi pertanian (saprodi) meliputi \u2026", ["Benih, pupuk, pestisida, dan alsintan", "Jalan desa", "Pasar induk", "Bank", "Sekolah"], 0, "Saprodi benih pupuk pestisida alsintan."],
+  ["Pupuk bersubsidi diperuntukkan bagi \u2026", ["Petani kecil sesuai ketentuan dan komoditas yang ditetapkan", "Perusahaan besar", "Eksportir", "Pedagang pupuk bebas", "Semua orang tanpa batas"], 0, "Subsidi petani kecil ketentuan."],
+  ["Penggunaan pestisida harus \u2026", ["Sesuai dosis, sasaran, dan memperhatikan keselamatan serta lingkungan", "Sebanyak-banyaknya", "Tanpa APD", "Dicampur sembarangan", "Menjelang panen tanpa masa tunggu"], 0, "Pestisida dosis dan keselamatan."],
+  ["Metodologi evaluasi penyuluhan bertujuan \u2026", ["Menilai keberhasilan kegiatan penyuluhan dan dampaknya bagi petani", "Menentukan harga pupuk", "Menghitung pajak", "Menambah anggaran saja", "Menghukum petani"], 0, "Evaluasi keberhasilan penyuluhan."],
+  ["Indikator keberhasilan penyuluhan antara lain \u2026", ["Perubahan pengetahuan, sikap, keterampilan, dan produktivitas petani", "Jumlah rapat saja", "Jumlah brosur saja", "Kehadiran penyuluh saja", "Anggaran habis"], 0, "Indikator KSA dan produktivitas."],
+  ["Evaluasi formatif dilakukan \u2026", ["Selama kegiatan berlangsung untuk perbaikan", "Setelah program selesai bertahun-tahun", "Sebelum perencanaan saja", "Tidak pernah", "Hanya oleh petani"], 0, "Formatif selama kegiatan."],
+  ["Evaluasi sumatif dilakukan \u2026", ["Pada akhir kegiatan untuk menilai hasil keseluruhan", "Di tengah kegiatan saja", "Sebelum kegiatan", "Setiap hari", "Tanpa data"], 0, "Sumatif akhir kegiatan."],
+  ["Data evaluasi penyuluhan dapat dikumpulkan melalui \u2026", ["Wawancara, kuesioner, observasi, dan catatan produksi", "Tebakan", "Rumor", "Harga pasar saja", "Tanpa responden"], 0, "Wawancara kuesioner observasi."]
+];
+var PENY_KHUSUS = [
+  ["Potensi wilayah pertanian meliputi \u2026", ["Sumber daya lahan, air, iklim, komoditas, dan sumber daya manusia", "Harga tanah saja", "Jumlah mal", "Jarak ke ibu kota saja", "Jumlah kendaraan"], 0, "Potensi wilayah sumber daya."],
+  ["Identifikasi potensi wilayah dilakukan melalui \u2026", ["Survei, data sekunder, dan diskusi dengan petani/masyarakat", "Tebakan penyuluh", "Melihat peta saja tanpa lapangan", "Harga pasar saja", "Tanpa data"], 0, "Survei dan diskusi potensi."],
+  ["Programa penyuluhan pertanian adalah \u2026", ["Rencana kegiatan penyuluhan yang disusun sistematis berdasarkan potensi dan kebutuhan petani", "Jadwal libur penyuluh", "Daftar harga pupuk", "Rencana pembangunan jalan", "Anggaran kantor"], 0, "Programa rencana penyuluhan."],
+  ["Programa penyuluhan disusun di tingkat \u2026", ["Desa, kecamatan, kabupaten/kota, provinsi, dan nasional", "Hanya nasional", "Hanya desa", "Hanya kecamatan", "Tidak berjenjang"], 0, "Programa berjenjang."],
+  ["Penyusunan programa melibatkan \u2026", ["Penyuluh, petani/kelompok tani, dan pemangku kepentingan terkait", "Penyuluh sendiri tanpa petani", "Pedagang saja", "Bank saja", "Pemerintah pusat saja"], 0, "Programa partisipatif."],
+  ["Isi programa penyuluhan antara lain \u2026", ["Keadaan, masalah, tujuan, cara mencapai tujuan, dan rencana kegiatan", "Nama penyuluh saja", "Harga komoditas saja", "Daftar hadir saja", "Anggaran perjalanan saja"], 0, "Isi programa lengkap."],
+  ["Rencana kerja penyuluh pertanian (RKPP) adalah \u2026", ["Rencana kegiatan penyuluh dalam periode tertentu di wilayah binaannya", "Rencana liburan", "Rencana penjualan pupuk", "Rencana pembangunan BPP", "Rencana kredit petani"], 0, "RKPP rencana kerja penyuluh."],
+  ["Rencana kerja penyuluh disusun berdasarkan \u2026", ["Programa penyuluhan dan kebutuhan petani binaan", "Keinginan pribadi penyuluh", "Harga pasar saja", "Jadwal kantor saja", "Tanpa dasar"], 0, "RKPP berbasis programa."],
+  ["Materi penyuluhan pertanian harus \u2026", ["Sesuai kebutuhan petani, mudah dipahami, dan dapat diterapkan", "Paling rumit", "Tidak relevan", "Bahasa asing tanpa terjemahan", "Tanpa contoh"], 0, "Materi sesuai kebutuhan petani."],
+  ["Materi penyuluhan dapat berupa \u2026", ["Teknologi budidaya, pascapanen, pemasaran, dan kelembagaan", "Hanya teori tanpa praktik", "Hanya harga", "Hanya peraturan", "Hanya sejarah pertanian"], 0, "Materi teknologi dan kelembagaan."],
+  ["Metode penyuluhan perorangan contohnya \u2026", ["Kunjungan rumah/lahan dan konsultasi individu", "Ceramah massal", "Pameran", "Siaran radio", "Pertemuan kelompok besar"], 0, "Metode perorangan kunjungan."],
+  ["Metode penyuluhan kelompok contohnya \u2026", ["Pertemuan kelompok tani, diskusi, dan sekolah lapang", "Kunjungan individu saja", "Siaran televisi", "Poster", "Leaflet saja"], 0, "Metode kelompok diskusi SL."],
+  ["Metode penyuluhan massal contohnya \u2026", ["Siaran radio/televisi, pameran, dan media sosial", "Konsultasi individu", "Kunjungan lahan satu petani", "Diskusi kelompok kecil", "Wawancara mendalam"], 0, "Metode massal media."],
+  ["Pemilihan metode penyuluhan mempertimbangkan \u2026", ["Tujuan, jumlah sasaran, karakteristik petani, dan sumber daya", "Kebiasaan penyuluh saja", "Harga alat saja", "Musim libur", "Tanpa pertimbangan"], 0, "Pilih metode sesuai sasaran."],
+  ["Media penyuluhan pertanian contohnya \u2026", ["Leaflet, poster, video, dan aplikasi digital pertanian", "Hanya lisan tanpa alat bantu selalu", "Pupuk", "Benih", "Alsintan saja"], 0, "Media leaflet poster video."],
+  ["Media penyuluhan yang baik harus \u2026", ["Jelas, menarik, sesuai bahasa dan budaya petani", "Penuh istilah asing", "Huruf sangat kecil", "Tanpa gambar untuk petani buta huruf", "Mahal dan rumit"], 0, "Media jelas sesuai petani."],
+  ["Evaluasi penyuluhan pertanian menilai \u2026", ["Proses, hasil, dan dampak kegiatan penyuluhan", "Hanya kehadiran", "Hanya anggaran", "Hanya jumlah materi", "Hanya kepuasan penyuluh"], 0, "Evaluasi proses hasil dampak."],
+  ["Hasil evaluasi penyuluhan digunakan untuk \u2026", ["Perbaikan programa dan rencana kerja berikutnya", "Menghukum petani", "Menghapus data", "Menambah biaya tanpa alasan", "Menutup BPP"], 0, "Evaluasi perbaiki programa."],
+  ["Kelompok tani adalah \u2026", ["Kumpulan petani yang terikat kepentingan bersama dalam usahatani", "Perusahaan pupuk", "Koperasi simpan pinjam saja", "Kelompok pedagang", "Organisasi politik"], 0, "Poktan kepentingan bersama."],
+  ["Fungsi kelompok tani antara lain \u2026", ["Kelas belajar, wahana kerja sama, dan unit produksi", "Menentukan harga nasional", "Memberi kredit bank", "Mengatur impor", "Membangun jalan tol"], 0, "Poktan kelas belajar kerja sama produksi."],
+  ["Gapoktan adalah \u2026", ["Gabungan kelompok tani", "Gabungan pedagang tani", "Gerakan petani kota", "Gabungan koperasi tani saja", "Kelompok penyuluh"], 0, "Gabungan kelompok tani."],
+  ["Kelembagaan ekonomi petani contohnya \u2026", ["Koperasi tani, BUMDes, dan korporasi petani", "Tengkulak", "Rentenir", "Pasar gelap", "Importir"], 0, "Koperasi BUMDes korporasi petani."],
+  ["Koperasi tani bermanfaat untuk \u2026", ["Penyediaan saprodi, pemasaran bersama, dan pembiayaan anggota", "Menentukan harga nasional", "Mengatur impor pangan", "Mengganti pemerintah", "Melarang petani berusaha"], 0, "Koperasi saprodi pemasaran biaya."],
+  ["BUMDes dapat berperan dalam pertanian melalui \u2026", ["Unit usaha saprodi, pengolahan, dan pemasaran hasil desa", "Penetapan pajak nasional", "Pengaturan ekspor", "Pembangunan bandara", "Penyaluran pupuk nasional"], 0, "BUMDes usaha pertanian desa."],
+  ["Korporasi petani bertujuan \u2026", ["Meningkatkan skala usaha, nilai tambah, dan daya tawar petani", "Mengurangi petani", "Memusatkan lahan ke asing", "Melarang koperasi", "Menurunkan harga hasil"], 0, "Korporasi petani daya tawar."],
+  ["Kelembagaan penyuluhan di tingkat kecamatan adalah \u2026", ["Balai Penyuluhan Pertanian (BPP)", "Dinas Pertanian Provinsi", "Kementerian Pertanian", "Badan Pangan Nasional", "Perum Bulog"], 0, "BPP kecamatan."],
+  ["Kelembagaan penyuluhan di tingkat kabupaten/kota umumnya \u2026", ["Dinas yang menangani pertanian/penyuluhan", "BPP saja", "Kelompok tani", "Koperasi", "BUMDes"], 0, "Dinas kabupaten/kota."],
+  ["Penyuluh pertanian swadaya adalah \u2026", ["Petani maju yang melakukan penyuluhan secara sukarela/mandiri", "PNS penyuluh", "Pedagang pupuk", "Petugas bank", "Kepala desa"], 0, "Penyuluh swadaya petani maju."],
+  ["Penyuluh pertanian swasta berasal dari \u2026", ["Perusahaan/lembaga swasta yang melakukan penyuluhan", "PNS", "Petani swadaya saja", "Kelompok tani saja", "Pemerintah desa"], 0, "Penyuluh swasta perusahaan."],
+  ["Kompetensi penyuluh pertanian meliputi \u2026", ["Pengetahuan teknis, komunikasi, fasilitasi, dan manajerial", "Hanya menjual produk", "Hanya administrasi", "Hanya berkendara", "Hanya membuat laporan"], 0, "Kompetensi teknis komunikasi fasilitasi."],
+  ["Komunikasi penyuluhan yang efektif memerlukan \u2026", ["Bahasa sederhana, mendengarkan petani, dan umpan balik", "Ceramah satu arah terus", "Istilah rumit", "Mengabaikan pertanyaan", "Tanpa contoh"], 0, "Komunikasi dua arah sederhana."],
+  ["Adopsi inovasi oleh petani melalui tahapan \u2026", ["Sadar, minat, menilai, mencoba, dan menerapkan", "Langsung menerapkan tanpa menilai", "Menolak lalu menerapkan", "Membeli lalu sadar", "Tanpa tahapan"], 0, "Tahapan adopsi inovasi."],
+  ["Petani yang pertama mencoba inovasi baru disebut \u2026", ["Inovator/early adopter", "Laggard", "Pengikut akhir", "Penolak", "Pedagang"], 0, "Inovator adopter awal."],
+  ["Hambatan adopsi teknologi pertanian antara lain \u2026", ["Modal terbatas, risiko, dan kurangnya informasi", "Teknologi terlalu mudah", "Harga hasil tinggi selalu", "Petani terlalu kaya", "Tidak ada hambatan"], 0, "Hambatan modal risiko informasi."],
+  ["Pendampingan petani dalam penerapan teknologi bertujuan \u2026", ["Memastikan teknologi diterapkan benar dan berkelanjutan", "Menjual produk perusahaan", "Mengambil alih lahan", "Menentukan harga", "Mengurangi kemandirian"], 0, "Dampingi penerapan teknologi."],
+  ["Kemitraan usaha pertanian antara petani dan perusahaan harus \u2026", ["Saling menguntungkan dan dituangkan dalam perjanjian jelas", "Menguntungkan perusahaan saja", "Tanpa perjanjian", "Petani menanggung semua risiko", "Harga ditentukan sepihak tanpa transparansi"], 0, "Kemitraan saling untung jelas."],
+  ["Asuransi usaha tani padi (AUTP) bertujuan \u2026", ["Melindungi petani dari risiko gagal panen akibat bencana/hama penyakit", "Menjamin harga gabah", "Mengganti pupuk", "Menambah luas lahan", "Menghilangkan hama"], 0, "AUTP risiko gagal panen."],
+  ["Kartu Tani digunakan untuk \u2026", ["Penyaluran pupuk bersubsidi dan layanan pertanian bagi petani terdaftar", "Kredit tanpa batas", "Izin mengemudi traktor saja", "Kartu identitas umum", "Pembayaran tol"], 0, "Kartu Tani pupuk subsidi."],
+  ["Data petani penerima pupuk bersubsidi dihimpun dalam \u2026", ["e-RDKK (Rencana Definitif Kebutuhan Kelompok elektronik)", "Data pasar", "Data perbankan saja", "Data kependudukan saja", "Tanpa data"], 0, "e-RDKK kebutuhan pupuk."],
+  ["RDKK disusun oleh \u2026", ["Kelompok tani bersama penyuluh berdasarkan kebutuhan musim tanam", "Pedagang pupuk sendiri", "Bank", "Importir", "Konsumen"], 0, "RDKK poktan dan penyuluh."],
+  ["Penguatan kelembagaan petani dilakukan melalui \u2026", ["Pelatihan manajemen, pendampingan, dan akses sumber daya", "Pembubaran kelompok", "Larangan berkumpul", "Pengurangan anggota paksa", "Pengabaian"], 0, "Latih dan dampingi kelembagaan."],
+  ["Kelas kemampuan kelompok tani dinilai dari \u2026", ["Kemampuan perencanaan, organisasi, dan usaha kelompok", "Jumlah anggota saja", "Luas lahan saja", "Harga hasil saja", "Umur ketua saja"], 0, "Kelas poktan kemampuan organisasi."],
+  ["Musyawarah kelompok tani bertujuan \u2026", ["Mengambil keputusan bersama secara demokratis", "Menentukan harga nasional", "Memilih kepala desa", "Mengatur pajak", "Menjual lahan bersama paksa"], 0, "Musyawarah keputusan bersama."],
+  ["Administrasi kelompok tani meliputi \u2026", ["Buku anggota, notulen, keuangan, dan inventaris", "Hanya daftar hadir", "Hanya foto kegiatan", "Tanpa catatan keuangan", "Hanya nama ketua"], 0, "Administrasi poktan lengkap."],
+  ["Penyuluh membantu petani mengakses pasar melalui \u2026", ["Informasi harga, kemitraan, dan pemasaran digital", "Menjadi tengkulak", "Menentukan harga sepihak", "Menimbun hasil", "Melarang penjualan"], 0, "Akses pasar informasi kemitraan."],
+  ["Digitalisasi pertanian contohnya \u2026", ["Aplikasi informasi cuaca, harga, dan konsultasi penyuluhan daring", "Penggantian petani dengan robot sepenuhnya", "Larangan internet desa", "Penjualan lahan daring", "Penghapusan kelompok tani"], 0, "Digitalisasi info pertanian."],
+  ["Perubahan iklim berdampak pada pertanian berupa \u2026", ["Pergeseran musim, kekeringan, banjir, dan ledakan hama", "Hasil selalu naik", "Tidak ada dampak", "Hama hilang", "Air selalu cukup"], 0, "Iklim geser musim dan hama."],
+  ["Adaptasi pertanian terhadap perubahan iklim contohnya \u2026", ["Varietas tahan kering/banjir dan pengaturan jadwal tanam", "Menanam tanpa air", "Mengabaikan prakiraan cuaca", "Membakar lahan", "Menambah pestisida berlebihan"], 0, "Adaptasi varietas dan jadwal."],
+  ["Mitigasi emisi pertanian contohnya \u2026", ["Pengelolaan air sawah hemat dan pemupukan efisien", "Pembakaran jerami besar-besaran", "Penggunaan pupuk berlebihan", "Penebangan pohon", "Pengeringan lahan gambut"], 0, "Mitigasi air dan pupuk efisien."],
+  ["Laporan kegiatan penyuluhan berguna untuk \u2026", ["Pertanggungjawaban dan bahan evaluasi serta perencanaan berikutnya", "Hiasan arsip", "Menghindari tugas", "Menambah biaya", "Mengganti kunjungan lapangan"], 0, "Laporan evaluasi perencanaan."]
+];
+var PENY_FREE = [
+  ["Penyuluhan pertanian pada dasarnya adalah proses \u2026", ["Pembelajaran petani", "Penjualan pupuk", "Pengawasan harga", "Kredit langsung", "Pembangunan irigasi saja"], 0, "Pembelajaran petani."],
+  ["UU penyuluhan pertanian \u2026", ["UU 16/2006 SP3K", "UU 31/2004", "UU 18/2009", "UU 21/2019", "UU 41/2009"], 0, "UU 16/2006."],
+  ["Pelaku utama pertanian adalah \u2026", ["Petani dan peternak", "Pedagang besar", "Importir", "Bank", "Penyuluh"], 0, "Petani."],
+  ["BPP berada di tingkat \u2026", ["Kecamatan", "Desa saja", "Provinsi", "Nasional", "Kabupaten saja"], 0, "Kecamatan."],
+  ["Hara makro utama \u2026", ["Nitrogen fosfor kalium", "Besi seng saja", "Kalsium saja", "Karbon saja", "Oksigen saja"], 0, "NPK."],
+  ["Prinsip pemupukan berimbang adalah \u2026", ["Sesuai kebutuhan tanaman", "Urea sebanyaknya", "Semua sama selalu", "Tanpa pupuk", "Organik saja"], 0, "Sesuai kebutuhan."],
+  ["Benih bersertifikat ditandai \u2026", ["Label sertifikasi", "Kemasan menarik", "Harga murah", "Ukuran besar", "Warna cerah"], 0, "Label sertifikasi."],
+  ["Jajar legowo bertujuan \u2026", ["Cahaya dan populasi padi", "Kurangi tanaman", "Tambah gulma", "Keringkan sawah", "Hemat benih saja"], 0, "Cahaya populasi."],
+  ["Rotasi tanaman bermanfaat \u2026", ["Memutus siklus hama", "Menambah hama", "Menguras hara", "Menambah erosi", "Mengurangi hasil"], 0, "Putus siklus hama."],
+  ["Kadar air gabah simpan sekitar \u2026", ["14 persen ke bawah", "25 persen", "30 persen", "40 persen", "50 persen"], 0, "\u226414%."],
+  ["Pengolahan hasil bertujuan \u2026", ["Menambah nilai dan daya simpan", "Mengurangi nilai", "Mempercepat busuk", "Menghilangkan gizi", "Tanpa manfaat"], 0, "Tambah nilai."],
+  ["Demplot bertujuan \u2026", ["Bukti nyata teknologi", "Menjual benih", "Uji harga", "Bangun gudang", "Salurkan kredit"], 0, "Bukti teknologi."],
+  ["KUR adalah \u2026", ["Kredit Usaha Rakyat", "Kredit Rumah", "Koperasi Rakyat", "Kartu Rakyat", "Kredit Rentenir"], 0, "Kredit Usaha Rakyat."],
+  ["Alsintan adalah \u2026", ["Alat Mesin Pertanian", "Aliansi Petani", "Alat Tanam", "Asosiasi Mesin", "Alat Irigasi"], 0, "Alat Mesin Pertanian."],
+  ["Combine harvester untuk \u2026", ["Panen rontok bersih gabah", "Menanam", "Memupuk", "Mengairi", "Menggiling saja"], 0, "Panen sekaligus."],
+  ["Saprodi meliputi \u2026", ["Benih pupuk pestisida alsintan", "Jalan", "Pasar", "Bank", "Sekolah"], 0, "Saprodi lengkap."],
+  ["Programa penyuluhan adalah \u2026", ["Rencana kegiatan penyuluhan", "Jadwal libur", "Daftar harga", "Rencana jalan", "Anggaran kantor"], 0, "Rencana penyuluhan."],
+  ["Metode kelompok contohnya \u2026", ["Pertemuan poktan dan SL", "Kunjungan individu", "Siaran TV", "Poster", "Leaflet saja"], 0, "Pertemuan kelompok."],
+  ["Media penyuluhan contohnya \u2026", ["Leaflet poster video", "Pupuk", "Benih", "Alsintan saja", "Lisan selalu"], 0, "Leaflet poster video."],
+  ["Kelompok tani berfungsi \u2026", ["Kelas belajar dan kerja sama", "Tentukan harga nasional", "Beri kredit bank", "Atur impor", "Bangun tol"], 0, "Belajar kerja sama."],
+  ["Gapoktan merupakan singkatan/lembaga \u2026", ["Gabungan kelompok tani", "Gabungan pedagang", "Gerakan petani kota", "Koperasi saja", "Kelompok penyuluh"], 0, "Gabungan poktan."],
+  ["Contoh kelembagaan ekonomi petani adalah \u2026", ["Koperasi dan BUMDes", "Tengkulak", "Rentenir", "Pasar gelap", "Importir"], 0, "Koperasi BUMDes."],
+  ["AUTP melindungi petani dari \u2026", ["Gagal panen bencana/hama", "Harga gabah", "Kekurangan pupuk", "Luas lahan", "Hama hilang"], 0, "Gagal panen."],
+  ["e-RDKK untuk data \u2026", ["Kebutuhan pupuk bersubsidi", "Harga pasar", "Perbankan", "Kependudukan", "Tanpa data"], 0, "Pupuk bersubsidi."]
+];
+var MEDV_UMUM = [
+  ["UU No. 18 Tahun 2009 jo. UU No. 41 Tahun 2014 mengatur tentang \u2026", ["Peternakan dan Kesehatan Hewan", "Perikanan", "Karantina Tumbuhan saja", "Kehutanan", "Pangan saja"], 0, "UU Peternakan dan Kesehatan Hewan."],
+  ["Keswan adalah singkatan dari \u2026", ["Kesehatan Hewan", "Kesejahteraan Hewan", "Keamanan Hewan", "Kesehatan Manusia", "Kebersihan Hewan"], 0, "Kesehatan Hewan."],
+  ["Kesmavet adalah singkatan dari \u2026", ["Kesehatan Masyarakat Veteriner", "Kesehatan Hewan Masyarakat", "Keamanan Makanan Veteriner", "Kesejahteraan Masyarakat Veteriner", "Kesehatan Satwa Liar"], 0, "Kesehatan Masyarakat Veteriner."],
+  ["Kesrawan adalah singkatan dari \u2026", ["Kesejahteraan Hewan", "Kesehatan Hewan", "Keamanan Hewan", "Kesehatan Rakyat Hewan", "Kebersihan Hewan"], 0, "Kesejahteraan Hewan."],
+  ["Medik veteriner adalah \u2026", ["Dokter hewan yang menjalankan praktik kedokteran hewan", "Peternak", "Pedagang ternak", "Petugas pasar", "Penyuluh pertanian saja"], 0, "Dokter hewan praktisi."],
+  ["Otoritas veteriner adalah \u2026", ["Lembaga pemerintah yang bertanggung jawab atas kesehatan hewan", "Koperasi peternak", "Pasar hewan", "Rumah potong swasta", "Klinik hewan swasta saja"], 0, "Otoritas veteriner pemerintah."],
+  ["Kesehatan hewan mencakup \u2026", ["Pencegahan, pengendalian, dan pemberantasan penyakit hewan", "Hanya pengobatan hewan kesayangan", "Hanya penjualan obat", "Hanya pemotongan ternak", "Hanya pakan ternak"], 0, "Cegah kendali berantas penyakit."],
+  ["Penyakit hewan menular adalah penyakit yang \u2026", ["Dapat menyebar antarhewan dan/atau ke manusia", "Hanya menyerang satu ekor selamanya", "Tidak disebabkan agen infeksi", "Selalu ringan", "Tidak perlu dikendalikan"], 0, "Menular antarhewan/manusia."],
+  ["Zoonosis adalah penyakit yang \u2026", ["Menular dari hewan ke manusia atau sebaliknya", "Hanya menyerang hewan", "Hanya menyerang manusia", "Disebabkan kekurangan pakan saja", "Tidak menular"], 0, "Zoonosis hewan-manusia."],
+  ["Contoh penyakit zoonosis adalah \u2026", ["Rabies, antraks, dan leptospirosis", "PMK saja", "Newcastle disease saja", "Mastitis saja", "Kembung rumen"], 0, "Rabies antraks leptospirosis."],
+  ["Rabies ditularkan terutama melalui \u2026", ["Gigitan hewan terinfeksi seperti anjing", "Air minum saja", "Udara ruangan", "Pakan ternak", "Sentuhan kulit utuh selalu"], 0, "Gigitan hewan rabies."],
+  ["Antraks disebabkan oleh bakteri \u2026", ["Bacillus anthracis", "Mycobacterium bovis", "Brucella abortus", "Salmonella", "E. coli saja"], 0, "Bacillus anthracis."],
+  ["Brucellosis pada sapi dapat menyebabkan \u2026", ["Keguguran dan gangguan reproduksi", "Produksi susu naik", "Pertumbuhan cepat", "Tidak berdampak", "Warna bulu berubah saja"], 0, "Brucellosis keguguran."],
+  ["Penyakit mulut dan kuku (PMK) menyerang hewan \u2026", ["Berkuku belah seperti sapi, kambing, domba, babi", "Unggas saja", "Ikan", "Anjing saja", "Kuda saja"], 0, "PMK hewan berkuku belah."],
+  ["PMK disebabkan oleh \u2026", ["Virus Aphthovirus", "Bakteri Bacillus", "Parasit cacing", "Jamur", "Kekurangan vitamin"], 0, "Virus PMK."],
+  ["Lumpy skin disease (LSD) pada sapi ditandai \u2026", ["Benjolan/nodul pada kulit", "Keguguran saja", "Diare berdarah saja", "Kebutaan saja", "Pincang saja"], 0, "LSD nodul kulit."],
+  ["Newcastle disease (tetelo) menyerang \u2026", ["Unggas terutama ayam", "Sapi", "Kambing", "Ikan", "Anjing"], 0, "Tetelo unggas."],
+  ["Avian influenza adalah penyakit \u2026", ["Flu burung yang dapat bersifat zoonosis", "Penyakit sapi", "Penyakit ikan", "Penyakit kuda saja", "Penyakit tanaman"], 0, "Flu burung zoonosis."],
+  ["African swine fever (ASF) menyerang \u2026", ["Babi", "Sapi", "Ayam", "Kambing", "Ikan"], 0, "ASF babi."],
+  ["Kesmavet bertujuan melindungi manusia dari \u2026", ["Penyakit zoonosis dan bahaya produk hewan yang tidak aman", "Harga daging mahal", "Kekurangan ternak", "Bau kandang saja", "Suara ternak"], 0, "Lindungi manusia zoonosis pangan."],
+  ["Produk hewan yang aman, sehat, utuh, dan halal disingkat \u2026", ["ASUH", "AMAN", "SEHAT", "HALAL saja", "UTUH saja"], 0, "ASUH aman sehat utuh halal."],
+  ["Pemeriksaan antemortem di rumah potong dilakukan \u2026", ["Sebelum hewan dipotong untuk menilai kesehatan hewan", "Setelah daging dikemas", "Saat daging dijual", "Setelah dimasak", "Tidak perlu"], 0, "Antemortem sebelum potong."],
+  ["Pemeriksaan postmortem dilakukan \u2026", ["Setelah pemotongan pada karkas dan organ untuk menilai kelayakan konsumsi", "Sebelum hewan datang", "Saat hewan di kandang asal saja", "Setelah daging dimasak", "Tidak perlu"], 0, "Postmortem karkas organ."],
+  ["Daging yang tidak layak konsumsi harus \u2026", ["Diafkir/dimusnahkan sesuai ketentuan", "Dijual murah", "Dicampur daging baik", "Diberikan ke konsumen miskin", "Diolah jadi bakso"], 0, "Daging tak layak diafkir."],
+  ["Residu antibiotik pada daging/susu berbahaya karena \u2026", ["Risiko resistansi dan kesehatan konsumen", "Menambah rasa", "Mengawetkan aman", "Menambah protein", "Tidak berdampak"], 0, "Residu berisiko kesehatan."],
+  ["Masa henti obat pada ternak perah/potong harus dipatuhi agar \u2026", ["Residu obat tidak ada pada produk yang dikonsumsi", "Produksi naik", "Harga naik", "Hewan cepat gemuk", "Tidak perlu dicatat"], 0, "Withdrawal time residu."],
+  ["Kesrawan (kesejahteraan hewan) mencakup prinsip \u2026", ["Bebas lapar/haus, tidak nyaman, sakit, takut, dan dapat berperilaku alami", "Hewan bebas dilepas semua", "Hewan tidak boleh dipelihara", "Hewan boleh disiksa untuk produksi", "Hanya hewan kesayangan"], 0, "Lima kebebasan hewan."],
+  ["Pengangkutan ternak yang memperhatikan kesrawan harus \u2026", ["Tidak berdesakan, cukup ventilasi, dan meminimalkan stres/cedera", "Padat maksimal", "Tanpa air perjalanan jauh", "Diikat menyakitkan", "Tanpa alas licin"], 0, "Transport ternak minim stres."],
+  ["Pemotongan hewan yang memperhatikan kesrawan dan kehalalan dilakukan \u2026", ["Dengan cara yang meminimalkan penderitaan dan sesuai syariat bagi yang mensyaratkan", "Sembarangan di tempat kotor", "Tanpa pemeriksaan", "Hewan disiksa dulu", "Tanpa alat tajam"], 0, "Potong minim derita halal."],
+  ["Karantina hewan bertujuan \u2026", ["Mencegah masuk dan menyebarnya penyakit hewan menular", "Menambah impor ternak sakit", "Mengatur harga daging", "Melatih peternak", "Membangun kandang"], 0, "Karantina cegah penyakit hewan."],
+  ["Lalu lintas ternak antarwilayah memerlukan \u2026", ["Surat keterangan kesehatan hewan dan dokumen karantina sesuai ketentuan", "Tanpa dokumen", "Hanya nota jual", "KTP pemilik saja", "Izin pasar saja"], 0, "SKKH dan dokumen karantina."],
+  ["Vaksinasi ternak bertujuan \u2026", ["Meningkatkan kekebalan terhadap penyakit tertentu", "Mengobati semua penyakit", "Menambah bobot langsung", "Mengganti pakan", "Membersihkan kandang"], 0, "Vaksin kekebalan ternak."],
+  ["Rantai dingin vaksin hewan penting agar \u2026", ["Vaksin tetap poten/efektif", "Vaksin membeku selalu", "Harga vaksin naik", "Vaksin berwarna", "Tidak perlu dicatat"], 0, "Cold chain vaksin poten."],
+  ["Biosekuriti peternakan meliputi \u2026", ["Pembatasan akses, disinfeksi, karantina ternak baru, dan sanitasi kandang", "Pengunjung bebas", "Ternak baru langsung dicampur", "Peralatan tanpa cuci", "Bangkai dibuang ke sungai"], 0, "Biosekuriti peternakan."],
+  ["Ternak baru yang masuk peternakan sebaiknya \u2026", ["Dikarantina dan diamati kesehatannya sebelum dicampur", "Langsung dicampur", "Dijual kembali", "Tidak diberi pakan", "Dilepas bebas"], 0, "Karantina ternak baru."],
+  ["Bangkai hewan mati karena penyakit menular harus \u2026", ["Dimusnahkan/dikubur aman sesuai ketentuan", "Dijual dagingnya", "Dibuang ke sungai", "Diberikan ke hewan lain", "Dibiarkan di kandang"], 0, "Musnahkan bangkai aman."],
+  ["Pengawasan obat hewan bertujuan \u2026", ["Memastikan obat aman, bermutu, dan digunakan tepat", "Menambah penjualan obat bebas", "Melarang semua obat", "Menentukan harga ternak", "Mengatur pakan saja"], 0, "Obat hewan aman bermutu."],
+  ["Antibiotik pada ternak harus digunakan \u2026", ["Berdasarkan diagnosis dokter hewan dan dosis tepat", "Untuk pemacu pertumbuhan bebas", "Tanpa resep selalu", "Menjelang potong tanpa masa henti", "Dicampur pakan terus-menerus"], 0, "Antibiotik diagnosis dokter hewan."],
+  ["Resistansi antimikroba (AMR) adalah \u2026", ["Kemampuan mikroba bertahan terhadap obat antimikroba sehingga pengobatan sulit", "Kekebalan ternak terhadap penyakit", "Kekurangan vitamin", "Penyakit virus", "Alergi obat saja"], 0, "AMR mikroba kebal obat."],
+  ["Pencegahan AMR dilakukan dengan \u2026", ["Penggunaan antibiotik bijak dan pencegahan penyakit", "Antibiotik dosis rendah terus", "Tanpa diagnosis", "Mengabaikan masa henti", "Menjual antibiotik bebas"], 0, "Antibiotik bijak cegah AMR."],
+  ["Laboratorium kesehatan hewan berperan \u2026", ["Diagnosis penyakit dan pengujian produk hewan", "Menjual ternak", "Menentukan harga daging", "Membuat pakan", "Mengatur pasar"], 0, "Lab diagnosis penyakit hewan."],
+  ["Surveilan penyakit hewan bertujuan \u2026", ["Mendeteksi dini dan memantau penyebaran penyakit hewan", "Menentukan harga ternak", "Menghitung keuntungan peternak", "Mengatur pakan", "Menambah impor"], 0, "Surveilan deteksi dini."],
+  ["Sistem informasi kesehatan hewan nasional berguna untuk \u2026", ["Pelaporan dan pemantauan penyakit hewan secara terpadu", "Penjualan ternak daring saja", "Harga pakan saja", "Jadwal pasar", "Promosi wisata"], 0, "Info kesehatan hewan terpadu."],
+  ["Wabah penyakit hewan harus \u2026", ["Segera dilaporkan kepada otoritas veteriner", "Disembunyikan", "Ternak sakit dijual cepat", "Dipindah ke daerah lain", "Diabaikan"], 0, "Wabah lapor otoritas."],
+  ["Daerah wabah penyakit hewan dapat ditetapkan \u2026", ["Pembatasan lalu lintas ternak dan tindakan pengendalian darurat", "Penjualan bebas ternak sakit", "Pelepasan ternak", "Pengabaian", "Impor ternak sakit"], 0, "Batasi lalu lintas wabah."],
+  ["Eradikasi penyakit hewan adalah \u2026", ["Pemberantasan penyakit hingga hilang dari suatu wilayah/negara", "Pengendalian sementara saja", "Pengobatan satu ekor", "Vaksinasi sekali", "Penjualan ternak sakit"], 0, "Eradikasi penyakit hilang."],
+  ["Kompartemen bebas penyakit adalah \u2026", ["Subpopulasi hewan dengan status kesehatan terpisah dan biosekuriti ketat", "Kandang biasa", "Pasar hewan", "Rumah potong", "Padang penggembalaan bebas"], 0, "Kompartemen biosekuriti ketat."],
+  ["Zona bebas penyakit hewan ditetapkan berdasarkan \u2026", ["Surveilan dan bukti tidak adanya penyakit tertentu", "Klaim peternak", "Harga ternak tinggi", "Jumlah ternak banyak", "Tidak ada laporan tanpa surveilan"], 0, "Zona bebas bukti surveilan."],
+  ["Peran medik veteriner dalam Kesmavet antara lain \u2026", ["Pengawasan produk hewan dan pencegahan zoonosis", "Menjual daging", "Menentukan harga pasar", "Membuat pakan", "Mengangkut ternak"], 0, "Awasi produk cegah zoonosis."],
+  ["Etika profesi dokter hewan menuntut \u2026", ["Mengutamakan kesehatan hewan, masyarakat, dan kejujuran ilmiah", "Menjual obat sebanyaknya", "Menyembunyikan wabah", "Mengabaikan kesrawan", "Mendahulukan keuntungan semata"], 0, "Etika kesehatan dan kejujuran."]
+];
+var MEDV_KHUSUS = [
+  ["Pengendalian penyakit hewan menular meliputi \u2026", ["Vaksinasi, biosekuriti, surveilan, dan pembatasan lalu lintas", "Penjualan ternak sakit", "Pengabaian gejala", "Antibiotik untuk virus", "Pelepasan hewan sakit"], 0, "Vaksin biosekuriti surveilan."],
+  ["Penanggulangan wabah penyakit hewan meliputi \u2026", ["Isolasi, pemusnahan selektif bila perlu, disinfeksi, dan vaksinasi darurat sesuai ketentuan", "Penjualan cepat", "Pemindahan ternak sakit", "Pengabaian", "Pemberian pakan lebih"], 0, "Wabah isolasi disinfeksi."],
+  ["Stamping out dalam penanggulangan wabah adalah \u2026", ["Pemusnahan hewan terinfeksi dan kontak berisiko untuk menghentikan penyebaran", "Vaksinasi massal saja", "Pengobatan semua hewan", "Penjualan hewan sakit", "Karantina tanpa tindakan"], 0, "Stamping out musnahkan terinfeksi."],
+  ["Disinfeksi kandang bekas hewan sakit bertujuan \u2026", ["Membunuh patogen di lingkungan kandang", "Menambah bau", "Memberi pakan", "Menambah ternak", "Mengeringkan tanah saja"], 0, "Disinfeksi bunuh patogen."],
+  ["Pencegahan rabies pada anjing dilakukan dengan \u2026", ["Vaksinasi rabies berkala dan pengelolaan populasi anjing", "Antibiotik", "Membiarkan anjing liar bebas", "Memberi pakan lebih", "Mengurung tanpa vaksin selamanya"], 0, "Vaksin rabies anjing."],
+  ["Orang yang digigit hewan tersangka rabies harus \u2026", ["Mencuci luka dengan sabun dan segera ke fasilitas kesehatan untuk vaksin anti rabies", "Menunggu gejala", "Mengolesi luka dengan tanah", "Tidak perlu berobat", "Minum antibiotik saja"], 0, "Cuci luka dan VAR segera."],
+  ["Hewan tersangka rabies harus \u2026", ["Diisolasi dan diamati/diperiksa otoritas veteriner", "Dilepas bebas", "Dijual", "Diberikan ke anak-anak", "Dipotong untuk konsumsi"], 0, "Isolasi tersangka rabies."],
+  ["Pencegahan antraks pada ternak dilakukan dengan \u2026", ["Vaksinasi di daerah endemis dan pemusnahan bangkai aman tanpa dibuka", "Membuka bangkai untuk dijual", "Antibiotik massal tanpa diagnosis", "Mengubur dangkal di sungai", "Mengabaikan"], 0, "Vaksin antraks bangkai aman."],
+  ["Bangkai hewan tersangka antraks tidak boleh dibuka karena \u2026", ["Spora bakteri menyebar dan tahan lama di lingkungan", "Dagingnya mahal", "Bau tidak enak saja", "Mengurangi bobot", "Tidak ada alasan"], 0, "Spora antraks menyebar."],
+  ["Pengendalian brucellosis meliputi \u2026", ["Uji dan potong reaktor, vaksinasi, dan sanitasi reproduksi", "Penjualan sapi keguguran", "Mengabaikan abortus", "Antibiotik bebas", "Pencampuran ternak sakit"], 0, "Test and slaughter brucellosis."],
+  ["Susu dari sapi brucellosis berbahaya bila \u2026", ["Dikonsumsi mentah tanpa pasteurisasi", "Dipasteurisasi benar", "Dimasak mendidih", "Dibuat keju matang aman", "Tidak dikonsumsi"], 0, "Susu mentah brucellosis bahaya."],
+  ["Pasteurisasi susu bertujuan \u2026", ["Membunuh mikroba patogen dengan pemanasan terkendali", "Menambah lemak", "Mengubah warna", "Mengawetkan selamanya tanpa dingin", "Menambah gula"], 0, "Pasteurisasi bunuh patogen."],
+  ["Pengendalian PMK meliputi \u2026", ["Vaksinasi, biosekuriti, pembatasan lalu lintas, dan surveilan", "Antibiotik untuk virus PMK", "Penjualan ternak bergejala", "Pemindahan ternak sakit", "Pengabaian lepuh mulut"], 0, "Kendali PMK vaksin biosekuriti."],
+  ["Gejala PMK pada sapi antara lain \u2026", ["Lepuh di mulut dan kuku, air liur berlebih, pincang", "Benjolan kulit saja", "Keguguran saja", "Diare saja", "Kebutaan"], 0, "PMK lepuh mulut kuku."],
+  ["Pengendalian LSD meliputi \u2026", ["Vaksinasi, pengendalian vektor serangga, dan isolasi hewan sakit", "Antibiotik untuk virus", "Penjualan sapi bernodul", "Mengabaikan lalat", "Pencampuran ternak"], 0, "LSD vaksin vektor isolasi."],
+  ["Vektor penular LSD antara lain \u2026", ["Lalat dan nyamuk pengisap darah", "Kutu ikan", "Siput", "Cacing tanah", "Burung saja"], 0, "Serangga pengisap darah."],
+  ["Pengendalian flu burung meliputi \u2026", ["Biosekuriti unggas, pemusnahan terbatas, dan vaksinasi sesuai kebijakan", "Penjualan ayam sakit", "Kontak unggas liar bebas", "Mengabaikan kematian mendadak", "Antibiotik untuk virus"], 0, "Flu burung biosekuriti."],
+  ["Kematian unggas mendadak dalam jumlah banyak harus \u2026", ["Dilaporkan dan diperiksa kemungkinan flu burung", "Dijual cepat", "Dibuang ke sungai", "Diberikan ke ternak lain", "Diabaikan"], 0, "Lapor kematian unggas mendadak."],
+  ["Pengendalian ASF pada babi menekankan \u2026", ["Biosekuriti ketat karena belum ada vaksin/pengobatan efektif yang luas", "Antibiotik", "Penjualan babi sakit", "Pakan sisa dapur bebas", "Pencampuran babi baru tanpa karantina"], 0, "ASF biosekuriti ketat."],
+  ["Pemberian sisa makanan dapur (swill) ke babi berisiko menularkan \u2026", ["ASF dan PMK", "Rabies saja", "Mastitis", "Kembung", "Cacing saja"], 0, "Swill risiko ASF PMK."],
+  ["Pengendalian parasit cacing pada ternak dilakukan dengan \u2026", ["Obat cacing berkala dan manajemen padang penggembalaan", "Antibiotik", "Vaksin cacing", "Mengabaikan diare", "Pakan berlebihan"], 0, "Anthelmintik dan manajemen grazing."],
+  ["Fasciolosis (cacing hati) ditularkan melalui \u2026", ["Siput air sebagai inang perantara dan rumput tercemar metaserkaria", "Gigitan anjing", "Udara", "Susu mentah saja", "Kutu"], 0, "Fasciola siput perantara."],
+  ["Mastitis pada sapi perah adalah \u2026", ["Peradangan ambing yang menurunkan mutu susu", "Penyakit kuku", "Keguguran", "Penyakit mata", "Kembung rumen"], 0, "Mastitis radang ambing."],
+  ["Pencegahan mastitis meliputi \u2026", ["Kebersihan pemerahan dan ambing serta deteksi dini", "Pemerahan kotor", "Mengabaikan susu abnormal", "Antibiotik tanpa diagnosis terus", "Kandang basah kotor"], 0, "Higiene pemerahan cegah mastitis."],
+  ["Susu abnormal dari sapi mastitis \u2026", ["Tidak boleh dicampur susu baik untuk konsumsi", "Dicampur agar banyak", "Dijual murah", "Diberikan ke konsumen", "Tidak masalah"], 0, "Susu mastitis tidak dicampur."],
+  ["Status reproduksi sapi betina dapat diidentifikasi melalui \u2026", ["Palpasi rektal dan/atau ultrasonografi (USG)", "Melihat warna bulu", "Menimbang sapi saja", "Mendengar suara", "Mengukur tinggi saja"], 0, "Palpasi rektal USG reproduksi."],
+  ["Palpasi rektal pada sapi bertujuan memeriksa \u2026", ["Ovarium, uterus, dan kebuntingan", "Paru-paru", "Hati saja", "Ginjal saja", "Rumen saja"], 0, "Palpasi ovarium uterus."],
+  ["Tanda sapi betina birahi (estrus) antara lain \u2026", ["Gelisah, menaiki/dinaiki sapi lain, lendir bening dari vulva", "Diam dan tidak makan saja", "Perut membesar", "Ambing membesar saja", "Bulu rontok"], 0, "Birahi gelisah lendir bening."],
+  ["Siklus estrus sapi rata-rata berlangsung \u2026", ["Sekitar 21 hari", "7 hari", "30 hari selalu", "60 hari", "90 hari"], 0, "Siklus sapi 21 hari."],
+  ["Inseminasi buatan (IB) adalah \u2026", ["Memasukkan semen beku/cair ke saluran reproduksi betina dengan alat khusus", "Kawin alami", "Transfer embrio", "Kloning", "Vaksinasi reproduksi"], 0, "IB semen alat khusus."],
+  ["Waktu IB yang tepat adalah \u2026", ["Saat sapi birahi, umumnya beberapa jam setelah tanda birahi jelas", "Saat sapi bunting", "Kapan saja tanpa birahi", "Setelah melahirkan langsung selalu", "Saat sapi sakit"], 0, "IB saat birahi."],
+  ["Semen beku sapi disimpan dalam \u2026", ["Nitrogen cair pada suhu sangat rendah", "Lemari es biasa", "Freezer rumah", "Suhu ruang", "Air hangat"], 0, "Semen beku nitrogen cair."],
+  ["Kebuntingan sapi berlangsung rata-rata \u2026", ["Sekitar 280 hari (9 bulan lebih)", "150 hari", "200 hari", "365 hari", "120 hari"], 0, "Bunting sapi 280 hari."],
+  ["Kebuntingan kambing/domba berlangsung rata-rata \u2026", ["Sekitar 150 hari (5 bulan)", "280 hari", "90 hari", "200 hari", "365 hari"], 0, "Bunting kambing 150 hari."],
+  ["Kebuntingan babi berlangsung rata-rata \u2026", ["Sekitar 114 hari", "150 hari", "280 hari", "90 hari", "200 hari"], 0, "Bunting babi 114 hari."],
+  ["Pemeriksaan kebuntingan dini bermanfaat untuk \u2026", ["Mengetahui sapi bunting/tidak dan mengatur reproduksi berikutnya", "Menambah pakan tanpa alasan", "Menentukan harga susu", "Menghindari pencatatan", "Menjual sapi"], 0, "PKB atur reproduksi."],
+  ["Gangguan reproduksi pada sapi antara lain \u2026", ["Anestrus, kawin berulang, dan infeksi uterus", "Mastitis saja", "Pincang saja", "Kembung saja", "Cacing saja"], 0, "Anestrus repeat breeding infeksi uterus."],
+  ["Repeat breeding adalah kondisi \u2026", ["Sapi dikawinkan berulang tetapi tidak bunting", "Sapi bunting kembar", "Sapi melahirkan berulang normal", "Sapi birahi sekali", "Sapi tidak pernah birahi"], 0, "Kawin berulang tak bunting."],
+  ["Endometritis adalah \u2026", ["Peradangan dinding rahim yang mengganggu kebuntingan", "Radang ambing", "Radang kuku", "Radang paru", "Radang mata"], 0, "Endometritis radang rahim."],
+  ["Retensio sekundinae adalah \u2026", ["Plasenta tertahan tidak keluar setelah melahirkan", "Anak tertahan", "Susu tertahan", "Urin tertahan", "Pakan tertahan"], 0, "Plasenta tertahan."],
+  ["Distokia adalah \u2026", ["Kesulitan melahirkan", "Keguguran dini", "Tidak birahi", "Kawin berulang", "Produksi susu turun"], 0, "Distokia sulit melahirkan."],
+  ["Penyebab distokia antara lain \u2026", ["Anak terlalu besar, posisi anak abnormal, dan jalan lahir sempit", "Pakan cukup", "Induk sehat normal", "Posisi anak normal", "Jalan lahir lebar"], 0, "Distokia anak besar posisi abnormal."],
+  ["Penanganan distokia harus dilakukan \u2026", ["Oleh medik veteriner/petugas terlatih dengan higiene dan kehati-hatian", "Ditarik paksa tanpa pemeriksaan", "Diabaikan berhari-hari", "Diberi antibiotik saja", "Induk disuruh berlari"], 0, "Distokia ditangani ahli higiene."],
+  ["Operasi sesar pada hewan dilakukan bila \u2026", ["Kelahiran normal tidak mungkin dan membahayakan induk/anak", "Induk sehat normal", "Anak kecil posisi normal", "Untuk mempercepat selalu", "Tanpa anestesi dan higiene"], 0, "Sesar bila lahir normal mustahil."],
+  ["Perawatan induk setelah melahirkan meliputi \u2026", ["Pemantauan plasenta, nafsu makan, suhu, dan kebersihan kandang", "Langsung dikawinkan", "Tidak diberi pakan", "Dipisah dari anak tanpa kolostrum", "Diabaikan"], 0, "Pantau induk pascamelahirkan."],
+  ["Kolostrum penting bagi anak ternak baru lahir karena \u2026", ["Mengandung antibodi untuk kekebalan awal", "Menambah bobot langsung besar", "Mengganti pakan selamanya", "Membuat anak tidur", "Tidak penting"], 0, "Kolostrum antibodi awal."],
+  ["Anak ternak harus mendapat kolostrum \u2026", ["Segera setelah lahir, idealnya dalam jam-jam pertama", "Setelah seminggu", "Setelah disapih", "Tidak perlu", "Hanya bila sakit"], 0, "Kolostrum jam pertama."],
+  ["Prolapsus uteri adalah \u2026", ["Rahim keluar dari vulva setelah melahirkan dan merupakan keadaan darurat", "Plasenta tertahan", "Radang ambing", "Tidak birahi", "Keguguran"], 0, "Prolapsus uteri darurat."],
+  ["Sinkronisasi estrus bertujuan \u2026", ["Menyeragamkan waktu birahi sekelompok betina untuk IB terjadwal", "Menghentikan reproduksi", "Menambah bobot", "Mengobati mastitis", "Mengurangi pakan"], 0, "Sinkronisasi birahi IB terjadwal."],
+  ["Pencatatan reproduksi ternak meliputi \u2026", ["Tanggal birahi, IB/kawin, pemeriksaan bunting, dan kelahiran", "Harga pakan saja", "Nama kandang saja", "Jumlah pengunjung", "Cuaca saja"], 0, "Catat reproduksi lengkap."]
+];
+var MEDV_FREE = [
+  ["UU 18/2009 jo. 41/2014 tentang \u2026", ["Peternakan dan Kesehatan Hewan", "Perikanan", "Karantina Tumbuhan", "Kehutanan", "Pangan saja"], 0, "Peternakan Keswan."],
+  ["Kesmavet adalah \u2026", ["Kesehatan Masyarakat Veteriner", "Kesehatan Hewan", "Keamanan Makanan", "Kesejahteraan Masyarakat", "Kesehatan Satwa"], 0, "Kesmavet."],
+  ["Kesrawan adalah \u2026", ["Kesejahteraan Hewan", "Kesehatan Hewan", "Keamanan Hewan", "Kesehatan Rakyat", "Kebersihan Hewan"], 0, "Kesejahteraan Hewan."],
+  ["Zoonosis adalah penyakit \u2026", ["Menular hewan ke manusia", "Hanya hewan", "Hanya manusia", "Kurang pakan", "Tidak menular"], 0, "Hewan ke manusia."],
+  ["Rabies ditularkan melalui \u2026", ["Gigitan hewan terinfeksi", "Air saja", "Udara", "Pakan", "Sentuhan selalu"], 0, "Gigitan."],
+  ["Antraks disebabkan \u2026", ["Bacillus anthracis", "Mycobacterium", "Brucella", "Salmonella", "E. coli saja"], 0, "Bacillus anthracis."],
+  ["PMK menyerang hewan \u2026", ["Berkuku belah", "Unggas", "Ikan", "Anjing", "Kuda saja"], 0, "Berkuku belah."],
+  ["LSD ditandai \u2026", ["Benjolan kulit sapi", "Keguguran saja", "Diare saja", "Buta saja", "Pincang saja"], 0, "Nodul kulit."],
+  ["Tetelo menyerang \u2026", ["Unggas", "Sapi", "Kambing", "Ikan", "Anjing"], 0, "Unggas."],
+  ["ASF menyerang \u2026", ["Babi", "Sapi", "Ayam", "Kambing", "Ikan"], 0, "Babi."],
+  ["ASUH berarti \u2026", ["Aman Sehat Utuh Halal", "Aman Saja", "Sehat Saja", "Halal Saja", "Utuh Saja"], 0, "ASUH."],
+  ["Antemortem dilakukan \u2026", ["Sebelum pemotongan", "Setelah kemas", "Saat dijual", "Setelah masak", "Tidak perlu"], 0, "Sebelum potong."],
+  ["Postmortem dilakukan \u2026", ["Setelah pemotongan pada karkas", "Sebelum datang", "Di kandang saja", "Setelah masak", "Tidak perlu"], 0, "Karkas organ."],
+  ["Tujuan vaksinasi ternak adalah \u2026", ["Meningkatkan kekebalan", "Mengobati semua", "Tambah bobot langsung", "Ganti pakan", "Bersihkan kandang"], 0, "Kekebalan."],
+  ["AMR adalah \u2026", ["Mikroba kebal antimikroba", "Kekebalan ternak", "Kurang vitamin", "Penyakit virus", "Alergi saja"], 0, "Kebal obat."],
+  ["Gigitan tersangka rabies harus \u2026", ["Cuci luka dan segera VAR", "Tunggu gejala", "Oles tanah", "Tidak berobat", "Antibiotik saja"], 0, "Cuci dan VAR."],
+  ["Gejala PMK antara lain \u2026", ["Lepuh mulut kuku pincang", "Nodul saja", "Keguguran saja", "Diare saja", "Buta"], 0, "Lepuh mulut kuku."],
+  ["Mastitis adalah \u2026", ["Radang ambing", "Penyakit kuku", "Keguguran", "Penyakit mata", "Kembung"], 0, "Radang ambing."],
+  ["Status reproduksi sapi diperiksa dengan \u2026", ["Palpasi rektal/USG", "Warna bulu", "Timbang saja", "Suara", "Tinggi saja"], 0, "Palpasi USG."],
+  ["Siklus estrus sapi sekitar \u2026", ["21 hari", "7 hari", "30 hari", "60 hari", "90 hari"], 0, "21 hari."],
+  ["IB adalah \u2026", ["Inseminasi buatan", "Kawin alami", "Transfer embrio", "Kloning", "Vaksinasi"], 0, "Inseminasi buatan."],
+  ["Bunting sapi sekitar \u2026", ["280 hari", "150 hari", "200 hari", "365 hari", "120 hari"], 0, "280 hari."],
+  ["Istilah distokia berarti \u2026", ["Kesulitan melahirkan", "Keguguran", "Tidak birahi", "Kawin berulang", "Susu turun"], 0, "Sulit melahirkan."],
+  ["Kolostrum mengandung \u2026", ["Antibodi kekebalan awal", "Bobot besar langsung", "Pakan selamanya", "Obat tidur", "Tidak penting"], 0, "Antibodi awal."]
+];
+var POPT_UMUM = [
+  ["OPT adalah singkatan dari \u2026", ["Organisme Pengganggu Tumbuhan", "Organisasi Petani Terpadu", "Obat Pengendali Tanaman", "Organisme Penyubur Tanah", "Operasi Pengendalian Terpadu"], 0, "Organisme Pengganggu Tumbuhan."],
+  ["DPI dalam perlindungan tanaman adalah \u2026", ["Dampak Perubahan Iklim", "Daftar Pestisida Indonesia", "Daerah Pengendalian Intensif", "Dosis Pestisida Ideal", "Data Produksi Indonesia"], 0, "Dampak Perubahan Iklim."],
+  ["OPT meliputi \u2026", ["Hama, penyakit, dan gulma yang merugikan tanaman", "Hanya serangga", "Hanya jamur", "Hanya gulma", "Hanya tikus"], 0, "Hama penyakit gulma."],
+  ["Hama tanaman adalah organisme yang \u2026", ["Merusak tanaman secara langsung seperti serangga dan tikus", "Menyuburkan tanah", "Membantu penyerbukan saja", "Menghasilkan pupuk", "Tidak merugikan"], 0, "Hama merusak langsung."],
+  ["Penyakit tanaman disebabkan oleh \u2026", ["Patogen seperti jamur, bakteri, virus, dan nematoda", "Kekurangan pupuk saja", "Kekeringan saja", "Serangga penyerbuk", "Cahaya matahari"], 0, "Patogen penyebab penyakit."],
+  ["Gulma adalah \u2026", ["Tumbuhan yang tumbuh tidak dikehendaki dan bersaing dengan tanaman budidaya", "Tanaman utama", "Pupuk hijau selalu", "Tanaman penutup tanah yang ditanam sengaja saja", "Hama serangga"], 0, "Gulma bersaing tanaman."],
+  ["UU yang mengatur perlindungan tanaman dan karantina tumbuhan antara lain \u2026", ["UU No. 21 Tahun 2019 tentang Karantina Hewan, Ikan, dan Tumbuhan", "UU No. 31 Tahun 2004", "UU No. 18 Tahun 2009", "UU No. 16 Tahun 2006 saja", "UU No. 41 Tahun 2014"], 0, "UU 21/2019 karantina tumbuhan."],
+  ["Karantina tumbuhan bertujuan \u2026", ["Mencegah masuk dan menyebarnya OPT karantina", "Menambah impor benih sakit", "Mengatur harga pupuk", "Melatih petani saja", "Membangun irigasi"], 0, "Karantina cegah OPTK."],
+  ["OPTK adalah \u2026", ["Organisme Pengganggu Tumbuhan Karantina", "Obat Pengendali Tanaman Khusus", "Organisasi Petani Tani Kecil", "Operasi Pengendalian Terpadu Kecamatan", "Organisme Penyubur Tanah Kering"], 0, "OPT Karantina."],
+  ["Perlindungan tanaman bertujuan \u2026", ["Mengamankan produksi tanaman dari gangguan OPT secara berkelanjutan", "Menggunakan pestisida sebanyaknya", "Melarang budidaya", "Mengimpor OPT", "Mengabaikan lingkungan"], 0, "Amankan produksi berkelanjutan."],
+  ["Budidaya tanaman sehat merupakan dasar pengendalian OPT karena \u2026", ["Tanaman sehat lebih tahan serangan OPT", "Tanaman sehat menarik hama selalu", "Tidak perlu pengamatan", "Pestisida tidak pernah perlu", "OPT hilang selamanya"], 0, "Tanaman sehat tahan OPT."],
+  ["Varietas tahan hama/penyakit bermanfaat untuk \u2026", ["Mengurangi serangan OPT dan penggunaan pestisida", "Menambah serangan", "Menghilangkan kebutuhan air", "Menambah gulma", "Tidak berpengaruh"], 0, "Varietas tahan kurangi OPT."],
+  ["Penggunaan benih sehat/bebas penyakit mencegah \u2026", ["Penyebaran penyakit terbawa benih", "Pertumbuhan tanaman", "Penyerbukan", "Kesuburan tanah", "Panen"], 0, "Benih sehat cegah penyakit."],
+  ["Sanitasi lahan pertanian meliputi \u2026", ["Membersihkan sisa tanaman sakit dan gulma inang OPT", "Membiarkan sisa sakit", "Menimbun sampah plastik", "Membakar lahan gambut", "Mengabaikan gulma"], 0, "Sanitasi sisa sakit gulma."],
+  ["Rotasi tanaman membantu mengendalikan OPT dengan cara \u2026", ["Memutus siklus hidup hama/patogen yang spesifik inang", "Menambah inang terus", "Menguras tanah", "Menambah gulma", "Menghilangkan musuh alami"], 0, "Rotasi putus siklus OPT."],
+  ["Tumpang sari dapat membantu pengendalian OPT melalui \u2026", ["Keanekaragaman tanaman yang mengganggu hama dan mendukung musuh alami", "Monokultur luas", "Penggunaan pestisida lebih", "Penghilangan musuh alami", "Penambahan inang hama saja"], 0, "Keanekaragaman ganggu hama."],
+  ["Pengaturan jarak tanam yang tepat membantu \u2026", ["Sirkulasi udara dan cahaya sehingga penyakit berkurang", "Kelembapan berlebihan", "Penyakit meningkat", "Gulma meningkat selalu", "Tanaman kekurangan cahaya"], 0, "Jarak tanam sirkulasi baik."],
+  ["Pemupukan berlebihan nitrogen dapat \u2026", ["Membuat tanaman sukulen dan rentan hama/penyakit", "Menambah ketahanan selalu", "Menghilangkan hama", "Mengeringkan tanah", "Menambah hasil tanpa batas"], 0, "N berlebih rentan OPT."],
+  ["Pengairan yang berlebihan dapat memicu \u2026", ["Penyakit jamur/bakteri dan busuk akar", "Tanaman kebal", "Gulma hilang", "Hama hilang", "Tanah subur selalu"], 0, "Air berlebih penyakit."],
+  ["Drainase yang baik membantu mencegah \u2026", ["Genangan dan penyakit akar", "Kekeringan saja", "Hama serangga semua", "Gulma semua", "Kekurangan pupuk"], 0, "Drainase cegah busuk akar."],
+  ["Perubahan iklim berdampak pada OPT berupa \u2026", ["Perubahan sebaran, ledakan hama, dan penyakit baru", "OPT hilang semua", "Tidak ada dampak", "Musim selalu sama", "Hama tidak berkembang"], 0, "Iklim ubah sebaran OPT."],
+  ["Kekeringan akibat perubahan iklim dapat menyebabkan \u2026", ["Tanaman stres dan rentan serangan hama tertentu", "Tanaman kebal", "Penyakit hilang", "Hasil naik selalu", "Gulma hilang"], 0, "Kering stres rentan hama."],
+  ["Banjir pada lahan pertanian dapat menyebabkan \u2026", ["Busuk akar, penyakit, dan gagal panen", "Hasil naik selalu", "OPT hilang", "Tanah selalu subur", "Tidak berdampak"], 0, "Banjir busuk gagal panen."],
+  ["Penanganan DPI di pertanian meliputi \u2026", ["Adaptasi varietas, jadwal tanam, dan pengelolaan air", "Mengabaikan cuaca", "Menanam tanpa air", "Membakar lahan", "Pestisida berlebihan"], 0, "Adaptasi iklim pertanian."],
+  ["Prakiraan cuaca dan iklim berguna untuk \u2026", ["Menentukan jadwal tanam dan antisipasi OPT/DPI", "Menentukan harga pupuk", "Mengatur pasar", "Menambah utang", "Hiasan laporan"], 0, "Cuaca jadwal tanam antisipasi."],
+  ["Pengendalian OPT secara umum meliputi cara \u2026", ["Kultur teknis, mekanis, hayati, dan kimia sebagai pilihan terakhir", "Kimia saja selalu", "Membiarkan serangan", "Membakar lahan saja", "Mengimpor hama"], 0, "Pengendalian terpadu berbagai cara."],
+  ["Pengendalian mekanis OPT contohnya \u2026", ["Penangkapan hama, pemasangan perangkap, dan pencabutan tanaman sakit", "Penyemprotan pestisida", "Pelepasan parasitoid", "Rotasi tanaman", "Varietas tahan"], 0, "Mekanis perangkap cabut sakit."],
+  ["Pengendalian hayati OPT menggunakan \u2026", ["Musuh alami seperti predator, parasitoid, dan patogen hama", "Pestisida kimia", "Perangkap lem saja", "Pembakaran", "Penggenangan saja"], 0, "Hayati musuh alami."],
+  ["Pengendalian kimia OPT menggunakan \u2026", ["Pestisida sesuai dosis dan sasaran", "Musuh alami", "Perangkap", "Rotasi", "Sanitasi"], 0, "Kimia pestisida."],
+  ["Pestisida harus digunakan \u2026", ["Tepat sasaran, dosis, waktu, dan cara serta memperhatikan keselamatan", "Sebanyaknya", "Tanpa APD", "Dicampur sembarangan", "Menjelang panen tanpa masa tunggu"], 0, "Pestisida tepat dan aman."],
+  ["Resistansi hama terhadap pestisida terjadi akibat \u2026", ["Penggunaan pestisida berulang tidak bijak", "Rotasi tanaman", "Musuh alami", "Varietas tahan", "Sanitasi"], 0, "Pestisida tak bijak resistansi."],
+  ["Resurgensi hama adalah \u2026", ["Ledakan kembali hama setelah penyemprotan karena musuh alami terbunuh", "Hama hilang selamanya", "Penyakit tanaman baru", "Gulma tumbuh", "Hasil panen naik"], 0, "Resurgensi musuh alami mati."],
+  ["Ambang ekonomi pengendalian hama adalah \u2026", ["Tingkat populasi hama di mana pengendalian mulai menguntungkan secara ekonomi", "Harga pestisida", "Jumlah petani", "Luas lahan", "Harga hasil panen saja"], 0, "Ambang ekonomi populasi hama."],
+  ["Pengamatan OPT secara berkala bertujuan \u2026", ["Mengetahui populasi/serangan untuk keputusan pengendalian tepat waktu", "Menambah pestisida rutin", "Mengabaikan serangan", "Menentukan harga", "Menghitung keuntungan saja"], 0, "Pengamatan keputusan pengendalian."],
+  ["Petani pengamat OPT dilatih untuk \u2026", ["Mengenal OPT dan musuh alami serta mengambil keputusan pengendalian", "Menjual pestisida", "Menentukan harga nasional", "Mengatur irigasi kabupaten", "Membuat pupuk"], 0, "Petani pengamat OPT."],
+  ["Sekolah Lapang Pengendalian Hama Terpadu (SLPHT) bertujuan \u2026", ["Melatih petani mengelola OPT secara terpadu dan ekologis", "Menjual pestisida", "Melatih pedagang", "Membangun gudang", "Menyalurkan kredit"], 0, "SLPHT petani PHT."],
+  ["Wereng batang cokelat adalah hama utama pada tanaman \u2026", ["Padi", "Jagung", "Kedelai", "Cabai", "Kopi"], 0, "Wereng hama padi."],
+  ["Penggerek batang adalah hama pada \u2026", ["Padi dan jagung", "Kopi saja", "Karet saja", "Kelapa sawit saja", "Teh saja"], 0, "Penggerek padi jagung."],
+  ["Tikus sawah merusak tanaman padi terutama pada fase \u2026", ["Generatif/pembentukan malai hingga panen", "Persemaian saja", "Setelah panen saja", "Tidak merusak", "Saat lahan kering saja"], 0, "Tikus fase generatif."],
+  ["Keong mas adalah hama pada \u2026", ["Padi sawah terutama tanaman muda", "Jagung kering", "Kopi", "Karet", "Teh"], 0, "Keong mas padi muda."],
+  ["Ulat grayak (Spodoptera frugiperda) menyerang terutama \u2026", ["Jagung", "Padi saja", "Kopi", "Karet", "Kelapa"], 0, "Ulat grayak jagung."],
+  ["Penyakit blas pada padi disebabkan oleh \u2026", ["Jamur Pyricularia oryzae", "Bakteri Xanthomonas", "Virus tungro", "Nematoda", "Kekurangan nitrogen saja"], 0, "Blas jamur Pyricularia."],
+  ["Penyakit hawar daun bakteri padi disebabkan \u2026", ["Bakteri Xanthomonas oryzae", "Jamur blas", "Virus", "Nematoda", "Kutu"], 0, "Hawar bakteri Xanthomonas."],
+  ["Penyakit tungro padi ditularkan oleh \u2026", ["Wereng hijau", "Tikus", "Keong mas", "Burung", "Kutu daun saja"], 0, "Tungro wereng hijau."],
+  ["Penyakit layu bakteri pada tanaman solanaceae disebabkan \u2026", ["Bakteri Ralstonia solanacearum", "Jamur blas", "Virus mosaik saja", "Nematoda saja", "Kekurangan air saja"], 0, "Layu bakteri Ralstonia."],
+  ["Virus kuning pada cabai ditularkan oleh \u2026", ["Kutu kebul (Bemisia tabaci)", "Tikus", "Keong", "Semut saja", "Lebah"], 0, "Kuning cabai kutu kebul."],
+  ["Nematoda puru akar menyebabkan \u2026", ["Akar membengkak/puru dan tanaman kerdil", "Daun menguning saja tanpa akar", "Buah membesar", "Batang tinggi", "Bunga banyak"], 0, "Puru akar nematoda."],
+  ["Gulma teki dan alang-alang bersaing dengan tanaman dalam \u2026", ["Air, hara, cahaya, dan ruang tumbuh", "Penyerbukan", "Pembentukan biji", "Fotosintesis tanaman utama saja", "Tidak bersaing"], 0, "Gulma bersaing sumber daya."],
+  ["Pengendalian gulma dapat dilakukan dengan \u2026", ["Penyiangan, mulsa, dan herbisida selektif sesuai ketentuan", "Membiarkan gulma", "Menambah pupuk ke gulma", "Menggenangi semua lahan kering", "Membakar gambut"], 0, "Siang mulsa herbisida selektif."],
+  ["Mulsa plastik/organik membantu mengendalikan gulma dengan cara \u2026", ["Menutup permukaan tanah sehingga gulma sulit tumbuh", "Memberi cahaya gulma", "Menambah benih gulma", "Mengeringkan tanah selalu", "Menarik hama"], 0, "Mulsa tutup tanah."]
+];
+var POPT_KHUSUS = [
+  ["Pengenalan OPT di lapangan dilakukan melalui \u2026", ["Pengamatan gejala, tanda serangan, dan identifikasi organisme penyebab", "Tebakan warna daun", "Harga pestisida", "Bertanya pedagang saja", "Melihat cuaca saja"], 0, "Gejala tanda identifikasi OPT."],
+  ["Gejala serangan hama pengunyah daun ditandai \u2026", ["Daun berlubang atau habis dimakan", "Daun menguning merata saja", "Akar puru", "Batang layu saja", "Buah busuk saja"], 0, "Daun berlubang hama pengunyah."],
+  ["Gejala serangan hama pengisap ditandai \u2026", ["Daun keriting, menguning, dan pertumbuhan terhambat", "Daun berlubang besar", "Akar puru", "Batang patah", "Buah berlubang"], 0, "Pengisap daun keriting kuning."],
+  ["Tanda penyakit jamur pada tanaman antara lain \u2026", ["Bercak daun dengan miselium/spora jamur", "Daun berlubang tanpa bercak", "Akar puru saja", "Batang berlubang ulat", "Daun dimakan tikus"], 0, "Bercak miselium jamur."],
+  ["Tanda penyakit bakteri antara lain \u2026", ["Bercak berair, lendir bakteri, dan layu", "Benang jamur putih saja", "Daun berlubang", "Puru akar", "Kutu menempel"], 0, "Bercak berair lendir bakteri."],
+  ["Gejala penyakit virus antara lain \u2026", ["Mosaik, menguning, keriting, dan kerdil", "Bercak berair saja", "Daun berlubang", "Akar puru saja", "Buah dimakan ulat"], 0, "Virus mosaik kerdil."],
+  ["Identifikasi serangga hama dapat dibantu dengan \u2026", ["Kunci identifikasi morfologi dan koleksi referensi", "Warna saja", "Ukuran saja", "Harga pestisida", "Nama daerah saja"], 0, "Kunci identifikasi morfologi."],
+  ["Metamorfosis sempurna serangga melalui tahap \u2026", ["Telur, larva, pupa, imago", "Telur, nimfa, imago", "Telur, imago saja", "Larva, imago saja", "Pupa, telur, larva"], 0, "Telur larva pupa imago."],
+  ["Metamorfosis tidak sempurna melalui tahap \u2026", ["Telur, nimfa, imago", "Telur, larva, pupa, imago", "Pupa saja", "Larva saja", "Imago, telur, pupa"], 0, "Telur nimfa imago."],
+  ["Stadia hama yang paling merusak pada ulat adalah \u2026", ["Larva", "Telur", "Pupa", "Imago kupu-kupu saja", "Semua sama"], 0, "Larva ulat merusak."],
+  ["DPI berupa kekeringan ditangani dengan \u2026", ["Varietas tahan kering, mulsa, dan pengelolaan air hemat", "Penggenangan berlebihan", "Pestisida berlebihan", "Menanam tanpa air sama sekali", "Membakar lahan"], 0, "Adaptasi kekeringan."],
+  ["DPI berupa banjir ditangani dengan \u2026", ["Varietas tahan rendaman, drainase, dan penyesuaian jadwal tanam", "Menanam di genangan dalam selalu", "Mengabaikan drainase", "Pupuk berlebihan", "Membakar sisa tanaman"], 0, "Adaptasi banjir."],
+  ["Kenaikan suhu akibat perubahan iklim dapat \u2026", ["Mempercepat perkembangan hama dan menambah generasi per musim", "Menghentikan hama", "Menghilangkan penyakit", "Menambah hasil selalu", "Tidak berdampak"], 0, "Suhu naik hama cepat berkembang."],
+  ["Pergeseran musim hujan berdampak pada \u2026", ["Jadwal tanam dan risiko ledakan OPT", "Harga pupuk saja", "Tidak berdampak", "Gulma hilang", "Musuh alami hilang semua"], 0, "Musim geser jadwal OPT."],
+  ["Musuh alami OPT meliputi \u2026", ["Predator, parasitoid, dan patogen serangga", "Pestisida", "Perangkap lem", "Herbisida", "Pupuk"], 0, "Predator parasitoid patogen."],
+  ["Predator hama contohnya \u2026", ["Laba-laba, kumbang koksi, dan capung", "Kutu daun", "Wereng", "Ulat grayak", "Tikus"], 0, "Laba-laba koksi capung predator."],
+  ["Kumbang koksi (ladybird) memangsa \u2026", ["Kutu daun", "Daun padi", "Akar tanaman", "Biji jagung", "Gulma"], 0, "Koksi mangsa kutu daun."],
+  ["Parasitoid adalah organisme yang \u2026", ["Hidup dan berkembang di dalam/pada inang hama hingga inang mati", "Memangsa banyak hama langsung", "Menyerang tanaman", "Membantu hama", "Tidak berhubungan hama"], 0, "Parasitoid bunuh inang."],
+  ["Tawon parasitoid telur penggerek batang bermanfaat \u2026", ["Memarasit telur hama sehingga larva tidak menetas", "Menambah hama", "Merusak padi", "Menghisap daun", "Menularkan virus"], 0, "Parasitoid telur hama."],
+  ["Jamur Beauveria bassiana adalah \u2026", ["Patogen serangga untuk pengendalian hayati hama", "Penyakit tanaman padi", "Pupuk hayati saja", "Herbisida", "Bakteri tanah saja"], 0, "Beauveria patogen serangga."],
+  ["Bakteri Bacillus thuringiensis (Bt) digunakan untuk \u2026", ["Mengendalikan larva ulat hama secara hayati", "Mengendalikan gulma", "Memupuk tanaman", "Mengendalikan tikus", "Mengobati virus tanaman"], 0, "Bt kendali ulat."],
+  ["Virus NPV digunakan untuk mengendalikan \u2026", ["Larva ulat hama tertentu", "Gulma", "Tikus", "Penyakit jamur tanaman", "Nematoda saja"], 0, "NPV ulat hama."],
+  ["Konservasi musuh alami dilakukan dengan \u2026", ["Mengurangi pestisida spektrum luas dan menyediakan habitat/refugia", "Penyemprotan rutin tanpa pengamatan", "Membakar pematang berbunga", "Menghilangkan tanaman berbunga", "Menggunakan insektisida terus"], 0, "Kurangi pestisida sediakan refugia."],
+  ["Refugia di sekitar lahan berfungsi \u2026", ["Habitat dan sumber pakan musuh alami serta penyerbuk", "Tempat hama berkembang saja", "Gudang pestisida", "Jalan traktor", "Tempat sampah"], 0, "Refugia musuh alami."],
+  ["Pengendalian Hama Terpadu (PHT) adalah \u2026", ["Pengelolaan OPT dengan memadukan berbagai cara berdasarkan ekologi dan ekonomi", "Penyemprotan pestisida terjadwal", "Penggunaan satu cara saja", "Membiarkan hama", "Penggunaan pestisida termahal"], 0, "PHT padukan cara ekologis."],
+  ["Prinsip PHT antara lain \u2026", ["Budidaya tanaman sehat, pelestarian musuh alami, pengamatan berkala, dan petani ahli PHT", "Pestisida rutin mingguan", "Tanpa pengamatan", "Musuh alami dimusnahkan", "Petani pasif"], 0, "Prinsip PHT empat."],
+  ["Keputusan pengendalian dalam PHT didasarkan pada \u2026", ["Hasil pengamatan populasi OPT dan musuh alami serta ambang ekonomi", "Jadwal kalender semprot", "Iklan pestisida", "Kebiasaan tetangga", "Harga pestisida"], 0, "Keputusan berbasis pengamatan."],
+  ["Pestisida dalam PHT digunakan sebagai \u2026", ["Pilihan terakhir bila cara lain tidak mampu dan populasi melewati ambang", "Pilihan pertama selalu", "Rutin tanpa pengamatan", "Pengganti budidaya sehat", "Tanpa dosis"], 0, "Pestisida pilihan terakhir."],
+  ["Pengendalian OPT ramah lingkungan mengutamakan \u2026", ["Cara kultur teknis, mekanis, dan hayati sebelum kimia", "Kimia spektrum luas rutin", "Pembakaran lahan", "Penggunaan bahan terlarang", "Mengabaikan musuh alami"], 0, "Utamakan nonkimia."],
+  ["Perangkap feromon digunakan untuk \u2026", ["Menarik dan menangkap serangga hama jantan serta memantau populasi", "Memberi pakan hama", "Mengendalikan gulma", "Mengobati penyakit", "Menangkap tikus saja"], 0, "Feromon tangkap pantau hama."],
+  ["Perangkap cahaya (light trap) digunakan untuk \u2026", ["Memantau dan menangkap serangga hama yang tertarik cahaya", "Mengendalikan penyakit jamur", "Menangkap tikus", "Mengendalikan gulma", "Memberi cahaya tanaman"], 0, "Light trap pantau serangga."],
+  ["Perangkap kuning lengket efektif memantau \u2026", ["Kutu kebul, thrips, dan lalat pengorok daun", "Tikus", "Keong mas", "Ulat tanah besar", "Nematoda"], 0, "Perangkap kuning kutu kebul thrips."],
+  ["Pengendalian tikus sawah secara terpadu meliputi \u2026", ["Sanitasi, gropyokan, perangkap, dan pemanfaatan burung hantu", "Racun tikus sembarangan saja", "Membiarkan sarang", "Menanam padi terus tanpa jeda selalu", "Mengabaikan pematang"], 0, "Tikus terpadu burung hantu."],
+  ["Burung hantu Tyto alba bermanfaat sebagai \u2026", ["Predator alami tikus sawah", "Hama padi", "Penyerbuk", "Pengendali gulma", "Penyebar penyakit"], 0, "Tyto alba predator tikus."],
+  ["Koleksi OPT adalah \u2026", ["Kumpulan spesimen OPT yang diawetkan untuk identifikasi dan referensi", "Kumpulan pestisida", "Kumpulan benih", "Kumpulan pupuk", "Kumpulan alat semprot"], 0, "Koleksi spesimen OPT."],
+  ["Spesimen serangga kering diawetkan dengan cara \u2026", ["Dipin/ditusuk jarum serangga dan disimpan dalam kotak koleksi berlabel", "Direndam air", "Dibekukan tanpa label", "Dijemur tanpa wadah", "Dicampur tanah"], 0, "Pin serangga kotak berlabel."],
+  ["Spesimen OPT basah diawetkan dalam \u2026", ["Alkohol 70 persen dalam botol berlabel", "Air kolam", "Minyak goreng", "Formalindosis sembarangan tanpa label", "Pasir kering"], 0, "Alkohol 70% spesimen basah."],
+  ["Label koleksi OPT harus memuat \u2026", ["Nama OPT, lokasi, tanggal, inang, dan pengumpul", "Harga spesimen", "Nama pembeli", "Warna kotak saja", "Tidak perlu label"], 0, "Label koleksi lengkap."],
+  ["Koleksi OPT berguna untuk \u2026", ["Identifikasi, pelatihan, dan referensi peramalan OPT", "Hiasan saja", "Dijual sebagai pakan", "Mengganti pengamatan lapangan", "Menambah hama di lahan"], 0, "Koleksi identifikasi pelatihan."],
+  ["Herbarium penyakit tanaman adalah \u2026", ["Koleksi bagian tanaman sakit yang dikeringkan untuk referensi", "Koleksi benih sehat", "Koleksi pupuk", "Koleksi alat", "Koleksi gulma hidup"], 0, "Herbarium tanaman sakit."],
+  ["Pengamatan OPT dilakukan dengan metode \u2026", ["Pengambilan contoh tanaman secara sistematis/acak di lahan", "Melihat dari jalan saja", "Satu tanaman untuk lahan luas selalu", "Tanpa pencatatan", "Bertanya pedagang"], 0, "Contoh sistematis lahan."],
+  ["Intensitas serangan OPT dihitung dari \u2026", ["Persentase tanaman/rumpun terserang dan tingkat kerusakan", "Harga pestisida", "Jumlah petani", "Luas gudang", "Jumlah perangkap saja"], 0, "Intensitas persen terserang."],
+  ["Populasi hama per rumpun/tanaman diamati untuk \u2026", ["Menilai apakah melewati ambang pengendalian", "Menentukan harga hasil", "Menghitung pupuk", "Menambah lahan", "Mengatur irigasi saja"], 0, "Populasi vs ambang."],
+  ["Peramalan OPT adalah \u2026", ["Prakiraan kemunculan dan perkembangan OPT berdasarkan data pengamatan dan faktor lingkungan", "Ramalan harga pasar", "Tebakan tanpa data", "Jadwal semprot rutin", "Prakiraan panen saja"], 0, "Peramalan OPT berbasis data."],
+  ["Data untuk peramalan OPT meliputi \u2026", ["Populasi OPT, musuh alami, cuaca, dan fase tanaman", "Harga pestisida saja", "Jumlah petani saja", "Luas pasar", "Nama desa saja"], 0, "Data peramalan OPT."],
+  ["Model peramalan hama wereng mempertimbangkan \u2026", ["Populasi wereng, varietas padi, iklim, dan musuh alami", "Harga beras saja", "Jumlah traktor", "Jarak pasar", "Warna daun saja"], 0, "Peramalan wereng multi faktor."],
+  ["Analisis OPT dilakukan untuk \u2026", ["Menentukan status serangan, risiko ledakan, dan rekomendasi pengendalian", "Menentukan harga pupuk", "Menghitung pajak", "Menambah anggaran saja", "Menghukum petani"], 0, "Analisis status rekomendasi."],
+  ["Ledakan hama (outbreak) terjadi bila \u2026", ["Populasi hama meningkat cepat melebihi ambang dan merusak luas", "Hama sedikit", "Musuh alami banyak", "Tanaman sehat", "Cuaca tidak mendukung hama"], 0, "Outbreak populasi meledak."],
+  ["Faktor pemicu ledakan hama antara lain \u2026", ["Varietas rentan luas, pestisida berlebihan, dan iklim mendukung", "Musuh alami melimpah", "Rotasi tanaman", "Varietas tahan", "Sanitasi baik"], 0, "Pemicu ledakan hama."],
+  ["Rekomendasi pengendalian OPT harus \u2026", ["Spesifik lokasi, berdasarkan pengamatan, dan ramah lingkungan", "Sama untuk semua tempat tanpa pengamatan", "Selalu pestisida termahal", "Tanpa dosis", "Mengabaikan musuh alami"], 0, "Rekomendasi spesifik lokasi."]
+];
+var POPT_FREE = [
+  ["OPT adalah \u2026", ["Organisme Pengganggu Tumbuhan", "Organisasi Petani", "Obat Tanaman", "Organisme Tanah", "Operasi Terpadu"], 0, "OPT."],
+  ["DPI adalah \u2026", ["Dampak Perubahan Iklim", "Daftar Pestisida", "Daerah Intensif", "Dosis Ideal", "Data Produksi"], 0, "Dampak Perubahan Iklim."],
+  ["OPT mencakup organisme berupa \u2026", ["Hama penyakit gulma", "Serangga saja", "Jamur saja", "Gulma saja", "Tikus saja"], 0, "Hama penyakit gulma."],
+  ["Karantina tumbuhan mencegah \u2026", ["Masuk OPT karantina", "Impor benih sakit", "Harga pupuk", "Pelatihan saja", "Irigasi"], 0, "Cegah OPTK."],
+  ["Varietas tahan bermanfaat \u2026", ["Kurangi serangan OPT", "Tambah serangan", "Hilang kebutuhan air", "Tambah gulma", "Tanpa pengaruh"], 0, "Kurangi OPT."],
+  ["Rotasi tanaman \u2026", ["Memutus siklus OPT", "Menambah inang", "Menguras tanah", "Menambah gulma", "Hilangkan musuh alami"], 0, "Putus siklus."],
+  ["Pengendalian hayati memakai \u2026", ["Musuh alami", "Pestisida", "Perangkap lem saja", "Pembakaran", "Penggenangan saja"], 0, "Musuh alami."],
+  ["Resistansi hama akibat \u2026", ["Pestisida tak bijak berulang", "Rotasi", "Musuh alami", "Varietas tahan", "Sanitasi"], 0, "Pestisida tak bijak."],
+  ["Wereng cokelat hama \u2026", ["Padi", "Jagung", "Kedelai", "Cabai", "Kopi"], 0, "Padi."],
+  ["Keong mas hama \u2026", ["Padi muda", "Jagung kering", "Kopi", "Karet", "Teh"], 0, "Padi muda."],
+  ["Ulat grayak menyerang \u2026", ["Jagung", "Padi saja", "Kopi", "Karet", "Kelapa"], 0, "Jagung."],
+  ["Blas padi disebabkan \u2026", ["Jamur Pyricularia", "Bakteri Xanthomonas", "Virus tungro", "Nematoda", "Kurang N saja"], 0, "Jamur blas."],
+  ["Tungro ditularkan \u2026", ["Wereng hijau", "Tikus", "Keong", "Burung", "Kutu daun saja"], 0, "Wereng hijau."],
+  ["Virus kuning cabai ditularkan \u2026", ["Kutu kebul", "Tikus", "Keong", "Semut saja", "Lebah"], 0, "Kutu kebul."],
+  ["Mulsa mengendalikan gulma dengan \u2026", ["Menutup permukaan tanah", "Memberi cahaya", "Menambah benih gulma", "Mengeringkan selalu", "Menarik hama"], 0, "Tutup tanah."],
+  ["Gejala virus tanaman \u2026", ["Mosaik kuning kerdil", "Bercak berair saja", "Daun berlubang", "Puru saja", "Buah dimakan"], 0, "Mosaik kerdil."],
+  ["Metamorfosis sempurna \u2026", ["Telur larva pupa imago", "Telur nimfa imago", "Telur imago saja", "Larva imago saja", "Pupa telur larva"], 0, "Sempurna empat tahap."],
+  ["Contoh predator hama adalah \u2026", ["Laba-laba dan koksi", "Kutu daun", "Wereng", "Ulat grayak", "Tikus"], 0, "Predator."],
+  ["Bt digunakan mengendalikan \u2026", ["Larva ulat", "Gulma", "Tikus", "Jamur tanaman", "Nematoda saja"], 0, "Ulat."],
+  ["Refugia berfungsi \u2026", ["Habitat musuh alami", "Tempat hama saja", "Gudang pestisida", "Jalan traktor", "Tempat sampah"], 0, "Musuh alami."],
+  ["PHT adalah \u2026", ["Pengendalian Hama Terpadu", "Penyemprotan Terjadwal", "Penggunaan Satu Cara", "Pembiaran Hama", "Pestisida Termahal"], 0, "PHT."],
+  ["Pestisida dalam PHT \u2026", ["Pilihan terakhir", "Pilihan pertama", "Rutin tanpa amati", "Pengganti budidaya", "Tanpa dosis"], 0, "Terakhir."],
+  ["Perangkap feromon untuk \u2026", ["Tangkap pantau hama jantan", "Pakan hama", "Kendali gulma", "Obati penyakit", "Tangkap tikus saja"], 0, "Feromon hama."],
+  ["Burung hantu predator \u2026", ["Tikus sawah", "Padi", "Penyerbuk", "Gulma", "Penyakit"], 0, "Tikus."]
+];
+var SKB_BATCH8_EXAMS = {
+  "skb-analis-akuakultur-gratis": { track: "skb", durationMin: 25, questions: mk7(UMUM7, AKA_FREE) },
+  "skb-analis-akuakultur": { track: "skb", durationMin: 90, questions: [...mk7(UMUM7, AKA_UMUM), ...mk7(KHUSUS7, AKA_KHUSUS)] },
+  "skb-teknisi-akuakultur-gratis": { track: "skb", durationMin: 25, questions: mk7(UMUM7, TKA_FREE) },
+  "skb-teknisi-akuakultur": { track: "skb", durationMin: 90, questions: [...mk7(UMUM7, TKA_UMUM), ...mk7(KHUSUS7, TKA_KHUSUS)] },
+  "skb-teknisi-kesehatan-ikan-gratis": { track: "skb", durationMin: 25, questions: mk7(UMUM7, TKI_FREE) },
+  "skb-teknisi-kesehatan-ikan": { track: "skb", durationMin: 90, questions: [...mk7(UMUM7, TKI_UMUM), ...mk7(KHUSUS7, TKI_KHUSUS)] },
+  "skb-pengendali-hama-penyakit-ikan-gratis": { track: "skb", durationMin: 25, questions: mk7(UMUM7, PHPI_FREE) },
+  "skb-pengendali-hama-penyakit-ikan": { track: "skb", durationMin: 90, questions: [...mk7(UMUM7, PHPI_UMUM), ...mk7(KHUSUS7, PHPI_KHUSUS)] },
+  "skb-penyuluh-pertanian-gratis": { track: "skb", durationMin: 25, questions: mk7(UMUM7, PENY_FREE) },
+  "skb-penyuluh-pertanian": { track: "skb", durationMin: 90, questions: [...mk7(UMUM7, PENY_UMUM), ...mk7(KHUSUS7, PENY_KHUSUS)] },
+  "skb-medik-veteriner-gratis": { track: "skb", durationMin: 25, questions: mk7(UMUM7, MEDV_FREE) },
+  "skb-medik-veteriner": { track: "skb", durationMin: 90, questions: [...mk7(UMUM7, MEDV_UMUM), ...mk7(KHUSUS7, MEDV_KHUSUS)] },
+  "skb-pengendali-opt-gratis": { track: "skb", durationMin: 25, questions: mk7(UMUM7, POPT_FREE) },
+  "skb-pengendali-opt": { track: "skb", durationMin: 90, questions: [...mk7(UMUM7, POPT_UMUM), ...mk7(KHUSUS7, POPT_KHUSUS)] }
+};
+
+// src/questions-skb.ts
+function shuffled8(stem, items, answer) {
+  let seed = 0;
+  for (let i = 0;i < stem.length; i++)
+    seed = seed * 31 + stem.charCodeAt(i) >>> 0;
+  const order = items.map((_, i) => i);
+  for (let i = order.length - 1;i > 0; i--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed = seed >>> 0;
+    const j = (seed >>> 8) % (i + 1);
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return {
+    items: order.map((i) => items[i]),
+    answer: order.indexOf(answer)
+  };
+}
+var mk8 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled8(stem, options, answer);
+  return { subtest, stem, options: s.items, answer: s.answer, explanation };
+});
+var UMUM8 = "Kemampuan Umum";
+var KHUSUS8 = "Kemampuan Khusus";
 var POLHUT_UMUM = [
   ["Tiga unsur yang harus ada agar api dapat menyala (segitiga api) adalah \u2026", ["Bahan bakar, oksigen, dan sumber panas", "Air, angin, dan bahan bakar", "Oksigen, karbon dioksida, dan panas", "Bahan bakar, air, dan tanah", "Panas, asap, dan bara"], 0, "Segitiga api terdiri atas bahan bakar, oksigen, dan sumber panas; memutus salah satu unsur akan memadamkan api."],
   ["Kebakaran yang membakar lapisan bahan organik di bawah permukaan tanah gambut disebut kebakaran \u2026", ["Tajuk", "Permukaan", "Bawah tanah", "Serasah", "Pohon berdiri"], 2, "Kebakaran bawah tanah membakar gambut/bahan organik di bawah permukaan dan sulit dipadamkan karena membara lama."],
@@ -12250,53 +13204,54 @@ var SKB_EXAMS = {
   "skb-polhut-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk7(UMUM7, POLHUT_FREE)
+    questions: mk8(UMUM8, POLHUT_FREE)
   },
   "skb-polhut": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk7(UMUM7, POLHUT_UMUM), ...mk7(KHUSUS7, POLHUT_KHUSUS)]
+    questions: [...mk8(UMUM8, POLHUT_UMUM), ...mk8(KHUSUS8, POLHUT_KHUSUS)]
   },
   "skb-perawat-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk7(UMUM7, PERAWAT_FREE)
+    questions: mk8(UMUM8, PERAWAT_FREE)
   },
   "skb-perawat": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk7(UMUM7, PERAWAT_UMUM), ...mk7(KHUSUS7, PERAWAT_KHUSUS)]
+    questions: [...mk8(UMUM8, PERAWAT_UMUM), ...mk8(KHUSUS8, PERAWAT_KHUSUS)]
   },
   "skb-apoteker-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk7(UMUM7, APOTEKER_FREE)
+    questions: mk8(UMUM8, APOTEKER_FREE)
   },
   "skb-apoteker": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk7(UMUM7, APOTEKER_UMUM), ...mk7(KHUSUS7, APOTEKER_KHUSUS)]
+    questions: [...mk8(UMUM8, APOTEKER_UMUM), ...mk8(KHUSUS8, APOTEKER_KHUSUS)]
   },
   "skb-dosen-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk7(KHUSUS7, DOSEN_FREE)
+    questions: mk8(KHUSUS8, DOSEN_FREE)
   },
   "skb-dosen": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk7(KHUSUS7, DOSEN_KHUSUS), ...mk7(UMUM7, DOSEN_UMUM)]
+    questions: [...mk8(KHUSUS8, DOSEN_KHUSUS), ...mk8(UMUM8, DOSEN_UMUM)]
   },
   ...SKB_BATCH2_EXAMS,
   ...SKB_BATCH3_EXAMS,
   ...SKB_BATCH4_EXAMS,
   ...SKB_BATCH5_EXAMS,
   ...SKB_BATCH6_EXAMS,
-  ...SKB_BATCH7_EXAMS
+  ...SKB_BATCH7_EXAMS,
+  ...SKB_BATCH8_EXAMS
 };
 
 // src/questions.ts
-function shuffled8(stem, items, answer) {
+function shuffled9(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
     seed = seed * 31 + stem.charCodeAt(i) >>> 0;
@@ -12317,12 +13272,12 @@ function shuffled8(stem, items, answer) {
     order
   };
 }
-var mk8 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled8(stem, options, answer);
+var mk9 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled9(stem, options, answer);
   return { subtest, stem, options: s.items, answer: s.answer, explanation };
 });
 var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled8(stem, options, answer);
+  const s = shuffled9(stem, options, answer);
   return {
     subtest,
     passage,
@@ -12335,7 +13290,7 @@ var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanat
 var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
   const weights = opts.map((o) => o[1]);
   const best = weights.indexOf(Math.max(...weights));
-  const s = shuffled8(stem, opts, best);
+  const s = shuffled9(stem, opts, best);
   return {
     subtest: "TKP",
     stem,
@@ -12345,7 +13300,7 @@ var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
     explanation
   };
 });
-var TWK = mk8("TWK", [
+var TWK = mk9("TWK", [
   [
     "Bunyi sila ketiga Pancasila adalah \u2026",
     ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia", "Ketuhanan Yang Maha Esa"],
@@ -12485,7 +13440,7 @@ var TWK = mk8("TWK", [
     "Indonesia Raya diperdengarkan secara instrumental pada Kongres Pemuda II, 28 Oktober 1928."
   ]
 ]);
-var TIU = mk8("TIU", [
+var TIU = mk9("TIU", [
   [
     "Sinonim kata \u201Cabsah\u201D adalah \u2026",
     ["Batal", "Sah", "Ragu", "Palsu", "Lama"],
@@ -12880,7 +13835,7 @@ var TKP = tkp([
     "Anti-radikalisme dan intoleransi: jangan menyebar hasutan, ingatkan, dan laporkan melalui jalur yang ada."
   ]
 ]);
-var PU = mk8("Penalaran Umum", [
+var PU = mk9("Penalaran Umum", [
   [
     "Pola bilangan: 4, 9, 16, 25, 36, \u2026 Bilangan berikutnya adalah \u2026",
     ["42", "45", "48", "49", "64"],
@@ -13020,7 +13975,7 @@ var PU = mk8("Penalaran Umum", [
     "Pola Fibonacci: tiap bilangan jumlah dua sebelumnya. 13 + 21 = 34."
   ]
 ]);
-var KUANTITATIF = mk8("Kuantitatif", [
+var KUANTITATIF = mk9("Kuantitatif", [
   [
     "Jika 3x + 7 = 25, nilai x adalah \u2026",
     ["4", "5", "6", "7", "8"],
@@ -13314,7 +14269,7 @@ var LITERASI = [
     ]
   ])
 ];
-var TWK_EXTRA = mk8("TWK", [
+var TWK_EXTRA = mk9("TWK", [
   [
     "Piagam Jakarta dirumuskan pada tanggal \u2026",
     ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "28 Oktober 1928"],
@@ -13406,7 +14361,7 @@ var TWK_EXTRA = mk8("TWK", [
     "Pasal 36A mengatur lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
   ]
 ]);
-var TIU_EXTRA = mk8("TIU", [
+var TIU_EXTRA = mk9("TIU", [
   [
     "Sinonim kata \u201Ceksklusif\u201D adalah \u2026",
     ["Umum", "Khusus", "Terbuka", "Biasa", "Murah"],
@@ -13860,7 +14815,7 @@ var TKP_EXTRA = tkp([
     "Anti-radikalisme: cegah penyebaran paham kekerasan melalui jalur resmi."
   ]
 ]);
-var PU_EXTRA = mk8("Penalaran Umum", [
+var PU_EXTRA = mk9("Penalaran Umum", [
   [
     "Pola: 3, 7, 15, 31, 63, \u2026 Berikutnya adalah \u2026",
     ["95", "111", "127", "128", "135"],
@@ -14012,7 +14967,7 @@ var PU_EXTRA = mk8("Penalaran Umum", [
     "Dadu 6 kemungkinan \xD7 koin 2 kemungkinan = 12 hasil."
   ]
 ]);
-var KUANTITATIF_EXTRA = mk8("Kuantitatif", [
+var KUANTITATIF_EXTRA = mk9("Kuantitatif", [
   [
     "Jika 2x \u2212 5 = 11, nilai x adalah \u2026",
     ["6", "7", "8", "9", "16"],
@@ -14357,7 +15312,7 @@ var EXAMS = {
       {
         track: "cpns",
         durationMin: 100,
-        questions: [...mk8("TWK", extra.twk), ...mk8("TIU", extra.tiu), ...tkp(extra.tkp)],
+        questions: [...mk9("TWK", extra.twk), ...mk9("TIU", extra.tiu), ...tkp(extra.tkp)],
         targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
       }
     ];
@@ -17413,8 +18368,417 @@ var SKB_BATCH7_BELAJAR_PAGES = [
   }
 ];
 
+// src/belajar-skb-batch8.ts
+var SUMBER7 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit. Metode SKB instansi (KKP/Kementan) di luar format umum CAT BKN (100 soal, 90 menit, KepmenPANRB 674/2026) belum terverifikasi dari pengumuman resmi \u2014 cek pengumuman instansi tujuan.";
+var LINKS7 = [
+  { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+  { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+];
+var INFO7 = (formasi) => [
+  { label: "Formasi 2026", value: formasi },
+  { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+  { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+  { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
+];
+var FORMASI_KKP = "Bagian dari 2.132 formasi Kementerian Kelautan dan Perikanan (KKP)";
+var FORMASI_KEMENTAN = "Bagian dari 2.364 formasi Kementerian Pertanian (Kementan)";
+var SKB_BATCH8_BELAJAR_PAGES = [
+  {
+    id: "skb-analis-akuakultur",
+    track: "skb",
+    title: "SKB Analis Akuakultur Ahli Pertama",
+    subtitle: "SKB \xB7 Pangan & Kelautan \xB7 B/5457/2024 no. 4",
+    info: INFO7(FORMASI_KKP),
+    intro: "Materi pokok Analis Akuakultur Ahli Pertama (B/5457/2024 no. 4): Kemampuan Umum pedoman tentang pembudidayaan ikan. Kemampuan Khusus meliputi pengelolaan sarana dan prasarana serta kawasan perikanan budidaya; pengelolaan dan pengembangan pembenihan ikan air tawar, air payau, dan laut; identifikasi, inventarisasi, dan analisis data proses produksi dan sertifikasi bidang perikanan budidaya; identifikasi, inventarisasi, dan analisis data pakan ikan; perlindungan pelaku utama sektor kelautan dan perikanan dan usaha perikanan; serta pengelolaan usaha perikanan budidaya. " + SUMBER7,
+    tips: [
+      "Kuasai pedoman budidaya: CBIB/CPIB, kualitas air (DO, pH, amonia), padat tebar, FCR, dan biosekuriti.",
+      "Bedakan pembenihan air tawar (lele, nila), air payau (nener bandeng, benur udang), dan laut (kerapu, kakap).",
+      "Latih hitungan biomassa, ransum pakan dari persentase biomassa, dan analisis usaha (biaya, BEP).",
+      "Pahami sertifikasi, ketertelusuran, asuransi perikanan, dan peran Pokdakan/koperasi bagi pelaku utama."
+    ],
+    topics: [
+      "Umum: Pedoman Pembudidayaan Ikan (CBIB/CPIB)",
+      "Umum: Kualitas Air dan Daya Dukung Wadah",
+      "Umum: Benih, Pakan, FCR, dan Pertumbuhan",
+      "Khusus: Sarana, Prasarana, dan Kawasan Budidaya",
+      "Khusus: Pembenihan Air Tawar, Payau, dan Laut",
+      "Khusus: Data Produksi dan Sertifikasi Budidaya",
+      "Khusus: Data dan Analisis Pakan Ikan",
+      "Khusus: Perlindungan Pelaku Utama Perikanan",
+      "Khusus: Pengelolaan Usaha Perikanan Budidaya",
+      "Khusus: Perizinan, Lingkungan, dan Pemasaran"
+    ],
+    videos: [],
+    links: LINKS7,
+    syncNote: "Tryout SKB Analis Akuakultur Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 4, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Pedoman pembudidayaan ikan",
+        body: "Akuakultur adalah pembudidayaan organisme perairan dalam lingkungan terkendali. CBIB (Cara Budidaya Ikan yang Baik) dan CPIB (Cara Pembenihan Ikan yang Baik) menjadi pedoman keamanan, mutu, dan keberlanjutan. Parameter air dasar yang dipantau adalah oksigen terlarut (DO), pH sekitar 6,5\u20138,5 untuk air tawar, suhu, dan amonia dari sisa pakan serta kotoran. Padat tebar harus sesuai daya dukung wadah; FCR menunjukkan efisiensi pakan (semakin kecil semakin efisien). Benih baik berukuran seragam, aktif, dan sehat, diawali aklimatisasi dan karantina serta biosekuriti untuk mencegah penyakit.",
+        points: ["CBIB untuk budidaya, CPIB untuk pembenihan.", "DO rendah membuat ikan stres hingga mati.", "FCR kecil berarti pakan efisien."],
+        sync: "Soal tryout menguji CBIB/CPIB, kualitas air, padat tebar, dan FCR.",
+        examples: [{ question: "FCR yang lebih kecil menunjukkan \u2026", options: ["Penggunaan pakan lebih efisien", "Pakan lebih boros", "Ikan lebih lambat tumbuh", "Kualitas air lebih buruk"], answerIndex: 0, explanation: "FCR adalah pakan per satuan pertambahan bobot; semakin kecil semakin efisien." }]
+      },
+      {
+        heading: "Sarana, prasarana, kawasan, dan pembenihan",
+        body: "Sarana produksi meliputi benih, pakan, pupuk, dan obat-obatan; prasarana meliputi irigasi, jalan produksi, listrik, dan instalasi air. Kawasan budidaya terpadu mengatur zonasi, infrastruktur bersama, daya dukung, dan pengendalian limbah agar tidak mencemari perairan. Pembenihan air tawar memproduksi benih lele, nila, patin, gurami; air payau nener bandeng dan benur udang; laut kerapu, kakap putih, dan bawal bintang. Hatchery menangani induk, pemijahan, penetasan, pakan larva (rotifera/artemia), grading, dan pengemasan benih dengan oksigen.",
+        points: ["Daya dukung kawasan membatasi beban budidaya.", "Grading menyeragamkan ukuran benih, mencegah kanibalisme.", "Limbah budidaya perlu diolah sebelum dibuang."],
+        sync: "Soal tryout berbentuk kasus kawasan, hatchery, dan jenis benih per perairan."
+      },
+      {
+        heading: "Data produksi, sertifikasi, dan pakan",
+        body: "Data proses produksi yang diinventarisasi meliputi padat tebar, jumlah pakan, mortalitas, biomassa (jumlah ikan \xD7 bobot rata-rata), survival rate, dan hasil panen untuk menilai efisiensi dan merencanakan siklus berikutnya. Sertifikasi CBIB/CPIB menjamin proses memenuhi standar keamanan dan mutu, didukung pencatatan dan ketertelusuran produk. Analisis pakan mencakup jenis, jumlah, kandungan nutrisi, dan FCR; ikan karnivora membutuhkan protein lebih tinggi. Pakan disimpan kering dan sejuk, pakan tengik/jamuran tidak diberikan, dan ransum harian ditentukan dari persentase biomassa.",
+        points: ["Biomassa = jumlah ikan \xD7 bobot rata-rata.", "Ransum dari persentase biomassa dan tahap pertumbuhan.", "Residu antibiotik berbahaya bagi konsumen."],
+        sync: "Soal tryout menguji hitungan biomassa, data produksi, dan mutu pakan."
+      },
+      {
+        heading: "Perlindungan pelaku utama dan pengelolaan usaha",
+        body: "Pelaku utama sektor kelautan dan perikanan meliputi pembudidaya, nelayan, dan pengolah hasil perikanan. Perlindungan dapat berupa asuransi perikanan, akses pembiayaan, pendampingan, serta penguatan Pokdakan dan koperasi untuk sarana produksi dan pemasaran bersama. Pengelolaan usaha budidaya mencakup perencanaan produksi, pencatatan keuangan, analisis biaya-penerimaan-keuntungan dan titik impas (BEP), sortir ukuran saat panen, penanganan kesegaran, perizinan melalui OSS, dan dokumen lingkungan AMDAL/UKL-UPL sesuai skala usaha. Komponen biaya terbesar budidaya intensif umumnya pakan.",
+        points: ["BEP: penerimaan sama dengan total biaya.", "Biaya variabel contohnya pakan dan benih.", "Perizinan berusaha melalui OSS."],
+        sync: "Soal tryout menguji asuransi, Pokdakan, analisis usaha, dan pemasaran."
+      }
+    ]
+  },
+  {
+    id: "skb-teknisi-akuakultur",
+    track: "skb",
+    title: "SKB Teknisi Akuakultur Terampil",
+    subtitle: "SKB \xB7 Pangan & Kelautan \xB7 B/5457/2024 no. 433",
+    info: INFO7(FORMASI_KKP),
+    intro: "Materi pokok Teknisi Akuakultur Terampil (B/5457/2024 no. 433): Kemampuan Umum pedoman tentang pembudidayaan ikan. Kemampuan Khusus meliputi pengelolaan sarana, prasarana, dan kawasan budidaya perikanan; pengelolaan perbenihan ikan; pembinaan unit pembenihan ikan; pengelolaan bahan baku pakan ikan dan pakan ikan; pengelolaan sertifikasi bidang perikanan budidaya; serta pengelolaan dan rehabilitasi lingkungan budidaya. " + SUMBER7,
+    tips: [
+      "Kuasai teknis lapangan: persiapan kolam, pengapuran, pemupukan, pengukuran DO/pH/salinitas, dan pencatatan harian.",
+      "Pahami perbenihan: induk matang gonad, hormon pemijahan, kakaban, pakan larva, dan penyiponan.",
+      "Bedakan bahan baku pakan sumber protein (tepung ikan/kedelai) dan sumber energi (dedak/jagung), serta FIFO penyimpanan.",
+      "Pahami rehabilitasi lingkungan: mangrove, silvofishery, lumpur tambak, H2S, probiotik, dan eutrofikasi."
+    ],
+    topics: [
+      "Umum: Pedoman dan Teknis Pembudidayaan Ikan",
+      "Umum: Persiapan Kolam dan Kualitas Air",
+      "Umum: Pakan, Induk, Larva, dan Panen",
+      "Khusus: Sarana, Prasarana, dan Kawasan Budidaya",
+      "Khusus: Pengelolaan Perbenihan Ikan",
+      "Khusus: Pembinaan Unit Pembenihan (UPR)",
+      "Khusus: Bahan Baku dan Pengelolaan Pakan",
+      "Khusus: Sertifikasi CBIB/CPIB",
+      "Khusus: Rehabilitasi Lingkungan Budidaya",
+      "Khusus: Keselamatan Kerja dan Dokumentasi"
+    ],
+    videos: [],
+    links: LINKS7,
+    syncNote: "Tryout SKB Teknisi Akuakultur Terampil berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 433, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Teknis pembudidayaan di lapangan",
+        body: "Teknisi melaksanakan pemeliharaan, pemantauan air, dan pencatatan harian. Persiapan kolam tanah meliputi pengeringan hingga dasar retak, perbaikan pematang, pengapuran dolomit (kalsium-magnesium), dan pemupukan untuk menumbuhkan plankton; air hijau muda menandakan plankton baik, sedangkan terlalu pekat berisiko oksigen turun malam hari. DO paling kritis diukur dini hari; ikan megap di permukaan menandakan kekurangan oksigen sehingga aerator dinyalakan dan pakan dihentikan. Alat ukur meliputi pH meter, refraktometer untuk salinitas, secchi disk untuk kecerahan, dan test kit amonia.",
+        points: ["DO terendah dini hari sebelum matahari terbit.", "Saringan saluran masuk mencegah hama dan ikan liar.", "Ikan mati segera diangkat dan dibuang jauh."],
+        sync: "Soal tryout menguji persiapan kolam, alat ukur, dan tindakan darurat oksigen.",
+        examples: [{ question: "Refraktometer pada tambak digunakan untuk mengukur \u2026", options: ["Salinitas air", "pH air", "Oksigen terlarut", "Kekeruhan"], answerIndex: 0, explanation: "Refraktometer mengukur kadar garam (salinitas) air tambak." }]
+      },
+      {
+        heading: "Perbenihan dan pembinaan unit pembenihan",
+        body: "Pengelolaan perbenihan mencakup pemeliharaan induk, pemijahan, penetasan, dan pendederan. Induk betina matang gonad berperut besar lunak; induk jantan mengeluarkan sperma saat diurut lembut. Pemijahan buatan dibantu hormon seperti Ovaprim/HCG dengan dosis sesuai berat induk dan waktu laten menuju ovulasi; kakaban menjadi media telur menempel pada ikan mas/lele, sarang ijuk untuk gurami. Larva memanfaatkan kuning telur lalu pakan alami kecil, dengan penyiponan dasar bak. Pembinaan unit pembenihan rakyat (UPR) meningkatkan mutu benih melalui manajemen induk, pakan larva, dan pencatatan.",
+        points: ["Stripping mengeluarkan telur/sperma dengan pengurutan.", "Unit pembenihan baik memiliki wadah induk, pemijahan, penetasan, pendederan, tandon.", "Filter pasir dan UV menjaga air hatchery."],
+        sync: "Soal tryout berbentuk kasus induk, hormon, larva, dan UPR."
+      },
+      {
+        heading: "Bahan baku pakan, pakan, dan sertifikasi",
+        body: "Bahan baku sumber protein contohnya tepung ikan dan tepung kedelai; sumber energi dedak, jagung, dan tapioka. Formulasi pakan memenuhi kebutuhan nutrisi dengan biaya efisien, dilengkapi premix vitamin-mineral dan binder agar pelet tidak mudah hancur; pelet terapung/tenggelam dipilih sesuai kebiasaan makan ikan. Penyimpanan bahan baku kering dengan sistem FIFO (masuk dulu dipakai dulu) dan pemeriksaan mutu berkala. Sertifikasi CBIB untuk budidaya dan CPIB untuk pembenihan dipersiapkan melalui penerapan standar, pencatatan, audit fasilitas-proses-keamanan produk, dan perbaikan ketidaksesuaian.",
+        points: ["FIFO: bahan masuk lebih dulu digunakan lebih dulu.", "Binder mengikat pelet agar stabil di air.", "Audit memeriksa fasilitas, proses, pencatatan, keamanan produk."],
+        sync: "Soal tryout menguji formulasi pakan, penyimpanan, dan audit sertifikasi."
+      },
+      {
+        heading: "Pengelolaan dan rehabilitasi lingkungan budidaya",
+        body: "Rehabilitasi lingkungan memulihkan kualitas perairan dan lahan budidaya yang rusak. Mangrove di sekitar tambak menahan abrasi, menyaring limbah, dan menjadi habitat biota; silvofishery memadukan budidaya dengan hutan mangrove. Lumpur dasar tambak berlebih menimbulkan gas hidrogen sulfida (H2S) berbau telur busuk sehingga perlu pengangkatan lumpur. Probiotik membantu menguraikan bahan organik dan menekan patogen sesuai dosis. Air buangan kaya nutrien memicu eutrofikasi dan ledakan alga yang menurunkan oksigen saat alga membusuk, sehingga pemantauan air masuk, wadah, dan buangan dilakukan berkala.",
+        points: ["Silvofishery: budidaya dipadu mangrove.", "H2S berasal dari dasar tambak kaya bahan organik.", "Eutrofikasi memicu blooming alga."],
+        sync: "Soal tryout menguji mangrove, lumpur, probiotik, dan eutrofikasi."
+      }
+    ]
+  },
+  {
+    id: "skb-teknisi-kesehatan-ikan",
+    track: "skb",
+    title: "SKB Teknisi Kesehatan Ikan Terampil",
+    subtitle: "SKB \xB7 Pangan & Kelautan \xB7 B/5457/2024 no. 438",
+    info: INFO7(FORMASI_KKP),
+    intro: "Materi pokok Teknisi Kesehatan Ikan Terampil (B/5457/2024 no. 438): Kemampuan Umum kebijakan bidang pengelolaan kesehatan ikan dan lingkungan perikanan budidaya. Kemampuan Khusus meliputi jenis-jenis penyakit ikan; monitoring dan/atau surveilan penyakit ikan; biosecurity; penanganan penyakit; metode pengujian laboratorium; substansi uji residu; dan monitoring lingkungan. " + SUMBER7,
+    tips: [
+      "Pahami segitiga penyakit (inang, patogen, lingkungan) dan utamakan pencegahan serta biosekuriti.",
+      "Hafalkan penyakit penting: WSSV udang, KHV koi/mas, TiLV nila, vibriosis, aeromoniasis, AHPND.",
+      "Bedakan surveilan aktif (sampel terencana) dan pasif (laporan kasus), serta metode PCR, ELISA, mikroskopis, kultur.",
+      "Pahami uji residu (antibiotik, pestisida, logam berat) dan bahan terlarang seperti kloramfenikol dan malachite green."
+    ],
+    topics: [
+      "Umum: Kebijakan Kesehatan Ikan dan Lingkungan Budidaya",
+      "Umum: Pencegahan, Karantina, dan Biosekuriti",
+      "Umum: Obat Ikan, Residu, dan Masa Henti",
+      "Khusus: Jenis Penyakit Ikan dan Udang",
+      "Khusus: Monitoring dan Surveilan Penyakit",
+      "Khusus: Biosecurity Unit Budidaya",
+      "Khusus: Penanganan dan Pengobatan Penyakit",
+      "Khusus: Metode Pengujian Laboratorium",
+      "Khusus: Substansi Uji Residu",
+      "Khusus: Monitoring Lingkungan Budidaya"
+    ],
+    videos: [],
+    links: LINKS7,
+    syncNote: "Tryout SKB Teknisi Kesehatan Ikan Terampil berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 438, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Kebijakan kesehatan ikan dan lingkungan budidaya",
+        body: "Kesehatan ikan ditentukan interaksi inang, patogen, dan lingkungan; ikan stres akibat air buruk, padat tebar tinggi, dan penanganan kasar daya tahannya menurun. Kebijakan pengelolaan kesehatan ikan mengutamakan pencegahan karena lebih murah, efektif, dan mengurangi residu obat: benih sehat (termasuk SPF bebas patogen tertentu dan SPR tahan patogen), air baik, pakan bermutu, karantina, dan biosekuriti. Antibiotik hanya melawan bakteri, bukan virus; penggunaan obat harus sesuai diagnosis, dosis, terdaftar, dan memperhatikan masa henti sebelum panen. Wabah wajib segera dilaporkan.",
+        points: ["Segitiga penyakit: inang, patogen, lingkungan.", "Carrier membawa penyakit tanpa gejala.", "SPF bebas patogen spesifik; SPR tahan patogen spesifik."],
+        sync: "Soal tryout menguji pencegahan, karantina, obat, dan residu.",
+        examples: [{ question: "Antibiotik pada ikan hanya efektif melawan \u2026", options: ["Bakteri, bukan virus", "Virus", "Jamur saja", "Semua penyakit"], answerIndex: 0, explanation: "Antibiotik bersifat antibakteri; penyakit virus dikendalikan dengan pencegahan dan biosekuriti." }]
+      },
+      {
+        heading: "Jenis-jenis penyakit ikan",
+        body: "Penyakit virus penting antara lain white spot (WSSV) pada udang, KHV pada koi/ikan mas, dan TiLV pada nila. Bakteri penyebab penyakit meliputi Vibrio (vibriosis dan AHPND oleh V. parahaemolyticus), Aeromonas hydrophila (aeromoniasis), Streptococcus pada nila (mata menonjol, berenang berputar), Flavobacterium pada insang, dan Edwardsiella. Jamur Saprolegnia tampak seperti kapas; parasit meliputi Ich (bintik putih), Trichodina, Argulus kutu ikan, Lernaea cacing jangkar, Dactylogyrus di insang, dan Gyrodactylus di kulit/sirip. Mycobacteriosis bersifat kronis dan dapat zoonosis.",
+        points: ["WSSV udang, KHV koi/mas, TiLV nila.", "AHPND: nekrosis hepatopankreas akut udang.", "Dactylogyrus insang; Gyrodactylus kulit/sirip."],
+        sync: "Soal tryout menguji penyebab dan gejala penyakit ikan/udang."
+      },
+      {
+        heading: "Monitoring, surveilan, biosecurity, dan penanganan",
+        body: "Monitoring adalah pengamatan berkala kesehatan ikan; surveilan mendeteksi dini kemunculan dan penyebaran penyakit, baik aktif dengan sampel terencana maupun pasif dari laporan pembudidaya. Biosecurity meliputi karantina benih, disinfeksi, pembatasan akses, footbath, pemisahan zona bersih-kotor, dan alur kerja dari bersih ke kotor. Penanganan penyakit dimulai dari diagnosis dan perbaikan lingkungan; ikan sakit parah dimusnahkan aman, pengobatan oral untuk ikan yang masih makan dan penyakit bakteri sistemik, perendaman untuk parasit eksternal, serta garam membantu stres osmotik dan parasit tertentu.",
+        points: ["Surveilan aktif sampel terencana; pasif laporan kasus.", "Alur kerja unit: bersih ke kotor.", "Bath untuk parasit eksternal; oral untuk bakteri sistemik."],
+        sync: "Soal tryout berbentuk kasus surveilan, biosecurity, dan pengobatan."
+      },
+      {
+        heading: "Pengujian laboratorium, uji residu, dan monitoring lingkungan",
+        body: "Metode laboratorium meliputi PCR untuk materi genetik patogen, ELISA untuk antigen/antibodi, mikroskopis lendir/insang untuk parasit eksternal, kultur dan uji sensitivitas bakteri, histopatologi jaringan, serta nekropsi organ dalam. Substansi uji residu meliputi antibiotik, pestisida, dan logam berat (merkuri, timbal, kadmium); kloramfenikol, nitrofuran, dan malachite green dilarang karena residunya berbahaya. Monitoring lingkungan mengukur DO, pH, suhu, amonia, nitrit, dan salinitas berkala untuk koreksi sebelum ikan stres, termasuk menghentikan pemasukan air tercemar dan melapor.",
+        points: ["PCR deteksi genetik patogen; ELISA antigen/antibodi.", "Logam berat dipantau: Hg, Pb, Cd.", "Malachite green dilarang untuk ikan konsumsi."],
+        sync: "Soal tryout menguji metode lab, residu terlarang, dan parameter lingkungan."
+      }
+    ]
+  },
+  {
+    id: "skb-pengendali-hama-penyakit-ikan",
+    track: "skb",
+    title: "SKB Pengendali Hama dan Penyakit Ikan Ahli Pertama",
+    subtitle: "SKB \xB7 Pangan & Kelautan \xB7 B/5457/2024 no. 321",
+    info: INFO7(FORMASI_KKP),
+    intro: "Materi pokok Pengendali Hama dan Penyakit Ikan Ahli Pertama (B/5457/2024 no. 321): Kemampuan Umum UU 31/2004 tentang Perikanan, UU 21/2019 tentang Karantina Hewan, Ikan dan Tumbuhan, PP 60/2007 tentang Konservasi SDI, WOAH, PermenPANRB 46/2022, dan Kepmen KP 1/2021 tentang jenis ikan yang dilindungi. Kemampuan Khusus meliputi UU 21/2019 (tugas/fungsi karantina), SPS Agreement, WOAH, PP 85/2021 tentang PNBP, Permen KP 11/2019, 38/2019, 9/2019, 32/2012, 19/2020, 8/2022, Kepmen KP 1/2021, 55/2022, 17/2021, pedoman pemantauan penyakit ikan karantina, pemetaan sebaran jenis ikan invasif, pengelolaan laboratorium, dan teknik pengambilan sampel. " + SUMBER7,
+    tips: [
+      "Hafalkan peta regulasi: UU 31/2004 jo. 45/2009 Perikanan, UU 21/2019 Karantina, PP 60/2007 Konservasi SDI, PP 85/2021 PNBP KKP.",
+      "Bedakan Permen KP 11/2019 (pemasukan), 38/2019 (pengeluaran), 9/2019 (lalu lintas domestik), 32/2012 (penggolongan HPIK).",
+      "Pahami SPS Agreement berbasis bukti ilmiah, standar WOAH, dan HPIK golongan I/II.",
+      "Kuasai teknik sampel: representatif, aseptik, rantai dingin, label, serta pengelolaan lab ISO/IEC 17025."
+    ],
+    topics: [
+      "Umum: UU Perikanan dan Pengelolaan SDI",
+      "Umum: UU Karantina dan HPIK",
+      "Umum: Konservasi SDI dan Ikan Dilindungi",
+      "Umum: WOAH dan Jabatan PHPI",
+      "Khusus: Tugas/Fungsi Karantina Ikan",
+      "Khusus: SPS Agreement dan Analisis Risiko",
+      "Khusus: PNBP dan Peraturan Menteri/Kepmen KP",
+      "Khusus: Pemantauan Penyakit Ikan Karantina",
+      "Khusus: Pemetaan Ikan Invasif",
+      "Khusus: Laboratorium dan Pengambilan Sampel"
+    ],
+    videos: [],
+    links: LINKS7,
+    syncNote: "Tryout SKB Pengendali Hama dan Penyakit Ikan Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 321, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "UU Perikanan, karantina, konservasi, dan WOAH",
+        body: "UU 31/2004 jo. UU 45/2009 mengatur perikanan, sumber daya ikan, wilayah pengelolaan, usaha, dan pengendalian hama penyakit ikan. UU 21/2019 mengatur karantina hewan, ikan, dan tumbuhan untuk mencegah masuk dan tersebarnya Hama dan Penyakit Ikan Karantina (HPIK) melalui pemeriksaan, pengasingan, pengamatan, perlakuan, penahanan, penolakan, pemusnahan, dan pembebasan media pembawa. PP 60/2007 mengatur konservasi sumber daya ikan dan kawasan konservasi perairan; Kepmen KP 1/2021 menetapkan jenis ikan yang dilindungi. WOAH (dahulu OIE) menetapkan standar kesehatan hewan termasuk hewan akuatik, dan PermenPANRB 46/2022 mengatur jabatan fungsional PHPI yang dibina KKP.",
+        points: ["HPIK: Hama dan Penyakit Ikan Karantina.", "WOAH dahulu bernama OIE.", "Ikan dilindungi penuh tidak boleh ditangkap/diperdagangkan kecuali berizin."],
+        sync: "Soal tryout menguji UU/PP/Kepmen dan peran WOAH/PHPI.",
+        examples: [{ question: "PP No. 60 Tahun 2007 mengatur tentang \u2026", options: ["Konservasi Sumber Daya Ikan", "Karantina Ikan", "PNBP KKP", "Jabatan Fungsional"], answerIndex: 0, explanation: "PP 60/2007 adalah tentang Konservasi Sumber Daya Ikan." }]
+      },
+      {
+        heading: "Karantina, SPS, PNBP, dan peraturan KP",
+        body: "Fungsi karantina ikan mencegah masuk, tersebar, dan keluarnya HPIK; pejabat karantina melakukan tindakan terhadap media pembawa, dengan pembebasan hanya bila memenuhi syarat dan bebas HPIK, penolakan bila tidak memenuhi syarat, dan pemusnahan bila terinfeksi berbahaya. SPS Agreement WTO mensyaratkan tindakan sanitasi/fitosanitasi berdasarkan bukti ilmiah dan tidak diskriminatif, didukung analisis risiko. PP 85/2021 mengatur jenis dan tarif PNBP pada KKP termasuk jasa karantina. Permen KP 11/2019 pemasukan, 38/2019 pengeluaran, 9/2019 lalu lintas domestik media pembawa, 32/2012 penggolongan HPIK, 19/2020 benih bening lobster, 8/2022 pengelolaan lobster/kepiting/rajungan; Kepmen KP 55/2022 menetapkan jenis HPIK.",
+        points: ["HPIK golongan I belum ada di Indonesia dan sangat berbahaya.", "SPS berbasis ilmiah dan nondiskriminatif.", "PNBP: Penerimaan Negara Bukan Pajak."],
+        sync: "Soal tryout menguji tindakan karantina dan peta Permen/Kepmen KP."
+      },
+      {
+        heading: "Pemantauan penyakit karantina dan ikan invasif",
+        body: "Pemantauan penyakit ikan karantina dilakukan melalui surveilan aktif dan pasif di sentra budidaya dan perairan; daerah bebas penyakit ditetapkan berdasarkan hasil surveilan dan bukti tidak ditemukannya penyakit tertentu. Ikan asing invasif seperti sapu-sapu dan red devil mengancam ikan asli dan ekosistem, sehingga pelepasan tanpa izin dilarang. Pemetaan sebaran invasif mengumpulkan data survei lapangan, laporan masyarakat, dan identifikasi morfologi/molekuler untuk menentukan lokasi, luas penyebaran, dan pengendalian melalui penangkapan serta pencegahan pelepasan baru. Darurat wabah meliputi isolasi, penghentian lalu lintas, pemusnahan/disinfeksi sesuai ketentuan.",
+        points: ["Zona bebas penyakit berbasis bukti surveilan.", "Invasif contohnya sapu-sapu dan red devil.", "Wabah: isolasi dan stop lalu lintas ikan."],
+        sync: "Soal tryout berbentuk kasus surveilan, zona bebas, dan invasif."
+      },
+      {
+        heading: "Pengelolaan laboratorium dan teknik pengambilan sampel",
+        body: "Laboratorium kesehatan ikan dikelola dengan standar mutu, keselamatan kerja, ketertelusuran sampel, akreditasi kompetensi (ISO/IEC 17025 untuk laboratorium pengujian), kalibrasi alat, dan pengelolaan limbah infeksius/B3. Pengambilan sampel harus representatif, aseptik, berlabel identitas-lokasi-tanggal-pengirim, dan menjaga rantai dingin: sampel virus dingin/beku, bakteri segar dingin segera diperiksa, histopatologi diawetkan formalin buffer 10%. Jumlah sampel ditentukan ukuran populasi, prevalensi dugaan, dan tingkat kepercayaan; prevalensi adalah proporsi terinfeksi, insidensi kasus baru, dan mortalitas jumlah mati dibagi populasi awal.",
+        points: ["ISO/IEC 17025: kompetensi laboratorium pengujian.", "Histopatologi: formalin buffer 10%.", "Prevalensi proporsi terinfeksi dalam populasi."],
+        sync: "Soal tryout menguji lab, sampel, prevalensi, dan mortalitas."
+      }
+    ]
+  },
+  {
+    id: "skb-penyuluh-pertanian",
+    track: "skb",
+    title: "SKB Penyuluh Pertanian Ahli Pertama",
+    subtitle: "SKB \xB7 Pangan & Kelautan \xB7 B/5457/2024 no. 369",
+    info: INFO7(FORMASI_KEMENTAN),
+    intro: "Materi pokok Penyuluh Pertanian Ahli Pertama (B/5457/2024 no. 369): Kemampuan Umum UU, PP, dan regulasi di bidang penyuluhan pertanian; ilmu-ilmu pertanian, metodologi evaluasi, budidaya pertanian, panen dan pasca panen, pengolahan, pemasaran; akses informasi dan teknologi, akses kelembagaan keuangan, alat mesin pertanian, dan sarana produksi. Kemampuan Khusus meliputi potensi wilayah, penyusunan programa, dan rencana kerja penyuluh; materi, metode, media penyuluhan pertanian dan evaluasi penyuluhan; serta kelembagaan petani, kelembagaan ekonomi petani, dan kelembagaan penyuluhan. " + SUMBER7,
+    tips: [
+      "Kuasai UU 16/2006 SP3K, pelaku utama/usaha, WKPP, dan BPP kecamatan.",
+      "Pahami ilmu pertanian dasar: hara NPK, pemupukan berimbang, benih bersertifikat, legowo, rotasi, pascapanen gabah \u226414%.",
+      "Bedakan metode perorangan, kelompok, massal; susun programa dan RKPP berbasis potensi wilayah.",
+      "Pahami Poktan/Gapoktan, koperasi/BUMDes/korporasi petani, KUR, alsintan, e-RDKK, dan AUTP."
+    ],
+    topics: [
+      "Umum: Regulasi Penyuluhan Pertanian (SP3K)",
+      "Umum: Ilmu Pertanian dan Budidaya Tanaman",
+      "Umum: Panen, Pascapanen, Pengolahan, Pemasaran",
+      "Umum: Akses Informasi, Keuangan, Alsintan, Saprodi",
+      "Umum: Metodologi Evaluasi Penyuluhan",
+      "Khusus: Potensi Wilayah dan Programa Penyuluhan",
+      "Khusus: Rencana Kerja Penyuluh Pertanian",
+      "Khusus: Materi, Metode, dan Media Penyuluhan",
+      "Khusus: Evaluasi Penyuluhan Pertanian",
+      "Khusus: Kelembagaan Petani, Ekonomi, dan Penyuluhan"
+    ],
+    videos: [],
+    links: LINKS7,
+    syncNote: "Tryout SKB Penyuluh Pertanian Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 369, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Regulasi dan dasar ilmu pertanian",
+        body: "Penyuluhan pertanian adalah proses pembelajaran pelaku utama (petani, pekebun, peternak) dan pelaku usaha agar mau dan mampu meningkatkan produksi serta kesejahteraan, diatur UU 16/2006 tentang Sistem Penyuluhan Pertanian, Perikanan, dan Kehutanan (SP3K). Penyuluh bekerja di WKPP dengan BPP sebagai pusat pembelajaran kecamatan. Dasar budidaya meliputi tanah dan bahan organik, hara makro nitrogen-fosfor-kalium, pemupukan berimbang, benih unggul bersertifikat, pengolahan tanah, irigasi, jajar legowo padi, rotasi, dan tumpangsari. Panen tepat saat matang fisiologis; pascapanen meliputi perontokan, pengeringan gabah hingga kadar air sekitar 14% ke bawah, penyimpanan kering bebas hama, pengolahan tambah nilai, serta sortasi/grading dan pemasaran efisien.",
+        points: ["SP3K diatur UU 16/2006.", "Gabah aman disimpan kadar air \u226414%.", "N vegetatif, P akar/bunga/biji, K kualitas/ketahanan."],
+        sync: "Soal tryout menguji SP3K, budidaya, pascapanen, dan pemasaran.",
+        examples: [{ question: "Kadar air gabah yang aman untuk penyimpanan sekitar \u2026", options: ["14 persen atau kurang", "25 persen", "30 persen", "40 persen"], answerIndex: 0, explanation: "Gabah disimpan aman pada kadar air sekitar 14% atau kurang." }]
+      },
+      {
+        heading: "Akses teknologi, keuangan, alsintan, dan evaluasi",
+        body: "Akses informasi dan teknologi petani melalui penyuluh, media digital, demplot sebagai bukti nyata teknologi, dan sekolah lapang partisipatif selama musim tanam. Kelembagaan keuangan meliputi KUR perbankan, koperasi, dan lembaga keuangan mikro. Alsintan (alat dan mesin pertanian) pra-panen contohnya traktor, transplanter, pompa; combine harvester memanen, merontokkan, dan membersihkan gabah sekaligus. Saprodi meliputi benih, pupuk, pestisida, dan alsintan; pupuk bersubsidi untuk petani kecil sesuai ketentuan. Evaluasi penyuluhan menilai perubahan pengetahuan, sikap, keterampilan, dan produktivitas, secara formatif selama kegiatan dan sumatif pada akhir kegiatan.",
+        points: ["KUR: Kredit Usaha Rakyat.", "Demplot bukti nyata teknologi di lahan contoh.", "Evaluasi formatif selama kegiatan; sumatif di akhir."],
+        sync: "Soal tryout menguji demplot, KUR, alsintan, saprodi, dan evaluasi."
+      },
+      {
+        heading: "Potensi wilayah, programa, dan rencana kerja",
+        body: "Potensi wilayah meliputi lahan, air, iklim, komoditas, dan sumber daya manusia, diidentifikasi melalui survei, data sekunder, dan diskusi petani. Programa penyuluhan adalah rencana kegiatan sistematis berdasarkan potensi dan kebutuhan petani, disusun partisipatif berjenjang dari desa hingga nasional, berisi keadaan, masalah, tujuan, cara mencapai tujuan, dan rencana kegiatan. Rencana kerja penyuluh pertanian (RKPP) menerjemahkan programa menjadi kegiatan periode tertentu di wilayah binaan. Materi penyuluhan harus sesuai kebutuhan, mudah dipahami, dan dapat diterapkan; metode perorangan (kunjungan), kelompok (pertemuan Poktan, sekolah lapang), dan massal (radio/TV, pameran, media sosial) dipilih sesuai tujuan dan karakteristik sasaran, didukung media leaflet, poster, video, dan aplikasi digital.",
+        points: ["Programa disusun partisipatif berjenjang.", "RKPP berbasis programa dan kebutuhan binaan.", "Metode: perorangan, kelompok, massal."],
+        sync: "Soal tryout berbentuk kasus programa, RKPP, metode, dan media."
+      },
+      {
+        heading: "Kelembagaan petani, ekonomi, dan penyuluhan",
+        body: "Kelompok tani berfungsi sebagai kelas belajar, wahana kerja sama, dan unit produksi; Gapoktan adalah gabungan kelompok tani. Kelembagaan ekonomi petani meliputi koperasi tani, BUMDes, dan korporasi petani untuk saprodi, pemasaran bersama, pembiayaan, skala usaha, dan daya tawar. Kelembagaan penyuluhan di kecamatan adalah BPP, di kabupaten/kota dinas terkait, didukung penyuluh swadaya (petani maju) dan swasta. Pendukung penting lainnya: adopsi inovasi bertahap, kemitraan saling menguntungkan, asuransi usaha tani padi (AUTP), Kartu Tani, e-RDKK kebutuhan pupuk bersubsidi, adaptasi perubahan iklim, dan laporan kegiatan untuk evaluasi serta perencanaan berikutnya.",
+        points: ["Poktan: kelas belajar, kerja sama, unit produksi.", "e-RDKK data kebutuhan pupuk bersubsidi.", "AUTP melindungi risiko gagal panen."],
+        sync: "Soal tryout menguji Poktan/Gapoktan, koperasi, BPP, dan e-RDKK."
+      }
+    ]
+  },
+  {
+    id: "skb-medik-veteriner",
+    track: "skb",
+    title: "SKB Medik Veteriner Ahli Pertama",
+    subtitle: "SKB \xB7 Pangan & Kelautan \xB7 B/5457/2024 no. 157",
+    info: INFO7(FORMASI_KEMENTAN),
+    intro: "Materi pokok Medik Veteriner Ahli Pertama (B/5457/2024 no. 157): Kemampuan Umum UU dan PP di bidang kesehatan hewan (Keswan), kesehatan masyarakat veteriner (Kesmavet), dan kesejahteraan hewan (Kesrawan), antara lain UU 18/2009 jo. UU 41/2014 tentang Peternakan dan Kesehatan Hewan. Kemampuan Khusus meliputi tatacara pengendalian dan penanggulangan penyakit hewan dan zoonosis, serta identifikasi status reproduksi dan penanganan reproduksi dan kebidanan pada hewan. " + SUMBER7,
+    tips: [
+      "Bedakan Keswan, Kesmavet, Kesrawan dan kuasai UU 18/2009 jo. 41/2014.",
+      "Hafalkan zoonosis dan penyakit penting: rabies, antraks, brucellosis, PMK, LSD, flu burung, ASF.",
+      "Pahami ASUH, antemortem/postmortem, residu, AMR, biosekuriti, dan surveilan penyakit hewan.",
+      "Kuasai reproduksi: birahi, siklus estrus sapi 21 hari, IB, kebuntingan, distokia, kolostrum."
+    ],
+    topics: [
+      "Umum: UU Peternakan dan Kesehatan Hewan",
+      "Umum: Keswan, Kesmavet, dan Kesrawan",
+      "Umum: Zoonosis dan Penyakit Hewan Menular",
+      "Umum: Keamanan Produk Hewan (ASUH)",
+      "Umum: Karantina, Vaksinasi, dan Biosekuriti",
+      "Khusus: Pengendalian Penyakit Hewan",
+      "Khusus: Penanggulangan Wabah dan Zoonosis",
+      "Khusus: Identifikasi Status Reproduksi",
+      "Khusus: Penanganan Reproduksi dan IB",
+      "Khusus: Kebidanan Hewan dan Pascamelahirkan"
+    ],
+    videos: [],
+    links: LINKS7,
+    syncNote: "Tryout SKB Medik Veteriner Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 157, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Keswan, Kesmavet, Kesrawan, dan regulasi",
+        body: "UU 18/2009 jo. UU 41/2014 mengatur peternakan dan kesehatan hewan. Keswan (kesehatan hewan) mencakup pencegahan, pengendalian, dan pemberantasan penyakit hewan; Kesmavet (kesehatan masyarakat veteriner) melindungi manusia dari zoonosis dan produk hewan tidak aman; Kesrawan (kesejahteraan hewan) menerapkan lima kebebasan dari lapar/haus, ketidaknyamanan, sakit, takut, dan dapat berperilaku alami. Medik veteriner adalah dokter hewan praktisi, otoritas veteriner adalah lembaga pemerintah penanggung jawab kesehatan hewan. Produk hewan harus ASUH (aman, sehat, utuh, halal), diperiksa antemortem sebelum potong dan postmortem pada karkas/organ, dengan masa henti obat untuk mencegah residu.",
+        points: ["ASUH: aman, sehat, utuh, halal.", "Antemortem sebelum potong; postmortem karkas/organ.", "AMR: mikroba kebal antimikroba."],
+        sync: "Soal tryout menguji regulasi, ASUH, pemeriksaan daging, dan AMR.",
+        examples: [{ question: "Kesmavet adalah singkatan dari \u2026", options: ["Kesehatan Masyarakat Veteriner", "Kesehatan Hewan", "Kesejahteraan Hewan", "Keamanan Makanan Veteriner"], answerIndex: 0, explanation: "Kesmavet = Kesehatan Masyarakat Veteriner." }]
+      },
+      {
+        heading: "Penyakit hewan menular dan zoonosis",
+        body: "Zoonosis menular hewan ke manusia, contohnya rabies melalui gigitan, antraks oleh Bacillus anthracis, brucellosis penyebab keguguran, dan flu burung. Penyakit hewan penting lainnya: PMK virus pada hewan berkuku belah dengan lepuh mulut-kuku, LSD nodul kulit sapi yang ditularkan serangga pengisap darah, Newcastle disease pada unggas, dan ASF pada babi. Karantina, vaksinasi dengan rantai dingin, biosekuriti peternakan, karantina ternak baru, pemusnahan bangkai aman, surveilan, pelaporan wabah, zona/kompartemen bebas penyakit, dan penggunaan antibiotik bijak berdasarkan diagnosis dokter hewan menjadi fondasi pengendalian.",
+        points: ["Rabies gigitan; antraks Bacillus anthracis.", "PMK hewan berkuku belah; ASF babi.", "Wabah segera dilaporkan ke otoritas veteriner."],
+        sync: "Soal tryout menguji penyebab, gejala, dan penularan penyakit hewan."
+      },
+      {
+        heading: "Pengendalian dan penanggulangan penyakit serta zoonosis",
+        body: "Pengendalian meliputi vaksinasi, biosekuriti, surveilan, dan pembatasan lalu lintas; penanggulangan wabah meliputi isolasi, stamping out hewan terinfeksi/kontak berisiko bila perlu, disinfeksi, dan vaksinasi darurat sesuai ketentuan. Rabies dicegah vaksinasi anjing; orang tergigit mencuci luka dengan sabun dan segera mendapat vaksin anti rabies. Bangkai tersangka antraks tidak dibuka karena spora menyebar. Brucellosis dikendalikan uji-potong reaktor dan pasteurisasi susu. PMK, LSD, flu burung, dan ASF menekankan vaksinasi/biosekuriti sesuai penyakit, pengendalian vektor, serta larangan menjual/memindah hewan sakit dan pemberian sisa dapur berisiko ke babi.",
+        points: ["Stamping out memusnahkan terinfeksi dan kontak berisiko.", "Gigitan rabies: cuci sabun, segera VAR.", "Susu mentah brucellosis berbahaya; pasteurisasi membunuh patogen."],
+        sync: "Soal tryout berbentuk kasus wabah, rabies, antraks, dan PMK."
+      },
+      {
+        heading: "Reproduksi dan kebidanan hewan",
+        body: "Status reproduksi sapi diidentifikasi melalui palpasi rektal dan/atau USG untuk ovarium, uterus, dan kebuntingan. Tanda birahi meliputi gelisah, menaiki/dinaiki, dan lendir bening vulva; siklus estrus sapi sekitar 21 hari. Inseminasi buatan dilakukan saat birahi dengan semen beku dari nitrogen cair. Kebuntingan sapi sekitar 280 hari, kambing/domba 150 hari, babi 114 hari. Gangguan meliputi anestrus, repeat breeding, endometritis, retensio sekundinae, distokia (sulit melahirkan), dan prolapsus uteri darurat. Penanganan distokia/sesar oleh medik veteriner terlatih secara higienis; anak baru lahir segera mendapat kolostrum berantibodi pada jam-jam pertama, dan pencatatan reproduksi dilakukan lengkap.",
+        points: ["Siklus estrus sapi \xB121 hari; bunting \xB1280 hari.", "Semen beku disimpan nitrogen cair.", "Kolostrum segera setelah lahir untuk antibodi."],
+        sync: "Soal tryout menguji birahi, IB, kebuntingan, distokia, dan kolostrum."
+      }
+    ]
+  },
+  {
+    id: "skb-pengendali-opt",
+    track: "skb",
+    title: "SKB Pengendali Organisme Pengganggu Tumbuhan (OPT) Ahli Pertama",
+    subtitle: "SKB \xB7 Pangan & Kelautan \xB7 B/5457/2024 no. 324",
+    info: INFO7(FORMASI_KEMENTAN),
+    intro: "Materi pokok Pengendali Organisme Pengganggu Tumbuhan (OPT) Ahli Pertama (B/5457/2024 no. 324): Kemampuan Umum regulasi terkait OPT/DPI, budidaya tanaman, pengetahuan umum OPT/DPI, dan pengendalian OPT/penanganan DPI secara umum. Kemampuan Khusus meliputi pengenalan OPT; pengenalan dan penanganan DPI (Dampak Perubahan Iklim); musuh alami; pengendalian OPT termasuk Pengendalian Hama Terpadu; koleksi OPT; serta pengamatan, peramalan, dan analisis OPT. " + SUMBER7,
+    tips: [
+      "Bedakan hama, penyakit, gulma; kuasai karantina tumbuhan UU 21/2019 dan OPTK.",
+      "Hafalkan OPT penting: wereng cokelat, penggerek batang, tikus, keong mas, ulat grayak, blas, hawar bakteri, tungro.",
+      "Pahami PHT: tanaman sehat, musuh alami, pengamatan berkala, petani ahli; pestisida pilihan terakhir.",
+      "Kuasai pengamatan, ambang ekonomi, peramalan, analisis OPT, serta koleksi spesimen berlabel."
+    ],
+    topics: [
+      "Umum: Regulasi OPT/DPI dan Karantina Tumbuhan",
+      "Umum: Budidaya Tanaman Sehat",
+      "Umum: Pengetahuan Umum Hama, Penyakit, Gulma",
+      "Umum: Pengendalian OPT dan Penanganan DPI",
+      "Khusus: Pengenalan OPT dan Gejala Serangan",
+      "Khusus: Pengenalan dan Penanganan DPI",
+      "Khusus: Musuh Alami dan Pengendalian Hayati",
+      "Khusus: Pengendalian OPT dan PHT",
+      "Khusus: Koleksi OPT",
+      "Khusus: Pengamatan, Peramalan, dan Analisis OPT"
+    ],
+    videos: [],
+    links: LINKS7,
+    syncNote: "Tryout SKB Pengendali OPT Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 324, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Regulasi OPT/DPI dan budidaya tanaman sehat",
+        body: "OPT (Organisme Pengganggu Tumbuhan) meliputi hama, penyakit, dan gulma; DPI adalah Dampak Perubahan Iklim. Karantina tumbuhan menurut UU 21/2019 mencegah masuk dan menyebarnya OPT karantina (OPTK). Budidaya tanaman sehat menjadi dasar pengendalian: varietas tahan, benih sehat bebas penyakit, sanitasi sisa tanaman sakit dan gulma inang, rotasi memutus siklus OPT spesifik inang, tumpangsari, jarak tanam untuk sirkulasi udara/cahaya, pemupukan tidak berlebihan nitrogen, serta pengairan/drainase seimbang. Perubahan iklim menggeser musim, memicu kekeringan/banjir, ledakan hama, dan penyakit baru sehingga adaptasi varietas, jadwal tanam, dan pengelolaan air diperlukan.",
+        points: ["OPT: hama, penyakit, gulma.", "DPI: Dampak Perubahan Iklim.", "N berlebih membuat tanaman rentan OPT."],
+        sync: "Soal tryout menguji regulasi, budidaya sehat, dan DPI.",
+        examples: [{ question: "DPI dalam perlindungan tanaman adalah \u2026", options: ["Dampak Perubahan Iklim", "Daftar Pestisida Indonesia", "Daerah Pengendalian Intensif", "Dosis Pestisida Ideal"], answerIndex: 0, explanation: "DPI = Dampak Perubahan Iklim." }]
+      },
+      {
+        heading: "Pengenalan OPT penting dan gejala serangan",
+        body: "Hama pengunyah membuat daun berlubang; pengisap membuat daun keriting dan menguning; jamur menimbulkan bercak miselium/spora, bakteri bercak berair dan layu, virus mosaik, menguning, keriting, dan kerdil. OPT penting antara lain wereng batang cokelat dan penggerek batang padi, tikus sawah fase generatif, keong mas padi muda, ulat grayak jagung, penyakit blas oleh jamur Pyricularia oryzae, hawar daun bakteri Xanthomonas oryzae, tungro ditularkan wereng hijau, layu bakteri Ralstonia, virus kuning cabai ditularkan kutu kebul, nematoda puru akar, serta gulma pesaing air, hara, cahaya, dan ruang. Metamorfosis sempurna telur-larva-pupa-imago; tidak sempurna telur-nimfa-imago.",
+        points: ["Blas jamur; hawar daun bakteri; tungro wereng hijau.", "Ulat grayak menyerang jagung.", "Larva ulat stadia paling merusak."],
+        sync: "Soal tryout menguji gejala, penyebab, dan inang OPT penting."
+      },
+      {
+        heading: "Musuh alami dan Pengendalian Hama Terpadu",
+        body: "Musuh alami meliputi predator (laba-laba, kumbang koksi pemangsa kutu daun, capung, burung hantu Tyto alba pemangsa tikus), parasitoid yang membunuh inang hama, dan patogen serangga seperti Beauveria bassiana, Bacillus thuringiensis untuk ulat, serta virus NPV. Konservasi musuh alami mengurangi pestisida spektrum luas dan menyediakan refugia. PHT memadukan kultur teknis, mekanis, hayati, dan kimia berdasarkan ekologi-ekonomi dengan prinsip budidaya tanaman sehat, pelestarian musuh alami, pengamatan berkala, dan petani ahli PHT; keputusan berdasarkan populasi OPT, musuh alami, dan ambang ekonomi, pestisida sebagai pilihan terakhir tepat sasaran-dosis-waktu-cara untuk mencegah resistansi dan resurgensi.",
+        points: ["Prinsip PHT: tanaman sehat, musuh alami, pengamatan, petani ahli.", "Pestisida pilihan terakhir dalam PHT.", "Resurgensi: hama meledak karena musuh alami terbunuh."],
+        sync: "Soal tryout berbentuk kasus musuh alami, perangkap, dan keputusan PHT."
+      },
+      {
+        heading: "Koleksi, pengamatan, peramalan, dan analisis OPT",
+        body: "Koleksi OPT adalah spesimen awetan untuk identifikasi dan referensi: serangga kering dipin dalam kotak berlabel, spesimen basah dalam alkohol 70%, dan herbarium bagian tanaman sakit; label memuat nama OPT, lokasi, tanggal, inang, dan pengumpul. Pengamatan dilakukan dengan contoh tanaman sistematis/acak, menghitung intensitas serangan dan populasi per rumpun untuk menilai ambang pengendalian. Peramalan OPT memprakirakan kemunculan dan perkembangan OPT dari populasi, musuh alami, cuaca, dan fase tanaman. Analisis OPT menentukan status serangan, risiko ledakan (outbreak), dan rekomendasi pengendalian spesifik lokasi yang ramah lingkungan.",
+        points: ["Spesimen basah alkohol 70% berlabel.", "Intensitas serangan: persen terserang dan kerusakan.", "Peramalan berbasis data pengamatan dan lingkungan."],
+        sync: "Soal tryout menguji koleksi, intensitas serangan, peramalan, dan outbreak."
+      }
+    ]
+  }
+];
+
 // src/belajar-skb.ts
-var SUMBER7 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
+var SUMBER8 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
 var SKB_BELAJAR_PAGES = [
   {
     id: "skb-polhut",
@@ -17427,7 +18791,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
     ],
-    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER7,
+    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER8,
     tips: [
       "Kuasai peraturan inti: UU 41/1999 Kehutanan, UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan, UU 5/1990 Konservasi, PP 23/2021 Penyelenggaraan Kehutanan.",
       "Latih soal studi kasus: penindakan di tempat kejadian, dokumen angkutan hasil hutan (SKSHH), dan prosedur yustisi.",
@@ -17549,7 +18913,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Catatan angka formasi", value: "Angka rincian per instansi; sumber lain menyebut headline berbeda \u2014 pakai rincian ini dengan catatan selisih sumber" }
     ],
-    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER7,
+    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER8,
     tips: [
       "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
       "Hafalkan prinsip etik: otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan, veracity, fidelity.",
@@ -17682,7 +19046,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
       { label: "Catatan jumlah soal", value: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin bila sudah terkonfirmasi" }
     ],
-    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER7,
+    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER8,
     tips: [
       "Kuasai regulasi inti: UU 17/2023, PP 28/2024 (termasuk pengecualian obat keras tertentu Pasal 922), Permenkes 72/2016 dan 74/2016.",
       "Latih perhitungan farmasi: dosis mg/kgBB, konversi sirup mg/5 ml, pengenceran C1V1=C2V2, jumlah obat.",
@@ -17812,7 +19176,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Metode Kemendiktisaintek", value: "CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5)" },
       { label: "Metode Kemenag", value: "CAT 50% + Praktik & Sikap Kerja Berwawasan Moderasi Beragama 40% + Wawancara Moderasi Beragama 10%" }
     ],
-    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER7,
+    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER8,
     tips: [
       "Kuasai Tri Dharma dan etika akademik: plagiarisme, integritas, konflik kepentingan, penilaian objektif.",
       "Latih penalaran: silogisme, deret, persentase, korelasi vs kausalitas, berpikir kritis-kreatif-strategis.",
@@ -17931,6 +19295,7 @@ SKB_BELAJAR_PAGES.push(...SKB_BATCH4_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH5_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH6_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH7_BELAJAR_PAGES);
+SKB_BELAJAR_PAGES.push(...SKB_BATCH8_BELAJAR_PAGES);
 
 // src/belajar.ts
 var BELAJAR_AI_VIDEOS = {
@@ -20535,6 +21900,160 @@ var DEFAULT_PACKAGES = [
     isFree: 0,
     active: 1,
     sort: 90
+  },
+  {
+    slug: "skb-analis-akuakultur-gratis",
+    track: "skb",
+    title: "SKB Analis Akuakultur Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 4 (pedoman pembudidayaan ikan, kawasan dan pembenihan) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 91
+  },
+  {
+    slug: "skb-analis-akuakultur",
+    track: "skb",
+    title: "SKB Analis Akuakultur Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 4 (data produksi, sertifikasi, pakan, dan pengelolaan usaha budidaya), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 92
+  },
+  {
+    slug: "skb-teknisi-akuakultur-gratis",
+    track: "skb",
+    title: "SKB Teknisi Akuakultur Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 433 (pedoman pembudidayaan ikan dan perbenihan) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 93
+  },
+  {
+    slug: "skb-teknisi-akuakultur",
+    track: "skb",
+    title: "SKB Teknisi Akuakultur Terampil",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 433 (bahan baku pakan, sertifikasi, dan rehabilitasi lingkungan budidaya), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 94
+  },
+  {
+    slug: "skb-teknisi-kesehatan-ikan-gratis",
+    track: "skb",
+    title: "SKB Teknisi Kesehatan Ikan Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 438 (kebijakan kesehatan ikan dan jenis penyakit ikan) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 95
+  },
+  {
+    slug: "skb-teknisi-kesehatan-ikan",
+    track: "skb",
+    title: "SKB Teknisi Kesehatan Ikan Terampil",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 438 (surveilan, biosecurity, pengujian laboratorium, dan uji residu), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 96
+  },
+  {
+    slug: "skb-pengendali-hama-penyakit-ikan-gratis",
+    track: "skb",
+    title: "SKB Pengendali Hama dan Penyakit Ikan Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 321 (UU Perikanan, UU Karantina, konservasi SDI, dan WOAH) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 97
+  },
+  {
+    slug: "skb-pengendali-hama-penyakit-ikan",
+    track: "skb",
+    title: "SKB Pengendali Hama dan Penyakit Ikan Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 321 (SPS, PNBP, pemantauan penyakit karantina, ikan invasif, dan pengambilan sampel), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 98
+  },
+  {
+    slug: "skb-penyuluh-pertanian-gratis",
+    track: "skb",
+    title: "SKB Penyuluh Pertanian Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 369 (regulasi penyuluhan, budidaya, pascapanen, dan pemasaran) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 99
+  },
+  {
+    slug: "skb-penyuluh-pertanian",
+    track: "skb",
+    title: "SKB Penyuluh Pertanian Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 369 (programa, rencana kerja, metode/media penyuluhan, dan kelembagaan petani), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 100
+  },
+  {
+    slug: "skb-medik-veteriner-gratis",
+    track: "skb",
+    title: "SKB Medik Veteriner Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 157 (Keswan, Kesmavet, Kesrawan, dan zoonosis) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 101
+  },
+  {
+    slug: "skb-medik-veteriner",
+    track: "skb",
+    title: "SKB Medik Veteriner Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 157 (pengendalian penyakit hewan serta reproduksi dan kebidanan hewan), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 102
+  },
+  {
+    slug: "skb-pengendali-opt-gratis",
+    track: "skb",
+    title: "SKB Pengendali OPT Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 324 (regulasi OPT/DPI, budidaya tanaman, dan pengendalian OPT) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 103
+  },
+  {
+    slug: "skb-pengendali-opt",
+    track: "skb",
+    title: "SKB Pengendali Organisme Pengganggu Tumbuhan (OPT) Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 324 (musuh alami, PHT, koleksi OPT, pengamatan, peramalan, dan analisis OPT), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 104
   }
 ];
 var DEFAULT_SETTINGS = {
@@ -20856,7 +22375,14 @@ function unlocksFor(packageSlug) {
       "skb-forensik-digital",
       "skb-manggala-informatika",
       "skb-diplomat",
-      "skb-pranata-informasi-diplomatik"
+      "skb-pranata-informasi-diplomatik",
+      "skb-analis-akuakultur",
+      "skb-teknisi-akuakultur",
+      "skb-teknisi-kesehatan-ikan",
+      "skb-pengendali-hama-penyakit-ikan",
+      "skb-penyuluh-pertanian",
+      "skb-medik-veteriner",
+      "skb-pengendali-opt"
     ];
   return [packageSlug];
 }
