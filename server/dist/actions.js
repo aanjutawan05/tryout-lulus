@@ -10317,7 +10317,7 @@ var SKB_BATCH5_EXAMS = {
   "skb-surveyor-pemetaan": { track: "skb", durationMin: 90, questions: [...mk4(UMUM4, SURVEYOR_UMUM), ...mk4(KHUSUS4, SURVEYOR_KHUSUS)] }
 };
 
-// src/questions-skb.ts
+// src/questions-skb-batch6.ts
 function shuffled5(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
@@ -10344,6 +10344,566 @@ var mk5 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => 
 });
 var UMUM5 = "Kemampuan Umum";
 var KHUSUS5 = "Kemampuan Khusus";
+var ANALISIS = "Kemampuan Analisis";
+var POLITIS = "Kemampuan Politis";
+var ANKEB_ANALISIS = [
+  ["Kebijakan publik pada hakikatnya adalah \u2026", ["Keputusan/tindakan pemerintah untuk mengatasi masalah publik dan mencapai tujuan bersama", "Peraturan internal perusahaan swasta", "Pendapat pribadi pejabat", "Kegiatan kampanye partai politik", "Kesepakatan antarindividu tanpa peran negara"], 0, "Kebijakan publik adalah tindakan/keputusan pemerintah yang ditujukan untuk kepentingan publik."],
+  ["Menurut Thomas Dye, kebijakan publik adalah \u2026", ["Apa pun yang dipilih pemerintah untuk dilakukan atau tidak dilakukan", "Hanya undang-undang yang disahkan DPR", "Program yang selalu berhasil", "Keputusan pengadilan", "Rencana pembangunan lima tahun"], 0, "Definisi klasik Dye: whatever governments choose to do or not to do."],
+  ["Tahap pertama dalam siklus kebijakan publik umumnya adalah \u2026", ["Identifikasi dan perumusan masalah (agenda setting)", "Evaluasi kebijakan", "Implementasi kebijakan", "Terminasi kebijakan", "Legitimasi kebijakan"], 0, "Siklus dimulai dari pengenalan masalah dan masuknya isu ke agenda pemerintah."],
+  ["Agenda setting dalam kebijakan publik berarti \u2026", ["Proses isu publik memperoleh perhatian dan masuk daftar masalah yang ditangani pemerintah", "Penyusunan jadwal rapat pimpinan", "Penetapan anggaran tahunan", "Penyusunan naskah akademik", "Penandatanganan peraturan"], 0, "Agenda setting adalah proses isu menjadi perhatian pemerintah untuk ditindaklanjuti."],
+  ["Formulasi kebijakan adalah tahap \u2026", ["Perumusan alternatif solusi dan pemilihan kebijakan yang akan ditetapkan", "Pelaksanaan kebijakan di lapangan", "Penilaian hasil kebijakan", "Penghapusan kebijakan lama", "Sosialisasi kebijakan ke masyarakat"], 0, "Formulasi merumuskan dan memilih alternatif kebijakan."],
+  ["Legitimasi kebijakan diperoleh melalui \u2026", ["Proses pengesahan oleh lembaga yang berwenang sesuai peraturan perundang-undangan", "Persetujuan media massa", "Survei kepuasan masyarakat", "Keputusan sepihak analis", "Dukungan kelompok kepentingan"], 0, "Kebijakan sah setelah ditetapkan pejabat/lembaga berwenang."],
+  ["Implementasi kebijakan yang gagal sering disebabkan oleh \u2026", ["Sumber daya tidak memadai, komunikasi lemah, dan disposisi pelaksana yang tidak mendukung", "Terlalu banyak evaluasi", "Masalah terlalu jelas", "Anggaran terlalu besar", "Terlalu sedikit aturan"], 0, "Model Edward III: komunikasi, sumber daya, disposisi, struktur birokrasi memengaruhi implementasi."],
+  ["Evaluasi kebijakan bertujuan untuk \u2026", ["Menilai sejauh mana kebijakan mencapai tujuan dan dampaknya bagi masyarakat", "Menghukum pelaksana kebijakan", "Menghabiskan anggaran", "Mengganti pejabat", "Membuat kebijakan baru tanpa data"], 0, "Evaluasi menilai efektivitas, efisiensi, dan dampak kebijakan."],
+  ["Perbedaan kebijakan (policy) dan keputusan (decision) adalah \u2026", ["Kebijakan adalah rangkaian tindakan berorientasi tujuan; keputusan adalah pilihan pada satu titik waktu", "Keduanya selalu sama", "Keputusan lebih luas dari kebijakan", "Kebijakan hanya lisan", "Keputusan selalu berupa undang-undang"], 0, "Kebijakan merupakan pola/rangkaian tindakan, keputusan adalah pilihan sesaat."],
+  ["Masalah publik (public problem) ditandai oleh \u2026", ["Dampaknya dirasakan luas dan memerlukan intervensi pemerintah", "Hanya dirasakan satu orang", "Selalu mudah diselesaikan pasar", "Tidak memerlukan data", "Hanya urusan keluarga"], 0, "Masalah publik berdampak luas dan membutuhkan tindakan kolektif/pemerintah."],
+  ["Kegagalan pasar (market failure) yang membenarkan intervensi kebijakan antara lain \u2026", ["Eksternalitas, barang publik, dan monopoli", "Persaingan sempurna", "Harga yang stabil", "Konsumen yang rasional", "Pasokan yang melimpah"], 0, "Eksternalitas, barang publik, monopoli, dan asimetri informasi adalah kegagalan pasar."],
+  ["Barang publik (public goods) memiliki sifat \u2026", ["Non-rival dan non-eksklusif, misalnya pertahanan negara dan lampu jalan", "Hanya untuk yang membayar", "Habis dipakai satu orang", "Selalu dijual di pasar", "Bersifat mewah"], 0, "Barang publik tidak berkurang saat dikonsumsi dan sulit mengecualikan pengguna."],
+  ["Eksternalitas negatif contohnya \u2026", ["Pencemaran sungai oleh pabrik yang merugikan masyarakat sekitar", "Vaksinasi yang melindungi orang lain", "Pendidikan yang menaikkan produktivitas", "Taman kota yang asri", "Riset yang bermanfaat luas"], 0, "Eksternalitas negatif adalah dampak merugikan pihak ketiga di luar transaksi."],
+  ["Instrumen kebijakan berupa regulasi bekerja dengan cara \u2026", ["Menetapkan aturan, larangan, dan sanksi untuk mengarahkan perilaku", "Memberi subsidi tunai", "Membangun infrastruktur", "Melakukan kampanye informasi", "Menurunkan pajak"], 0, "Regulasi adalah instrumen perintah dan pengendalian (command and control)."],
+  ["Instrumen kebijakan ekonomi/fiskal contohnya \u2026", ["Subsidi, pajak, dan insentif untuk memengaruhi perilaku masyarakat", "Larangan merokok di ruang publik", "Standar emisi kendaraan", "Perizinan usaha", "Sanksi pidana"], 0, "Subsidi dan pajak adalah instrumen fiskal."],
+  ["Analisis kebijakan bersifat multidisipliner karena \u2026", ["Memadukan ilmu politik, ekonomi, sosiologi, hukum, dan statistik untuk memecahkan masalah publik", "Hanya memakai satu teori", "Tidak memerlukan data", "Hanya urusan administrasi", "Menolak pendekatan ilmiah"], 0, "Analisis kebijakan memadukan berbagai disiplin ilmu."],
+  ["Pendekatan rasional-komprehensif dalam pengambilan kebijakan menekankan \u2026", ["Identifikasi semua alternatif, penilaian konsekuensi, dan pemilihan alternatif terbaik", "Keputusan berdasarkan intuisi", "Perubahan kecil bertahap saja", "Kepuasan pihak terkuat", "Menghindari analisis biaya-manfaat"], 0, "Model rasional memilih alternatif dengan manfaat bersih terbesar."],
+  ["Model inkremental (Lindblom) menggambarkan kebijakan dibuat melalui \u2026", ["Perubahan kecil bertahap dari kebijakan yang sudah ada", "Perombakan total sekaligus", "Keputusan tanpa pertimbangan", "Perintah atasan semata", "Undian acak"], 0, "Inkrementalisme: penyesuaian bertahap (muddling through)."],
+  ["Analisis biaya-manfaat (cost-benefit analysis) digunakan untuk \u2026", ["Membandingkan total biaya dan manfaat suatu alternatif kebijakan secara terukur", "Menentukan pemenang pemilu", "Menghitung gaji pegawai", "Menyusun struktur organisasi", "Menilai kinerja individu"], 0, "CBA membandingkan biaya dan manfaat alternatif kebijakan."],
+  ["Kriteria efektivitas dalam evaluasi kebijakan berarti \u2026", ["Sejauh mana tujuan kebijakan tercapai", "Seberapa murah kebijakan dibuat", "Seberapa cepat peraturan ditandatangani", "Seberapa populer kebijakan", "Seberapa banyak pegawai terlibat"], 0, "Efektivitas mengukur pencapaian tujuan."],
+  ["Kriteria efisiensi berarti \u2026", ["Hasil yang dicapai dibandingkan sumber daya yang digunakan", "Tujuan tercapai sepenuhnya", "Kebijakan disukai semua pihak", "Tidak ada keluhan masyarakat", "Anggaran terserap 100%"], 0, "Efisiensi adalah rasio hasil terhadap sumber daya."],
+  ["Kriteria ekuitas (equity) dalam kebijakan menekankan \u2026", ["Keadilan distribusi manfaat dan beban kebijakan antar kelompok masyarakat", "Kecepatan pelaksanaan", "Penghematan anggaran", "Kepatuhan pada prosedur", "Popularitas kebijakan"], 0, "Ekuitas menilai keadilan pembagian manfaat/beban."],
+  ["Metodologi riset kebijakan yang tepat untuk mengukur dampak program secara kausal adalah \u2026", ["Eksperimen atau kuasi-eksperimen dengan kelompok pembanding", "Wawancara satu orang", "Studi pustaka saja", "Opini ahli tanpa data", "Survei kepuasan tanpa pembanding"], 0, "Desain eksperimen/kuasi-eksperimen mengukur hubungan sebab-akibat."],
+  ["Randomized controlled trial (RCT) dalam riset kebijakan berarti \u2026", ["Peserta program dibagi acak ke kelompok perlakuan dan kontrol untuk mengukur dampak", "Semua peserta mendapat program sekaligus", "Program dipilih secara acak oleh pejabat", "Data dikumpulkan tanpa rencana", "Hasil ditentukan sebelum riset"], 0, "RCT mengacak penugasan untuk mengisolasi dampak program."],
+  ["Data primer dalam riset kebijakan diperoleh melalui \u2026", ["Survei, wawancara, dan observasi langsung oleh peneliti", "Laporan tahunan instansi lain", "Artikel jurnal", "Data statistik yang sudah diterbitkan", "Buku teks"], 0, "Data primer dikumpulkan langsung dari sumber pertama."],
+  ["Validitas dalam riset kebijakan berarti \u2026", ["Instrumen benar-benar mengukur apa yang hendak diukur", "Hasil selalu sama bila diulang", "Sampel berjumlah besar", "Peneliti berpengalaman", "Data mudah diperoleh"], 0, "Validitas = ketepatan pengukuran; reliabilitas = konsistensi."],
+  ["Reliabilitas instrumen riset berarti \u2026", ["Hasil pengukuran konsisten bila dilakukan berulang pada kondisi yang sama", "Instrumen mengukur konsep yang benar", "Sampel mewakili populasi", "Biaya riset murah", "Hasil sesuai harapan peneliti"], 0, "Reliabilitas adalah konsistensi hasil pengukuran."],
+  ["Triangulasi dalam riset kebijakan dilakukan dengan \u2026", ["Memadukan berbagai sumber/metode data untuk memeriksa kebenaran temuan", "Menggunakan tiga peneliti saja", "Mengulang pertanyaan yang sama tiga kali", "Membagi sampel menjadi tiga", "Mengabaikan data yang berbeda"], 0, "Triangulasi memperkuat temuan melalui beragam sumber/metode."],
+  ["Perumusan masalah kebijakan yang baik harus \u2026", ["Spesifik, berbasis data, dan menunjukkan kesenjangan antara kondisi nyata dan yang diharapkan", "Umum dan abstrak", "Menyebut solusi sebelum masalah jelas", "Berdasarkan dugaan semata", "Menyalin masalah daerah lain"], 0, "Rumusan masalah yang baik spesifik dan berbasis bukti."],
+  ["Pohon masalah (problem tree) digunakan untuk \u2026", ["Memetakan sebab dan akibat suatu masalah secara sistematis", "Menghitung anggaran", "Menentukan struktur organisasi", "Menyusun jadwal kegiatan", "Menilai kinerja pegawai"], 0, "Pohon masalah memetakan akar sebab dan dampak masalah."],
+  ["Alternatif kebijakan sebaiknya dinilai berdasarkan \u2026", ["Efektivitas, efisiensi, ekuitas, kelayakan politik, dan kelayakan administratif", "Selera pimpinan saja", "Kemudahan meniru daerah lain", "Besarnya anggaran", "Jumlah pendukung di media sosial"], 0, "Penilaian alternatif memakai kriteria majemuk."],
+  ["Kelayakan politik (political feasibility) menilai \u2026", ["Kemungkinan alternatif diterima para pemangku kepentingan dan pengambil keputusan", "Kecukupan anggaran", "Ketersediaan teknologi", "Kemampuan birokrasi melaksanakan", "Dampak lingkungan"], 0, "Kelayakan politik menyangkut penerimaan aktor politik."],
+  ["Kelayakan administratif menilai \u2026", ["Kemampuan organisasi dan sumber daya untuk melaksanakan kebijakan", "Dukungan partai politik", "Popularitas di media", "Kesesuaian dengan hukum adat", "Minat investor"], 0, "Kelayakan administratif = kapasitas pelaksana."],
+  ["Dokumentasi saran kebijakan yang baik memuat \u2026", ["Latar belakang masalah, bukti/data, alternatif, rekomendasi, dan risiko pelaksanaannya", "Hanya kesimpulan akhir", "Pendapat tanpa data", "Daftar hadir rapat", "Foto kegiatan"], 0, "Dokumen saran kebijakan harus berbasis bukti dan memuat rekomendasi jelas."],
+  ["Policy brief adalah \u2026", ["Dokumen ringkas berisi masalah, bukti, dan rekomendasi kebijakan untuk pengambil keputusan", "Undang-undang versi pendek", "Laporan keuangan tahunan", "Notulen rapat", "Proposal pengadaan barang"], 0, "Policy brief menyampaikan rekomendasi secara ringkas dan persuasif."],
+  ["Naskah akademik dalam pembentukan peraturan berfungsi \u2026", ["Memberi landasan ilmiah/filosofis, sosiologis, dan yuridis bagi rancangan peraturan", "Menggantikan peraturan itu sendiri", "Menentukan sanksi pidana", "Mengatur tata cara rapat", "Menjadi lampiran anggaran"], 0, "Naskah akademik adalah kajian ilmiah pendukung rancangan peraturan."],
+  ["Manajemen kebijakan publik mencakup \u2026", ["Perencanaan, pengorganisasian, pelaksanaan, dan pengendalian kebijakan agar tujuan tercapai", "Hanya penandatanganan peraturan", "Pengelolaan arsip kantor", "Rekrutmen pegawai", "Pengadaan barang dan jasa"], 0, "Manajemen kebijakan mengelola seluruh siklus kebijakan."],
+  ["Indikator kinerja kebijakan harus memenuhi prinsip SMART, yaitu \u2026", ["Specific, Measurable, Achievable, Relevant, Time-bound", "Simple, Modern, Accurate, Rapid, Total", "Strategic, Massive, Annual, Rigid, Technical", "Short, Minimal, Abstract, Random, Timeless", "Standard, Manual, Automatic, Regular, Tested"], 0, "SMART: spesifik, terukur, dapat dicapai, relevan, berbatas waktu."],
+  ["Monitoring kebijakan berbeda dari evaluasi karena monitoring \u2026", ["Memantau pelaksanaan secara berkala selama kebijakan berjalan", "Menilai dampak akhir kebijakan", "Dilakukan hanya setelah kebijakan selesai", "Menentukan kebijakan dihentikan", "Mengukur kepuasan publik saja"], 0, "Monitoring memantau proses; evaluasi menilai hasil/dampak."],
+  ["Outcome kebijakan berbeda dari output karena outcome adalah \u2026", ["Perubahan/dampak yang dirasakan masyarakat, bukan sekadar produk kegiatan", "Jumlah kegiatan yang dilaksanakan", "Anggaran yang terserap", "Jumlah peserta sosialisasi", "Dokumen yang diterbitkan"], 0, "Output = produk kegiatan; outcome = perubahan yang dihasilkan."],
+  ["Teori perubahan (theory of change) menjelaskan \u2026", ["Bagaimana dan mengapa suatu intervensi diharapkan menghasilkan perubahan yang diinginkan", "Sejarah perubahan peraturan", "Cara mengganti pejabat", "Perubahan struktur organisasi", "Perubahan anggaran tahunan"], 0, "Theory of change memetakan jalur sebab-akibat intervensi."],
+  ["Studi kebijakan publik (policy studies) berfokus pada \u2026", ["Pemahaman proses, isi, dan dampak kebijakan secara ilmiah", "Kampanye politik praktis", "Pengelolaan keuangan perusahaan", "Teknik berpidato", "Hukum acara pidana"], 0, "Studi kebijakan mengkaji proses dan substansi kebijakan."],
+  ["Analis kebijakan yang profesional harus menjaga \u2026", ["Objektivitas berbasis bukti, meskipun rekomendasi akhir diputuskan pimpinan", "Keberpihakan pada kelompok tertentu", "Kerahasiaan semua data publik", "Kedekatan dengan pelobi", "Kepentingan pribadi"], 0, "Analis memberi saran objektif berbasis bukti."],
+  ["Bukti kebijakan (evidence-based policy) berarti kebijakan disusun berdasarkan \u2026", ["Data dan hasil riset yang dapat dipertanggungjawabkan", "Intuisi pengambil keputusan", "Tekanan kelompok kepentingan", "Kebiasaan tahun sebelumnya", "Berita viral di media sosial"], 0, "Evidence-based policy mengandalkan bukti ilmiah/data."],
+  ["Analisis sensitivitas dalam penilaian alternatif berguna untuk \u2026", ["Melihat bagaimana hasil berubah bila asumsi kunci berubah", "Mengukur kepuasan masyarakat", "Menentukan jumlah pegawai", "Menyusun struktur organisasi", "Menghitung masa jabatan"], 0, "Analisis sensitivitas menguji ketahanan kesimpulan terhadap perubahan asumsi."],
+  ["Diskonto (discounting) dalam analisis biaya-manfaat digunakan karena \u2026", ["Nilai uang/manfaat di masa depan lebih rendah daripada nilai saat ini", "Biaya selalu naik", "Manfaat tidak dapat diukur", "Anggaran harus habis", "Inflasi tidak berpengaruh"], 0, "Discounting menyesuaikan nilai masa depan ke nilai sekarang."],
+  ["Kegagalan pemerintah (government failure) contohnya \u2026", ["Kebijakan yang justru menimbulkan distorsi dan inefisiensi baru", "Pasar yang kompetitif", "Pelayanan publik yang membaik", "Regulasi yang tepat sasaran", "Transparansi anggaran"], 0, "Government failure: intervensi pemerintah memperburuk keadaan."],
+  ["Rent-seeking dalam kebijakan adalah \u2026", ["Upaya kelompok memperoleh keuntungan melalui pengaruh terhadap kebijakan, bukan produktivitas", "Penyewaan gedung pemerintah", "Pencarian data lapangan", "Penghematan anggaran", "Peningkatan pelayanan publik"], 0, "Rent-seeking adalah perburuan rente melalui kebijakan."],
+  ["Dalam riset kebijakan, sampel yang representatif berarti \u2026", ["Sampel mencerminkan karakteristik populasi sehingga hasil dapat digeneralisasi", "Sampel berjumlah paling banyak", "Sampel dipilih yang mudah dijangkau", "Sampel terdiri dari pejabat saja", "Sampel sesuai keinginan peneliti"], 0, "Representativitas memungkinkan generalisasi hasil."],
+  ["Dokumentasi saran kebijakan perlu diarsipkan agar \u2026", ["Proses dan dasar rekomendasi dapat ditelusuri dan dipertanggungjawabkan", "Tidak dibaca siapa pun", "Menambah beban administrasi", "Menggantikan evaluasi", "Menyembunyikan kesalahan"], 0, "Dokumentasi menjaga akuntabilitas dan pembelajaran organisasi."]
+];
+var ANKEB_POLITIS = [
+  ["Pemetaan pemangku kepentingan (stakeholder mapping) bertujuan \u2026", ["Mengidentifikasi aktor yang berkepentingan/berpengaruh dan sikapnya terhadap kebijakan", "Menentukan lokasi kantor baru", "Menghitung jumlah pegawai", "Menyusun peta wilayah", "Menilai aset instansi"], 0, "Stakeholder mapping memetakan kepentingan dan pengaruh aktor."],
+  ["Dalam matriks kepentingan-pengaruh, stakeholder dengan pengaruh dan kepentingan tinggi harus \u2026", ["Dilibatkan secara aktif dan dikelola hubungannya dengan dekat (manage closely)", "Diabaikan", "Hanya diberi informasi sesekali", "Dijauhi sepenuhnya", "Diberi sanksi"], 0, "Kuadran pengaruh-kepentingan tinggi: kelola secara dekat."],
+  ["Stakeholder dengan pengaruh tinggi tetapi kepentingan rendah sebaiknya \u2026", ["Dijaga kepuasannya agar tidak menjadi penentang (keep satisfied)", "Dilibatkan dalam semua keputusan teknis", "Diabaikan total", "Diberi tugas pelaksanaan", "Diminta membiayai program"], 0, "Pengaruh tinggi-kepentingan rendah: keep satisfied."],
+  ["Advokasi kebijakan adalah \u2026", ["Upaya sistematis memengaruhi pengambil keputusan agar kebijakan yang diusulkan diadopsi", "Kampanye pemilihan umum", "Pembelaan terdakwa di pengadilan", "Promosi produk komersial", "Penggalangan dana partai"], 0, "Advokasi kebijakan memengaruhi proses pengambilan keputusan."],
+  ["Komunikasi kebijakan yang efektif harus \u2026", ["Jelas, tepat sasaran, dan disesuaikan dengan karakteristik audiens", "Menggunakan istilah teknis sebanyak mungkin", "Satu arah tanpa umpan balik", "Hanya melalui media sosial", "Disampaikan setelah kebijakan gagal"], 0, "Komunikasi kebijakan menyesuaikan pesan dengan audiens."],
+  ["Konsultasi publik dalam perumusan kebijakan bertujuan \u2026", ["Menampung masukan masyarakat dan pemangku kepentingan sebelum kebijakan ditetapkan", "Memenuhi formalitas tanpa tindak lanjut", "Mengumumkan kebijakan yang sudah final", "Mengganti peran DPR", "Menentukan anggaran"], 0, "Konsultasi publik menjaring masukan sebelum penetapan."],
+  ["Publikasi saran kebijakan melalui policy brief sebaiknya \u2026", ["Ringkas, berbasis bukti, dan menonjolkan rekomendasi yang dapat dilaksanakan", "Panjang dan penuh istilah asing", "Tanpa data pendukung", "Hanya berisi teori", "Disembunyikan dari pengambil keputusan"], 0, "Policy brief yang baik ringkas dan berbasis bukti."],
+  ["Opini publik dapat memengaruhi kebijakan karena \u2026", ["Pengambil keputusan mempertimbangkan dukungan dan legitimasi masyarakat", "Opini publik menggantikan undang-undang", "Media menentukan anggaran", "Survei bersifat mengikat secara hukum", "Masyarakat menetapkan peraturan"], 0, "Opini publik memengaruhi agenda dan legitimasi kebijakan."],
+  ["Kelompok kepentingan (interest group) berperan dalam kebijakan dengan cara \u2026", ["Menyampaikan aspirasi dan memengaruhi perumusan kebijakan sesuai kepentingannya", "Menetapkan peraturan pemerintah", "Mengadili perkara", "Mengelola anggaran negara", "Mengangkat pejabat"], 0, "Kelompok kepentingan mengartikulasikan kepentingan anggotanya."],
+  ["Koalisi advokasi (advocacy coalition) terbentuk dari \u2026", ["Aktor-aktor yang berbagi keyakinan/kepentingan kebijakan yang sama", "Partai pemenang pemilu saja", "Pegawai satu instansi", "Perusahaan pesaing", "Media massa saja"], 0, "Advocacy coalition framework: aktor berbagi belief system."],
+  ["Jendela kebijakan (policy window) menurut Kingdon terbuka ketika \u2026", ["Arus masalah, arus kebijakan, dan arus politik bertemu pada saat yang tepat", "Anggaran disahkan", "Pejabat baru dilantik", "Media memberitakan isu", "Riset selesai dilakukan"], 0, "Policy window: pertemuan problem, policy, dan politics streams."],
+  ["Wirausahawan kebijakan (policy entrepreneur) adalah \u2026", ["Aktor yang mendorong isu dan solusi masuk agenda dengan memanfaatkan momentum", "Pengusaha yang mencari proyek pemerintah", "Pejabat yang membuka usaha sampingan", "Konsultan perizinan", "Investor asing"], 0, "Policy entrepreneur mengadvokasi solusi pada momen tepat."],
+  ["Framing isu dalam komunikasi kebijakan berarti \u2026", ["Membingkai masalah dengan sudut pandang tertentu agar mudah dipahami dan didukung publik", "Membuat bingkai foto kegiatan", "Menentukan jadwal publikasi", "Menyembunyikan masalah", "Mengubah data hasil riset"], 0, "Framing membingkai isu untuk memengaruhi pemahaman publik."],
+  ["Manajemen konflik kepentingan dalam konsultasi kebijakan dilakukan dengan \u2026", ["Transparansi, pelibatan semua pihak, dan fasilitasi dialog untuk mencapai kesepakatan", "Memihak kelompok terkuat", "Mengabaikan pihak yang kalah", "Menutup akses informasi", "Mempercepat keputusan sepihak"], 0, "Konflik dikelola melalui dialog dan transparansi."],
+  ["Negosiasi dalam proses kebijakan bertujuan \u2026", ["Mencapai kesepakatan yang dapat diterima berbagai pihak yang berkepentingan", "Mengalahkan lawan sepenuhnya", "Menunda keputusan selamanya", "Menghindari semua kompromi", "Menyembunyikan informasi"], 0, "Negosiasi mencari kesepakatan yang diterima bersama."],
+  ["Komunikasi risiko (risk communication) diperlukan ketika \u2026", ["Kebijakan menyangkut bahaya/ketidakpastian yang harus dipahami masyarakat, misalnya wabah atau bencana", "Anggaran meningkat", "Pejabat berganti", "Program berjalan normal", "Tidak ada masalah publik"], 0, "Komunikasi risiko menyampaikan bahaya dan langkah mitigasi."],
+  ["Transparansi dalam publikasi saran kebijakan berarti \u2026", ["Dasar bukti, metode, dan kepentingan di balik rekomendasi dapat diakses dan diperiksa publik", "Semua dokumen rahasia dibuka", "Tidak perlu mencantumkan sumber data", "Rekomendasi tanpa nama penyusun", "Data hanya untuk pimpinan"], 0, "Transparansi membuka dasar rekomendasi untuk diperiksa."],
+  ["Media massa berperan dalam kebijakan sebagai \u2026", ["Penyalur informasi, pembentuk opini, dan pengawas pelaksanaan kebijakan", "Penetap peraturan", "Pelaksana program pemerintah", "Penyedia anggaran", "Lembaga peradilan"], 0, "Media menginformasikan, membentuk opini, dan mengawasi."],
+  ["Hearing atau rapat dengar pendapat dengan pemangku kepentingan berfungsi \u2026", ["Menggali pandangan, data, dan keberatan sebelum kebijakan diputuskan", "Mengumumkan keputusan final", "Menjatuhkan sanksi", "Menetapkan anggaran", "Melantik pejabat"], 0, "RDPU menggali masukan pemangku kepentingan."],
+  ["Advokasi berbasis bukti (evidence-based advocacy) menekankan \u2026", ["Penggunaan data dan riset untuk memperkuat usulan kebijakan", "Tekanan massa semata", "Kedekatan personal dengan pejabat", "Janji politik", "Publisitas tanpa substansi"], 0, "Advokasi berbasis bukti memakai data/riset."],
+  ["Pemetaan stakeholder perlu diperbarui karena \u2026", ["Kepentingan, pengaruh, dan sikap aktor dapat berubah seiring waktu", "Peta selalu tetap", "Aktor tidak pernah berganti", "Kebijakan tidak berubah", "Data lama selalu akurat"], 0, "Peta stakeholder bersifat dinamis."],
+  ["Aktor veto (veto player) dalam kebijakan adalah \u2026", ["Pihak yang persetujuannya diperlukan agar kebijakan dapat berubah/ditetapkan", "Pihak yang selalu menolak", "Pengamat kebijakan", "Media oposisi", "Kelompok masyarakat sipil"], 0, "Veto player: aktor yang dapat memblokir perubahan kebijakan."],
+  ["Komunikasi dua arah dalam konsultasi kebijakan ditandai \u2026", ["Ada dialog dan umpan balik antara pemerintah dan masyarakat", "Pemerintah hanya mengumumkan", "Masyarakat hanya mendengar", "Tidak ada tanggapan atas masukan", "Informasi disampaikan satu kali"], 0, "Komunikasi dua arah melibatkan umpan balik."],
+  ["Strategi komunikasi kebijakan untuk kelompok rentan harus \u2026", ["Menggunakan bahasa sederhana dan saluran yang mudah diakses kelompok tersebut", "Hanya melalui situs web resmi", "Menggunakan istilah hukum", "Disampaikan dalam bahasa asing", "Tanpa pendampingan"], 0, "Komunikasi inklusif menyesuaikan bahasa dan saluran."],
+  ["Publikasi hasil riset kebijakan di jurnal/media bertujuan \u2026", ["Menyebarluaskan temuan agar dapat dimanfaatkan dan diuji publik ilmiah", "Mencari popularitas pribadi", "Menggantikan laporan resmi", "Menghindari kritik", "Memenuhi syarat administrasi saja"], 0, "Publikasi menyebarluaskan dan menguji temuan."],
+  ["Etika analis kebijakan dalam advokasi menuntut \u2026", ["Tidak memanipulasi data dan mengungkapkan keterbatasan analisis", "Menyembunyikan temuan yang tidak mendukung", "Melebih-lebihkan manfaat kebijakan", "Mengabaikan dampak negatif", "Berpihak pada pemberi dana"], 0, "Integritas data adalah etika utama analis."],
+  ["Konsultasi kebijakan dengan pemerintah daerah penting karena \u2026", ["Daerah memahami kondisi lokal dan menjadi pelaksana banyak kebijakan nasional", "Daerah menetapkan undang-undang", "Pusat tidak memiliki kewenangan", "Daerah membiayai semua program", "Konsultasi hanya formalitas"], 0, "Daerah adalah pelaksana dan memahami konteks lokal."],
+  ["Lobbying yang sah dalam proses kebijakan dilakukan dengan \u2026", ["Penyampaian argumen dan data secara terbuka kepada pengambil keputusan", "Memberi gratifikasi kepada pejabat", "Mengancam pengambil keputusan", "Memalsukan data dukungan", "Menyuap media"], 0, "Lobi yang sah bersifat terbuka dan berbasis argumen."],
+  ["Gratifikasi kepada pengambil keputusan dalam advokasi kebijakan \u2026", ["Dilarang karena merupakan korupsi dan merusak integritas kebijakan", "Diperbolehkan bila nilainya kecil", "Wajar sebagai tanda terima kasih", "Diperbolehkan untuk mempercepat proses", "Hanya dilarang bila ketahuan"], 0, "Gratifikasi terkait jabatan dilarang dan termasuk korupsi."],
+  ["Manajemen isu (issue management) dalam kebijakan bertujuan \u2026", ["Mengidentifikasi dan menangani isu yang berpotensi memengaruhi kebijakan sejak dini", "Menyembunyikan isu dari publik", "Menunggu isu menjadi krisis", "Mengalihkan perhatian masyarakat", "Menghapus pemberitaan media"], 0, "Manajemen isu menangani isu sebelum menjadi krisis."],
+  ["Krisis kebijakan memerlukan komunikasi yang \u2026", ["Cepat, akurat, konsisten, dan empatik kepada publik", "Ditunda sampai keadaan tenang", "Berbeda-beda antar pejabat", "Menyalahkan masyarakat", "Hanya melalui juru bicara asing"], 0, "Komunikasi krisis: cepat, akurat, konsisten, empatik."],
+  ["Pemangku kepentingan primer adalah \u2026", ["Pihak yang langsung terkena dampak kebijakan, misalnya penerima manfaat program", "Media massa", "Pengamat dari luar negeri", "Lembaga donor saja", "Partai politik"], 0, "Stakeholder primer terkena dampak langsung."],
+  ["Analisis stakeholder yang baik juga menilai \u2026", ["Sumber daya, jaringan, dan strategi yang mungkin digunakan aktor", "Hanya nama aktor", "Hanya jumlah aktor", "Warna logo organisasi aktor", "Usia para aktor"], 0, "Analisis stakeholder menilai kepentingan, pengaruh, dan strategi."],
+  ["Forum konsultasi kebijakan yang inklusif memastikan \u2026", ["Kelompok yang biasanya terpinggirkan ikut bersuara", "Hanya pejabat yang berbicara", "Keputusan diambil sebelum forum", "Masukan tidak dicatat", "Peserta dibatasi pendukung kebijakan"], 0, "Inklusivitas memberi ruang bagi kelompok terpinggirkan."],
+  ["Rekomendasi kebijakan yang dapat dilaksanakan (actionable) ditandai \u2026", ["Jelas siapa melakukan apa, kapan, dan dengan sumber daya apa", "Bersifat umum dan abstrak", "Tanpa penanggung jawab", "Tanpa tenggat waktu", "Bergantung pada pihak yang tidak ada"], 0, "Rekomendasi actionable spesifik dan terukur."],
+  ["Executive summary dalam dokumen saran kebijakan berfungsi \u2026", ["Menyajikan inti masalah dan rekomendasi secara ringkas bagi pimpinan yang sibuk", "Menggantikan seluruh dokumen", "Memuat daftar pustaka", "Menjelaskan metode secara rinci", "Berisi lampiran data mentah"], 0, "Executive summary merangkum inti dokumen."],
+  ["Visualisasi data dalam publikasi kebijakan membantu \u2026", ["Pengambil keputusan memahami pola dan besaran masalah dengan cepat", "Memperindah dokumen semata", "Menyembunyikan data yang buruk", "Menggantikan analisis", "Memperpanjang dokumen"], 0, "Visualisasi mempercepat pemahaman data."],
+  ["Infografis kebijakan yang baik harus \u2026", ["Akurat, tidak menyesatkan skala, dan mencantumkan sumber data", "Menonjolkan warna mencolok saja", "Memotong sumbu grafik untuk membesarkan perbedaan", "Tanpa sumber data", "Penuh teks kecil"], 0, "Infografis harus akurat dan bersumber jelas."],
+  ["Komunikasi kebijakan melalui media sosial perlu memperhatikan \u2026", ["Kecepatan penyebaran, risiko disinformasi, dan kebutuhan klarifikasi resmi", "Jumlah pengikut semata", "Bahasa yang provokatif", "Mengabaikan komentar negatif", "Menghapus semua kritik"], 0, "Media sosial cepat tetapi rawan disinformasi."],
+  ["Disinformasi terkait kebijakan harus ditangani dengan \u2026", ["Klarifikasi berbasis fakta melalui saluran resmi secara cepat", "Pembiaran", "Mengancam penyebar tanpa dasar hukum", "Menutup semua media", "Membalas dengan informasi palsu"], 0, "Klarifikasi faktual adalah respons disinformasi."],
+  ["Partisipasi masyarakat dalam kebijakan sesuai prinsip \u2026", ["Demokrasi dan tata kelola pemerintahan yang baik (good governance)", "Sentralisasi kekuasaan", "Kerahasiaan birokrasi", "Efisiensi tanpa akuntabilitas", "Dominasi kelompok kepentingan"], 0, "Partisipasi adalah pilar good governance."],
+  ["Musyawarah perencanaan pembangunan (Musrenbang) adalah contoh \u2026", ["Forum partisipasi masyarakat dalam perencanaan kebijakan pembangunan daerah", "Rapat internal Bappenas", "Sidang paripurna DPR", "Audit keuangan daerah", "Pemilihan kepala daerah"], 0, "Musrenbang adalah forum partisipatif perencanaan pembangunan."],
+  ["Umpan balik (feedback) dari konsultasi publik harus \u2026", ["Didokumentasikan dan ditindaklanjuti dengan penjelasan diterima atau tidaknya masukan", "Diabaikan setelah forum selesai", "Hanya disimpan panitia", "Tidak perlu diumumkan", "Dihapus agar tidak menimbulkan tuntutan"], 0, "Umpan balik wajib ditindaklanjuti dan dijelaskan."],
+  ["Analis kebijakan menyampaikan saran yang tidak populer kepada pimpinan sebaiknya \u2026", ["Tetap menyampaikan berdasarkan bukti dengan cara profesional dan menawarkan mitigasi risiko", "Menyembunyikannya", "Mengubah data agar menyenangkan pimpinan", "Menyebarkannya ke media terlebih dahulu", "Mengundurkan diri"], 0, "Analis wajib jujur berbasis bukti secara profesional."],
+  ["Koordinasi antarinstansi dalam kebijakan lintas sektor diperlukan untuk \u2026", ["Menghindari tumpang tindih dan memastikan keselarasan program", "Menambah birokrasi", "Memperebutkan anggaran", "Mengaburkan tanggung jawab", "Menunda pelaksanaan"], 0, "Koordinasi menyelaraskan kebijakan lintas sektor."],
+  ["Ego sektoral dalam birokrasi menghambat kebijakan karena \u2026", ["Instansi mengutamakan kepentingan sendiri di atas tujuan bersama", "Terlalu banyak kerja sama", "Anggaran terlalu besar", "Data terlalu terbuka", "Pimpinan terlalu sering rapat"], 0, "Ego sektoral menghalangi kolaborasi antarinstansi."],
+  ["Publikasi saran kebijakan dalam bahasa yang sederhana penting agar \u2026", ["Masyarakat dan pengambil keputusan non-teknis dapat memahaminya", "Terlihat kurang ilmiah", "Dokumen menjadi lebih panjang", "Hanya analis yang paham", "Menghindari kritik"], 0, "Bahasa sederhana memperluas pemahaman publik."],
+  ["Indikator keberhasilan advokasi kebijakan antara lain \u2026", ["Rekomendasi diadopsi dalam kebijakan dan dilaksanakan", "Jumlah seminar yang digelar", "Banyaknya publikasi tanpa tindak lanjut", "Popularitas analis", "Jumlah pengikut media sosial"], 0, "Keberhasilan advokasi diukur dari adopsi rekomendasi."],
+  ["Pemetaan stakeholder membantu analis untuk \u2026", ["Merancang strategi komunikasi dan pelibatan yang tepat untuk tiap kelompok aktor", "Menentukan gaji pegawai", "Menyusun anggaran perjalanan dinas", "Memilih gedung kantor", "Menilai aset negara"], 0, "Peta stakeholder mendasari strategi pelibatan."],
+  ["Konsultasi kebijakan yang hanya formalitas (tokenism) ditandai \u2026", ["Masyarakat diundang tetapi masukan tidak memengaruhi keputusan yang sudah diambil", "Masukan benar-benar dipertimbangkan", "Ada umpan balik tertulis", "Keputusan berubah karena masukan", "Forum dilakukan sebelum keputusan"], 0, "Tokenism: partisipasi semu tanpa pengaruh nyata."]
+];
+var ANKEB_FREE = [
+  ["Kebijakan publik adalah \u2026", ["Tindakan/keputusan pemerintah untuk mengatasi masalah publik", "Keputusan perusahaan swasta", "Pendapat pribadi pejabat", "Kampanye partai", "Kesepakatan keluarga"], 0, "Kebijakan publik adalah tindakan pemerintah bagi kepentingan publik."],
+  ["Tahap awal siklus kebijakan adalah \u2026", ["Identifikasi masalah dan agenda setting", "Evaluasi", "Terminasi", "Implementasi", "Legitimasi"], 0, "Siklus dimulai dari pengenalan masalah."],
+  ["Evaluasi kebijakan menilai \u2026", ["Pencapaian tujuan dan dampak kebijakan", "Kinerja individu pegawai", "Besar anggaran", "Popularitas pejabat", "Jumlah peraturan"], 0, "Evaluasi menilai efektivitas dan dampak."],
+  ["Barang publik bersifat \u2026", ["Non-rival dan non-eksklusif", "Hanya untuk pembayar", "Habis dipakai satu orang", "Selalu mewah", "Dijual bebas"], 0, "Contoh: pertahanan negara, lampu jalan."],
+  ["Policy brief adalah \u2026", ["Dokumen ringkas masalah, bukti, dan rekomendasi kebijakan", "Undang-undang pendek", "Notulen rapat", "Laporan keuangan", "Proposal pengadaan"], 0, "Policy brief untuk pengambil keputusan."],
+  ["Analisis biaya-manfaat membandingkan \u2026", ["Total biaya dan manfaat alternatif kebijakan", "Gaji pegawai", "Harga barang", "Jumlah instansi", "Masa jabatan"], 0, "CBA menilai kelayakan alternatif."],
+  ["Efektivitas kebijakan berarti \u2026", ["Tujuan kebijakan tercapai", "Biaya paling murah", "Cepat ditandatangani", "Populer di media", "Anggaran habis"], 0, "Efektivitas = pencapaian tujuan."],
+  ["Data primer diperoleh dari \u2026", ["Survei dan wawancara langsung", "Jurnal ilmiah", "Laporan instansi lain", "Buku teks", "Statistik terbitan"], 0, "Data primer dikumpulkan langsung."],
+  ["Stakeholder mapping bertujuan \u2026", ["Memetakan kepentingan dan pengaruh aktor kebijakan", "Memetakan wilayah", "Menghitung pegawai", "Menilai aset", "Menentukan kantor"], 0, "Memetakan aktor dan sikapnya."],
+  ["Advokasi kebijakan adalah upaya \u2026", ["Memengaruhi pengambil keputusan agar usulan diadopsi", "Kampanye pemilu", "Membela terdakwa", "Promosi produk", "Menggalang dana partai"], 0, "Advokasi memengaruhi keputusan kebijakan."],
+  ["Konsultasi publik bertujuan \u2026", ["Menampung masukan sebelum kebijakan ditetapkan", "Formalitas semata", "Mengumumkan keputusan final", "Mengganti DPR", "Menentukan anggaran"], 0, "Konsultasi menjaring masukan masyarakat."],
+  ["Model inkremental menggambarkan kebijakan dibuat \u2026", ["Bertahap melalui perubahan kecil", "Sekaligus total", "Tanpa pertimbangan", "Oleh satu orang", "Secara acak"], 0, "Inkrementalisme Lindblom."],
+  ["Output kebijakan berbeda dari outcome karena outcome adalah \u2026", ["Perubahan yang dirasakan masyarakat", "Jumlah kegiatan", "Anggaran terserap", "Dokumen terbit", "Peserta sosialisasi"], 0, "Outcome adalah dampak/perubahan."],
+  ["Indikator SMART berarti \u2026", ["Spesifik, terukur, dapat dicapai, relevan, berbatas waktu", "Sederhana dan modern", "Besar dan tahunan", "Singkat dan abstrak", "Standar dan manual"], 0, "Prinsip indikator kinerja."],
+  ["Gratifikasi dalam advokasi kebijakan \u2026", ["Dilarang karena termasuk korupsi", "Boleh bila kecil", "Wajar sebagai terima kasih", "Boleh untuk mempercepat", "Hanya dilarang bila ketahuan"], 0, "Gratifikasi terkait jabatan dilarang."],
+  ["Framing isu berarti \u2026", ["Membingkai masalah agar mudah dipahami dan didukung", "Membuat bingkai foto", "Menjadwalkan publikasi", "Menyembunyikan masalah", "Mengubah data"], 0, "Framing memengaruhi pemahaman publik."],
+  ["Validitas riset berarti \u2026", ["Instrumen mengukur apa yang hendak diukur", "Hasil selalu sama", "Sampel besar", "Biaya murah", "Hasil sesuai harapan"], 0, "Validitas = ketepatan ukur."],
+  ["Eksternalitas negatif contohnya \u2026", ["Pencemaran sungai oleh pabrik", "Vaksinasi", "Pendidikan", "Taman kota", "Riset bermanfaat"], 0, "Dampak merugikan pihak ketiga."],
+  ["Kelayakan politik menilai \u2026", ["Penerimaan alternatif oleh pemangku kepentingan", "Kecukupan anggaran", "Teknologi tersedia", "Kapasitas birokrasi", "Dampak lingkungan"], 0, "Kelayakan politik soal penerimaan aktor."],
+  ["Komunikasi krisis harus \u2026", ["Cepat, akurat, konsisten, empatik", "Ditunda", "Berbeda antar pejabat", "Menyalahkan publik", "Satu arah saja"], 0, "Prinsip komunikasi krisis."],
+  ["Triangulasi riset adalah \u2026", ["Memadukan berbagai sumber/metode untuk memeriksa temuan", "Tiga peneliti", "Tiga kali bertanya", "Sampel dibagi tiga", "Mengabaikan data beda"], 0, "Triangulasi memperkuat temuan."],
+  ["Musrenbang adalah forum \u2026", ["Partisipasi masyarakat dalam perencanaan pembangunan", "Rapat Bappenas", "Sidang DPR", "Audit daerah", "Pilkada"], 0, "Musrenbang forum partisipatif."],
+  ["Rekomendasi actionable ditandai \u2026", ["Jelas siapa melakukan apa dan kapan", "Umum dan abstrak", "Tanpa penanggung jawab", "Tanpa tenggat", "Bergantung pihak lain"], 0, "Rekomendasi harus dapat dilaksanakan."],
+  ["Dokumentasi saran kebijakan diarsipkan agar \u2026", ["Dasar rekomendasi dapat ditelusuri dan dipertanggungjawabkan", "Tidak dibaca", "Menambah beban", "Mengganti evaluasi", "Menyembunyikan kesalahan"], 0, "Dokumentasi menjaga akuntabilitas."]
+];
+var ARSIP_UMUM = [
+  ["Undang-undang yang mengatur kearsipan di Indonesia adalah \u2026", ["UU No. 43 Tahun 2009 tentang Kearsipan", "UU No. 20 Tahun 2023 tentang ASN", "UU No. 14 Tahun 2008 tentang KIP", "UU No. 25 Tahun 2009 tentang Pelayanan Publik", "UU No. 27 Tahun 2022 tentang PDP"], 0, "UU 43/2009 adalah UU Kearsipan."],
+  ["Peraturan pemerintah pelaksanaan UU Kearsipan adalah \u2026", ["PP No. 28 Tahun 2012", "PP No. 60 Tahun 2008", "PP No. 11 Tahun 2017", "PP No. 95 Tahun 2018", "PP No. 12 Tahun 2019"], 0, "PP 28/2012 tentang Pelaksanaan UU 43/2009 tentang Kearsipan."],
+  ["Lembaga kearsipan nasional Indonesia adalah \u2026", ["Arsip Nasional Republik Indonesia (ANRI)", "Perpustakaan Nasional", "Badan Kepegawaian Negara", "Kementerian PANRB", "Lembaga Administrasi Negara"], 0, "ANRI adalah lembaga kearsipan nasional."],
+  ["Arsip menurut UU 43/2009 adalah \u2026", ["Rekaman kegiatan/peristiwa dalam berbagai bentuk dan media sesuai perkembangan teknologi, dibuat/diterima lembaga negara, pemerintahan, organisasi, atau perseorangan", "Hanya dokumen kertas lama", "Buku yang disimpan di perpustakaan", "Surat kabar lama", "Foto kegiatan pejabat"], 0, "Definisi arsip dalam UU 43/2009 mencakup berbagai bentuk/media."],
+  ["Arsip dinamis adalah arsip yang \u2026", ["Digunakan secara langsung dalam kegiatan pencipta arsip dan disimpan selama jangka waktu tertentu", "Sudah tidak digunakan dan bernilai sejarah", "Hanya berupa arsip elektronik", "Disimpan di museum", "Tidak memiliki nilai guna"], 0, "Arsip dinamis masih digunakan langsung oleh penciptanya."],
+  ["Arsip statis adalah arsip yang \u2026", ["Dihasilkan pencipta arsip karena memiliki nilai guna kesejarahan, telah habis retensinya, dan berketerangan dipermanenkan", "Masih aktif digunakan setiap hari", "Belum diberkaskan", "Berupa salinan surat", "Disimpan di meja kerja"], 0, "Arsip statis bernilai kesejarahan dan dipermanenkan."],
+  ["Arsip vital adalah arsip yang \u2026", ["Keberadaannya merupakan prasyarat dasar bagi kelangsungan operasional pencipta arsip dan tidak dapat diperbarui/digantikan", "Bernilai sejarah tinggi", "Sudah habis retensinya", "Boleh dimusnahkan kapan saja", "Hanya berupa foto"], 0, "Arsip vital tidak tergantikan dan vital bagi operasional."],
+  ["Asas provenance (asal-usul) dalam kearsipan berarti \u2026", ["Arsip dari pencipta yang berbeda tidak dicampur dan susunannya mencerminkan penciptanya", "Arsip disusun berdasarkan abjad", "Arsip lama dibuang", "Arsip disusun berdasarkan ukuran", "Semua arsip digabung satu tempat"], 0, "Provenance: arsip dijaga menurut penciptanya."],
+  ["Asas original order berarti \u2026", ["Susunan asli arsip sebagaimana diciptakan/dikelola penciptanya dipertahankan", "Arsip disusun ulang sesuka pengelola", "Arsip diurutkan berdasarkan tanggal saja", "Arsip dipisah dari berkasnya", "Arsip diterjemahkan"], 0, "Original order mempertahankan tatanan asli arsip."],
+  ["Siklus hidup arsip (records life cycle) meliputi tahap \u2026", ["Penciptaan, penggunaan dan pemeliharaan, serta penyusutan", "Pembelian, penjualan, dan pembuangan", "Penulisan, pencetakan, dan pengiriman", "Peminjaman dan pengembalian", "Pameran dan publikasi"], 0, "Siklus hidup arsip: creation, use/maintenance, disposition."],
+  ["Nilai guna primer arsip berkaitan dengan \u2026", ["Kepentingan pencipta arsip: administrasi, hukum, keuangan, dan ilmiah-teknologi", "Kepentingan peneliti sejarah saja", "Nilai jual arsip", "Keindahan fisik arsip", "Usia arsip"], 0, "Nilai guna primer untuk pencipta arsip."],
+  ["Nilai guna sekunder arsip berkaitan dengan \u2026", ["Kepentingan pihak lain di luar pencipta, terutama nilai kesejarahan dan pembuktian", "Kebutuhan administrasi harian", "Kebutuhan keuangan pencipta", "Kebutuhan hukum pencipta saja", "Nilai kertas arsip"], 0, "Nilai guna sekunder untuk kepentingan di luar pencipta."],
+  ["Sejarah kearsipan modern Indonesia ditandai berdirinya \u2026", ["Arsip Nasional Republik Indonesia pada tahun 1967", "Perpustakaan Nasional tahun 1980", "ANRI pada tahun 1945", "Badan Arsip Daerah tahun 2000", "Kementerian Kearsipan tahun 2010"], 0, "ANRI berdiri 1967 (Keputusan Presiden)."],
+  ["Pada masa kolonial Belanda, lembaga kearsipan di Batavia dikenal sebagai \u2026", ["Landsarchief", "Arsip Nasional", "Gedung Arsip Negara", "Balai Arsip", "Kantor Arsip Hindia"], 0, "Landsarchief adalah arsip negara masa kolonial."],
+  ["Gedung Arsip Nasional di Jalan Gajah Mada Jakarta merupakan bekas \u2026", ["Rumah tinggal Gubernur Jenderal Reinier de Klerk abad ke-18", "Istana presiden", "Gudang senjata VOC", "Kantor pos besar", "Balai kota Batavia"], 0, "Gedung ANRI Gajah Mada bekas kediaman Reinier de Klerk."],
+  ["UU ASN yang berlaku saat ini adalah \u2026", ["UU No. 20 Tahun 2023", "UU No. 5 Tahun 2014", "UU No. 43 Tahun 1999", "UU No. 8 Tahun 1974", "UU No. 23 Tahun 2014"], 0, "UU 20/2023 tentang ASN menggantikan UU 5/2014."],
+  ["ASN terdiri atas \u2026", ["Pegawai Negeri Sipil (PNS) dan Pegawai Pemerintah dengan Perjanjian Kerja (PPPK)", "PNS dan TNI", "PPPK dan honorer", "Pejabat negara dan PNS", "PNS dan pegawai BUMN"], 0, "ASN = PNS + PPPK menurut UU 20/2023."],
+  ["Nilai dasar ASN yang dirumuskan dalam BerAKHLAK antara lain \u2026", ["Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif", "Bersih, Amanah, Kreatif", "Berani, Jujur, Disiplin", "Profesional dan Netral saja", "Setia dan Taat saja"], 0, "BerAKHLAK adalah core values ASN."],
+  ["Jabatan fungsional Arsiparis termasuk rumpun \u2026", ["Kearsipan, dengan jenjang keterampilan dan keahlian", "Administrasi umum saja", "Perpustakaan", "Teknologi informasi", "Hukum"], 0, "Arsiparis adalah jabatan fungsional kearsipan."],
+  ["Jenjang jabatan fungsional Arsiparis kategori keahlian meliputi \u2026", ["Ahli Pertama, Ahli Muda, Ahli Madya, dan Ahli Utama", "Pemula dan Terampil saja", "Pranata dan Penyelia", "Staf dan Kepala Seksi", "Junior dan Senior"], 0, "Jenjang keahlian: Pertama, Muda, Madya, Utama."],
+  ["UU Keterbukaan Informasi Publik adalah \u2026", ["UU No. 14 Tahun 2008", "UU No. 43 Tahun 2009", "UU No. 20 Tahun 2023", "UU No. 27 Tahun 2022", "UU No. 1 Tahun 2024"], 0, "UU 14/2008 tentang Keterbukaan Informasi Publik."],
+  ["Prinsip UU KIP adalah informasi publik bersifat \u2026", ["Terbuka dan dapat diakses setiap pengguna informasi, kecuali yang dikecualikan", "Rahasia kecuali diminta pengadilan", "Hanya untuk pejabat", "Terbuka setelah 50 tahun", "Hanya untuk wartawan"], 0, "Prinsipnya terbuka, pengecualian bersifat terbatas."],
+  ["Informasi yang dikecualikan dalam UU KIP antara lain \u2026", ["Informasi yang membahayakan pertahanan-keamanan negara dan rahasia pribadi", "Laporan keuangan instansi", "Program kerja instansi", "Struktur organisasi", "Prosedur pelayanan"], 0, "Pengecualian UU KIP diatur Pasal 17."],
+  ["Lembaga yang mengawasi keterbukaan informasi publik adalah \u2026", ["Komisi Informasi", "ANRI", "BPK", "Ombudsman saja", "KPK"], 0, "Komisi Informasi menyelesaikan sengketa informasi."],
+  ["Pejabat Pengelola Informasi dan Dokumentasi (PPID) bertugas \u2026", ["Menyimpan, mendokumentasikan, dan melayani permintaan informasi publik", "Mengarsipkan arsip statis nasional", "Mengawasi keuangan negara", "Menetapkan peraturan", "Mengadili sengketa"], 0, "PPID melayani informasi publik di badan publik."],
+  ["Klasifikasi arsip adalah \u2026", ["Pengelompokan arsip berdasarkan fungsi/kegiatan pencipta arsip dengan kode tertentu", "Penilaian harga arsip", "Pemusnahan arsip lama", "Penyusunan arsip berdasarkan warna", "Peminjaman arsip"], 0, "Klasifikasi mengelompokkan arsip menurut fungsi/kegiatan."],
+  ["Jadwal Retensi Arsip (JRA) memuat \u2026", ["Jangka simpan arsip dan keterangan akhir: musnah atau permanen", "Jadwal piket arsiparis", "Daftar harga arsip", "Jadwal pameran arsip", "Daftar pegawai kearsipan"], 0, "JRA menentukan retensi dan nasib akhir arsip."],
+  ["Retensi arsip adalah \u2026", ["Jangka waktu penyimpanan arsip sebelum disusutkan", "Umur fisik kertas", "Waktu peminjaman arsip", "Jadwal pemusnahan tahunan", "Lama masa jabatan arsiparis"], 0, "Retensi = jangka simpan arsip."],
+  ["Penyusutan arsip meliputi kegiatan \u2026", ["Pemindahan arsip inaktif, pemusnahan arsip tidak bernilai guna, dan penyerahan arsip statis", "Pembakaran semua arsip lama", "Penjualan arsip bekas", "Pemindahan kantor arsip", "Penggandaan arsip"], 0, "Penyusutan: pindah inaktif, musnah, serah statis."],
+  ["Arsip aktif adalah arsip dinamis yang \u2026", ["Frekuensi penggunaannya tinggi dan/atau terus-menerus", "Jarang digunakan", "Sudah bernilai sejarah", "Siap dimusnahkan", "Disimpan di depo arsip"], 0, "Arsip aktif sering digunakan."],
+  ["Arsip inaktif adalah arsip dinamis yang \u2026", ["Frekuensi penggunaannya telah menurun", "Baru diciptakan", "Digunakan setiap hari", "Bernilai vital", "Belum diberkaskan"], 0, "Arsip inaktif jarang digunakan."],
+  ["Pemberkasan arsip adalah \u2026", ["Pengelompokan arsip dalam berkas sesuai klasifikasi dan kesamaan urusan", "Pengikatan arsip dengan tali", "Pemusnahan arsip duplikat", "Pemindaian arsip kertas", "Penyimpanan arsip di brankas"], 0, "Pemberkasan mengelompokkan arsip seurusan."],
+  ["Daftar arsip berfungsi sebagai \u2026", ["Sarana temu kembali dan kontrol atas arsip yang dikelola", "Daftar harga jual arsip", "Absensi pegawai", "Jadwal kunjungan", "Katalog buku"], 0, "Daftar arsip adalah sarana temu kembali."],
+  ["Sistem Informasi Kearsipan Nasional (SIKN) adalah \u2026", ["Sistem informasi yang menghubungkan lembaga kearsipan dan pencipta arsip untuk pengelolaan dan akses arsip", "Aplikasi kepegawaian", "Sistem pembayaran negara", "Portal berita pemerintah", "Aplikasi pengadaan"], 0, "SIKN menghubungkan pengelolaan arsip secara nasional."],
+  ["Jaringan Informasi Kearsipan Nasional (JIKN) berfungsi \u2026", ["Menghubungkan simpul jaringan lembaga kearsipan untuk berbagi informasi arsip statis", "Menghubungkan kantor pos", "Jaringan internet desa", "Sistem transportasi nasional", "Jaringan listrik"], 0, "JIKN adalah jaringan informasi kearsipan."],
+  ["ANRI sebagai pembina kearsipan nasional bertugas antara lain \u2026", ["Menetapkan kebijakan, norma, standar, prosedur, dan kriteria kearsipan serta membina lembaga kearsipan", "Mengelola semua arsip dinamis instansi", "Menetapkan gaji arsiparis", "Mengadili sengketa informasi", "Mengawasi pemilu"], 0, "ANRI membina penyelenggaraan kearsipan nasional."],
+  ["Lembaga kearsipan daerah adalah \u2026", ["Perangkat daerah yang menyelenggarakan kearsipan di provinsi/kabupaten/kota", "Kantor cabang ANRI", "Perpustakaan daerah", "Museum daerah", "Badan kepegawaian daerah"], 0, "LKD menyelenggarakan kearsipan daerah."],
+  ["Unit kearsipan pada pencipta arsip bertugas \u2026", ["Mengelola arsip inaktif dan membina pengelolaan arsip aktif di lingkungan pencipta arsip", "Mengelola arsip statis nasional", "Menetapkan undang-undang", "Mengawasi keuangan", "Melayani peminjaman buku"], 0, "Unit kearsipan mengelola arsip inaktif pencipta."],
+  ["Pengelolaan arsip dinamis meliputi \u2026", ["Penciptaan, penggunaan dan pemeliharaan, serta penyusutan arsip", "Hanya penyimpanan", "Hanya pemusnahan", "Pameran dan publikasi", "Penelitian sejarah"], 0, "Pengelolaan arsip dinamis mencakup siklus hidupnya."],
+  ["Tata naskah dinas berkaitan dengan kearsipan dalam hal \u2026", ["Pengaturan jenis, format, dan penomoran naskah yang menjadi arsip", "Penentuan gaji pegawai", "Pengaturan cuti", "Penetapan struktur organisasi", "Pengadaan ATK"], 0, "Tata naskah dinas mengatur penciptaan naskah/arsip."],
+  ["Arsip elektronik adalah arsip yang \u2026", ["Diciptakan, dikelola, dan disimpan dalam format elektronik/digital", "Hanya berupa surat elektronik pribadi", "Tidak memiliki nilai hukum", "Tidak perlu dikelola", "Selalu berupa foto"], 0, "Arsip elektronik dikelola dalam sistem elektronik."],
+  ["Autentisitas arsip elektronik dijaga melalui \u2026", ["Metadata, tanda tangan elektronik, dan sistem yang menjamin keaslian serta integritas arsip", "Pencetakan ulang berkali-kali", "Penggantian nama file", "Penyimpanan di flashdisk pribadi", "Penghapusan metadata"], 0, "Metadata dan TTE menjaga autentisitas arsip elektronik."],
+  ["Sertifikasi Arsiparis bertujuan \u2026", ["Menjamin kompetensi Arsiparis sesuai standar kompetensi kerja", "Menentukan gaji", "Mengangkat pejabat struktural", "Memberi izin usaha", "Menetapkan formasi"], 0, "Sertifikasi menjamin kompetensi profesi."],
+  ["Organisasi profesi Arsiparis Indonesia adalah \u2026", ["Asosiasi Arsiparis Indonesia (AAI)", "Ikatan Pustakawan Indonesia", "Persatuan Guru Indonesia", "Ikatan Akuntan Indonesia", "Asosiasi Auditor Intern"], 0, "AAI adalah organisasi profesi Arsiparis."],
+  ["Kode etik Arsiparis menuntut antara lain \u2026", ["Menjaga kerahasiaan arsip yang bersifat tertutup dan melayani pengguna secara profesional", "Membuka semua arsip kepada siapa pun", "Menjual arsip bernilai sejarah", "Mengabaikan standar kearsipan", "Memusnahkan arsip tanpa prosedur"], 0, "Etika Arsiparis: kerahasiaan dan profesionalisme."],
+  ["Pengawasan kearsipan dilakukan untuk \u2026", ["Memastikan penyelenggaraan kearsipan sesuai peraturan dan standar", "Menghukum masyarakat", "Menentukan anggaran daerah", "Mengawasi pemilu", "Menilai kinerja guru"], 0, "Pengawasan memastikan kepatuhan standar kearsipan."],
+  ["Audit kearsipan menilai \u2026", ["Kesesuaian pengelolaan arsip dengan norma, standar, prosedur, dan kriteria kearsipan", "Laporan keuangan instansi", "Kinerja keuangan daerah", "Kepatuhan pajak", "Mutu pendidikan"], 0, "Audit kearsipan menilai kepatuhan NSPK."],
+  ["Arsip terjaga adalah arsip yang \u2026", ["Berkaitan dengan keberadaan dan kelangsungan hidup bangsa dan negara serta wajib dilindungi", "Disimpan di brankas pribadi", "Bernilai jual tinggi", "Baru diciptakan", "Berupa arsip keuangan"], 0, "Arsip terjaga wajib dilindungi dan dilaporkan ke ANRI."],
+  ["Contoh arsip terjaga antara lain \u2026", ["Naskah proklamasi dan dokumen kependudukan/perbatasan negara", "Surat undangan rapat", "Kuitansi ATK", "Daftar hadir", "Brosur kegiatan"], 0, "Arsip terjaga menyangkut eksistensi bangsa/negara."],
+  ["Sanksi pidana dalam UU Kearsipan dikenakan antara lain atas perbuatan \u2026", ["Memusnahkan arsip di luar prosedur yang sah atau memperjualbelikan arsip negara", "Terlambat mengarsipkan surat", "Salah memberi kode klasifikasi", "Meminjam arsip terlalu lama", "Tidak mengikuti pelatihan"], 0, "Pemusnahan ilegal arsip diancam pidana UU 43/2009."]
+];
+var ARSIP_KHUSUS = [
+  ["Pengelolaan arsip aktif dilakukan oleh \u2026", ["Unit pengolah di lingkungan pencipta arsip", "Lembaga kearsipan nasional", "Museum", "Perpustakaan umum", "Arsip daerah lain"], 0, "Arsip aktif dikelola unit pengolah."],
+  ["Pengelolaan arsip inaktif dilakukan oleh \u2026", ["Unit kearsipan pencipta arsip", "Unit pengolah", "ANRI langsung", "Masyarakat", "Kantor pos"], 0, "Arsip inaktif dikelola unit kearsipan."],
+  ["Pemindahan arsip inaktif dari unit pengolah ke unit kearsipan disertai \u2026", ["Berita acara pemindahan dan daftar arsip yang dipindahkan", "Kuitansi pembayaran", "Surat izin keramaian", "Daftar hadir pegawai", "Foto bersama"], 0, "Pemindahan arsip disertai berita acara dan daftar arsip."],
+  ["Penilaian arsip (appraisal) bertujuan menentukan \u2026", ["Nilai guna dan nasib akhir arsip: musnah atau permanen", "Harga jual arsip", "Warna map arsip", "Jumlah pegawai pengelola", "Lokasi gedung arsip"], 0, "Appraisal menentukan retensi dan nasib akhir."],
+  ["Pemusnahan arsip yang tidak bernilai guna harus \u2026", ["Sesuai JRA, melalui penilaian, persetujuan pejabat berwenang, dan berita acara pemusnahan", "Dilakukan diam-diam", "Atas inisiatif petugas tanpa persetujuan", "Tanpa daftar arsip", "Dengan cara dijual ke pengepul"], 0, "Pemusnahan arsip wajib prosedural dan terdokumentasi."],
+  ["Arsip yang akan dimusnahkan tetapi masih memiliki nilai guna hukum \u2026", ["Tidak boleh dimusnahkan sampai nilai gunanya habis", "Tetap dimusnahkan sesuai jadwal", "Diserahkan ke masyarakat", "Dijual", "Disimpan pribadi petugas"], 0, "Arsip bernilai guna tidak boleh dimusnahkan."],
+  ["Penyerahan arsip statis dilakukan oleh pencipta arsip kepada \u2026", ["Lembaga kearsipan sesuai kewenangannya (ANRI/LKD)", "Perpustakaan nasional", "Museum swasta", "Keluarga pejabat", "Penyimpan barang bekas"], 0, "Arsip statis diserahkan ke lembaga kearsipan."],
+  ["Arsip statis yang diserahkan harus disertai \u2026", ["Daftar arsip dan berita acara serah terima", "Surat keterangan domisili", "Bukti pembayaran", "Daftar pegawai", "Jadwal pameran"], 0, "Penyerahan disertai daftar arsip dan berita acara."],
+  ["Akuisisi arsip statis oleh lembaga kearsipan dilakukan melalui \u2026", ["Penyerahan arsip statis dari pencipta arsip dan/atau perolehan dari pihak lain sesuai ketentuan", "Pembelian bebas di pasar", "Penyitaan tanpa dasar hukum", "Hadiah tanpa dokumentasi", "Pengambilan dari tempat sampah"], 0, "Akuisisi melalui penyerahan dan perolehan sah."],
+  ["Pengolahan arsip statis meliputi \u2026", ["Penataan, pendeskripsian, dan penyusunan sarana temu kembali (inventaris/guide)", "Pemusnahan arsip rusak", "Penjualan arsip duplikat", "Penggandaan tanpa kontrol", "Penyimpanan tanpa daftar"], 0, "Pengolahan: penataan dan deskripsi arsip statis."],
+  ["Deskripsi arsip statis bertujuan \u2026", ["Memberi informasi tentang isi dan konteks arsip agar dapat ditemukan dan dipahami pengguna", "Menentukan harga arsip", "Menghias sampul arsip", "Mengganti isi arsip", "Menyembunyikan arsip"], 0, "Deskripsi memudahkan temu kembali arsip statis."],
+  ["Inventaris arsip adalah sarana temu kembali yang memuat \u2026", ["Uraian arsip statis suatu khazanah secara sistematis", "Daftar barang kantor", "Daftar pegawai", "Jadwal layanan", "Katalog buku perpustakaan"], 0, "Inventaris menguraikan khazanah arsip statis."],
+  ["Preservasi arsip adalah upaya \u2026", ["Melestarikan arsip secara fisik dan informasinya agar tetap dapat digunakan", "Memusnahkan arsip rusak", "Menjual arsip lama", "Menyembunyikan arsip", "Mengubah isi arsip"], 0, "Preservasi menjaga kelestarian fisik dan informasi."],
+  ["Preservasi preventif dilakukan dengan cara \u2026", ["Mengendalikan suhu, kelembapan, cahaya, dan hama di ruang simpan arsip", "Memperbaiki arsip yang sudah rusak berat", "Memfotokopi semua arsip", "Memindahkan arsip ke rumah petugas", "Membuka jendela depo setiap hari"], 0, "Preservasi preventif mengendalikan lingkungan simpan."],
+  ["Suhu dan kelembapan ideal ruang simpan arsip kertas umumnya sekitar \u2026", ["Suhu sejuk stabil dan kelembapan relatif terkendali (sekitar 45\u201355%)", "Suhu panas dan lembap tinggi", "Suhu berubah drastis tiap jam", "Kelembapan 90%", "Tanpa pengendalian sama sekali"], 0, "Lingkungan simpan harus sejuk dan RH terkendali."],
+  ["Musuh utama arsip kertas antara lain \u2026", ["Kelembapan tinggi, jamur, serangga, api, dan air", "Cahaya lampu baca", "Pengguna arsip", "Map arsip", "Rak besi"], 0, "Jamur, hama, api, air merusak arsip."],
+  ["Restorasi arsip adalah \u2026", ["Perbaikan arsip yang rusak agar kembali dapat digunakan dengan tetap menjaga keasliannya", "Pembuatan arsip baru", "Pemusnahan arsip rusak", "Penggantian isi arsip", "Pewarnaan ulang arsip"], 0, "Restorasi memperbaiki kerusakan arsip."],
+  ["Alih media arsip dilakukan untuk \u2026", ["Melestarikan informasi arsip dan memudahkan akses, misalnya digitalisasi arsip statis", "Memusnahkan arsip asli tanpa prosedur", "Menjual salinan arsip", "Mengurangi tanggung jawab pengelola", "Menghindari pendeskripsian"], 0, "Alih media melestarikan dan membuka akses."],
+  ["Layanan arsip statis kepada pengguna dilakukan dengan prinsip \u2026", ["Terbuka untuk publik kecuali arsip yang dinyatakan tertutup sesuai ketentuan", "Hanya untuk pejabat", "Tertutup untuk semua", "Berbayar mahal", "Tanpa pencatatan"], 0, "Arsip statis pada prinsipnya terbuka."],
+  ["Arsip statis yang bersifat tertutup hanya dapat diakses \u2026", ["Setelah jangka waktu tertentu atau dengan izin sesuai ketentuan peraturan", "Kapan saja oleh siapa pun", "Oleh keluarga petugas", "Setelah membayar", "Tidak pernah selamanya"], 0, "Arsip tertutup dibuka setelah masa tertentu/izin."],
+  ["Pemanfaatan arsip statis antara lain untuk \u2026", ["Penelitian, pendidikan, pembuktian hak, dan pengembangan kebudayaan", "Bahan bakar", "Pembungkus barang", "Koleksi pribadi petugas", "Dijual sebagai kertas bekas"], 0, "Arsip statis dimanfaatkan untuk riset dan pembuktian."],
+  ["SOP kearsipan berfungsi \u2026", ["Menstandarkan langkah kerja pengelolaan arsip agar konsisten dan akuntabel", "Menambah birokrasi tanpa guna", "Menggantikan undang-undang", "Menentukan gaji", "Mengatur cuti pegawai"], 0, "SOP menstandarkan prosedur kerja kearsipan."],
+  ["Penilaian kinerja Arsiparis dilakukan berdasarkan \u2026", ["Capaian kinerja dan perilaku kerja sesuai ketentuan jabatan fungsional", "Kedekatan dengan atasan", "Jumlah arsip yang dimusnahkan", "Lama bekerja saja", "Jumlah pelatihan saja"], 0, "Kinerja JF dinilai dari capaian dan perilaku kerja."],
+  ["Angka kredit jabatan fungsional saat ini digantikan pendekatannya dengan \u2026", ["Penilaian kinerja berbasis hasil kerja dan predikat kinerja untuk kenaikan pangkat/jabatan", "Pengumpulan sertifikat sebanyak-banyaknya", "Masa kerja otomatis", "Ujian tertulis tahunan", "Rekomendasi lisan atasan"], 0, "PermenPANRB 1/2023: JF berbasis kinerja."],
+  ["Identifikasi data arsip untuk SIKN meliputi \u2026", ["Pendataan khazanah arsip, pencipta arsip, dan metadata arsip yang akan diintegrasikan", "Pendataan pegawai", "Pendataan aset tanah", "Pendataan kendaraan dinas", "Pendataan tamu"], 0, "Identifikasi data arsip untuk integrasi SIKN."],
+  ["Metadata arsip adalah \u2026", ["Data yang menjelaskan konteks, isi, dan struktur arsip", "Isi arsip itu sendiri", "Sampul arsip", "Nomor rak saja", "Nama petugas"], 0, "Metadata menjelaskan arsip."],
+  ["Pengolahan data arsip untuk SIKN harus memperhatikan \u2026", ["Standar metadata dan interoperabilitas antar sistem kearsipan", "Selera masing-masing instansi", "Format bebas tanpa standar", "Kerahasiaan semua data", "Penghapusan metadata"], 0, "Standar metadata menjamin interoperabilitas."],
+  ["Depo arsip adalah \u2026", ["Gedung/ruang khusus penyimpanan arsip inaktif/statis dengan standar keamanan dan lingkungan", "Gudang barang bekas", "Ruang rapat", "Perpustakaan umum", "Kantor pelayanan"], 0, "Depo arsip memenuhi standar penyimpanan."],
+  ["Sistem penyimpanan arsip aktif yang umum digunakan adalah \u2026", ["Sistem klasifikasi berdasarkan fungsi/kegiatan (subjek)", "Sistem warna map", "Sistem ukuran kertas", "Sistem nama petugas", "Sistem acak"], 0, "Penyimpanan arsip aktif berbasis klasifikasi."],
+  ["Temu kembali arsip yang baik ditandai \u2026", ["Arsip dapat ditemukan dengan cepat dan tepat saat dibutuhkan", "Arsip tersimpan di banyak tempat", "Hanya petugas tertentu yang tahu", "Tidak ada daftar arsip", "Arsip dicampur tanpa berkas"], 0, "Temu kembali cepat dan tepat adalah tujuan pengelolaan."],
+  ["Peminjaman arsip harus dicatat untuk \u2026", ["Mengontrol keberadaan arsip dan memastikan pengembaliannya", "Menentukan tarif sewa", "Menilai kinerja peminjam", "Menghukum peminjam", "Formalitas tanpa guna"], 0, "Pencatatan peminjaman mengontrol arsip."],
+  ["Arsip yang hilang harus \u2026", ["Dilaporkan dan ditelusuri sesuai prosedur, dibuatkan berita acara bila tidak ditemukan", "Diabaikan", "Diganti dengan arsip lain", "Dirahasiakan selamanya", "Dibebankan ke pengguna berikutnya"], 0, "Kehilangan arsip wajib dilaporkan dan ditelusuri."],
+  ["Pengamanan arsip vital dilakukan antara lain dengan \u2026", ["Penyimpanan di tempat aman, duplikasi, dan program arsip vital", "Penyimpanan di meja kerja", "Pembagian ke semua pegawai", "Pemusnahan salinan", "Tanpa pencatatan"], 0, "Arsip vital diamankan dan diduplikasi."],
+  ["Program arsip vital bertujuan \u2026", ["Melindungi arsip yang mutlak diperlukan untuk kelangsungan operasional saat bencana", "Mengumpulkan arsip sejarah", "Memusnahkan arsip lama", "Melayani peneliti", "Menyusun pameran"], 0, "Program arsip vital untuk kesiapsiagaan bencana."],
+  ["Bencana yang mengancam arsip antara lain kebakaran dan banjir; mitigasinya \u2026", ["Sistem deteksi kebakaran, APAR, dan rencana penyelamatan arsip prioritas", "Membiarkan arsip di lantai dasar rawan banjir", "Menyimpan arsip dekat bahan mudah terbakar", "Tanpa jalur evakuasi", "Mengunci depo tanpa kunci cadangan"], 0, "Mitigasi bencana arsip dengan deteksi dan rencana penyelamatan."],
+  ["Penataan arsip inaktif di unit kearsipan menggunakan \u2026", ["Daftar arsip inaktif dan penempatan dalam boks arsip berlabel", "Penumpukan di lantai", "Pencampuran semua tahun", "Tanpa label", "Penyimpanan di rumah petugas"], 0, "Arsip inaktif ditata dalam boks berlabel."],
+  ["Label boks arsip sekurang-kurangnya memuat \u2026", ["Nama pencipta/unit, kode klasifikasi, kurun waktu, dan nomor boks", "Nama petugas saja", "Warna boks", "Harga boks", "Tanggal pembelian boks"], 0, "Label boks memuat identitas arsip."],
+  ["Pengolahan arsip statis yang berasal dari pencipta yang sama disebut satu \u2026", ["Khazanah arsip (fonds)", "Koleksi bebas", "Berkas perkara", "Bundel surat", "Map arsip"], 0, "Fonds adalah keseluruhan arsip satu pencipta."],
+  ["Guide arsip adalah sarana temu kembali yang memuat \u2026", ["Gambaran umum khazanah arsip statis yang dikelola lembaga kearsipan", "Petunjuk wisata", "Jadwal layanan", "Daftar pegawai", "Katalog perpustakaan"], 0, "Guide memberi gambaran umum khazanah."],
+  ["Pameran arsip bertujuan \u2026", ["Memperkenalkan khazanah arsip dan nilai kesejarahannya kepada masyarakat", "Menjual arsip", "Memusnahkan arsip rusak", "Mengganti layanan baca", "Mengumpulkan dana"], 0, "Pameran arsip untuk edukasi publik."],
+  ["Layanan referensi arsip membantu pengguna \u2026", ["Menemukan arsip yang relevan dengan kebutuhan penelitiannya", "Meminjam buku", "Mengurus perizinan", "Menentukan topik skripsi", "Membayar retribusi"], 0, "Layanan referensi membantu penelusuran arsip."],
+  ["Reproduksi arsip statis untuk pengguna dilakukan dengan \u2026", ["Memperhatikan kondisi fisik arsip dan ketentuan hak cipta/ketertutupan", "Memfotokopi arsip rapuh tanpa batas", "Menyerahkan arsip asli", "Tanpa pencatatan", "Berbayar tanpa kuitansi"], 0, "Reproduksi memperhatikan kondisi dan ketentuan."],
+  ["Pengawasan internal pengelolaan arsip dinamis dilakukan oleh \u2026", ["Unit kearsipan dan APIP sesuai kewenangan", "Masyarakat umum", "Media massa", "Lembaga kearsipan daerah lain", "Pengguna arsip"], 0, "Pengawasan internal oleh unit kearsipan/APIP."],
+  ["Pembinaan kearsipan kepada pencipta arsip meliputi \u2026", ["Sosialisasi, bimbingan teknis, dan pendampingan pengelolaan arsip", "Sanksi pidana langsung", "Pengambilalihan semua arsip", "Penetapan formasi pegawai", "Audit keuangan"], 0, "Pembinaan berupa bimtek dan pendampingan."],
+  ["Standar kompetensi Arsiparis mencakup kompetensi \u2026", ["Teknis kearsipan, manajerial, dan sosial kultural", "Hanya teknis", "Hanya manajerial", "Bahasa asing saja", "Komputer saja"], 0, "Kompetensi ASN: teknis, manajerial, sosio-kultural."],
+  ["Hasil kerja minimal Arsiparis Ahli Pertama antara lain \u2026", ["Pengelolaan arsip dinamis/statis dan penyusunan instrumen kearsipan sesuai jenjangnya", "Menetapkan undang-undang", "Memimpin lembaga kearsipan nasional", "Mengadili sengketa arsip", "Menentukan anggaran negara"], 0, "Tugas JF sesuai jenjang jabatan."],
+  ["Instrumen kearsipan yang wajib dimiliki pencipta arsip antara lain \u2026", ["Klasifikasi arsip, JRA, dan sistem klasifikasi keamanan dan akses arsip", "Daftar gaji", "Struktur organisasi saja", "Jadwal rapat", "Daftar inventaris barang"], 0, "Instrumen: klasifikasi, JRA, SKKAA."],
+  ["Sistem klasifikasi keamanan dan akses arsip mengatur \u2026", ["Tingkat kerahasiaan arsip dan siapa yang berhak mengaksesnya", "Harga arsip", "Warna map", "Jadwal pemusnahan", "Jumlah salinan"], 0, "SKKAA mengatur keamanan dan akses arsip."],
+  ["Arsip dengan klasifikasi sangat rahasia hanya dapat diakses \u2026", ["Pejabat yang berwenang sesuai ketentuan", "Semua pegawai", "Masyarakat umum", "Wartawan", "Keluarga pejabat"], 0, "Arsip sangat rahasia terbatas pejabat berwenang."],
+  ["Digitalisasi arsip inaktif/statis harus disertai \u2026", ["Pengendalian mutu hasil pindai dan metadata agar arsip digital dapat dipercaya", "Pemusnahan arsip asli seketika", "Penghapusan daftar arsip", "Penyimpanan tanpa cadangan", "Penggantian isi arsip"], 0, "Digitalisasi perlu QC dan metadata."]
+];
+var ARSIP_FREE = [
+  ["UU Kearsipan adalah \u2026", ["UU No. 43 Tahun 2009", "UU No. 14 Tahun 2008", "UU No. 20 Tahun 2023", "UU No. 25 Tahun 2009", "UU No. 27 Tahun 2022"], 0, "UU 43/2009 tentang Kearsipan."],
+  ["Lembaga kearsipan nasional adalah \u2026", ["ANRI", "Perpusnas", "BKN", "LAN", "KemenPANRB"], 0, "Arsip Nasional Republik Indonesia."],
+  ["Arsip statis adalah arsip yang \u2026", ["Bernilai kesejarahan dan dipermanenkan", "Dipakai setiap hari", "Belum diberkaskan", "Salinan surat", "Di meja kerja"], 0, "Arsip statis bernilai sejarah."],
+  ["Arsip dinamis adalah arsip yang \u2026", ["Digunakan langsung dalam kegiatan pencipta arsip", "Bernilai sejarah", "Di museum", "Tidak bernilai guna", "Hanya elektronik"], 0, "Arsip dinamis masih digunakan."],
+  ["JRA memuat \u2026", ["Jangka simpan dan nasib akhir arsip", "Jadwal piket", "Harga arsip", "Jadwal pameran", "Daftar pegawai"], 0, "Jadwal Retensi Arsip."],
+  ["Penyusutan arsip meliputi \u2026", ["Pemindahan inaktif, pemusnahan, penyerahan statis", "Pembakaran semua arsip", "Penjualan arsip", "Pindah kantor", "Penggandaan"], 0, "Tiga kegiatan penyusutan."],
+  ["UU Keterbukaan Informasi Publik adalah \u2026", ["UU No. 14 Tahun 2008", "UU No. 43 Tahun 2009", "UU No. 20 Tahun 2023", "UU No. 27 Tahun 2022", "UU No. 1 Tahun 2024"], 0, "UU 14/2008 tentang KIP."],
+  ["UU ASN yang berlaku adalah \u2026", ["UU No. 20 Tahun 2023", "UU No. 5 Tahun 2014", "UU No. 43 Tahun 1999", "UU No. 8 Tahun 1974", "UU No. 23 Tahun 2014"], 0, "UU 20/2023 tentang ASN."],
+  ["Asas provenance berarti \u2026", ["Arsip dijaga menurut penciptanya, tidak dicampur", "Arsip urut abjad", "Arsip lama dibuang", "Arsip urut ukuran", "Semua arsip digabung"], 0, "Provenance = asal-usul pencipta."],
+  ["Arsip vital adalah arsip yang \u2026", ["Tidak tergantikan dan vital bagi operasional", "Bernilai sejarah", "Habis retensi", "Boleh dimusnahkan", "Hanya foto"], 0, "Arsip vital tidak tergantikan."],
+  ["Pemusnahan arsip harus \u2026", ["Sesuai JRA dengan persetujuan dan berita acara", "Diam-diam", "Tanpa persetujuan", "Tanpa daftar", "Dijual ke pengepul"], 0, "Pemusnahan wajib prosedural."],
+  ["Arsip statis diserahkan kepada \u2026", ["Lembaga kearsipan sesuai kewenangan", "Perpusnas", "Museum swasta", "Keluarga pejabat", "Pengepul"], 0, "Ke ANRI/LKD."],
+  ["Preservasi arsip adalah upaya \u2026", ["Melestarikan fisik dan informasi arsip", "Memusnahkan arsip rusak", "Menjual arsip", "Menyembunyikan arsip", "Mengubah isi arsip"], 0, "Preservasi menjaga kelestarian."],
+  ["SIKN adalah \u2026", ["Sistem Informasi Kearsipan Nasional", "Sistem kepegawaian", "Sistem pembayaran", "Portal berita", "Aplikasi pengadaan"], 0, "SIKN menghubungkan pengelolaan arsip."],
+  ["Arsip aktif adalah arsip yang \u2026", ["Sering digunakan", "Jarang digunakan", "Bernilai sejarah", "Siap dimusnahkan", "Di depo"], 0, "Frekuensi penggunaan tinggi."],
+  ["Arsip inaktif adalah arsip yang \u2026", ["Frekuensi penggunaannya menurun", "Baru dibuat", "Dipakai tiap hari", "Bernilai vital", "Belum diberkaskan"], 0, "Arsip inaktif jarang dipakai."],
+  ["Klasifikasi arsip adalah \u2026", ["Pengelompokan arsip berdasarkan fungsi/kegiatan", "Penilaian harga", "Pemusnahan arsip", "Pengelompokan warna", "Peminjaman arsip"], 0, "Klasifikasi berbasis fungsi."],
+  ["PP pelaksanaan UU Kearsipan adalah \u2026", ["PP No. 28 Tahun 2012", "PP No. 60 Tahun 2008", "PP No. 11 Tahun 2017", "PP No. 95 Tahun 2018", "PP No. 12 Tahun 2019"], 0, "PP 28/2012."],
+  ["Komisi Informasi bertugas \u2026", ["Mengawasi keterbukaan informasi dan menyelesaikan sengketa informasi", "Mengelola arsip statis", "Mengawasi keuangan", "Menetapkan peraturan", "Mengawasi pemilu"], 0, "Komisi Informasi untuk UU KIP."],
+  ["Metadata arsip adalah \u2026", ["Data yang menjelaskan konteks, isi, dan struktur arsip", "Isi arsip", "Sampul arsip", "Nomor rak", "Nama petugas"], 0, "Metadata menjelaskan arsip."],
+  ["Layanan arsip statis pada prinsipnya \u2026", ["Terbuka untuk publik kecuali yang tertutup", "Hanya pejabat", "Tertutup semua", "Berbayar mahal", "Tanpa pencatatan"], 0, "Arsip statis terbuka."],
+  ["BerAKHLAK adalah \u2026", ["Nilai dasar ASN", "Slogan perpustakaan", "Kode etik wartawan", "Prinsip akuntansi", "Motto TNI"], 0, "Core values ASN."],
+  ["Depo arsip adalah \u2026", ["Ruang khusus penyimpanan arsip berstandar keamanan dan lingkungan", "Gudang bekas", "Ruang rapat", "Perpustakaan", "Kantor pelayanan"], 0, "Depo arsip berstandar."],
+  ["Alih media arsip bertujuan \u2026", ["Melestarikan informasi dan memudahkan akses", "Memusnahkan asli seketika", "Menjual salinan", "Menghindari deskripsi", "Mengurangi tanggung jawab"], 0, "Alih media untuk pelestarian dan akses."]
+];
+var HUMAS_UMUM = [
+  ["Hubungan masyarakat (humas/public relations) pada hakikatnya adalah \u2026", ["Fungsi manajemen yang membangun dan memelihara hubungan baik serta saling pengertian antara organisasi dan publiknya", "Kegiatan menjual produk", "Penyiaran iklan semata", "Pengelolaan keuangan organisasi", "Penegakan hukum"], 0, "Humas adalah fungsi manajemen komunikasi organisasi-publik."],
+  ["Tujuan utama humas pemerintah adalah \u2026", ["Menyampaikan informasi kebijakan, membangun kepercayaan, dan menampung aspirasi masyarakat", "Mencari keuntungan komersial", "Mengendalikan media massa", "Menyembunyikan informasi publik", "Menggantikan peran wartawan"], 0, "Humas pemerintah melayani informasi dan kepercayaan publik."],
+  ["Publik dalam kehumasan adalah \u2026", ["Kelompok masyarakat yang memiliki kepentingan/perhatian terhadap organisasi", "Seluruh penduduk dunia", "Hanya wartawan", "Hanya pegawai organisasi", "Penonton televisi"], 0, "Publik adalah kelompok berkepentingan terhadap organisasi."],
+  ["Publik internal organisasi antara lain \u2026", ["Pegawai, manajemen, dan keluarga pegawai", "Wartawan dan LSM", "Konsumen dan pemasok", "Pemerintah dan DPR", "Masyarakat umum"], 0, "Publik internal berada di dalam organisasi."],
+  ["Publik eksternal organisasi antara lain \u2026", ["Media, masyarakat, pemerintah, dan mitra kerja", "Pegawai dan direksi", "Keluarga pegawai", "Serikat pekerja internal", "Manajemen puncak"], 0, "Publik eksternal berada di luar organisasi."],
+  ["Fungsi humas menurut Cutlip & Center antara lain \u2026", ["Menunjang kegiatan manajemen, membina hubungan harmonis, dan menciptakan komunikasi dua arah", "Menentukan harga produk", "Mengadili sengketa", "Mengelola produksi", "Menetapkan anggaran"], 0, "Humas menunjang manajemen dan komunikasi dua arah."],
+  ["Peran humas sebagai teknisi komunikasi (communication technician) adalah \u2026", ["Melaksanakan tugas teknis seperti menulis siaran pers dan mengelola media", "Menentukan kebijakan organisasi", "Memimpin organisasi", "Mengawasi keuangan", "Menetapkan strategi bisnis"], 0, "Teknisi komunikasi melaksanakan produk komunikasi."],
+  ["Peran humas sebagai penasihat ahli (expert prescriber) adalah \u2026", ["Memberi masukan kepada pimpinan tentang masalah dan solusi komunikasi organisasi", "Menulis berita harian", "Mengoperasikan kamera", "Mengatur jadwal pimpinan", "Mengelola arsip"], 0, "Expert prescriber menasihati pimpinan."],
+  ["Model humas agen pers/publisitas (press agentry) menekankan \u2026", ["Publisitas satu arah untuk memperoleh perhatian media, kebenaran tidak selalu utama", "Komunikasi dua arah yang seimbang", "Riset publik yang mendalam", "Dialog dengan masyarakat", "Kejujuran penuh"], 0, "Model press agentry bersifat satu arah dan propagandistis."],
+  ["Model informasi publik (public information) menekankan \u2026", ["Penyebaran informasi yang benar kepada publik secara satu arah", "Manipulasi opini", "Komunikasi dua arah simetris", "Persuasi ilmiah", "Dialog setara"], 0, "Model informasi publik menyebarluaskan informasi benar."],
+  ["Model dua arah asimetris (two-way asymmetrical) menggunakan \u2026", ["Riset untuk menyusun pesan persuasif yang mengubah perilaku publik demi kepentingan organisasi", "Dialog setara untuk saling menyesuaikan", "Publisitas tanpa riset", "Informasi satu arah", "Propaganda"], 0, "Dua arah asimetris: riset untuk persuasi organisasi."],
+  ["Model dua arah simetris (two-way symmetrical) menekankan \u2026", ["Dialog dan saling pengertian, organisasi dan publik sama-sama menyesuaikan diri", "Publisitas satu arah", "Persuasi sepihak", "Manipulasi media", "Kerahasiaan informasi"], 0, "Dua arah simetris adalah model ideal humas modern."],
+  ["Etika kehumasan menuntut praktisi humas untuk \u2026", ["Jujur, tidak menyesatkan publik, dan menghormati kepentingan publik", "Menyembunyikan fakta merugikan", "Memalsukan data", "Menyerang pribadi wartawan", "Membeli pemberitaan positif"], 0, "Etika humas: kejujuran dan kepentingan publik."],
+  ["Kode etik humas Indonesia antara lain disusun oleh \u2026", ["Perhimpunan Hubungan Masyarakat Indonesia (Perhumas)", "Dewan Pers", "Ikatan Dokter Indonesia", "Persatuan Wartawan Indonesia saja", "Komisi Penyiaran"], 0, "Perhumas menyusun kode etik kehumasan."],
+  ["Praktisi humas yang menyebarkan informasi palsu melanggar prinsip \u2026", ["Kejujuran dan akurasi informasi", "Efisiensi", "Kreativitas", "Kecepatan", "Popularitas"], 0, "Informasi palsu melanggar etika humas."],
+  ["Konflik kepentingan dalam praktik humas harus \u2026", ["Diungkapkan dan dihindari agar tidak merugikan publik/klien", "Disembunyikan", "Dimanfaatkan untuk keuntungan pribadi", "Diabaikan", "Diserahkan ke media"], 0, "Konflik kepentingan wajib diungkapkan/dihindari."],
+  ["Humas pemerintah wajib membuka informasi publik sesuai \u2026", ["UU No. 14 Tahun 2008 tentang Keterbukaan Informasi Publik", "UU Kearsipan", "UU ASN", "UU Pers saja", "Peraturan internal semata"], 0, "Keterbukaan informasi diatur UU 14/2008."],
+  ["Juru bicara (spokesperson) organisasi bertugas \u2026", ["Menyampaikan pernyataan resmi organisasi kepada media dan publik", "Menentukan kebijakan organisasi", "Mengelola keuangan", "Mengadili wartawan", "Menulis undang-undang"], 0, "Juru bicara menyampaikan pernyataan resmi."],
+  ["Ruang lingkup humas pemerintah meliputi \u2026", ["Komunikasi kebijakan, layanan informasi, pengelolaan isu, dan hubungan media", "Penjualan produk negara", "Penegakan hukum pidana", "Pengelolaan BUMN", "Penyelenggaraan pemilu"], 0, "Lingkup humas pemerintah: komunikasi kebijakan dan informasi."],
+  ["Humas dan pemasaran berbeda karena humas berfokus pada \u2026", ["Reputasi dan hubungan dengan publik, bukan penjualan langsung", "Target penjualan", "Harga produk", "Distribusi barang", "Promosi berbayar saja"], 0, "Humas membangun reputasi; pemasaran menjual."],
+  ["Iklan berbeda dari publisitas karena iklan \u2026", ["Berbayar dan isi pesan dikendalikan pengiklan", "Gratis dan dikendalikan media", "Selalu berupa berita", "Tidak memerlukan media", "Ditulis wartawan"], 0, "Iklan berbayar; publisitas diperoleh melalui media."],
+  ["Reputasi organisasi adalah \u2026", ["Penilaian kolektif publik terhadap organisasi berdasarkan pengalaman dan informasi", "Logo organisasi", "Jumlah pegawai", "Besar anggaran", "Usia organisasi"], 0, "Reputasi adalah penilaian publik terhadap organisasi."],
+  ["Citra (image) organisasi adalah \u2026", ["Gambaran/kesan publik terhadap organisasi pada suatu waktu", "Foto gedung kantor", "Logo resmi", "Struktur organisasi", "Visi dan misi"], 0, "Citra adalah kesan publik terhadap organisasi."],
+  ["Kepercayaan publik (public trust) dibangun melalui \u2026", ["Konsistensi antara pernyataan dan tindakan organisasi serta transparansi", "Janji besar tanpa bukti", "Publisitas berlebihan", "Menyembunyikan kesalahan", "Menyerang pengkritik"], 0, "Kepercayaan lahir dari konsistensi dan transparansi."],
+  ["Fungsi humas dalam manajemen krisis adalah \u2026", ["Menyampaikan informasi cepat dan akurat serta memulihkan kepercayaan publik", "Menyembunyikan krisis", "Menyalahkan media", "Menunda pernyataan", "Menghapus pemberitaan"], 0, "Humas mengelola komunikasi krisis."],
+  ["Etika humas melarang praktisi menerima \u2026", ["Suap/gratifikasi untuk memengaruhi pemberitaan atau keputusan", "Undangan konferensi pers", "Data resmi instansi", "Pertanyaan wartawan", "Masukan masyarakat"], 0, "Suap melanggar etika humas dan hukum."],
+  ["Hak jawab dalam UU Pers adalah hak \u2026", ["Seseorang/kelompok untuk menanggapi pemberitaan yang merugikan nama baiknya", "Wartawan menolak sumber", "Media menutup berita", "Pemerintah menyensor pers", "Pembaca berhenti berlangganan"], 0, "Hak jawab diatur UU 40/1999 tentang Pers."],
+  ["UU Pers Indonesia adalah \u2026", ["UU No. 40 Tahun 1999", "UU No. 14 Tahun 2008", "UU No. 32 Tahun 2002", "UU No. 43 Tahun 2009", "UU No. 20 Tahun 2023"], 0, "UU 40/1999 tentang Pers."],
+  ["Kemerdekaan pers dijamin dengan tetap memperhatikan \u2026", ["Kode etik jurnalistik dan kepentingan publik", "Kepentingan pengiklan", "Selera pemilik media", "Perintah pejabat", "Popularitas berita"], 0, "Kemerdekaan pers disertai tanggung jawab etik."],
+  ["Pranata Humas adalah jabatan fungsional yang bertugas \u2026", ["Melakukan kegiatan pelayanan informasi dan kehumasan di instansi pemerintah", "Mengelola keuangan negara", "Menegakkan hukum", "Mengajar di sekolah", "Merawat pasien"], 0, "Pranata Humas adalah JF kehumasan pemerintah."],
+  ["Instansi pembina jabatan fungsional Pranata Humas adalah \u2026", ["Kementerian Komunikasi dan Digital (Komdigi)", "ANRI", "BKN", "Kementerian PANRB saja", "Dewan Pers"], 0, "Pembina JF Pranata Humas adalah Komdigi (dahulu Kominfo)."],
+  ["Komunikasi pemerintahan yang baik bersifat \u2026", ["Terbuka, akurat, cepat, dan mudah dipahami masyarakat", "Rahasia dan teknis", "Satu arah tanpa tanggapan", "Hanya untuk pejabat", "Berbahasa asing"], 0, "Komunikasi pemerintah harus terbuka dan jelas."],
+  ["Disinformasi adalah \u2026", ["Informasi palsu yang disebarkan dengan sengaja untuk menyesatkan", "Kesalahan ketik berita", "Berita yang belum lengkap", "Opini pribadi", "Satire yang jelas"], 0, "Disinformasi disengaja; misinformasi tidak disengaja."],
+  ["Misinformasi berbeda dari disinformasi karena misinformasi \u2026", ["Disebarkan tanpa niat menyesatkan, misalnya karena kekeliruan", "Selalu dibuat pemerintah", "Berupa iklan", "Tidak pernah salah", "Hanya di media sosial"], 0, "Misinformasi tanpa kesengajaan menyesatkan."],
+  ["Hoaks yang merugikan publik harus ditangani humas dengan \u2026", ["Klarifikasi faktual melalui saluran resmi", "Pembiaran", "Ancaman tanpa dasar", "Menutup media sosial instansi", "Membalas hoaks dengan hoaks"], 0, "Klarifikasi faktual menangani hoaks."],
+  ["Etika humas dalam menggunakan media sosial menuntut \u2026", ["Tidak menyebarkan konten menyesatkan dan menghormati privasi pihak lain", "Menggunakan akun palsu untuk memuji instansi", "Menghapus semua kritik", "Menyerang pribadi pengkritik", "Memalsukan testimoni"], 0, "Etika digital humas: jujur dan menghormati privasi."],
+  ["Astroturfing dalam komunikasi publik adalah praktik \u2026", ["Menciptakan kesan dukungan publik yang sebenarnya rekayasa, melanggar etika", "Menanam rumput di kantor", "Kampanye terbuka", "Survei resmi", "Konsultasi publik"], 0, "Astroturfing adalah rekayasa dukungan publik."],
+  ["Transparansi humas pemerintah berarti \u2026", ["Informasi kebijakan dan kinerja dapat diakses publik sesuai ketentuan", "Semua rahasia negara dibuka", "Tidak perlu dokumentasi", "Hanya membuka informasi positif", "Menolak semua permintaan informasi"], 0, "Transparansi sesuai UU KIP."],
+  ["Akuntabilitas komunikasi publik berarti \u2026", ["Humas dapat mempertanggungjawabkan kebenaran informasi yang disampaikan", "Humas bebas menyampaikan apa saja", "Tidak ada koreksi atas kesalahan", "Informasi tanpa sumber", "Menyalahkan wartawan atas kesalahan data"], 0, "Akuntabilitas atas kebenaran informasi."],
+  ["Koreksi atas informasi keliru yang disampaikan humas harus \u2026", ["Segera dilakukan secara terbuka melalui saluran yang sama", "Disembunyikan", "Dilakukan diam-diam", "Menunggu tuntutan hukum", "Menyalahkan masyarakat"], 0, "Koreksi terbuka adalah etika humas."],
+  ["Hubungan media (media relations) bertujuan \u2026", ["Membangun hubungan profesional dan saling percaya dengan wartawan/media", "Mengendalikan isi berita", "Membeli wartawan", "Menyensor pemberitaan", "Menggantikan redaksi"], 0, "Media relations membangun hubungan profesional."],
+  ["Konferensi pers diselenggarakan untuk \u2026", ["Menyampaikan informasi penting dan memberi kesempatan wartawan bertanya langsung", "Mengumumkan promosi jabatan internal", "Rapat koordinasi pegawai", "Pelatihan wartawan", "Menjual produk"], 0, "Konferensi pers untuk informasi penting dan tanya jawab."],
+  ["Siaran pers (press release) adalah \u2026", ["Pernyataan tertulis resmi organisasi untuk disebarluaskan media", "Berita yang ditulis wartawan", "Iklan berbayar", "Surat pribadi pimpinan", "Notulen rapat"], 0, "Siaran pers adalah pernyataan resmi tertulis."],
+  ["Embargo dalam siaran pers berarti \u2026", ["Informasi belum boleh diterbitkan sebelum waktu yang ditentukan", "Informasi dilarang selamanya", "Informasi hanya untuk satu media", "Informasi harus dibayar", "Informasi bersifat rahasia negara"], 0, "Embargo menunda penerbitan sampai waktu tertentu."],
+  ["Off the record dalam wawancara berarti \u2026", ["Informasi tidak untuk dikutip/diterbitkan dengan menyebut sumber", "Informasi wajib diterbitkan", "Wawancara dibatalkan", "Wartawan dilarang bertanya", "Informasi bersifat iklan"], 0, "Off the record tidak untuk dikutip."],
+  ["Etika humas terhadap wartawan menuntut \u2026", ["Perlakuan adil, tidak diskriminatif, dan menghormati independensi redaksi", "Memberi amplop agar berita positif", "Mengancam wartawan kritis", "Hanya melayani media pendukung", "Menuntut berita diubah"], 0, "Humas menghormati independensi pers."],
+  ["Pelayanan informasi publik yang baik ditandai \u2026", ["Cepat, tepat, sederhana, dan berbiaya ringan sesuai UU KIP", "Berbelit dan lama", "Hanya untuk yang dikenal", "Tanpa tanda terima", "Menolak tanpa alasan"], 0, "Pelayanan informasi sesuai standar UU KIP."],
+  ["Pengaduan masyarakat terhadap pelayanan publik di pemerintah pusat dapat disampaikan melalui \u2026", ["SP4N-LAPOR!", "Media sosial pribadi pejabat saja", "Kotak saran tanpa tindak lanjut", "Surat kaleng", "Tidak ada saluran"], 0, "SP4N-LAPOR! adalah sistem pengaduan nasional."],
+  ["Humas internal bertujuan \u2026", ["Membangun komunikasi dan keterlibatan pegawai terhadap organisasi", "Melayani wartawan", "Menjual produk ke pegawai", "Mengawasi pegawai", "Menentukan gaji"], 0, "Humas internal untuk komunikasi pegawai."],
+  ["Komunikasi organisasi yang sehat ditandai \u2026", ["Arus informasi ke bawah, ke atas, dan horizontal berjalan seimbang", "Hanya perintah dari atasan", "Tidak ada umpan balik", "Informasi disembunyikan", "Rumor menjadi sumber utama"], 0, "Komunikasi organisasi seimbang segala arah."]
+];
+var HUMAS_KHUSUS = [
+  ["Manajemen isu (issue management) adalah proses \u2026", ["Mengidentifikasi, menganalisis, dan menangani isu yang dapat memengaruhi organisasi", "Menyembunyikan isu", "Menunggu isu menjadi krisis", "Mengalihkan perhatian publik", "Menghapus pemberitaan"], 0, "Manajemen isu menangani isu sejak dini."],
+  ["Tahap manajemen isu meliputi \u2026", ["Identifikasi isu, analisis, strategi respons, pelaksanaan, dan evaluasi", "Publikasi dan penjualan", "Rekrutmen dan pelatihan", "Penganggaran dan audit", "Produksi dan distribusi"], 0, "Tahapan manajemen isu secara sistematis."],
+  ["Isu yang tidak ditangani dapat berkembang menjadi \u2026", ["Krisis yang merusak reputasi organisasi", "Keuntungan organisasi", "Program kerja baru", "Kebijakan publik", "Berita positif"], 0, "Isu membesar menjadi krisis bila diabaikan."],
+  ["Manajemen komunikasi dalam organisasi mencakup \u2026", ["Perencanaan, pengorganisasian, pelaksanaan, dan evaluasi kegiatan komunikasi", "Hanya pembuatan konten", "Pengelolaan arsip", "Penetapan gaji", "Pengadaan alat komunikasi"], 0, "Manajemen komunikasi mengelola seluruh proses komunikasi."],
+  ["Perencanaan komunikasi yang baik dimulai dari \u2026", ["Analisis situasi dan penetapan tujuan komunikasi yang terukur", "Pembuatan poster", "Pemilihan media termahal", "Penulisan siaran pers", "Konferensi pers"], 0, "Perencanaan dimulai dari analisis situasi dan tujuan."],
+  ["Karakteristik media cetak antara lain \u2026", ["Dapat disimpan, dibaca berulang, dan menyajikan informasi mendalam", "Cepat basi dalam hitungan detik", "Hanya berupa suara", "Interaktif dua arah seketika", "Tidak memerlukan literasi"], 0, "Media cetak mendalam dan dapat disimpan."],
+  ["Karakteristik media elektronik televisi adalah \u2026", ["Audio-visual, menjangkau luas, dan berdampak emosional kuat", "Hanya teks", "Tidak dapat disiarkan langsung", "Hanya untuk pembaca", "Tanpa gambar bergerak"], 0, "TV bersifat audio-visual dan luas jangkauannya."],
+  ["Karakteristik radio sebagai media adalah \u2026", ["Auditif, cepat, dan dapat didengar sambil beraktivitas", "Visual penuh", "Memerlukan layar", "Hanya teks", "Tidak menjangkau daerah terpencil"], 0, "Radio auditif dan cepat."],
+  ["Media baru (new media) ditandai oleh \u2026", ["Digital, interaktif, dan berbasis internet seperti media sosial dan portal berita daring", "Cetak di kertas", "Siaran analog saja", "Satu arah tanpa umpan balik", "Tanpa teknologi"], 0, "Media baru digital dan interaktif."],
+  ["Keunggulan media sosial bagi humas pemerintah adalah \u2026", ["Interaksi langsung dan cepat dengan masyarakat", "Tidak ada risiko disinformasi", "Tidak perlu verifikasi", "Menjangkau semua orang tanpa kecuali", "Menggantikan semua media lain"], 0, "Media sosial interaktif dan cepat."],
+  ["Risiko penggunaan media sosial oleh instansi antara lain \u2026", ["Penyebaran hoaks, komentar negatif, dan krisis yang menyebar cepat", "Biaya kertas tinggi", "Keterbatasan ruang", "Jadwal terbit lambat", "Tidak ada umpan balik"], 0, "Risiko media sosial: hoaks dan krisis cepat."],
+  ["Komunikasi massa adalah komunikasi yang \u2026", ["Ditujukan kepada khalayak luas, heterogen, dan anonim melalui media massa", "Antara dua orang tatap muka", "Dalam kelompok kecil", "Di dalam organisasi saja", "Tanpa media"], 0, "Komunikasi massa untuk khalayak luas melalui media."],
+  ["Fungsi media massa menurut Lasswell antara lain \u2026", ["Pengawasan lingkungan, korelasi, dan transmisi warisan sosial", "Menjual produk saja", "Menghibur tanpa informasi", "Menentukan kebijakan", "Mengadili perkara"], 0, "Fungsi media: surveillance, correlation, transmission."],
+  ["Teori agenda setting menyatakan media \u2026", ["Memengaruhi isu apa yang dianggap penting oleh publik", "Menentukan pendapat publik sepenuhnya", "Tidak berpengaruh sama sekali", "Hanya menghibur", "Mengendalikan pemerintah"], 0, "Media menetapkan agenda isu publik."],
+  ["Teori jarum hipodermik (peluru) menganggap media \u2026", ["Berpengaruh langsung dan kuat kepada khalayak yang pasif", "Tidak berpengaruh", "Hanya berpengaruh lewat pemimpin opini", "Berpengaruh selektif", "Ditolak khalayak"], 0, "Teori peluru: pengaruh media langsung dan kuat."],
+  ["Teori aliran dua tahap (two-step flow) menyatakan pesan media \u2026", ["Mengalir melalui pemimpin opini sebelum memengaruhi khalayak luas", "Langsung mengubah semua orang", "Tidak pernah sampai ke publik", "Hanya untuk elite", "Berhenti di redaksi"], 0, "Two-step flow melalui opinion leader."],
+  ["Teori uses and gratifications menekankan \u2026", ["Khalayak aktif memilih media untuk memenuhi kebutuhannya", "Khalayak pasif menerima pesan", "Media menentukan segalanya", "Efek media selalu negatif", "Tidak ada kebutuhan khalayak"], 0, "Khalayak aktif menggunakan media."],
+  ["Model komunikasi Shannon-Weaver memuat unsur \u2026", ["Sumber, pemancar, saluran, penerima, tujuan, dan gangguan (noise)", "Hanya pengirim dan penerima", "Media dan iklan", "Publik dan pemerintah", "Berita dan opini"], 0, "Model Shannon-Weaver bersifat teknis-linear."],
+  ["Model komunikasi Lasswell dirumuskan sebagai \u2026", ["Who says what in which channel to whom with what effect", "Sumber-pesan-media-penerima saja", "Komunikasi tanpa efek", "Dialog dua arah", "Komunikasi kelompok"], 0, "Formula Lasswell: siapa berkata apa lewat saluran apa kepada siapa dengan efek apa."],
+  ["Noise dalam komunikasi adalah \u2026", ["Gangguan yang menghambat penyampaian/pemahaman pesan", "Suara musik latar", "Umpan balik positif", "Saluran komunikasi", "Pesan utama"], 0, "Noise adalah gangguan komunikasi."],
+  ["Umpan balik (feedback) dalam komunikasi berfungsi \u2026", ["Mengetahui respons penerima dan menyesuaikan pesan berikutnya", "Mengakhiri komunikasi", "Mengganti saluran", "Menyembunyikan pesan", "Menambah gangguan"], 0, "Feedback menunjukkan respons penerima."],
+  ["Publisitas adalah \u2026", ["Penyebarluasan informasi tentang organisasi melalui media tanpa membayar ruang/waktu media", "Iklan berbayar", "Promosi penjualan", "Sponsor acara", "Penjualan langsung"], 0, "Publisitas diperoleh, bukan dibeli."],
+  ["Nilai berita (news value) antara lain \u2026", ["Aktualitas, kedekatan, dampak, ketokohan, dan keunikan", "Harga iklan", "Jumlah halaman", "Warna kertas", "Nama percetakan"], 0, "Nilai berita menentukan kelayakan pemberitaan."],
+  ["Penulisan siaran pers yang baik menggunakan struktur \u2026", ["Piramida terbalik: informasi terpenting di awal", "Kronologi panjang", "Kesimpulan di akhir saja", "Tanpa judul", "Bahasa berbelit"], 0, "Piramida terbalik untuk siaran pers."],
+  ["Unsur 5W+1H dalam penulisan berita adalah \u2026", ["What, Who, When, Where, Why, dan How", "Who, What, Where saja", "When dan Where saja", "Why dan How saja", "What dan Who saja"], 0, "5W+1H unsur kelengkapan berita."],
+  ["Lead atau teras berita berfungsi \u2026", ["Merangkum inti berita dalam paragraf pertama", "Menutup berita", "Memuat latar belakang panjang", "Menyebut sumber pustaka", "Berisi opini penulis"], 0, "Lead merangkum inti berita."],
+  ["Penulisan kehumasan untuk media sosial sebaiknya \u2026", ["Singkat, jelas, menarik, dan menyertakan ajakan/tindak lanjut yang tepat", "Panjang seperti laporan", "Penuh istilah teknis", "Tanpa konteks", "Menyalin siaran pers utuh"], 0, "Konten media sosial singkat dan jelas."],
+  ["Kegiatan humas antara lain \u2026", ["Konferensi pers, kunjungan media, pameran, dan layanan informasi publik", "Audit keuangan", "Rekrutmen pegawai", "Pengadaan barang", "Penegakan hukum"], 0, "Kegiatan humas bersifat komunikasi dan informasi."],
+  ["Media gathering bertujuan \u2026", ["Mempererat hubungan dan menyampaikan informasi kepada wartawan secara informal", "Menentukan isi berita", "Membeli pemberitaan", "Melatih wartawan menulis", "Mengganti konferensi pers selamanya"], 0, "Media gathering mempererat hubungan media."],
+  ["Kunjungan pers (press tour) bertujuan \u2026", ["Memberi wartawan pengalaman langsung melihat program/fasilitas organisasi", "Liburan wartawan", "Menghindari pertanyaan kritis", "Menjual produk", "Mengumpulkan iklan"], 0, "Press tour memberi pengalaman langsung."],
+  ["Komunikasi organisasi formal ditandai \u2026", ["Mengikuti struktur dan saluran resmi organisasi", "Rumor antarpegawai", "Obrolan santai", "Media sosial pribadi", "Tanpa aturan"], 0, "Komunikasi formal melalui saluran resmi."],
+  ["Komunikasi informal dalam organisasi contohnya \u2026", ["Obrolan antarpegawai di luar saluran resmi (grapevine)", "Surat keputusan", "Memo resmi", "Rapat pimpinan", "Laporan tahunan"], 0, "Grapevine adalah komunikasi informal."],
+  ["Komunikasi ke atas (upward communication) contohnya \u2026", ["Laporan dan masukan pegawai kepada pimpinan", "Perintah pimpinan kepada bawahan", "Koordinasi antarbagian setingkat", "Pengumuman kepada publik", "Iklan layanan masyarakat"], 0, "Komunikasi ke atas dari bawahan ke pimpinan."],
+  ["Komunikasi interpersonal yang efektif ditandai \u2026", ["Empati, keterbukaan, dan kemampuan mendengarkan aktif", "Mendominasi pembicaraan", "Mengabaikan lawan bicara", "Menyerang pribadi", "Tanpa umpan balik"], 0, "Empati dan mendengarkan aktif kunci interpersonal."],
+  ["Mendengarkan aktif (active listening) berarti \u2026", ["Memperhatikan, memahami, dan menanggapi pesan lawan bicara secara sungguh-sungguh", "Diam tanpa respons", "Menyiapkan bantahan", "Mengalihkan topik", "Memotong pembicaraan"], 0, "Active listening memahami lawan bicara."],
+  ["Komunikasi nonverbal meliputi \u2026", ["Bahasa tubuh, ekspresi wajah, intonasi, dan penampilan", "Tulisan resmi", "Siaran pers", "Pidato tertulis", "Surat elektronik"], 0, "Nonverbal: gestur, ekspresi, intonasi."],
+  ["Metode penelitian komunikasi kuantitatif contohnya \u2026", ["Survei dan analisis isi dengan pengukuran statistik", "Wawancara mendalam", "Observasi partisipan", "Studi kasus kualitatif", "Diskusi kelompok terarah"], 0, "Kuantitatif: survei dan analisis isi."],
+  ["Analisis isi (content analysis) digunakan untuk \u2026", ["Mengukur secara sistematis isi pesan media, misalnya kecenderungan pemberitaan", "Menilai kinerja pegawai", "Menghitung anggaran iklan", "Menentukan harga media", "Mengawasi wartawan"], 0, "Analisis isi mengukur isi pesan media."],
+  ["Survei kepuasan masyarakat terhadap layanan informasi berguna untuk \u2026", ["Mengetahui penilaian publik dan memperbaiki layanan", "Menentukan gaji pegawai", "Mengganti audit keuangan", "Menilai wartawan", "Menetapkan peraturan"], 0, "Survei kepuasan untuk perbaikan layanan."],
+  ["Focus group discussion (FGD) adalah metode \u2026", ["Diskusi kelompok terarah untuk menggali pandangan mendalam peserta", "Survei massal", "Eksperimen laboratorium", "Analisis statistik", "Observasi diam-diam"], 0, "FGD menggali pandangan secara mendalam."],
+  ["Audit komunikasi adalah \u2026", ["Penilaian sistematis atas efektivitas komunikasi organisasi untuk perbaikan", "Audit laporan keuangan", "Pemeriksaan arsip", "Penilaian kinerja individu", "Pengawasan media"], 0, "Audit komunikasi menilai efektivitas komunikasi."],
+  ["Hasil audit komunikasi digunakan untuk \u2026", ["Memperbaiki strategi, saluran, dan pesan komunikasi organisasi", "Menghukum pegawai", "Menentukan anggaran iklan semata", "Menutup unit humas", "Mengganti pimpinan"], 0, "Audit komunikasi untuk perbaikan strategi."],
+  ["Evaluasi kegiatan humas dapat diukur melalui \u2026", ["Jangkauan media, perubahan pengetahuan/sikap publik, dan kepuasan layanan informasi", "Jumlah siaran pers saja", "Besar anggaran habis", "Jumlah pegawai humas", "Lama kegiatan berlangsung"], 0, "Evaluasi humas mengukur output dan outcome."],
+  ["Media monitoring bertujuan \u2026", ["Memantau pemberitaan dan percakapan publik tentang organisasi/isu", "Mengendalikan redaksi media", "Menghapus berita negatif", "Membeli ruang iklan", "Menilai wartawan"], 0, "Media monitoring memantau pemberitaan."],
+  ["Kliping berita berguna untuk \u2026", ["Dokumentasi dan analisis kecenderungan pemberitaan tentang organisasi", "Bahan bakar", "Pembungkus", "Koleksi pribadi", "Mengganti laporan resmi"], 0, "Kliping untuk dokumentasi dan analisis."],
+  ["Strategi komunikasi krisis yang tepat adalah \u2026", ["Satu pintu juru bicara, informasi cepat-akurat, dan empati kepada korban/publik", "Semua pejabat berbicara berbeda", "Menunda pernyataan berhari-hari", "Menyalahkan publik", "Menutup akses media"], 0, "Komunikasi krisis satu pintu dan empatik."],
+  ["Holding statement dalam krisis adalah \u2026", ["Pernyataan awal singkat untuk mengakui kejadian sambil menunggu informasi lengkap", "Pernyataan final penyelidikan", "Siaran pers promosi", "Permintaan maaf tanpa fakta", "Pengumuman libur"], 0, "Holding statement adalah pernyataan awal krisis."],
+  ["Komunikasi persuasif bertujuan \u2026", ["Memengaruhi sikap dan perilaku khalayak melalui pesan yang meyakinkan", "Memaksa khalayak", "Menghibur semata", "Menyembunyikan informasi", "Menentukan peraturan"], 0, "Persuasi memengaruhi sikap/perilaku."],
+  ["Kredibilitas komunikator ditentukan oleh \u2026", ["Keahlian, kejujuran, dan daya tarik sumber pesan", "Jabatan semata", "Kekayaan", "Popularitas", "Usia"], 0, "Kredibilitas: expertise, trustworthiness, attractiveness."],
+  ["Segmentasi khalayak dalam perencanaan komunikasi bertujuan \u2026", ["Menyesuaikan pesan dan saluran dengan karakteristik tiap kelompok sasaran", "Membatasi informasi", "Mengurangi biaya semata", "Menyamaratakan semua publik", "Menghindari media"], 0, "Segmentasi menyesuaikan pesan dengan sasaran."]
+];
+var HUMAS_FREE = [
+  ["Humas adalah fungsi manajemen untuk \u2026", ["Membangun hubungan baik dan saling pengertian organisasi dengan publiknya", "Menjual produk", "Mengelola keuangan", "Menegakkan hukum", "Mengiklankan barang"], 0, "Humas membangun hubungan organisasi-publik."],
+  ["Publik internal contohnya \u2026", ["Pegawai dan manajemen", "Wartawan", "Konsumen", "LSM", "Pemerintah"], 0, "Publik internal di dalam organisasi."],
+  ["Model humas dua arah simetris menekankan \u2026", ["Dialog dan saling pengertian", "Publisitas satu arah", "Propaganda", "Persuasi sepihak", "Kerahasiaan"], 0, "Model ideal humas modern."],
+  ["Etika humas menuntut \u2026", ["Kejujuran dan tidak menyesatkan publik", "Menyembunyikan fakta", "Memalsukan data", "Membeli berita", "Menyerang wartawan"], 0, "Kejujuran adalah etika humas."],
+  ["Siaran pers adalah \u2026", ["Pernyataan tertulis resmi organisasi untuk media", "Berita wartawan", "Iklan berbayar", "Surat pribadi", "Notulen"], 0, "Siaran pers pernyataan resmi."],
+  ["Konferensi pers bertujuan \u2026", ["Menyampaikan informasi penting dan tanya jawab dengan wartawan", "Rapat pegawai", "Menjual produk", "Melatih wartawan", "Mengumumkan cuti"], 0, "Konferensi pers untuk media."],
+  ["UU Pers adalah \u2026", ["UU No. 40 Tahun 1999", "UU No. 14 Tahun 2008", "UU No. 32 Tahun 2002", "UU No. 43 Tahun 2009", "UU No. 20 Tahun 2023"], 0, "UU 40/1999 tentang Pers."],
+  ["Hak jawab adalah hak untuk \u2026", ["Menanggapi pemberitaan yang merugikan nama baik", "Menyensor pers", "Menolak wartawan", "Menutup media", "Berhenti berlangganan"], 0, "Hak jawab diatur UU Pers."],
+  ["Media baru ditandai \u2026", ["Digital, interaktif, berbasis internet", "Cetak kertas", "Analog saja", "Satu arah", "Tanpa teknologi"], 0, "Media baru digital interaktif."],
+  ["Komunikasi massa ditujukan kepada \u2026", ["Khalayak luas melalui media massa", "Dua orang", "Kelompok kecil", "Pegawai saja", "Tanpa media"], 0, "Komunikasi massa untuk khalayak luas."],
+  ["Teori agenda setting menyatakan media memengaruhi \u2026", ["Isu yang dianggap penting publik", "Pendapat sepenuhnya", "Pemerintah", "Harga barang", "Cuaca"], 0, "Media menetapkan agenda isu."],
+  ["Publisitas adalah penyebaran informasi melalui media \u2026", ["Tanpa membayar ruang/waktu media", "Dengan iklan berbayar", "Lewat sponsor", "Penjualan langsung", "Promosi harga"], 0, "Publisitas diperoleh, bukan dibeli."],
+  ["Struktur penulisan siaran pers adalah \u2026", ["Piramida terbalik", "Kronologi panjang", "Kesimpulan di akhir", "Tanpa judul", "Berbelit"], 0, "Informasi terpenting di awal."],
+  ["5W+1H meliputi \u2026", ["What, Who, When, Where, Why, How", "Who dan What saja", "When dan Where saja", "Why saja", "How saja"], 0, "Unsur kelengkapan berita."],
+  ["Manajemen isu bertujuan \u2026", ["Menangani isu sebelum menjadi krisis", "Menyembunyikan isu", "Menunggu krisis", "Mengalihkan perhatian", "Menghapus berita"], 0, "Manajemen isu sejak dini."],
+  ["Audit komunikasi menilai \u2026", ["Efektivitas komunikasi organisasi", "Laporan keuangan", "Arsip", "Kinerja individu", "Media massa"], 0, "Audit komunikasi untuk perbaikan."],
+  ["Disinformasi adalah informasi palsu yang \u2026", ["Disebarkan dengan sengaja untuk menyesatkan", "Salah ketik", "Belum lengkap", "Opini pribadi", "Satire jelas"], 0, "Disinformasi disengaja."],
+  ["Juru bicara bertugas \u2026", ["Menyampaikan pernyataan resmi organisasi", "Menentukan kebijakan", "Mengelola keuangan", "Menulis UU", "Mengadili wartawan"], 0, "Juru bicara menyampaikan pernyataan resmi."],
+  ["Reputasi organisasi adalah \u2026", ["Penilaian kolektif publik terhadap organisasi", "Logo", "Jumlah pegawai", "Anggaran", "Usia organisasi"], 0, "Reputasi adalah penilaian publik."],
+  ["Analisis isi digunakan untuk \u2026", ["Mengukur isi pesan media secara sistematis", "Menilai pegawai", "Menghitung iklan", "Menentukan harga", "Mengawasi wartawan"], 0, "Analisis isi pesan media."],
+  ["Komunikasi nonverbal meliputi \u2026", ["Bahasa tubuh dan ekspresi wajah", "Siaran pers", "Surat resmi", "Pidato tertulis", "Email"], 0, "Nonverbal: gestur dan ekspresi."],
+  ["Media monitoring bertujuan \u2026", ["Memantau pemberitaan tentang organisasi/isu", "Mengendalikan redaksi", "Menghapus berita", "Membeli iklan", "Menilai wartawan"], 0, "Memantau pemberitaan."],
+  ["SP4N-LAPOR! adalah \u2026", ["Sistem pengaduan pelayanan publik nasional", "Aplikasi arsip", "Portal berita", "Sistem keuangan", "Aplikasi pemilu"], 0, "Pengaduan layanan publik."],
+  ["Kredibilitas komunikator ditentukan \u2026", ["Keahlian dan kejujuran sumber", "Jabatan semata", "Kekayaan", "Popularitas", "Usia"], 0, "Expertise dan trustworthiness."]
+];
+var ADMINKES_UMUM = [
+  ["Undang-undang tentang Kesehatan yang berlaku saat ini adalah \u2026", ["UU No. 17 Tahun 2023", "UU No. 36 Tahun 2009", "UU No. 44 Tahun 2009", "UU No. 36 Tahun 2014", "UU No. 40 Tahun 2004"], 0, "UU 17/2023 tentang Kesehatan (omnibus kesehatan)."],
+  ["UU No. 20 Tahun 2023 mengatur tentang \u2026", ["Aparatur Sipil Negara", "Kesehatan", "Kearsipan", "Pelayanan Publik", "Keuangan Negara"], 0, "UU 20/2023 tentang ASN."],
+  ["Jabatan fungsional diatur antara lain dalam \u2026", ["PermenPANRB No. 1 Tahun 2023 tentang Jabatan Fungsional", "PP No. 60 Tahun 2008", "UU No. 14 Tahun 2008", "PP No. 28 Tahun 2012", "UU No. 25 Tahun 2009"], 0, "PermenPANRB 1/2023 mengatur jabatan fungsional."],
+  ["Administrator Kesehatan (Adminkes) adalah jabatan fungsional yang bertugas \u2026", ["Melakukan kegiatan pelayanan administrasi kesehatan dan analisis kebijakan kesehatan", "Memberi pelayanan medis langsung", "Mengelola keuangan negara", "Mengajar di sekolah kesehatan saja", "Menegakkan hukum kesehatan"], 0, "Adminkes fokus administrasi dan kebijakan kesehatan."],
+  ["Kementerian Kesehatan dipimpin oleh \u2026", ["Menteri Kesehatan", "Direktur Jenderal", "Kepala Badan", "Sekretaris Jenderal", "Inspektur Jenderal"], 0, "Kemenkes dipimpin Menteri Kesehatan."],
+  ["Struktur organisasi Kementerian Kesehatan antara lain terdiri atas \u2026", ["Sekretariat Jenderal, Direktorat Jenderal, Inspektorat Jenderal, dan Badan Kebijakan Pembangunan Kesehatan", "Hanya rumah sakit vertikal", "Dinas kesehatan provinsi", "Puskesmas dan posyandu", "BPJS Kesehatan"], 0, "Unit utama Kemenkes sesuai Perpres/Permenkes organisasi."],
+  ["BPJS Kesehatan adalah badan hukum publik yang menyelenggarakan \u2026", ["Jaminan Kesehatan Nasional (JKN)", "Pelayanan rumah sakit", "Pengawasan obat", "Pendidikan tenaga kesehatan", "Akreditasi fasyankes"], 0, "BPJS Kesehatan menyelenggarakan JKN."],
+  ["UU yang mengatur Sistem Jaminan Sosial Nasional adalah \u2026", ["UU No. 40 Tahun 2004", "UU No. 24 Tahun 2011", "UU No. 17 Tahun 2023", "UU No. 20 Tahun 2023", "UU No. 25 Tahun 2009"], 0, "UU 40/2004 tentang SJSN; UU 24/2011 tentang BPJS."],
+  ["Fasilitas pelayanan kesehatan (fasyankes) meliputi \u2026", ["Puskesmas, klinik, rumah sakit, dan fasilitas kesehatan lainnya", "Hanya rumah sakit", "Apotek saja", "Kantor dinas kesehatan", "Sekolah kesehatan"], 0, "Fasyankes mencakup berbagai tingkat fasilitas."],
+  ["Puskesmas adalah fasilitas pelayanan kesehatan tingkat \u2026", ["Pertama yang menyelenggarakan upaya kesehatan masyarakat dan perseorangan di wilayah kerjanya", "Rujukan tertinggi", "Khusus bedah", "Hanya untuk rawat inap", "Swasta semata"], 0, "Puskesmas adalah FKTP milik pemerintah daerah."],
+  ["Sistem rujukan pelayanan kesehatan berjenjang bertujuan \u2026", ["Memastikan pasien ditangani sesuai tingkat kebutuhan dan kompetensi fasilitas", "Memperlama pengobatan", "Mengurangi peran puskesmas", "Mengarahkan semua pasien ke rumah sakit besar", "Menambah biaya pasien"], 0, "Rujukan berjenjang sesuai kebutuhan medis."],
+  ["Upaya kesehatan masyarakat (UKM) contohnya \u2026", ["Promosi kesehatan, imunisasi, dan pengendalian penyakit menular", "Operasi bedah", "Rawat inap intensif", "Pemeriksaan laboratorium klinik saja", "Resep obat"], 0, "UKM berorientasi masyarakat/populasi."],
+  ["Upaya kesehatan perseorangan (UKP) contohnya \u2026", ["Pengobatan dan perawatan pasien di fasilitas kesehatan", "Kampanye cuci tangan", "Penyemprotan nyamuk massal", "Penyuluhan gizi masyarakat", "Pengawasan air bersih"], 0, "UKP berorientasi individu pasien."],
+  ["Tata kelola kesehatan yang baik (good health governance) menekankan \u2026", ["Transparansi, akuntabilitas, partisipasi, dan efektivitas pengelolaan kesehatan", "Kerahasiaan anggaran", "Sentralisasi tanpa daerah", "Dominasi swasta", "Tanpa pengawasan"], 0, "Good governance dalam kesehatan."],
+  ["Desentralisasi bidang kesehatan berarti \u2026", ["Pemerintah daerah menyelenggarakan urusan kesehatan sesuai kewenangan yang dibagi", "Pusat menangani semua layanan", "Daerah bebas tanpa standar nasional", "Swasta mengambil alih layanan", "Tidak ada peran Kemenkes"], 0, "Urusan kesehatan dibagi pusat-daerah."],
+  ["Standar Pelayanan Minimal (SPM) bidang kesehatan adalah \u2026", ["Ketentuan jenis dan mutu pelayanan dasar yang wajib disediakan pemerintah daerah", "Target keuntungan rumah sakit", "Standar gaji tenaga kesehatan", "Standar bangunan kantor", "Standar akreditasi internasional"], 0, "SPM adalah pelayanan dasar wajib daerah."],
+  ["Kebijakan transformasi kesehatan Indonesia berfokus antara lain pada \u2026", ["Layanan primer, layanan rujukan, ketahanan kesehatan, pembiayaan, SDM, dan teknologi kesehatan", "Pembangunan gedung semata", "Privatisasi semua rumah sakit", "Penghapusan puskesmas", "Pembatasan imunisasi"], 0, "Enam pilar transformasi kesehatan."],
+  ["Gerakan Masyarakat Hidup Sehat (GERMAS) bertujuan \u2026", ["Membudayakan perilaku hidup sehat dan meninggalkan kebiasaan tidak sehat", "Membangun rumah sakit", "Menambah jumlah dokter", "Mengimpor obat", "Menetapkan tarif layanan"], 0, "GERMAS membudayakan hidup sehat."],
+  ["Program Indonesia Sehat dengan Pendekatan Keluarga (PIS-PK) menekankan \u2026", ["Kunjungan keluarga dan intervensi berdasarkan indikator kesehatan keluarga", "Pembangunan gedung puskesmas", "Penambahan ambulans", "Digitalisasi rekam medis saja", "Pelatihan dokter spesialis"], 0, "PIS-PK berbasis kunjungan keluarga."],
+  ["Stunting adalah kondisi \u2026", ["Gagal tumbuh pada anak akibat kekurangan gizi kronis, ditandai tinggi badan di bawah standar usianya", "Kelebihan berat badan anak", "Penyakit menular", "Kekurangan vitamin sesaat", "Gangguan penglihatan"], 0, "Stunting adalah gagal tumbuh kronis."],
+  ["Imunisasi bertujuan \u2026", ["Memberi kekebalan terhadap penyakit menular tertentu", "Mengobati penyakit yang sudah parah", "Menggantikan gizi seimbang", "Menambah berat badan", "Mencegah semua penyakit"], 0, "Imunisasi memberi kekebalan spesifik."],
+  ["Surveilans epidemiologi adalah \u2026", ["Pengamatan sistematis dan terus-menerus terhadap penyakit dan faktor risikonya untuk tindakan pengendalian", "Pengobatan pasien", "Penelitian laboratorium saja", "Kampanye kesehatan", "Audit keuangan"], 0, "Surveilans memantau penyakit untuk pengendalian."],
+  ["Kejadian luar biasa (KLB) penyakit adalah \u2026", ["Timbulnya kejadian kesakitan/kematian yang bermakna secara epidemiologi pada suatu daerah dalam kurun waktu tertentu", "Penyakit biasa musiman", "Kecelakaan lalu lintas", "Bencana alam", "Kekurangan obat"], 0, "KLB adalah peningkatan kasus bermakna epidemiologis."],
+  ["Wabah ditetapkan oleh \u2026", ["Menteri Kesehatan sesuai ketentuan peraturan perundang-undangan", "Kepala puskesmas", "Direktur rumah sakit", "Kepala dinas provinsi saja", "BPJS Kesehatan"], 0, "Penetapan wabah oleh Menteri Kesehatan."],
+  ["Tenaga kesehatan menurut UU 17/2023 antara lain \u2026", ["Dokter, perawat, bidan, apoteker, dan tenaga kesehatan lainnya yang memenuhi kualifikasi", "Hanya dokter", "Pegawai administrasi rumah sakit", "Petugas kebersihan", "Sopir ambulans"], 0, "Tenaga kesehatan memenuhi kualifikasi pendidikan bidang kesehatan."],
+  ["STR (Surat Tanda Registrasi) adalah bukti \u2026", ["Registrasi tenaga medis/kesehatan yang telah memenuhi syarat untuk menjalankan praktik", "Izin mendirikan rumah sakit", "Sertifikat akreditasi", "Izin edar obat", "Kartu peserta JKN"], 0, "STR adalah bukti registrasi tenaga kesehatan."],
+  ["SIP (Surat Izin Praktik) diterbitkan untuk \u2026", ["Tenaga medis/kesehatan yang akan menjalankan praktik di fasilitas kesehatan tertentu", "Mendirikan apotek", "Mengimpor alat kesehatan", "Membuka klinik tanpa tenaga kesehatan", "Menjual obat bebas"], 0, "SIP adalah izin praktik di fasyankes tertentu."],
+  ["Konsil Kesehatan Indonesia bertugas antara lain \u2026", ["Mengatur registrasi, pendidikan profesi, dan disiplin tenaga medis/kesehatan sesuai UU 17/2023", "Mengelola rumah sakit", "Menetapkan tarif JKN", "Mengawasi obat dan makanan", "Menyelenggarakan imunisasi"], 0, "Konsil Kesehatan Indonesia menurut UU 17/2023."],
+  ["BPOM bertugas \u2026", ["Mengawasi obat dan makanan yang beredar di Indonesia", "Mengelola puskesmas", "Menetapkan kurikulum kedokteran", "Menyelenggarakan JKN", "Mengakreditasi rumah sakit"], 0, "BPOM mengawasi obat dan makanan."],
+  ["Pembiayaan kesehatan bersumber dari \u2026", ["APBN, APBD, JKN, dan masyarakat/swasta", "Hanya APBN", "Hanya iuran peserta", "Hanya donor asing", "Hanya rumah sakit"], 0, "Pembiayaan kesehatan multisumber."],
+  ["Dana Alokasi Khusus (DAK) bidang kesehatan digunakan untuk \u2026", ["Mendukung pendanaan kegiatan kesehatan tertentu di daerah sesuai prioritas nasional", "Gaji pegawai pusat", "Pembangunan kantor kementerian", "Promosi wisata", "Subsidi bahan bakar"], 0, "DAK kesehatan untuk kegiatan prioritas daerah."],
+  ["Bantuan Operasional Kesehatan (BOK) diberikan untuk \u2026", ["Mendukung operasional upaya kesehatan masyarakat di puskesmas dan dinas kesehatan", "Membangun rumah sakit swasta", "Membayar utang daerah", "Pengadaan kendaraan dinas", "Pelatihan di luar negeri"], 0, "BOK mendukung operasional UKM."],
+  ["Sistem informasi kesehatan bertujuan \u2026", ["Menyediakan data dan informasi kesehatan yang akurat untuk pengambilan keputusan", "Menggantikan tenaga kesehatan", "Mengelola keuangan daerah", "Mengawasi media", "Menentukan tarif obat"], 0, "SIK mendukung keputusan berbasis data."],
+  ["SATUSEHAT adalah platform \u2026", ["Integrasi data kesehatan nasional yang menghubungkan fasyankes dan sistem informasi kesehatan", "Aplikasi belanja obat", "Portal berita kesehatan", "Sistem kepegawaian", "Aplikasi transportasi pasien"], 0, "SATUSEHAT adalah platform integrasi data kesehatan."],
+  ["Rekam medis elektronik wajib diselenggarakan fasyankes untuk \u2026", ["Mendokumentasikan pelayanan pasien secara elektronik dan mendukung kesinambungan asuhan", "Mengganti dokter", "Menjual data pasien", "Mengurangi tanggung jawab hukum", "Formalitas administrasi"], 0, "RME mendukung kesinambungan asuhan pasien."],
+  ["Kerahasiaan rekam medis berarti \u2026", ["Informasi pasien hanya dibuka sesuai ketentuan dan persetujuan/keperluan yang sah", "Semua orang boleh membaca", "Dibuka untuk media", "Dijual ke perusahaan", "Dihapus setelah pasien pulang"], 0, "Rekam medis bersifat rahasia."],
+  ["Keselamatan pasien (patient safety) adalah \u2026", ["Upaya mencegah cedera/harm pada pasien selama pelayanan kesehatan", "Keamanan gedung rumah sakit", "Keselamatan pegawai saja", "Asuransi pasien", "Keamanan data keuangan"], 0, "Patient safety mencegah harm pada pasien."],
+  ["Mutu pelayanan kesehatan dinilai dari dimensi antara lain \u2026", ["Keselamatan, efektivitas, berpusat pada pasien, tepat waktu, efisiensi, dan keadilan", "Kemewahan gedung", "Jumlah pasien", "Besar tarif", "Jumlah pegawai"], 0, "Dimensi mutu pelayanan kesehatan."],
+  ["Indikator kinerja program kesehatan harus \u2026", ["Spesifik, terukur, dan relevan dengan tujuan program", "Abstrak dan umum", "Tidak dapat diukur", "Selalu berubah", "Berdasarkan opini"], 0, "Indikator kinerja terukur dan relevan."],
+  ["Perencanaan kesehatan daerah dituangkan antara lain dalam \u2026", ["Rencana strategis dinas kesehatan dan rencana kerja tahunan", "Peraturan desa", "Anggaran rumah tangga", "Kurikulum sekolah", "Rencana bisnis swasta"], 0, "Renstra dan Renja dinas kesehatan."],
+  ["Musrenbang bidang kesehatan menampung \u2026", ["Usulan kebutuhan kesehatan masyarakat untuk perencanaan pembangunan", "Keluhan pasien perorangan saja", "Laporan keuangan", "Jadwal dokter", "Daftar obat"], 0, "Musrenbang menampung usulan masyarakat."],
+  ["Jabatan fungsional Adminkes jenjang keahlian meliputi \u2026", ["Ahli Pertama, Ahli Muda, Ahli Madya, dan Ahli Utama", "Pemula dan Terampil", "Staf dan Kepala Bidang", "Junior dan Senior", "Pranata dan Penyelia"], 0, "Jenjang keahlian JF: Pertama sampai Utama."],
+  ["Penilaian kinerja ASN dilakukan melalui \u2026", ["Pengelolaan kinerja berbasis hasil kerja dan perilaku kerja (SKP)", "Absensi saja", "Kedekatan atasan", "Lama bekerja", "Jumlah pelatihan"], 0, "Kinerja ASN dinilai dari SKP dan perilaku."],
+  ["Disiplin PNS diatur dalam \u2026", ["PP No. 94 Tahun 2021", "PP No. 60 Tahun 2008", "UU No. 17 Tahun 2023", "PermenPANRB No. 1 Tahun 2023", "PP No. 28 Tahun 2012"], 0, "PP 94/2021 tentang Disiplin PNS."],
+  ["Kode etik dan kode perilaku ASN menekankan antara lain \u2026", ["Integritas, profesionalisme, dan pelayanan publik yang berkualitas", "Keuntungan pribadi", "Kerahasiaan semua informasi", "Loyalitas kepada partai", "Dominasi birokrasi"], 0, "Etika ASN: integritas dan profesionalisme."],
+  ["Pelayanan publik bidang kesehatan wajib memenuhi standar \u2026", ["Standar pelayanan sesuai UU 25/2009 tentang Pelayanan Publik", "Standar perusahaan swasta", "Tanpa standar", "Standar negara lain", "Kebiasaan setempat saja"], 0, "Standar pelayanan publik UU 25/2009."],
+  ["Maladministrasi dalam pelayanan kesehatan dapat dilaporkan kepada \u2026", ["Ombudsman Republik Indonesia", "BPOM", "ANRI", "Komisi Informasi", "BPK"], 0, "Ombudsman mengawasi pelayanan publik."],
+  ["Hak pasien menurut UU Kesehatan antara lain \u2026", ["Memperoleh informasi, persetujuan tindakan, dan kerahasiaan kondisi kesehatannya", "Menentukan tarif rumah sakit", "Memilih direktur rumah sakit", "Mengabaikan aturan fasyankes", "Memperoleh obat tanpa resep untuk obat keras"], 0, "Hak pasien dilindungi UU Kesehatan."],
+  ["Informed consent adalah \u2026", ["Persetujuan pasien setelah mendapat penjelasan lengkap tentang tindakan medis", "Tanda tangan tanpa penjelasan", "Persetujuan keluarga saja", "Izin mendirikan fasyankes", "Persetujuan BPJS"], 0, "Informed consent setelah penjelasan lengkap."],
+  ["Tata kelola klinis (clinical governance) bertujuan \u2026", ["Menjamin mutu dan keselamatan pelayanan klinis secara sistematis", "Mengelola keuangan rumah sakit", "Menentukan gaji dokter", "Mengatur parkir rumah sakit", "Memasarkan layanan"], 0, "Clinical governance menjamin mutu klinis."]
+];
+var ADMINKES_KHUSUS = [
+  ["Administrasi kebijakan program pembangunan kesehatan mencakup \u2026", ["Perencanaan, penganggaran, pelaksanaan, pemantauan, dan evaluasi program kesehatan", "Pelayanan medis langsung", "Penjualan obat", "Pembangunan gedung saja", "Rekrutmen dokter saja"], 0, "Administrasi program mencakup siklus manajemen program."],
+  ["Analisis kebijakan kesehatan bertujuan \u2026", ["Memberi rekomendasi berbasis bukti untuk mengatasi masalah kesehatan masyarakat", "Menentukan diagnosis pasien", "Menghitung tarif layanan", "Mengawasi apotek", "Menetapkan kurikulum"], 0, "Analisis kebijakan memberi rekomendasi berbasis bukti."],
+  ["Perizinan berusaha fasilitas pelayanan kesehatan saat ini diselenggarakan melalui \u2026", ["Sistem OSS berbasis risiko sesuai ketentuan perizinan berusaha", "Izin lisan kepala daerah", "Tanpa izin sama sekali", "Izin dari BPJS", "Izin dari organisasi profesi"], 0, "Perizinan fasyankes melalui OSS-RBA."],
+  ["Izin operasional rumah sakit diterbitkan setelah memenuhi \u2026", ["Persyaratan administrasi, teknis, dan standar pelayanan sesuai ketentuan", "Persetujuan masyarakat sekitar saja", "Pembayaran retribusi saja", "Rekomendasi wartawan", "Izin BPOM"], 0, "Izin operasional memenuhi syarat administrasi dan teknis."],
+  ["Akreditasi fasilitas pelayanan kesehatan adalah \u2026", ["Penilaian eksternal terhadap mutu dan keselamatan pelayanan berdasarkan standar akreditasi", "Izin mendirikan fasyankes", "Sertifikasi tenaga kesehatan", "Audit keuangan", "Penilaian kepuasan pegawai"], 0, "Akreditasi menilai mutu dan keselamatan fasyankes."],
+  ["Akreditasi puskesmas dan klinik diselenggarakan oleh \u2026", ["Lembaga penyelenggara akreditasi yang ditetapkan Menteri Kesehatan", "BPJS Kesehatan", "Dinas pendidikan", "Organisasi profesi saja", "Pemerintah desa"], 0, "Lembaga akreditasi ditetapkan Menkes."],
+  ["Status akreditasi paripurna menunjukkan \u2026", ["Fasyankes memenuhi standar akreditasi pada tingkat tertinggi", "Fasyankes baru berdiri", "Fasyankes belum dinilai", "Fasyankes ditutup", "Fasyankes milik swasta"], 0, "Paripurna adalah tingkat akreditasi tertinggi."],
+  ["Sertifikasi tenaga kesehatan bertujuan \u2026", ["Menjamin kompetensi tenaga kesehatan sesuai standar profesi", "Menentukan gaji", "Memberi izin usaha", "Mengakreditasi fasyankes", "Menetapkan tarif"], 0, "Sertifikasi menjamin kompetensi nakes."],
+  ["Uji kompetensi tenaga kesehatan dilakukan untuk \u2026", ["Menilai penguasaan pengetahuan, keterampilan, dan sikap sesuai standar kompetensi", "Menentukan formasi ASN", "Mengangkat pejabat", "Menilai keuangan fasyankes", "Memberi izin edar produk"], 0, "Uji kompetensi menilai standar kompetensi profesi."],
+  ["Sertifikat kompetensi diterbitkan bagi tenaga kesehatan yang \u2026", ["Lulus uji kompetensi sesuai ketentuan", "Bekerja paling lama", "Memiliki STR saja tanpa uji", "Direkomendasikan atasan", "Membayar biaya tertinggi"], 0, "Sertifikat kompetensi setelah lulus uji kompetensi."],
+  ["Produk terkait kesehatan yang memerlukan izin edar antara lain \u2026", ["Obat, alat kesehatan, dan perbekalan kesehatan rumah tangga", "Makanan pokok petani", "Pakaian", "Kendaraan", "Buku pelajaran"], 0, "Obat dan alkes memerlukan izin edar."],
+  ["Izin edar alat kesehatan diterbitkan oleh \u2026", ["Kementerian Kesehatan sesuai ketentuan", "BPJS Kesehatan", "Dinas perdagangan", "Organisasi profesi", "Pemerintah desa"], 0, "Izin edar alkes oleh Kemenkes."],
+  ["Registrasi obat dilakukan oleh \u2026", ["BPOM untuk menjamin keamanan, khasiat, dan mutu obat", "Kemenkes langsung untuk semua obat", "Apotek", "Rumah sakit", "Distributor"], 0, "BPOM meregistrasi obat."],
+  ["Perizinan pemberi jasa kesehatan (tenaga medis/kesehatan) berupa \u2026", ["STR dan SIP sesuai ketentuan", "Izin usaha perdagangan", "Sertifikat akreditasi", "Izin edar", "Nomor induk berusaha saja"], 0, "Praktik nakes memerlukan STR dan SIP."],
+  ["Praktik tenaga kesehatan tanpa izin dapat dikenai \u2026", ["Sanksi administratif dan/atau pidana sesuai ketentuan", "Tidak ada sanksi", "Teguran lisan saja selamanya", "Hadiah", "Promosi jabatan"], 0, "Praktik tanpa izin dikenai sanksi."],
+  ["Pengawasan perizinan fasyankes dilakukan melalui \u2026", ["Pembinaan dan pengawasan oleh pemerintah sesuai kewenangan, termasuk inspeksi", "Pembiaran", "Media massa saja", "Pengguna layanan saja", "Kompetitor"], 0, "Pemerintah membina dan mengawasi fasyankes."],
+  ["Sanksi administratif bagi fasyankes yang melanggar ketentuan dapat berupa \u2026", ["Teguran, denda administratif, penghentian sementara, sampai pencabutan izin", "Pidana penjara langsung", "Tidak ada sanksi", "Penurunan tarif", "Penggantian nama fasyankes"], 0, "Sanksi administratif bertahap sampai pencabutan izin."],
+  ["Analisis administrasi kesehatan antara lain menilai \u2026", ["Efisiensi, efektivitas, dan tata kelola penyelenggaraan program/pelayanan kesehatan", "Diagnosis penyakit", "Kualitas obat", "Kinerja klinis dokter saja", "Kepuasan pegawai saja"], 0, "Analisis administrasi menilai tata kelola dan kinerja."],
+  ["Evaluasi program pembangunan kesehatan menilai \u2026", ["Pencapaian target, dampak, dan keberlanjutan program", "Jumlah rapat", "Besar anggaran habis saja", "Jumlah pegawai", "Lama program berjalan"], 0, "Evaluasi menilai capaian dan dampak program."],
+  ["Indikator dampak program kesehatan contohnya \u2026", ["Penurunan angka kematian ibu dan bayi", "Jumlah sosialisasi", "Jumlah peserta pelatihan", "Anggaran terserap", "Jumlah brosur dibagikan"], 0, "Indikator dampak adalah perubahan status kesehatan."],
+  ["Perencanaan kebutuhan tenaga kesehatan mempertimbangkan \u2026", ["Beban kerja, standar ketenagaan, dan kebutuhan pelayanan", "Selera pimpinan", "Jumlah gedung", "Anggaran perjalanan dinas", "Popularitas profesi"], 0, "Perencanaan nakes berbasis beban kerja dan standar."],
+  ["Analisis beban kerja kesehatan (ABK Kes) digunakan untuk \u2026", ["Menghitung kebutuhan tenaga kesehatan berdasarkan beban kerja pelayanan", "Menentukan gaji", "Menilai mutu obat", "Mengakreditasi fasyankes", "Menetapkan tarif"], 0, "ABK Kes menghitung kebutuhan nakes."],
+  ["Distribusi tenaga kesehatan yang tidak merata diatasi melalui \u2026", ["Penugasan khusus, insentif, dan kebijakan pemerataan SDM kesehatan", "Pembiaran", "Menutup fasyankes daerah terpencil", "Melarang nakes pindah", "Mengurangi pendidikan nakes"], 0, "Pemerataan melalui penugasan khusus dan insentif."],
+  ["Program Nusantara Sehat adalah \u2026", ["Penugasan tenaga kesehatan berbasis tim di daerah terpencil/perbatasan/kepulauan", "Program wisata kesehatan", "Beasiswa luar negeri", "Pembangunan rumah sakit kota", "Program imunisasi"], 0, "Nusantara Sehat menugaskan tim nakes di DTPK."],
+  ["Pembiayaan program kesehatan harus memperhatikan prinsip \u2026", ["Efisiensi, efektivitas, transparansi, dan akuntabilitas penggunaan anggaran", "Penghabisan anggaran tanpa hasil", "Kerahasiaan total", "Prioritas perjalanan dinas", "Tanpa perencanaan"], 0, "Prinsip pengelolaan keuangan negara."],
+  ["Penganggaran berbasis kinerja berarti \u2026", ["Anggaran dikaitkan dengan output/outcome yang terukur", "Anggaran berdasarkan tahun lalu saja", "Anggaran tanpa target", "Anggaran untuk kegiatan seremonial", "Anggaran ditentukan bendahara"], 0, "Performance-based budgeting."],
+  ["Monitoring dan evaluasi program kesehatan dilakukan untuk \u2026", ["Memastikan program berjalan sesuai rencana dan mencapai tujuan", "Menghukum pelaksana", "Menghabiskan anggaran", "Mengganti pimpinan", "Formalitas laporan"], 0, "Monev memastikan capaian program."],
+  ["Data kesehatan yang berkualitas harus \u2026", ["Akurat, lengkap, tepat waktu, dan konsisten", "Banyak tetapi tidak akurat", "Rahasia untuk semua", "Berdasarkan perkiraan", "Tidak perlu diverifikasi"], 0, "Kualitas data: akurat, lengkap, tepat waktu."],
+  ["Profil kesehatan daerah memuat \u2026", ["Gambaran situasi kesehatan, sumber daya, dan capaian program di daerah", "Daftar pegawai", "Anggaran kantor", "Jadwal dokter", "Daftar obat"], 0, "Profil kesehatan menggambarkan situasi kesehatan daerah."],
+  ["Kebijakan kesehatan berbasis bukti menggunakan \u2026", ["Data epidemiologi, riset, dan evaluasi program sebagai dasar keputusan", "Opini tanpa data", "Tekanan kelompok kepentingan", "Kebiasaan lama", "Berita viral"], 0, "Evidence-based health policy."],
+  ["Advokasi kebijakan kesehatan bertujuan \u2026", ["Memengaruhi pengambil keputusan agar mendukung program/kebijakan kesehatan", "Menjual produk kesehatan", "Mengiklankan rumah sakit", "Menentukan diagnosis", "Mengawasi apotek"], 0, "Advokasi memengaruhi keputusan kebijakan."],
+  ["Kemitraan dalam pembangunan kesehatan melibatkan \u2026", ["Pemerintah, swasta, masyarakat, dan organisasi profesi", "Pemerintah saja", "Swasta saja", "Donor asing saja", "Media saja"], 0, "Kemitraan multisektor pembangunan kesehatan."],
+  ["Peran serta masyarakat dalam kesehatan contohnya \u2026", ["Posyandu dan kader kesehatan", "Rumah sakit swasta", "Apotek", "Laboratorium klinik", "Distributor obat"], 0, "Posyandu adalah UKBM peran serta masyarakat."],
+  ["Posyandu menyelenggarakan pelayanan antara lain \u2026", ["Kesehatan ibu dan anak, imunisasi, gizi, dan keluarga berencana", "Operasi bedah", "Rawat inap", "Pemeriksaan CT scan", "Dialisis"], 0, "Posyandu melayani KIA, imunisasi, gizi, KB."],
+  ["Standar akreditasi rumah sakit mencakup antara lain \u2026", ["Sasaran keselamatan pasien, pelayanan berfokus pasien, dan manajemen rumah sakit", "Keuntungan rumah sakit", "Jumlah tempat tidur saja", "Kemewahan gedung", "Tarif layanan"], 0, "Standar akreditasi RS: keselamatan dan mutu."],
+  ["Surveior akreditasi bertugas \u2026", ["Menilai kesesuaian fasyankes terhadap standar akreditasi", "Mengelola fasyankes", "Menentukan tarif", "Mengobati pasien", "Mengawasi keuangan"], 0, "Surveior menilai standar akreditasi."],
+  ["Perbaikan mutu berkelanjutan (continuous quality improvement) di fasyankes dilakukan melalui \u2026", ["Siklus PDCA: plan, do, check, act", "Perubahan besar sesekali", "Tanpa pengukuran", "Menunggu akreditasi", "Mengabaikan keluhan pasien"], 0, "PDCA untuk perbaikan mutu berkelanjutan."],
+  ["Indikator mutu nasional pelayanan kesehatan antara lain \u2026", ["Kepatuhan kebersihan tangan dan kepatuhan penggunaan alat pelindung diri", "Jumlah pengunjung", "Pendapatan rumah sakit", "Jumlah pegawai", "Luas gedung"], 0, "Indikator mutu nasional Kemenkes."],
+  ["Insiden keselamatan pasien harus \u2026", ["Dilaporkan dan dianalisis untuk mencegah kejadian berulang", "Disembunyikan", "Dibebankan kepada pasien", "Diabaikan", "Diumumkan tanpa analisis"], 0, "Pelaporan insiden untuk pembelajaran."],
+  ["Sertifikasi produk kesehatan seperti alat kesehatan menilai \u2026", ["Keamanan, mutu, dan manfaat produk sebelum beredar", "Harga jual", "Kemasan menarik", "Popularitas merek", "Jumlah distributor"], 0, "Sertifikasi/izin edar menilai keamanan dan mutu."],
+  ["Pengawasan post-market produk kesehatan dilakukan untuk \u2026", ["Memastikan produk yang beredar tetap aman dan bermutu", "Menentukan harga", "Mempromosikan produk", "Menambah distributor", "Mengurangi stok"], 0, "Pengawasan pasca edar menjaga keamanan produk."],
+  ["Farmakovigilans adalah kegiatan \u2026", ["Pemantauan keamanan obat dan pelaporan efek samping obat", "Produksi obat", "Penjualan obat", "Iklan obat", "Penyimpanan obat"], 0, "Farmakovigilans memantau keamanan obat."],
+  ["Perizinan klinik pratama mensyaratkan antara lain \u2026", ["Penanggung jawab tenaga medis dan sarana prasarana sesuai standar", "Hanya modal usaha", "Izin tetangga saja", "Tanpa tenaga kesehatan", "Gedung bertingkat"], 0, "Klinik memerlukan penanggung jawab dan standar sarana."],
+  ["Klinik utama berbeda dari klinik pratama karena \u2026", ["Menyelenggarakan pelayanan medis spesialistik", "Hanya pelayanan dasar", "Tidak memerlukan dokter", "Milik pemerintah saja", "Tanpa izin"], 0, "Klinik utama memberi layanan spesialistik."],
+  ["Rumah sakit kelas A adalah rumah sakit dengan \u2026", ["Fasilitas dan kemampuan pelayanan medis spesialistik dan subspesialistik luas", "Pelayanan dasar saja", "Tanpa dokter spesialis", "Khusus rawat jalan", "Milik desa"], 0, "RS kelas A paling lengkap kemampuannya."],
+  ["Kredensial tenaga medis di rumah sakit bertujuan \u2026", ["Menilai kelayakan tenaga medis untuk diberi kewenangan klinis tertentu", "Menentukan gaji", "Mengangkat direktur", "Menilai keuangan", "Memberi izin edar"], 0, "Kredensial untuk kewenangan klinis."],
+  ["Komite medik di rumah sakit bertugas \u2026", ["Menjaga mutu profesi medis dan disiplin tenaga medis", "Mengelola keuangan", "Memasarkan layanan", "Mengatur parkir", "Menentukan tarif"], 0, "Komite medik menjaga mutu profesi medis."],
+  ["Analisis kebijakan pembiayaan kesehatan menilai antara lain \u2026", ["Kecukupan, keadilan, dan efisiensi pembiayaan serta perlindungan finansial masyarakat", "Keuntungan rumah sakit saja", "Harga obat semata", "Jumlah peserta JKN saja", "Besar APBN"], 0, "Analisis pembiayaan: kecukupan, keadilan, efisiensi."],
+  ["Perlindungan finansial dalam JKN berarti \u2026", ["Peserta tidak jatuh miskin karena biaya pengobatan", "Rumah sakit selalu untung", "Iuran tidak perlu dibayar", "Semua layanan gratis tanpa batas", "BPJS tidak perlu cadangan"], 0, "Financial protection tujuan JKN/UHC."],
+  ["Universal Health Coverage (UHC) berarti \u2026", ["Semua orang memperoleh layanan kesehatan bermutu yang dibutuhkan tanpa kesulitan finansial", "Semua rumah sakit gratis", "Tidak ada iuran", "Layanan hanya di kota", "Tanpa tenaga kesehatan"], 0, "UHC: akses layanan bermutu tanpa kesulitan finansial."]
+];
+var ADMINKES_FREE = [
+  ["UU Kesehatan yang berlaku adalah \u2026", ["UU No. 17 Tahun 2023", "UU No. 36 Tahun 2009", "UU No. 44 Tahun 2009", "UU No. 40 Tahun 2004", "UU No. 20 Tahun 2023"], 0, "UU 17/2023 tentang Kesehatan."],
+  ["Adminkes adalah jabatan fungsional bidang \u2026", ["Administrasi dan kebijakan kesehatan", "Pelayanan medis langsung", "Keuangan negara", "Pendidikan", "Hukum"], 0, "Administrator Kesehatan."],
+  ["BPJS Kesehatan menyelenggarakan \u2026", ["Jaminan Kesehatan Nasional", "Akreditasi fasyankes", "Pengawasan obat", "Pendidikan nakes", "Pelayanan RS"], 0, "BPJS Kesehatan untuk JKN."],
+  ["Puskesmas adalah fasyankes tingkat \u2026", ["Pertama di wilayah kerjanya", "Rujukan tertinggi", "Khusus bedah", "Rawat inap saja", "Swasta"], 0, "Puskesmas adalah FKTP."],
+  ["Akreditasi fasyankes menilai \u2026", ["Mutu dan keselamatan pelayanan berdasarkan standar", "Izin mendirikan", "Sertifikasi nakes", "Keuangan", "Kepuasan pegawai"], 0, "Akreditasi menilai mutu dan keselamatan."],
+  ["STR adalah bukti \u2026", ["Registrasi tenaga medis/kesehatan untuk praktik", "Izin RS", "Akreditasi", "Izin edar obat", "Kartu JKN"], 0, "Surat Tanda Registrasi."],
+  ["SIP diterbitkan untuk \u2026", ["Praktik tenaga kesehatan di fasyankes tertentu", "Mendirikan apotek", "Impor alkes", "Menjual obat", "Membuka klinik tanpa nakes"], 0, "Surat Izin Praktik."],
+  ["BPOM bertugas mengawasi \u2026", ["Obat dan makanan yang beredar", "Puskesmas", "Kurikulum kedokteran", "JKN", "Akreditasi RS"], 0, "BPOM mengawasi obat dan makanan."],
+  ["Stunting adalah \u2026", ["Gagal tumbuh anak akibat kekurangan gizi kronis", "Kelebihan berat badan", "Penyakit menular", "Kekurangan vitamin sesaat", "Gangguan mata"], 0, "Stunting gagal tumbuh kronis."],
+  ["GERMAS bertujuan \u2026", ["Membudayakan perilaku hidup sehat", "Membangun RS", "Menambah dokter", "Mengimpor obat", "Menetapkan tarif"], 0, "Gerakan Masyarakat Hidup Sehat."],
+  ["Perizinan fasyankes melalui \u2026", ["OSS berbasis risiko", "Izin lisan", "Tanpa izin", "BPJS", "Organisasi profesi"], 0, "OSS-RBA untuk perizinan berusaha."],
+  ["Sertifikasi tenaga kesehatan menjamin \u2026", ["Kompetensi sesuai standar profesi", "Gaji", "Izin usaha", "Akreditasi fasyankes", "Tarif"], 0, "Sertifikasi menjamin kompetensi."],
+  ["UHC berarti \u2026", ["Semua orang mendapat layanan bermutu tanpa kesulitan finansial", "Semua RS gratis", "Tanpa iuran", "Layanan kota saja", "Tanpa nakes"], 0, "Universal Health Coverage."],
+  ["Posyandu melayani antara lain \u2026", ["KIA, imunisasi, gizi, dan KB", "Operasi bedah", "Rawat inap", "CT scan", "Dialisis"], 0, "Posyandu untuk KIA dan gizi."],
+  ["Keselamatan pasien adalah upaya \u2026", ["Mencegah cedera pada pasien selama pelayanan", "Keamanan gedung", "Keselamatan pegawai saja", "Asuransi", "Keamanan data keuangan"], 0, "Patient safety."],
+  ["Informed consent adalah \u2026", ["Persetujuan pasien setelah penjelasan lengkap tindakan medis", "Tanda tangan tanpa penjelasan", "Persetujuan keluarga saja", "Izin fasyankes", "Persetujuan BPJS"], 0, "Persetujuan setelah penjelasan."],
+  ["SATUSEHAT adalah platform \u2026", ["Integrasi data kesehatan nasional", "Belanja obat", "Portal berita", "Kepegawaian", "Transportasi pasien"], 0, "Platform data kesehatan nasional."],
+  ["Disiplin PNS diatur dalam \u2026", ["PP No. 94 Tahun 2021", "PP No. 60 Tahun 2008", "UU No. 17 Tahun 2023", "PermenPANRB No. 1 Tahun 2023", "PP No. 28 Tahun 2012"], 0, "PP 94/2021 tentang Disiplin PNS."],
+  ["Indikator dampak program kesehatan contohnya \u2026", ["Penurunan angka kematian ibu dan bayi", "Jumlah sosialisasi", "Peserta pelatihan", "Anggaran terserap", "Brosur dibagikan"], 0, "Dampak adalah perubahan status kesehatan."],
+  ["Farmakovigilans adalah \u2026", ["Pemantauan keamanan dan efek samping obat", "Produksi obat", "Penjualan obat", "Iklan obat", "Penyimpanan obat"], 0, "Memantau keamanan obat."],
+  ["Klinik utama menyelenggarakan pelayanan \u2026", ["Medis spesialistik", "Dasar saja", "Tanpa dokter", "Pemerintah saja", "Tanpa izin"], 0, "Klinik utama spesialistik."],
+  ["ABK Kes digunakan untuk menghitung \u2026", ["Kebutuhan tenaga kesehatan berdasarkan beban kerja", "Gaji", "Mutu obat", "Akreditasi", "Tarif"], 0, "Analisis beban kerja kesehatan."],
+  ["Maladministrasi pelayanan kesehatan dilaporkan ke \u2026", ["Ombudsman RI", "BPOM", "ANRI", "Komisi Informasi", "BPK"], 0, "Ombudsman mengawasi pelayanan publik."],
+  ["Perbaikan mutu berkelanjutan menggunakan siklus \u2026", ["PDCA", "APBN", "OSS", "JKN", "SPM"], 0, "Plan-Do-Check-Act."]
+];
+var SKB_BATCH6_EXAMS = {
+  "skb-analis-kebijakan-gratis": { track: "skb", durationMin: 25, questions: mk5(ANALISIS, ANKEB_FREE) },
+  "skb-analis-kebijakan": { track: "skb", durationMin: 90, questions: [...mk5(ANALISIS, ANKEB_ANALISIS), ...mk5(POLITIS, ANKEB_POLITIS)] },
+  "skb-arsiparis-gratis": { track: "skb", durationMin: 25, questions: mk5(UMUM5, ARSIP_FREE) },
+  "skb-arsiparis": { track: "skb", durationMin: 90, questions: [...mk5(UMUM5, ARSIP_UMUM), ...mk5(KHUSUS5, ARSIP_KHUSUS)] },
+  "skb-pranata-humas-gratis": { track: "skb", durationMin: 25, questions: mk5(UMUM5, HUMAS_FREE) },
+  "skb-pranata-humas": { track: "skb", durationMin: 90, questions: [...mk5(UMUM5, HUMAS_UMUM), ...mk5(KHUSUS5, HUMAS_KHUSUS)] },
+  "skb-administrator-kesehatan-gratis": { track: "skb", durationMin: 25, questions: mk5(UMUM5, ADMINKES_FREE) },
+  "skb-administrator-kesehatan": { track: "skb", durationMin: 90, questions: [...mk5(UMUM5, ADMINKES_UMUM), ...mk5(KHUSUS5, ADMINKES_KHUSUS)] }
+};
+
+// src/questions-skb.ts
+function shuffled6(stem, items, answer) {
+  let seed = 0;
+  for (let i = 0;i < stem.length; i++)
+    seed = seed * 31 + stem.charCodeAt(i) >>> 0;
+  const order = items.map((_, i) => i);
+  for (let i = order.length - 1;i > 0; i--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed = seed >>> 0;
+    const j = (seed >>> 8) % (i + 1);
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return {
+    items: order.map((i) => items[i]),
+    answer: order.indexOf(answer)
+  };
+}
+var mk6 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled6(stem, options, answer);
+  return { subtest, stem, options: s.items, answer: s.answer, explanation };
+});
+var UMUM6 = "Kemampuan Umum";
+var KHUSUS6 = "Kemampuan Khusus";
 var POLHUT_UMUM = [
   ["Tiga unsur yang harus ada agar api dapat menyala (segitiga api) adalah \u2026", ["Bahan bakar, oksigen, dan sumber panas", "Air, angin, dan bahan bakar", "Oksigen, karbon dioksida, dan panas", "Bahan bakar, air, dan tanah", "Panas, asap, dan bara"], 0, "Segitiga api terdiri atas bahan bakar, oksigen, dan sumber panas; memutus salah satu unsur akan memadamkan api."],
   ["Kebakaran yang membakar lapisan bahan organik di bawah permukaan tanah gambut disebut kebakaran \u2026", ["Tajuk", "Permukaan", "Bawah tanah", "Serasah", "Pohon berdiri"], 2, "Kebakaran bawah tanah membakar gambut/bahan organik di bawah permukaan dan sulit dipadamkan karena membara lama."],
@@ -10868,51 +11428,52 @@ var SKB_EXAMS = {
   "skb-polhut-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk5(UMUM5, POLHUT_FREE)
+    questions: mk6(UMUM6, POLHUT_FREE)
   },
   "skb-polhut": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk5(UMUM5, POLHUT_UMUM), ...mk5(KHUSUS5, POLHUT_KHUSUS)]
+    questions: [...mk6(UMUM6, POLHUT_UMUM), ...mk6(KHUSUS6, POLHUT_KHUSUS)]
   },
   "skb-perawat-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk5(UMUM5, PERAWAT_FREE)
+    questions: mk6(UMUM6, PERAWAT_FREE)
   },
   "skb-perawat": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk5(UMUM5, PERAWAT_UMUM), ...mk5(KHUSUS5, PERAWAT_KHUSUS)]
+    questions: [...mk6(UMUM6, PERAWAT_UMUM), ...mk6(KHUSUS6, PERAWAT_KHUSUS)]
   },
   "skb-apoteker-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk5(UMUM5, APOTEKER_FREE)
+    questions: mk6(UMUM6, APOTEKER_FREE)
   },
   "skb-apoteker": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk5(UMUM5, APOTEKER_UMUM), ...mk5(KHUSUS5, APOTEKER_KHUSUS)]
+    questions: [...mk6(UMUM6, APOTEKER_UMUM), ...mk6(KHUSUS6, APOTEKER_KHUSUS)]
   },
   "skb-dosen-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk5(KHUSUS5, DOSEN_FREE)
+    questions: mk6(KHUSUS6, DOSEN_FREE)
   },
   "skb-dosen": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk5(KHUSUS5, DOSEN_KHUSUS), ...mk5(UMUM5, DOSEN_UMUM)]
+    questions: [...mk6(KHUSUS6, DOSEN_KHUSUS), ...mk6(UMUM6, DOSEN_UMUM)]
   },
   ...SKB_BATCH2_EXAMS,
   ...SKB_BATCH3_EXAMS,
   ...SKB_BATCH4_EXAMS,
-  ...SKB_BATCH5_EXAMS
+  ...SKB_BATCH5_EXAMS,
+  ...SKB_BATCH6_EXAMS
 };
 
 // src/questions.ts
-function shuffled6(stem, items, answer) {
+function shuffled7(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
     seed = seed * 31 + stem.charCodeAt(i) >>> 0;
@@ -10933,12 +11494,12 @@ function shuffled6(stem, items, answer) {
     order
   };
 }
-var mk6 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled6(stem, options, answer);
+var mk7 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled7(stem, options, answer);
   return { subtest, stem, options: s.items, answer: s.answer, explanation };
 });
 var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled6(stem, options, answer);
+  const s = shuffled7(stem, options, answer);
   return {
     subtest,
     passage,
@@ -10951,7 +11512,7 @@ var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanat
 var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
   const weights = opts.map((o) => o[1]);
   const best = weights.indexOf(Math.max(...weights));
-  const s = shuffled6(stem, opts, best);
+  const s = shuffled7(stem, opts, best);
   return {
     subtest: "TKP",
     stem,
@@ -10961,7 +11522,7 @@ var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
     explanation
   };
 });
-var TWK = mk6("TWK", [
+var TWK = mk7("TWK", [
   [
     "Bunyi sila ketiga Pancasila adalah \u2026",
     ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia", "Ketuhanan Yang Maha Esa"],
@@ -11101,7 +11662,7 @@ var TWK = mk6("TWK", [
     "Indonesia Raya diperdengarkan secara instrumental pada Kongres Pemuda II, 28 Oktober 1928."
   ]
 ]);
-var TIU = mk6("TIU", [
+var TIU = mk7("TIU", [
   [
     "Sinonim kata \u201Cabsah\u201D adalah \u2026",
     ["Batal", "Sah", "Ragu", "Palsu", "Lama"],
@@ -11496,7 +12057,7 @@ var TKP = tkp([
     "Anti-radikalisme dan intoleransi: jangan menyebar hasutan, ingatkan, dan laporkan melalui jalur yang ada."
   ]
 ]);
-var PU = mk6("Penalaran Umum", [
+var PU = mk7("Penalaran Umum", [
   [
     "Pola bilangan: 4, 9, 16, 25, 36, \u2026 Bilangan berikutnya adalah \u2026",
     ["42", "45", "48", "49", "64"],
@@ -11636,7 +12197,7 @@ var PU = mk6("Penalaran Umum", [
     "Pola Fibonacci: tiap bilangan jumlah dua sebelumnya. 13 + 21 = 34."
   ]
 ]);
-var KUANTITATIF = mk6("Kuantitatif", [
+var KUANTITATIF = mk7("Kuantitatif", [
   [
     "Jika 3x + 7 = 25, nilai x adalah \u2026",
     ["4", "5", "6", "7", "8"],
@@ -11930,7 +12491,7 @@ var LITERASI = [
     ]
   ])
 ];
-var TWK_EXTRA = mk6("TWK", [
+var TWK_EXTRA = mk7("TWK", [
   [
     "Piagam Jakarta dirumuskan pada tanggal \u2026",
     ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "28 Oktober 1928"],
@@ -12022,7 +12583,7 @@ var TWK_EXTRA = mk6("TWK", [
     "Pasal 36A mengatur lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
   ]
 ]);
-var TIU_EXTRA = mk6("TIU", [
+var TIU_EXTRA = mk7("TIU", [
   [
     "Sinonim kata \u201Ceksklusif\u201D adalah \u2026",
     ["Umum", "Khusus", "Terbuka", "Biasa", "Murah"],
@@ -12476,7 +13037,7 @@ var TKP_EXTRA = tkp([
     "Anti-radikalisme: cegah penyebaran paham kekerasan melalui jalur resmi."
   ]
 ]);
-var PU_EXTRA = mk6("Penalaran Umum", [
+var PU_EXTRA = mk7("Penalaran Umum", [
   [
     "Pola: 3, 7, 15, 31, 63, \u2026 Berikutnya adalah \u2026",
     ["95", "111", "127", "128", "135"],
@@ -12628,7 +13189,7 @@ var PU_EXTRA = mk6("Penalaran Umum", [
     "Dadu 6 kemungkinan \xD7 koin 2 kemungkinan = 12 hasil."
   ]
 ]);
-var KUANTITATIF_EXTRA = mk6("Kuantitatif", [
+var KUANTITATIF_EXTRA = mk7("Kuantitatif", [
   [
     "Jika 2x \u2212 5 = 11, nilai x adalah \u2026",
     ["6", "7", "8", "9", "16"],
@@ -12973,7 +13534,7 @@ var EXAMS = {
       {
         track: "cpns",
         durationMin: 100,
-        questions: [...mk6("TWK", extra.twk), ...mk6("TIU", extra.tiu), ...tkp(extra.tkp)],
+        questions: [...mk7("TWK", extra.twk), ...mk7("TIU", extra.tiu), ...tkp(extra.tkp)],
         targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
       }
     ];
@@ -15431,8 +15992,251 @@ var SKB_BATCH5_BELAJAR_PAGES = [
   }
 ];
 
-// src/belajar-skb.ts
+// src/belajar-skb-batch6.ts
 var SUMBER5 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
+var LINKS5 = [
+  { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+  { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+];
+var INFO5 = (formasi) => [
+  { label: "Formasi 2026", value: formasi },
+  { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+  { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+  { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
+];
+var FORMASI_LINTAS = "Tersebar lintas instansi \u2014 rincian per instansi lihat daftar formasi SSCASN";
+var SKB_BATCH6_BELAJAR_PAGES = [
+  {
+    id: "skb-analis-kebijakan",
+    track: "skb",
+    title: "SKB Analis Kebijakan Ahli Pertama",
+    subtitle: "SKB \xB7 Administrasi \xB7 B/5457/2024 no. 11",
+    info: INFO5(FORMASI_LINTAS),
+    intro: "Materi pokok Analis Kebijakan Ahli Pertama (B/5457/2024 no. 11) terdiri atas Kemampuan Analisis \u2014 Konsep & Studi Kebijakan Publik, Manajemen Kebijakan Publik, Metodologi Riset Kebijakan, Analisis Kebijakan Publik, Dokumentasi Saran Kebijakan \u2014 dan Kemampuan Politis \u2014 Publikasi Saran Kebijakan, Komunikasi & Konsultasi Kebijakan, Pemetaan Stakeholder & Advokasi Kebijakan Publik. Analis Kebijakan memberi saran kebijakan berbasis bukti kepada pimpinan di berbagai instansi. " + SUMBER5,
+    tips: [
+      "Kuasai siklus kebijakan: agenda setting, formulasi, legitimasi, implementasi, evaluasi \u2014 dan model Dye, Lindblom, Kingdon.",
+      "Bedakan efektivitas, efisiensi, ekuitas; output vs outcome; monitoring vs evaluasi.",
+      "Latih metodologi riset: validitas-reliabilitas, triangulasi, RCT/kuasi-eksperimen, analisis biaya-manfaat.",
+      "Pahami matriks stakeholder kepentingan-pengaruh dan strategi advokasi berbasis bukti tanpa gratifikasi."
+    ],
+    topics: [
+      "Analisis: Konsep & Studi Kebijakan Publik",
+      "Analisis: Siklus Kebijakan dan Agenda Setting",
+      "Analisis: Manajemen Kebijakan Publik",
+      "Analisis: Metodologi Riset Kebijakan",
+      "Analisis: Analisis Kebijakan Publik dan Kriteria Penilaian",
+      "Analisis: Dokumentasi Saran Kebijakan dan Policy Brief",
+      "Politis: Publikasi Saran Kebijakan",
+      "Politis: Komunikasi & Konsultasi Kebijakan",
+      "Politis: Pemetaan Stakeholder",
+      "Politis: Advokasi Kebijakan Publik"
+    ],
+    videos: [],
+    links: LINKS5,
+    syncNote: "Tryout SKB Analis Kebijakan Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Analisis + 50 Kemampuan Politis) mengikuti materi pokok B/5457/2024 no. 11, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Konsep dan siklus kebijakan publik",
+        body: "Kebijakan publik adalah tindakan atau keputusan pemerintah untuk mengatasi masalah publik; Thomas Dye merumuskannya sebagai apa pun yang dipilih pemerintah untuk dilakukan atau tidak dilakukan. Siklus kebijakan bergerak dari identifikasi masalah dan agenda setting, formulasi alternatif, legitimasi oleh pejabat berwenang, implementasi, sampai evaluasi dan kemungkinan terminasi. Intervensi pemerintah dibenarkan antara lain oleh kegagalan pasar: eksternalitas, barang publik yang non-rival dan non-eksklusif, monopoli, dan asimetri informasi. Instrumen kebijakan meliputi regulasi, instrumen fiskal seperti subsidi dan pajak, penyediaan langsung, dan kampanye informasi.",
+        points: ["Siklus: agenda setting \u2192 formulasi \u2192 legitimasi \u2192 implementasi \u2192 evaluasi.", "Barang publik bersifat non-rival dan non-eksklusif.", "Model inkremental Lindblom: perubahan kecil bertahap."],
+        sync: "Soal tryout menguji definisi, tahapan siklus, kegagalan pasar, dan instrumen kebijakan.",
+        examples: [{ question: "Pencemaran sungai oleh pabrik yang merugikan warga sekitar adalah contoh \u2026", options: ["Eksternalitas negatif", "Barang publik", "Monopoli", "Asimetri informasi"], answerIndex: 0, explanation: "Dampak merugikan pihak ketiga di luar transaksi adalah eksternalitas negatif." }]
+      },
+      {
+        heading: "Analisis dan riset kebijakan",
+        body: "Analisis kebijakan menilai alternatif dengan kriteria efektivitas (pencapaian tujuan), efisiensi (hasil dibanding sumber daya), ekuitas (keadilan distribusi), kelayakan politik, dan kelayakan administratif. Analisis biaya-manfaat membandingkan total biaya dan manfaat secara terukur, dengan diskonto untuk nilai masa depan dan analisis sensitivitas terhadap asumsi kunci. Riset kebijakan yang mengukur dampak kausal memakai eksperimen atau kuasi-eksperimen dengan kelompok pembanding; validitas berarti instrumen mengukur yang hendak diukur, reliabilitas berarti hasil konsisten, dan triangulasi memadukan berbagai sumber/metode. Indikator kinerja mengikuti prinsip SMART dan membedakan output kegiatan dari outcome berupa perubahan yang dirasakan masyarakat.",
+        points: ["Efektivitas = tujuan tercapai; efisiensi = hasil per sumber daya.", "RCT mengacak kelompok perlakuan dan kontrol.", "Output adalah produk kegiatan; outcome adalah perubahan."],
+        sync: "Soal tryout berbentuk kasus kriteria penilaian, CBA, dan metodologi riset kebijakan."
+      },
+      {
+        heading: "Manajemen dan dokumentasi saran kebijakan",
+        body: "Manajemen kebijakan publik mengelola perencanaan, pengorganisasian, pelaksanaan, dan pengendalian kebijakan; monitoring memantau pelaksanaan selama kebijakan berjalan, sedangkan evaluasi menilai hasil dan dampaknya. Dokumentasi saran kebijakan yang baik memuat latar belakang masalah, bukti/data, alternatif, rekomendasi yang dapat dilaksanakan (jelas siapa melakukan apa dan kapan), serta risiko pelaksanaan, dan diarsipkan agar dasar rekomendasi dapat ditelusuri. Policy brief menyampaikan inti masalah dan rekomendasi secara ringkas kepada pengambil keputusan, sedangkan naskah akademik memberi landasan ilmiah bagi rancangan peraturan.",
+        points: ["Monitoring memantau proses; evaluasi menilai dampak.", "Rekomendasi actionable: siapa, apa, kapan, sumber daya apa.", "Policy brief ringkas dan berbasis bukti."],
+        sync: "Soal tryout menguji monitoring-evaluasi, indikator SMART, dan dokumentasi saran kebijakan."
+      },
+      {
+        heading: "Stakeholder, konsultasi, dan advokasi",
+        body: "Pemetaan stakeholder mengidentifikasi kepentingan dan pengaruh aktor: kuadran pengaruh-kepentingan tinggi dikelola secara dekat, pengaruh tinggi-kepentingan rendah dijaga kepuasannya. Konsultasi publik menampung masukan sebelum kebijakan ditetapkan, dengan umpan balik yang didokumentasikan dan ditindaklanjuti; konsultasi yang hanya formalitas disebut tokenism. Advokasi kebijakan adalah upaya sistematis memengaruhi pengambil keputusan, idealnya berbasis bukti; jendela kebijakan Kingdon terbuka saat arus masalah, kebijakan, dan politik bertemu. Analis wajib menjaga objektivitas, tidak memanipulasi data, dan menolak gratifikasi.",
+        points: ["Stakeholder pengaruh-kepentingan tinggi: manage closely.", "Policy window: problem, policy, dan politics streams bertemu.", "Gratifikasi dalam advokasi dilarang."],
+        sync: "Soal tryout menguji matriks stakeholder, konsultasi publik, framing, dan etika advokasi."
+      }
+    ]
+  },
+  {
+    id: "skb-arsiparis",
+    track: "skb",
+    title: "SKB Arsiparis Ahli Pertama",
+    subtitle: "SKB \xB7 Administrasi \xB7 B/5457/2024 no. 36",
+    info: INFO5(FORMASI_LINTAS),
+    intro: "Materi pokok Arsiparis Ahli Pertama (B/5457/2024 no. 36): Kemampuan Umum meliputi sejarah, konsep dan teori dasar kearsipan; UU dan PP di bidang kearsipan; UU ASN; dan UU Keterbukaan Informasi Publik. Kemampuan Khusus (11) meliputi arsip dinamis (konsep/teori, peraturan pengelolaan, penyusutan, pemusnahan dan penyerahan statis), arsip statis (konsep/teori, peraturan, preservasi, layanan dan pemanfaatan), SOP kearsipan, penilaian kinerja Arsiparis, serta identifikasi dan pengolahan data arsip untuk SIKN. Acuan utama: UU 43/2009 tentang Kearsipan dan PP 28/2012. " + SUMBER5,
+    tips: [
+      "Kuasai UU 43/2009 dan PP 28/2012: arsip dinamis/statis/vital/terjaga, penyusutan, dan sanksi pemusnahan ilegal.",
+      "Bedakan arsip aktif-inaktif, nilai guna primer-sekunder, asas provenance dan original order.",
+      "Hafalkan alur penyusutan: pemindahan inaktif, pemusnahan sesuai JRA, penyerahan arsip statis ke lembaga kearsipan.",
+      "Pahami UU 20/2023 ASN, UU 14/2008 KIP, serta SIKN/JIKN dan metadata arsip."
+    ],
+    topics: [
+      "Umum: Sejarah, Konsep, dan Teori Dasar Kearsipan",
+      "Umum: UU 43/2009 dan PP 28/2012 Bidang Kearsipan",
+      "Umum: UU ASN (UU 20/2023) dan Jabatan Fungsional Arsiparis",
+      "Umum: UU Keterbukaan Informasi Publik (UU 14/2008)",
+      "Khusus: Konsep dan Pengelolaan Arsip Dinamis",
+      "Khusus: Penyusutan, Pemusnahan, dan Penyerahan Arsip Statis",
+      "Khusus: Konsep dan Pengelolaan Arsip Statis",
+      "Khusus: Preservasi Arsip Statis",
+      "Khusus: Layanan dan Pemanfaatan Arsip Statis",
+      "Khusus: SOP Kearsipan dan Penilaian Kinerja Arsiparis",
+      "Khusus: Identifikasi dan Pengolahan Data Arsip untuk SIKN"
+    ],
+    videos: [],
+    links: LINKS5,
+    syncNote: "Tryout SKB Arsiparis Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 36, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Konsep dasar dan peraturan kearsipan",
+        body: "UU 43/2009 tentang Kearsipan dan PP 28/2012 adalah acuan utama; ANRI adalah lembaga kearsipan nasional yang menetapkan norma, standar, prosedur, dan kriteria serta membina lembaga kearsipan. Arsip dinamis digunakan langsung oleh penciptanya (aktif bila sering digunakan, inaktif bila frekuensinya menurun), arsip statis bernilai kesejarahan dan dipermanenkan, arsip vital tidak tergantikan bagi kelangsungan operasional, dan arsip terjaga berkaitan dengan keberadaan bangsa dan negara. Asas provenance menjaga arsip menurut penciptanya dan original order mempertahankan susunan aslinya; nilai guna primer untuk pencipta, nilai guna sekunder untuk pihak lain terutama kesejarahan.",
+        points: ["UU 43/2009 dan PP 28/2012 adalah acuan kearsipan.", "Arsip statis bernilai kesejarahan dan dipermanenkan.", "Provenance dan original order adalah asas dasar."],
+        sync: "Soal tryout menguji definisi jenis arsip, asas kearsipan, dan peran ANRI.",
+        examples: [{ question: "Arsip yang frekuensi penggunaannya telah menurun disebut arsip \u2026", options: ["Inaktif", "Aktif", "Statis", "Vital"], answerIndex: 0, explanation: "Arsip dinamis yang jarang digunakan adalah arsip inaktif." }]
+      },
+      {
+        heading: "Pengelolaan arsip dinamis dan penyusutan",
+        body: "Pengelolaan arsip dinamis meliputi penciptaan, penggunaan dan pemeliharaan, serta penyusutan. Arsip aktif dikelola unit pengolah, arsip inaktif oleh unit kearsipan; pemindahan disertai berita acara dan daftar arsip. Instrumen wajib pencipta arsip adalah klasifikasi arsip, Jadwal Retensi Arsip (JRA) yang memuat jangka simpan dan nasib akhir, serta sistem klasifikasi keamanan dan akses arsip. Penyusutan meliputi pemindahan arsip inaktif, pemusnahan arsip tidak bernilai guna sesuai JRA dengan persetujuan dan berita acara, dan penyerahan arsip statis kepada lembaga kearsipan; pemusnahan di luar prosedur diancam sanksi pidana.",
+        points: ["JRA menentukan retensi dan nasib akhir arsip.", "Pemusnahan wajib prosedural dan terdokumentasi.", "Arsip statis diserahkan ke ANRI/lembaga kearsipan daerah."],
+        sync: "Soal tryout berbentuk kasus pemindahan, penilaian, pemusnahan, dan penyerahan arsip."
+      },
+      {
+        heading: "Arsip statis, preservasi, dan layanan",
+        body: "Arsip statis diakuisisi lembaga kearsipan melalui penyerahan dari pencipta arsip, kemudian diolah melalui penataan dan pendeskripsian dengan sarana temu kembali seperti inventaris dan guide; keseluruhan arsip satu pencipta disebut khazanah (fonds). Preservasi preventif mengendalikan suhu, kelembapan relatif sekitar 45\u201355%, cahaya, dan hama; restorasi memperbaiki arsip rusak dan alih media/digitalisasi melestarikan informasi serta membuka akses dengan pengendalian mutu dan metadata. Layanan arsip statis pada prinsipnya terbuka untuk publik kecuali arsip tertutup, dan dimanfaatkan untuk penelitian, pendidikan, dan pembuktian hak.",
+        points: ["Preservasi preventif mengendalikan lingkungan simpan.", "Inventaris dan guide adalah sarana temu kembali.", "Arsip statis terbuka kecuali yang dinyatakan tertutup."],
+        sync: "Soal tryout menguji pengolahan, preservasi, alih media, dan layanan arsip statis."
+      },
+      {
+        heading: "ASN, keterbukaan informasi, dan SIKN",
+        body: "UU 20/2023 tentang ASN mengatur PNS dan PPPK dengan nilai dasar BerAKHLAK; jabatan fungsional Arsiparis jenjang keahlian meliputi Ahli Pertama sampai Ahli Utama dan kinerjanya dinilai dari capaian serta perilaku kerja. UU 14/2008 tentang Keterbukaan Informasi Publik menganut prinsip informasi terbuka kecuali yang dikecualikan, dilayani PPID dan diawasi Komisi Informasi. SIKN menghubungkan lembaga kearsipan dan pencipta arsip untuk pengelolaan dan akses arsip, sedangkan JIKN menghubungkan simpul jaringan informasi arsip statis; pengolahan data arsip untuk SIKN memperhatikan standar metadata dan interoperabilitas.",
+        points: ["ASN = PNS + PPPK; nilai dasar BerAKHLAK.", "Informasi publik terbuka kecuali yang dikecualikan.", "Metadata menjelaskan konteks, isi, dan struktur arsip."],
+        sync: "Soal tryout menguji UU ASN, UU KIP, SOP, penilaian kinerja, dan SIKN."
+      }
+    ]
+  },
+  {
+    id: "skb-pranata-humas",
+    track: "skb",
+    title: "SKB Pranata Humas Ahli Pertama",
+    subtitle: "SKB \xB7 Administrasi \xB7 B/5457/2024 no. 400",
+    info: INFO5(FORMASI_LINTAS),
+    intro: "Materi pokok Pranata Humas Ahli Pertama (B/5457/2024 no. 400): Kemampuan Umum meliputi ruang lingkup humas dan etika kehumasan. Kemampuan Khusus (14) meliputi manajemen isu; manajemen komunikasi; karakteristik media; media baru; komunikasi massa; publisitas; penulisan kehumasan; kegiatan-kegiatan humas; komunikasi organisasi; komunikasi interpersonal; teori komunikasi; model komunikasi; metode penelitian komunikasi; dan audit komunikasi. Pranata Humas adalah jabatan fungsional pelayanan informasi dan kehumasan pemerintah. " + SUMBER5,
+    tips: [
+      "Kuasai empat model humas Grunig-Hunt: press agentry, informasi publik, dua arah asimetris, dua arah simetris.",
+      "Bedakan humas, pemasaran, iklan, dan publisitas; pahami etika humas dan UU 40/1999 Pers serta UU 14/2008 KIP.",
+      "Hafalkan teori komunikasi: agenda setting, jarum hipodermik, aliran dua tahap, uses and gratifications, model Lasswell dan Shannon-Weaver.",
+      "Latih penulisan siaran pers piramida terbalik 5W+1H, manajemen isu/krisis, dan audit komunikasi."
+    ],
+    topics: [
+      "Umum: Ruang Lingkup Humas",
+      "Umum: Etika Kehumasan",
+      "Khusus: Manajemen Isu",
+      "Khusus: Manajemen Komunikasi",
+      "Khusus: Karakteristik Media dan Media Baru",
+      "Khusus: Komunikasi Massa dan Publisitas",
+      "Khusus: Penulisan Kehumasan",
+      "Khusus: Kegiatan-Kegiatan Humas",
+      "Khusus: Komunikasi Organisasi dan Interpersonal",
+      "Khusus: Teori dan Model Komunikasi",
+      "Khusus: Metode Penelitian Komunikasi",
+      "Khusus: Audit Komunikasi"
+    ],
+    videos: [],
+    links: LINKS5,
+    syncNote: "Tryout SKB Pranata Humas Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 400, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Ruang lingkup dan etika kehumasan",
+        body: "Humas adalah fungsi manajemen yang membangun hubungan baik dan saling pengertian antara organisasi dan publiknya, berbeda dari pemasaran yang berfokus pada penjualan dan iklan yang berbayar dengan pesan dikendalikan pengiklan; publisitas diperoleh melalui media tanpa membayar ruang/waktu. Empat model humas Grunig-Hunt bergerak dari press agentry yang propagandistis, informasi publik satu arah yang benar, dua arah asimetris yang memakai riset untuk persuasi, sampai dua arah simetris yang dialogis dan saling menyesuaikan. Etika kehumasan menuntut kejujuran, tidak menyesatkan publik, mengungkapkan konflik kepentingan, dan menolak suap/gratifikasi; humas pemerintah membuka informasi sesuai UU 14/2008 dan menghormati kemerdekaan pers UU 40/1999 termasuk hak jawab.",
+        points: ["Dua arah simetris adalah model ideal humas modern.", "Iklan berbayar; publisitas diperoleh melalui media.", "Etika humas: jujur dan mengutamakan kepentingan publik."],
+        sync: "Soal tryout menguji model humas, publik internal-eksternal, dan etika kehumasan.",
+        examples: [{ question: "Model humas yang menekankan dialog dan saling pengertian adalah \u2026", options: ["Dua arah simetris", "Press agentry", "Informasi publik", "Dua arah asimetris"], answerIndex: 0, explanation: "Dua arah simetris bersifat dialogis dan saling menyesuaikan." }]
+      },
+      {
+        heading: "Manajemen isu, komunikasi, dan media",
+        body: "Manajemen isu mengidentifikasi, menganalisis, dan menangani isu sebelum berkembang menjadi krisis, melalui strategi respons dan evaluasi; komunikasi krisis menuntut satu pintu juru bicara serta informasi cepat, akurat, konsisten, dan empatik. Manajemen komunikasi mencakup perencanaan berbasis analisis situasi dan tujuan terukur, pelaksanaan, dan evaluasi. Media cetak mendalam dan dapat disimpan, televisi audio-visual dan berdampak emosional, radio auditif dan cepat, sedangkan media baru bersifat digital, interaktif, dan berbasis internet dengan risiko hoaks dan krisis yang menyebar cepat sehingga klarifikasi faktual melalui saluran resmi menjadi kunci.",
+        points: ["Isu yang diabaikan berkembang menjadi krisis.", "Media baru digital dan interaktif.", "Klarifikasi faktual menangani hoaks dan disinformasi."],
+        sync: "Soal tryout berbentuk kasus manajemen isu/krisis dan karakteristik media."
+      },
+      {
+        heading: "Teori, model, dan penelitian komunikasi",
+        body: "Komunikasi massa ditujukan kepada khalayak luas melalui media massa dengan fungsi pengawasan lingkungan, korelasi, dan transmisi warisan sosial menurut Lasswell. Teori agenda setting menyatakan media memengaruhi isu yang dianggap penting publik, teori jarum hipodermik menganggap pengaruh media langsung dan kuat, aliran dua tahap mengalirkan pesan melalui pemimpin opini, dan uses and gratifications menekankan khalayak aktif. Model Lasswell dirumuskan who says what in which channel to whom with what effect, sedangkan Shannon-Weaver memuat sumber, pemancar, saluran, penerima, tujuan, dan noise. Penelitian komunikasi memakai survei, analisis isi, FGD, dan audit komunikasi untuk menilai efektivitas komunikasi organisasi.",
+        points: ["Agenda setting: media menetapkan agenda isu.", "Noise adalah gangguan komunikasi.", "Audit komunikasi menilai efektivitas untuk perbaikan."],
+        sync: "Soal tryout menguji teori/model komunikasi dan metode penelitian komunikasi."
+      },
+      {
+        heading: "Penulisan dan kegiatan kehumasan",
+        body: "Siaran pers ditulis dengan struktur piramida terbalik dan unsur 5W+1H, lead merangkum inti berita, dan nilai berita meliputi aktualitas, kedekatan, dampak, ketokohan, dan keunikan. Kegiatan humas meliputi konferensi pers, media gathering, kunjungan pers, pameran, layanan informasi publik, dan media monitoring beserta kliping untuk analisis kecenderungan pemberitaan. Komunikasi organisasi berjalan formal melalui saluran resmi dan informal melalui grapevine, dengan arus ke bawah, ke atas, dan horizontal yang seimbang; komunikasi interpersonal yang efektif ditandai empati, keterbukaan, mendengarkan aktif, dan kesadaran atas komunikasi nonverbal.",
+        points: ["Siaran pers: piramida terbalik dan 5W+1H.", "Media monitoring memantau pemberitaan dan percakapan publik.", "Mendengarkan aktif adalah kunci komunikasi interpersonal."],
+        sync: "Soal tryout menguji penulisan kehumasan, kegiatan humas, dan komunikasi organisasi-interpersonal."
+      }
+    ]
+  },
+  {
+    id: "skb-administrator-kesehatan",
+    track: "skb",
+    title: "SKB Administrator Kesehatan Ahli Pertama",
+    subtitle: "SKB \xB7 Administrasi \xB7 B/5457/2024 no. 2",
+    info: INFO5(FORMASI_LINTAS),
+    intro: "Materi pokok Administrator Kesehatan Ahli Pertama (B/5457/2024 no. 2): Kemampuan Umum meliputi peraturan kepegawaian dan jabatan fungsional; peraturan bidang kesehatan; kebijakan bidang kesehatan; tata kelola bidang kesehatan; struktur organisasi Kementerian Kesehatan; dan jabatan fungsional Adminkes. Kemampuan Khusus meliputi pelayanan administrasi kebijakan program pembangunan kesehatan; analisis administrasi dan kebijakan kesehatan dalam program pembangunan kesehatan; perizinan pada fasilitas pelayanan kesehatan dan pemberi jasa kesehatan; akreditasi fasilitas pelayanan kesehatan; serta sertifikasi tenaga kesehatan dan produk-produk yang terkait bidang kesehatan. Acuan utama: UU 17/2023 tentang Kesehatan. " + SUMBER5,
+    tips: [
+      "Kuasai UU 17/2023 Kesehatan, UU 20/2023 ASN, PermenPANRB 1/2023 jabatan fungsional, dan struktur Kemenkes.",
+      "Bedakan UKM-UKP, FKTP-rujukan, STR-SIP, akreditasi, dan sertifikasi tenaga kesehatan/produk.",
+      "Pahami JKN/UHC, pembiayaan kesehatan, SPM, transformasi kesehatan, dan SATUSEHAT.",
+      "Latih kasus perizinan OSS berbasis risiko, sanksi administratif, evaluasi program, dan ABK Kes."
+    ],
+    topics: [
+      "Umum: Peraturan Kepegawaian dan Jabatan Fungsional",
+      "Umum: Peraturan Bidang Kesehatan (UU 17/2023)",
+      "Umum: Kebijakan dan Tata Kelola Bidang Kesehatan",
+      "Umum: Struktur Organisasi Kementerian Kesehatan",
+      "Umum: Jabatan Fungsional Administrator Kesehatan",
+      "Khusus: Administrasi Kebijakan Program Pembangunan Kesehatan",
+      "Khusus: Analisis Administrasi dan Kebijakan Kesehatan",
+      "Khusus: Perizinan Fasyankes dan Pemberi Jasa Kesehatan",
+      "Khusus: Akreditasi Fasilitas Pelayanan Kesehatan",
+      "Khusus: Sertifikasi Tenaga Kesehatan dan Produk Kesehatan"
+    ],
+    videos: [],
+    links: LINKS5,
+    syncNote: "Tryout SKB Administrator Kesehatan Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 2, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Peraturan dan tata kelola kesehatan",
+        body: "UU 17/2023 tentang Kesehatan adalah acuan utama bidang kesehatan, dilengkapi UU 40/2004 tentang SJSN dan UU 24/2011 tentang BPJS untuk Jaminan Kesehatan Nasional. Kementerian Kesehatan dipimpin Menteri Kesehatan dengan unit utama antara lain Sekretariat Jenderal, Direktorat Jenderal, Inspektorat Jenderal, dan Badan Kebijakan Pembangunan Kesehatan; urusan kesehatan dibagi antara pusat dan daerah dengan Standar Pelayanan Minimal sebagai pelayanan dasar wajib daerah. Tata kelola kesehatan yang baik menekankan transparansi, akuntabilitas, partisipasi, dan efektivitas, sejalan dengan transformasi kesehatan pada layanan primer, rujukan, ketahanan, pembiayaan, SDM, dan teknologi kesehatan termasuk SATUSEHAT.",
+        points: ["UU 17/2023 adalah UU Kesehatan yang berlaku.", "SPM adalah pelayanan dasar wajib pemerintah daerah.", "SATUSEHAT mengintegrasikan data kesehatan nasional."],
+        sync: "Soal tryout menguji peraturan kesehatan, struktur Kemenkes, dan tata kelola.",
+        examples: [{ question: "Badan yang menyelenggarakan Jaminan Kesehatan Nasional adalah \u2026", options: ["BPJS Kesehatan", "BPOM", "Konsil Kesehatan Indonesia", "Dinas Kesehatan"], answerIndex: 0, explanation: "BPJS Kesehatan menyelenggarakan program JKN." }]
+      },
+      {
+        heading: "Program pembangunan kesehatan",
+        body: "Administrasi kebijakan program pembangunan kesehatan mencakup perencanaan, penganggaran berbasis kinerja, pelaksanaan, monitoring, dan evaluasi program; indikator dampak berupa perubahan status kesehatan seperti penurunan angka kematian ibu dan bayi, bukan sekadar jumlah kegiatan. Upaya kesehatan masyarakat berorientasi populasi seperti imunisasi dan promosi kesehatan, sedangkan upaya kesehatan perseorangan berorientasi pasien; puskesmas adalah fasilitas tingkat pertama dan rujukan berjenjang memastikan pasien ditangani sesuai kebutuhan. GERMAS membudayakan hidup sehat, PIS-PK berbasis kunjungan keluarga, dan posyandu adalah wujud peran serta masyarakat.",
+        points: ["Monitoring memantau proses; evaluasi menilai dampak program.", "UKM berorientasi masyarakat; UKP berorientasi pasien.", "Penganggaran berbasis kinerja dikaitkan output/outcome."],
+        sync: "Soal tryout berbentuk kasus perencanaan, indikator, dan evaluasi program kesehatan."
+      },
+      {
+        heading: "Perizinan dan akreditasi fasyankes",
+        body: "Perizinan berusaha fasilitas pelayanan kesehatan diselenggarakan melalui OSS berbasis risiko; izin operasional diterbitkan setelah persyaratan administrasi, teknis, dan standar pelayanan terpenuhi, dengan pembinaan-pengawasan pemerintah dan sanksi administratif bertahap sampai pencabutan izin. Pemberi jasa kesehatan memerlukan STR sebagai bukti registrasi dan SIP untuk praktik di fasyankes tertentu; praktik tanpa izin dikenai sanksi. Akreditasi adalah penilaian eksternal mutu dan keselamatan pelayanan berdasarkan standar oleh lembaga yang ditetapkan Menteri Kesehatan, dengan status paripurna sebagai tingkat tertinggi dan perbaikan mutu berkelanjutan melalui siklus PDCA.",
+        points: ["Perizinan fasyankes melalui OSS berbasis risiko.", "STR bukti registrasi; SIP izin praktik di fasyankes tertentu.", "Akreditasi menilai mutu dan keselamatan pelayanan."],
+        sync: "Soal tryout menguji perizinan, sanksi, akreditasi, dan keselamatan pasien."
+      },
+      {
+        heading: "Sertifikasi tenaga kesehatan dan produk",
+        body: "Sertifikasi tenaga kesehatan menjamin kompetensi sesuai standar profesi melalui uji kompetensi; Konsil Kesehatan Indonesia mengatur registrasi, pendidikan profesi, dan disiplin tenaga medis/kesehatan menurut UU 17/2023. Perencanaan kebutuhan tenaga kesehatan memakai analisis beban kerja kesehatan (ABK Kes) dan pemerataan dilakukan antara lain melalui penugasan khusus seperti Nusantara Sehat. Produk terkait kesehatan seperti obat dan alat kesehatan memerlukan izin edar/registrasi untuk menjamin keamanan, mutu, dan manfaat, dengan pengawasan pasca edar termasuk farmakovigilans untuk memantau keamanan dan efek samping obat.",
+        points: ["Uji kompetensi menilai standar kompetensi profesi.", "ABK Kes menghitung kebutuhan nakes berbasis beban kerja.", "Farmakovigilans memantau keamanan obat."],
+        sync: "Soal tryout menguji sertifikasi nakes, perencanaan SDM, dan izin edar produk kesehatan."
+      }
+    ]
+  }
+];
+
+// src/belajar-skb.ts
+var SUMBER6 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
 var SKB_BELAJAR_PAGES = [
   {
     id: "skb-polhut",
@@ -15445,7 +16249,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
     ],
-    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER5,
+    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER6,
     tips: [
       "Kuasai peraturan inti: UU 41/1999 Kehutanan, UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan, UU 5/1990 Konservasi, PP 23/2021 Penyelenggaraan Kehutanan.",
       "Latih soal studi kasus: penindakan di tempat kejadian, dokumen angkutan hasil hutan (SKSHH), dan prosedur yustisi.",
@@ -15567,7 +16371,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Catatan angka formasi", value: "Angka rincian per instansi; sumber lain menyebut headline berbeda \u2014 pakai rincian ini dengan catatan selisih sumber" }
     ],
-    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER5,
+    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER6,
     tips: [
       "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
       "Hafalkan prinsip etik: otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan, veracity, fidelity.",
@@ -15700,7 +16504,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
       { label: "Catatan jumlah soal", value: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin bila sudah terkonfirmasi" }
     ],
-    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER5,
+    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER6,
     tips: [
       "Kuasai regulasi inti: UU 17/2023, PP 28/2024 (termasuk pengecualian obat keras tertentu Pasal 922), Permenkes 72/2016 dan 74/2016.",
       "Latih perhitungan farmasi: dosis mg/kgBB, konversi sirup mg/5 ml, pengenceran C1V1=C2V2, jumlah obat.",
@@ -15830,7 +16634,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Metode Kemendiktisaintek", value: "CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5)" },
       { label: "Metode Kemenag", value: "CAT 50% + Praktik & Sikap Kerja Berwawasan Moderasi Beragama 40% + Wawancara Moderasi Beragama 10%" }
     ],
-    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER5,
+    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER6,
     tips: [
       "Kuasai Tri Dharma dan etika akademik: plagiarisme, integritas, konflik kepentingan, penilaian objektif.",
       "Latih penalaran: silogisme, deret, persentase, korelasi vs kausalitas, berpikir kritis-kreatif-strategis.",
@@ -15947,6 +16751,7 @@ SKB_BELAJAR_PAGES.push(...SKB_BATCH2_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH3_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH4_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH5_BELAJAR_PAGES);
+SKB_BELAJAR_PAGES.push(...SKB_BATCH6_BELAJAR_PAGES);
 
 // src/belajar.ts
 var BELAJAR_AI_VIDEOS = {
@@ -18331,6 +19136,94 @@ var DEFAULT_PACKAGES = [
     isFree: 0,
     active: 1,
     sort: 70
+  },
+  {
+    slug: "skb-analis-kebijakan-gratis",
+    track: "skb",
+    title: "SKB Analis Kebijakan Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 11 (kebijakan publik, riset kebijakan, stakeholder, advokasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 71
+  },
+  {
+    slug: "skb-analis-kebijakan",
+    track: "skb",
+    title: "SKB Analis Kebijakan Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Kemampuan Analisis + 50 Kemampuan Politis) sesuai materi pokok B/5457/2024 no. 11, 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 72
+  },
+  {
+    slug: "skb-arsiparis-gratis",
+    track: "skb",
+    title: "SKB Arsiparis Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 36 (UU 43/2009 kearsipan, arsip dinamis-statis, penyusutan) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 73
+  },
+  {
+    slug: "skb-arsiparis",
+    track: "skb",
+    title: "SKB Arsiparis Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 36 (arsip dinamis-statis, preservasi, layanan, SIKN), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 74
+  },
+  {
+    slug: "skb-pranata-humas-gratis",
+    track: "skb",
+    title: "SKB Pranata Humas Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 400 (ruang lingkup humas, etika kehumasan, media, publisitas) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 75
+  },
+  {
+    slug: "skb-pranata-humas",
+    track: "skb",
+    title: "SKB Pranata Humas Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 400 (manajemen isu, media baru, teori komunikasi, audit komunikasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 76
+  },
+  {
+    slug: "skb-administrator-kesehatan-gratis",
+    track: "skb",
+    title: "SKB Administrator Kesehatan Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 2 (UU 17/2023 Kesehatan, tata kelola, perizinan, akreditasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 77
+  },
+  {
+    slug: "skb-administrator-kesehatan",
+    track: "skb",
+    title: "SKB Administrator Kesehatan Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 2 (program pembangunan kesehatan, perizinan fasyankes, akreditasi, sertifikasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 78
   }
 ];
 var DEFAULT_SETTINGS = {
@@ -18642,7 +19535,11 @@ function unlocksFor(packageSlug) {
       "skb-pranata-keuangan-apbn",
       "skb-statistisi",
       "skb-asisten-statistisi",
-      "skb-surveyor-pemetaan"
+      "skb-surveyor-pemetaan",
+      "skb-analis-kebijakan",
+      "skb-arsiparis",
+      "skb-pranata-humas",
+      "skb-administrator-kesehatan"
     ];
   return [packageSlug];
 }
@@ -19439,7 +20336,14 @@ var Actions = {
         "skb-pranata-keuangan-apbn": ["skb-pranata-keuangan-apbn-gratis", "skb-pranata-keuangan-apbn"],
         "skb-statistisi": ["skb-statistisi-gratis", "skb-statistisi"],
         "skb-asisten-statistisi": ["skb-asisten-statistisi-gratis", "skb-asisten-statistisi"],
-        "skb-surveyor-pemetaan": ["skb-surveyor-pemetaan-gratis", "skb-surveyor-pemetaan"]
+        "skb-surveyor-pemetaan": ["skb-surveyor-pemetaan-gratis", "skb-surveyor-pemetaan"],
+        "skb-analis-kebijakan": ["skb-analis-kebijakan-gratis", "skb-analis-kebijakan"],
+        "skb-arsiparis": ["skb-arsiparis-gratis", "skb-arsiparis"],
+        "skb-pranata-humas": ["skb-pranata-humas-gratis", "skb-pranata-humas"],
+        "skb-administrator-kesehatan": [
+          "skb-administrator-kesehatan-gratis",
+          "skb-administrator-kesehatan"
+        ]
       };
       const relatedFor = (pageId, track) => {
         if (track === "skb") {

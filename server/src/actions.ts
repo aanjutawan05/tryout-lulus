@@ -811,6 +811,103 @@ const DEFAULT_PACKAGES = [
     active: 1,
     sort: 70,
   },
+  // SKB Batch 6 — Administrasi (materi pokok B/5457/2024).
+  {
+    slug: "skb-analis-kebijakan-gratis",
+    track: "skb" as const,
+    title: "SKB Analis Kebijakan Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 11 (kebijakan publik, riset kebijakan, stakeholder, advokasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 71,
+  },
+  {
+    slug: "skb-analis-kebijakan",
+    track: "skb" as const,
+    title: "SKB Analis Kebijakan Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Kemampuan Analisis + 50 Kemampuan Politis) sesuai materi pokok B/5457/2024 no. 11, 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 72,
+  },
+  {
+    slug: "skb-arsiparis-gratis",
+    track: "skb" as const,
+    title: "SKB Arsiparis Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 36 (UU 43/2009 kearsipan, arsip dinamis-statis, penyusutan) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 73,
+  },
+  {
+    slug: "skb-arsiparis",
+    track: "skb" as const,
+    title: "SKB Arsiparis Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 36 (arsip dinamis-statis, preservasi, layanan, SIKN), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 74,
+  },
+  {
+    slug: "skb-pranata-humas-gratis",
+    track: "skb" as const,
+    title: "SKB Pranata Humas Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 400 (ruang lingkup humas, etika kehumasan, media, publisitas) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 75,
+  },
+  {
+    slug: "skb-pranata-humas",
+    track: "skb" as const,
+    title: "SKB Pranata Humas Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 400 (manajemen isu, media baru, teori komunikasi, audit komunikasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 76,
+  },
+  {
+    slug: "skb-administrator-kesehatan-gratis",
+    track: "skb" as const,
+    title: "SKB Administrator Kesehatan Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 2 (UU 17/2023 Kesehatan, tata kelola, perizinan, akreditasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 77,
+  },
+  {
+    slug: "skb-administrator-kesehatan",
+    track: "skb" as const,
+    title: "SKB Administrator Kesehatan Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 2 (program pembangunan kesehatan, perizinan fasyankes, akreditasi, sertifikasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 78,
+  },
 ];
 
 const DEFAULT_SETTINGS: Record<string, string> = {
@@ -1196,6 +1293,10 @@ function unlocksFor(packageSlug: string): string[] {
       "skb-statistisi",
       "skb-asisten-statistisi",
       "skb-surveyor-pemetaan",
+      "skb-analis-kebijakan",
+      "skb-arsiparis",
+      "skb-pranata-humas",
+      "skb-administrator-kesehatan",
     ];
   return [packageSlug];
 }
@@ -2232,6 +2333,13 @@ export const Actions = {
         "skb-statistisi": ["skb-statistisi-gratis", "skb-statistisi"],
         "skb-asisten-statistisi": ["skb-asisten-statistisi-gratis", "skb-asisten-statistisi"],
         "skb-surveyor-pemetaan": ["skb-surveyor-pemetaan-gratis", "skb-surveyor-pemetaan"],
+        "skb-analis-kebijakan": ["skb-analis-kebijakan-gratis", "skb-analis-kebijakan"],
+        "skb-arsiparis": ["skb-arsiparis-gratis", "skb-arsiparis"],
+        "skb-pranata-humas": ["skb-pranata-humas-gratis", "skb-pranata-humas"],
+        "skb-administrator-kesehatan": [
+          "skb-administrator-kesehatan-gratis",
+          "skb-administrator-kesehatan",
+        ],
       };
       const relatedFor = (pageId: string, track: string) => {
         if (track === "skb") {

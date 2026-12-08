@@ -4201,6 +4201,42 @@ const SKB_JOBS: {
     freeSlug: "skb-surveyor-pemetaan-gratis",
     fullSlug: "skb-surveyor-pemetaan",
   },
+  {
+    pageId: "skb-analis-kebijakan",
+    bidang: "Administrasi",
+    jabatan: "Analis Kebijakan Ahli Pertama",
+    formasi: "Tersebar lintas instansi — rincian per instansi lihat daftar formasi SSCASN",
+    metode: "Materi pokok B/5457/2024 no. 11: Kemampuan Analisis (konsep & studi kebijakan publik, manajemen kebijakan, metodologi riset, analisis kebijakan, dokumentasi saran) dan Kemampuan Politis (publikasi saran, komunikasi & konsultasi, pemetaan stakeholder & advokasi).",
+    freeSlug: "skb-analis-kebijakan-gratis",
+    fullSlug: "skb-analis-kebijakan",
+  },
+  {
+    pageId: "skb-arsiparis",
+    bidang: "Administrasi",
+    jabatan: "Arsiparis Ahli Pertama",
+    formasi: "Tersebar lintas instansi — rincian per instansi lihat daftar formasi SSCASN",
+    metode: "Materi pokok B/5457/2024 no. 36: sejarah, konsep dan teori kearsipan; UU dan PP kearsipan; UU ASN; UU Keterbukaan Informasi Publik; arsip dinamis dan statis, penyusutan, pemusnahan dan penyerahan statis, preservasi, layanan, SOP, penilaian kinerja, SIKN.",
+    freeSlug: "skb-arsiparis-gratis",
+    fullSlug: "skb-arsiparis",
+  },
+  {
+    pageId: "skb-pranata-humas",
+    bidang: "Administrasi",
+    jabatan: "Pranata Humas Ahli Pertama",
+    formasi: "Tersebar lintas instansi — rincian per instansi lihat daftar formasi SSCASN",
+    metode: "Materi pokok B/5457/2024 no. 400: ruang lingkup humas dan etika kehumasan; manajemen isu dan komunikasi, karakteristik media, media baru, komunikasi massa, publisitas, penulisan kehumasan, kegiatan humas, komunikasi organisasi dan interpersonal, teori dan model komunikasi, metode penelitian, audit komunikasi.",
+    freeSlug: "skb-pranata-humas-gratis",
+    fullSlug: "skb-pranata-humas",
+  },
+  {
+    pageId: "skb-administrator-kesehatan",
+    bidang: "Administrasi",
+    jabatan: "Administrator Kesehatan Ahli Pertama",
+    formasi: "Tersebar lintas instansi — rincian per instansi lihat daftar formasi SSCASN",
+    metode: "Materi pokok B/5457/2024 no. 2: peraturan kepegawaian dan jabatan fungsional, peraturan dan kebijakan bidang kesehatan, tata kelola kesehatan, struktur Kemenkes, jabatan fungsional Adminkes; administrasi program pembangunan kesehatan, perizinan fasyankes dan pemberi jasa kesehatan, akreditasi, sertifikasi tenaga kesehatan dan produk kesehatan.",
+    freeSlug: "skb-administrator-kesehatan-gratis",
+    fullSlug: "skb-administrator-kesehatan",
+  },
 ];
 
 function SkbView(props: {
@@ -4595,7 +4631,7 @@ function ParticipantView(props: {
           {[
             "5 paket Tryout CPNS Lengkap — total 550 soal (110 soal per paket)",
             "Menu Belajar CPNS: materi + video TWK, TIU, TKP",
-            "SKB per jabatan: paket lengkap + materi untuk 30 jabatan (Kehutanan, Kesehatan, Pendidikan, Hukum, Keuangan, Statistik)",
+            "SKB per jabatan: paket lengkap + materi untuk 34 jabatan (Kehutanan, Kesehatan, Pendidikan, Hukum, Keuangan, Statistik, Administrasi)",
             "Pembahasan lengkap, skor, dan ranking",
             "SNBT di tab terpisah dengan akses yang sama",
           ].map((item) => (
