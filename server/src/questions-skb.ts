@@ -9,6 +9,7 @@
 
 import type { ExamDef, Question } from "./questions";
 import { SKB_BATCH2_EXAMS } from "./questions-skb-batch2";
+import { SKB_BATCH3_EXAMS } from "./questions-skb-batch3";
 
 type Raw = [string, string[], number, string];
 
@@ -666,4 +667,6 @@ export const SKB_EXAMS: Record<string, ExamDef> = {
   },
   // Batch 2 — Kehutanan lanjutan (questions-skb-batch2.ts)
   ...SKB_BATCH2_EXAMS,
+  // Batch 3 — Kesehatan lanjutan (questions-skb-batch3.ts)
+  ...SKB_BATCH3_EXAMS,
 };

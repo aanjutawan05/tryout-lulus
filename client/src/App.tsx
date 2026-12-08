@@ -3830,6 +3830,91 @@ const SKB_JOBS: {
     note: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi. Paket ini dibangun 100 soal; jumlahnya akan disesuaikan bila sudah terkonfirmasi resmi (dapat diubah admin).",
   },
   {
+    pageId: "skb-dokter",
+    bidang: "Kesehatan",
+    jabatan: "Dokter Ahli Pertama",
+    formasi: "Dokter umum 4.325 formasi di Kemenkes",
+    metode: "Kemenkes tenaga medis: CAT BKN 65% + portofolio 25% + wawancara 10%. Materi pokok B/5457/2024 no. 70: SKDI, UU 17/2023, keselamatan pasien, panduan praktik klinis FKTP, TB, triple eliminasi, rekam medis, rahasia kedokteran.",
+    freeSlug: "skb-dokter-gratis",
+    fullSlug: "skb-dokter",
+  },
+  {
+    pageId: "skb-dokter-gigi",
+    bidang: "Kesehatan",
+    jabatan: "Dokter Gigi Ahli Pertama",
+    formasi: "Ada selisih angka antar sumber: rincian KartASN 4.349, fungsional.id 4.332, laporan formasi 4.161 di Kemenkes — bukan satu angka final",
+    metode: "Kemenkes tenaga medis: CAT BKN 65% + portofolio 25% + wawancara 10%. Materi pokok B/5457/2024: UU Kesehatan dan JKN, SDGs, SKN Perpres 72/2012, Permenkes 19/2024 Puskesmas (menggantikan 43/2019), GERMAS, penyakit gigi dan mulut.",
+    freeSlug: "skb-dokter-gigi-gratis",
+    fullSlug: "skb-dokter-gigi",
+    note: "Angka formasi Dokter Gigi berbeda antar sumber (4.349 vs 4.332 vs 4.161 Kemenkes). Cek daftar formasi resmi SSCASN untuk angka terbaru.",
+  },
+  {
+    pageId: "skb-perawat-terampil",
+    bidang: "Kesehatan",
+    jabatan: "Perawat Terampil",
+    formasi: "Perawat keseluruhan 352 kursi rincian (Kemenimipas 173 · Kemenkes 85 · Polri 43 · Kejaksaan 40 · Kemenhut 5 · MA 5 · BIN 1) — ada selisih dengan headline 390 kursi di sumber yang sama",
+    metode: "Kemenkes CAT 100% (tenaga kesehatan) · Kemenimipas CAT 70% + tes kesehatan 20% menggugurkan + wawancara 10% · Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%.",
+    freeSlug: "skb-perawat-terampil-gratis",
+    fullSlug: "skb-perawat-terampil",
+    note: "Angka formasi Perawat berbeda antar bagian sumber yang sama (rincian 352 vs headline 390). Cek daftar formasi resmi SSCASN untuk angka terbaru.",
+  },
+  {
+    pageId: "skb-bidan",
+    bidang: "Kesehatan",
+    jabatan: "Bidan Terampil",
+    formasi: "35 kursi rincian (Kemenimipas 30 · Kemenhut 2 · Kemenkes 2 · Polri 1) — ada selisih dengan headline 38 kursi di sumber yang sama",
+    metode: "Kemenkes CAT 100% (tenaga kesehatan). Materi pokok B/5457/2024: etik legal keselamatan pasien, asuhan dasar kebidanan, kesehatan ibu, anak, reproduksi dan KB, KIE konseling, pengelolaan pelayanan kebidanan.",
+    freeSlug: "skb-bidan-gratis",
+    fullSlug: "skb-bidan",
+    note: "Angka formasi Bidan berbeda antar bagian sumber yang sama (rincian 35 vs headline 38). Cek daftar formasi resmi SSCASN untuk angka terbaru.",
+  },
+  {
+    pageId: "skb-radiografer",
+    bidang: "Kesehatan",
+    jabatan: "Radiografer Ahli Pertama",
+    formasi: "1.329 formasi (sumber lain menyebut 1.331–1.333, selisih kecil)",
+    metode: "Kemenkes CAT 100% (tenaga kesehatan). Materi pokok B/5457/2024: standar kompetensi dan kode etik, SKKNI 237/2020, proteksi radiasi, QA QC, pemeriksaan radiografi dan CT scan.",
+    freeSlug: "skb-radiografer-gratis",
+    fullSlug: "skb-radiografer",
+  },
+  {
+    pageId: "skb-asisten-apoteker",
+    bidang: "Kesehatan",
+    jabatan: "Asisten Apoteker Terampil",
+    formasi: "72 kursi di 6 instansi (Kemenimipas 42 · Kejaksaan 22 · Kemenhut 3 · Kemenkes 2 · Kemendikdasmen 2 · Kemlu 1) · syarat D-III Farmasi + STR aktif",
+    metode: "Materi pokok B/5457/2024 no. 40: produksi sediaan farmasi CPOB/CPKB, rencana praktik kefarmasian, pelayanan farmasi klinik, informasi obat dan alkes, pengelolaan sediaan farmasi, alkes, dan BMHP.",
+    freeSlug: "skb-asisten-apoteker-gratis",
+    fullSlug: "skb-asisten-apoteker",
+    note: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi. Paket ini dibangun 100 soal; jumlahnya akan disesuaikan bila sudah terkonfirmasi resmi (dapat diubah admin).",
+  },
+  {
+    pageId: "skb-pranata-lab",
+    bidang: "Kesehatan",
+    jabatan: "Pranata Laboratorium Kesehatan Ahli Pertama",
+    formasi: "Bagian dari 13.362 formasi tenaga kesehatan — rincian per jabatan lihat daftar formasi SSCASN",
+    metode: "Kemenkes CAT 100% (tenaga kesehatan). Materi pokok B/5457/2024 no. 407: spesimen, IQC dan quality management laboratorium, darah lengkap dan hemostasis, urinalisis dan kimia darah, imunologi, mikroskopik, sito-histoteknologi, diagnostik molekuler.",
+    freeSlug: "skb-pranata-lab-gratis",
+    fullSlug: "skb-pranata-lab",
+  },
+  {
+    pageId: "skb-penata-anestesi",
+    bidang: "Kesehatan",
+    jabatan: "Penata Anestesi Ahli Pertama",
+    formasi: "Bagian dari 13.362 formasi tenaga kesehatan — rincian per jabatan lihat daftar formasi SSCASN",
+    metode: "Kemenkes CAT 100% (tenaga kesehatan). Materi pokok B/5457/2024 no. 201: etik legal keselamatan pasien, komunikasi efektif, biomedik anestesiologi instrumentasi, asuhan pra-intra-pasca anestesi, obat gas mesin peralatan, kegawatdaruratan dan bencana.",
+    freeSlug: "skb-penata-anestesi-gratis",
+    fullSlug: "skb-penata-anestesi",
+  },
+  {
+    pageId: "skb-teknisi-elektromedis",
+    bidang: "Kesehatan",
+    jabatan: "Teknisi Elektromedis Ahli Pertama",
+    formasi: "Bagian dari 13.362 formasi tenaga kesehatan — rincian per jabatan lihat daftar formasi SSCASN",
+    metode: "Kemenkes CAT 100% (tenaga kesehatan). Materi pokok B/5457/2024 no. 434: regulasi pengelolaan alat elektromedik, kalibrasi dan pemeliharaan alat kesehatan, perbaikan, pengujian/kalibrasi, pengkajian teknis, instalasi alat dan alat ukur standar.",
+    freeSlug: "skb-teknisi-elektromedis-gratis",
+    fullSlug: "skb-teknisi-elektromedis",
+  },
+  {
     pageId: "skb-dosen",
     bidang: "Pendidikan",
     jabatan: "Dosen Asisten Ahli",
@@ -5478,6 +5563,9 @@ function AdminSettings(props: {
   const [skbApotekerSoal, setSkbApotekerSoal] = useState<"80" | "100">(
     props.data.settings.skbApotekerSoal === "80" ? "80" : "100",
   );
+  const [skbAsistenApotekerSoal, setSkbAsistenApotekerSoal] = useState<
+    "80" | "100"
+  >(props.data.settings.skbAsistenApotekerSoal === "80" ? "80" : "100");
   const [newPassword, setNewPassword] = useState("");
   const [msg, setMsg] = useState("");
   const [pwMsg, setPwMsg] = useState("");
@@ -5489,6 +5577,7 @@ function AdminSettings(props: {
         waAdmin: waAdmin.trim(),
         announcement: announcement.trim(),
         skbApotekerSoal,
+        skbAsistenApotekerSoal,
       }),
     onSuccess: () => {
       setMsg("Pengaturan tersimpan.");
@@ -5556,6 +5645,20 @@ function AdminSettings(props: {
             aria-label="Jumlah soal SKB Apoteker"
             value={skbApotekerSoal}
             onChange={(e) => setSkbApotekerSoal(e.target.value === "80" ? "80" : "100")}
+            className={inputCls}
+          >
+            <option value="100">100 soal (maks 500)</option>
+            <option value="80">80 soal (maks 400)</option>
+          </select>
+        </label>
+        <label className="mt-3 block text-sm font-bold">
+          Jumlah soal SKB Asisten Apoteker (belum terverifikasi resmi 80/100)
+          <select
+            aria-label="Jumlah soal SKB Asisten Apoteker"
+            value={skbAsistenApotekerSoal}
+            onChange={(e) =>
+              setSkbAsistenApotekerSoal(e.target.value === "80" ? "80" : "100")
+            }
             className={inputCls}
           >
             <option value="100">100 soal (maks 500)</option>

@@ -7455,7 +7455,7 @@ var SKB_BATCH2_EXAMS = {
   "skb-penyuluh-kehutanan": { track: "skb", durationMin: 90, questions: [...mk(UMUM, PENYULUH_UMUM), ...mk(KHUSUS, PENYULUH_KHUSUS)] }
 };
 
-// src/questions-skb.ts
+// src/questions-skb-batch3.ts
 function shuffled2(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
@@ -7482,6 +7482,1224 @@ var mk2 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => 
 });
 var UMUM2 = "Kemampuan Umum";
 var KHUSUS2 = "Kemampuan Khusus";
+var DOKTER_UMUM = [
+  ["Undang-undang yang menjadi payung hukum kesehatan Indonesia saat ini adalah \u2026", ["UU 17/2023 tentang Kesehatan", "UU 36/2009 tentang Kesehatan", "UU 44/2009 tentang Rumah Sakit", "UU 29/2004 tentang Praktik Kedokteran", "UU 36/2014 tentang Tenaga Kesehatan"], 0, "UU 17/2023 tentang Kesehatan mencabut antara lain UU 36/2009, UU 44/2009, UU 29/2004, dan UU 36/2014."],
+  ["SKDI adalah singkatan dari \u2026", ["Standar Kompetensi Dokter Indonesia", "Sistem Kesehatan Dokter Indonesia", "Standar Klinis Dokter Indonesia", "Sertifikat Kompetensi Dokter Indonesia", "Sistem Kinerja Dokter Indonesia"], 0, "SKDI = Standar Kompetensi Dokter Indonesia, acuan kompetensi lulusan dokter."],
+  ["Permenkes tentang Keselamatan Pasien adalah \u2026", ["Permenkes 11/2017", "Permenkes 24/2022", "Permenkes 67/2016", "Permenkes 52/2017", "Permenkes 36/2012"], 0, "Permenkes 11/2017 mengatur Keselamatan Pasien."],
+  ["Sasaran keselamatan pasien yang pertama adalah \u2026", ["Mengidentifikasi pasien dengan benar", "Meningkatkan komunikasi efektif", "Meningkatkan keamanan obat yang perlu diwaspadai", "Mengurangi risiko infeksi", "Mengurangi risiko cedera jatuh"], 0, "Sasaran 1: identifikasi pasien dengan benar (minimal dua identitas)."],
+  ["Identifikasi pasien sebelum pemberian obat dilakukan dengan \u2026", ["Minimal dua identitas, misalnya nama dan tanggal lahir", "Nomor kamar saja", "Warna gelang saja", "Nama panggilan keluarga", "Diagnosis pasien"], 0, "Identifikasi memakai minimal dua penanda identitas, bukan nomor kamar."],
+  ["Komunikasi efektif dalam keselamatan pasien saat menerima perintah lisan dilakukan dengan teknik \u2026", ["Tulis, baca ulang, konfirmasi (read back)", "Langsung melaksanakan tanpa catatan", "Menghafal perintah", "Menunggu perintah tertulis keesokan hari", "Meminta keluarga menyampaikan perintah"], 0, "Perintah lisan ditulis, dibaca ulang, dan dikonfirmasi pemberi perintah."],
+  ["Obat high-alert adalah obat yang \u2026", ["Berisiko tinggi menimbulkan bahaya bila salah penggunaan", "Harganya paling mahal", "Hanya dijual bebas", "Tidak memerlukan resep", "Selalu berbentuk suntikan"], 0, "High-alert medication berisiko tinggi menyebabkan cedera serius bila keliru."],
+  ["Kewaspadaan standar pencegahan infeksi yang paling dasar adalah \u2026", ["Kebersihan tangan (hand hygiene)", "Memakai sarung tangan untuk semua tindakan", "Masker N95 setiap saat", "Isolasi semua pasien", "Antibiotik profilaksis untuk semua pasien"], 0, "Hand hygiene adalah langkah dasar pencegahan infeksi terkait pelayanan kesehatan."],
+  ["Lima momen kebersihan tangan meliputi, kecuali \u2026", ["Setelah menyentuh lingkungan pasien tidak termasuk", "Sebelum menyentuh pasien", "Sebelum tindakan aseptik", "Setelah terpapar cairan tubuh", "Setelah menyentuh pasien"], 0, "Momen ke-5 justru setelah menyentuh lingkungan sekitar pasien."],
+  ["Penjabaran Pancasila dalam pelayanan kedokteran, sila kemanusiaan yang adil dan beradab tercermin pada \u2026", ["Memberi pelayanan tanpa diskriminasi dan menghormati martabat pasien", "Mengutamakan pasien yang mampu membayar", "Menolak pasien gawat darurat", "Membuka rahasia pasien ke publik", "Memilih pasien berdasarkan suku"], 0, "Kemanusiaan berarti pelayanan adil, beradab, tanpa diskriminasi."],
+  ["Prinsip etika kedokteran beneficence berarti \u2026", ["Berbuat baik demi kepentingan pasien", "Tidak merugikan pasien", "Menghormati otonomi pasien", "Berlaku adil", "Menjaga kerahasiaan"], 0, "Beneficence = berbuat baik; non-maleficence = tidak merugikan."],
+  ["Prinsip non-maleficence berarti dokter wajib \u2026", ["Tidak melakukan tindakan yang merugikan pasien", "Selalu menuruti permintaan pasien", "Memberi obat termahal", "Merujuk semua pasien", "Mendokumentasikan semua tindakan"], 0, "Non-maleficence: primum non nocere, pertama-tama jangan merugikan."],
+  ["Informed consent adalah \u2026", ["Persetujuan pasien setelah mendapat penjelasan yang cukup", "Surat izin praktik dokter", "Persetujuan keluarga tanpa penjelasan", "Tanda tangan di formulir kosong", "Izin dari kepala rumah sakit"], 0, "Persetujuan diberikan setelah pasien memahami tindakan, risiko, dan alternatif."],
+  ["Dalam keadaan gawat darurat yang mengancam nyawa dan pasien tidak sadar tanpa keluarga, dokter \u2026", ["Melakukan tindakan penyelamatan nyawa tanpa menunggu persetujuan", "Menunggu keluarga datang", "Menolak menangani", "Meminta izin polisi dahulu", "Hanya memberi obat oral"], 0, "Keadaan darurat mengancam nyawa membenarkan tindakan tanpa persetujuan terlebih dahulu."],
+  ["STR (Surat Tanda Registrasi) diterbitkan sebagai bukti \u2026", ["Registrasi tenaga medis/kesehatan yang telah memenuhi syarat kompetensi", "Izin membuka praktik di lokasi tertentu", "Kepemilikan rumah sakit", "Kelulusan pendidikan spesialis", "Keanggotaan organisasi profesi"], 0, "STR bukti registrasi; SIP adalah izin praktik di fasilitas tertentu."],
+  ["SIP (Surat Izin Praktik) diperlukan dokter untuk \u2026", ["Melakukan praktik pada fasilitas pelayanan kesehatan tertentu", "Mengikuti seminar", "Menulis resep di rumah", "Mengajar mahasiswa", "Melakukan penelitian"], 0, "SIP melekat pada tempat/fasilitas praktik."],
+  ["Kewajiban dokter menjaga rahasia kedokteran diatur antara lain dalam \u2026", ["Permenkes 36/2012 tentang Rahasia Kedokteran", "Permenkes 11/2017", "Permenkes 67/2016", "Permenkes 52/2017", "Permenkes 24/2022"], 0, "Permenkes 36/2012 mengatur Rahasia Kedokteran."],
+  ["Rahasia kedokteran dapat dibuka tanpa persetujuan pasien antara lain untuk \u2026", ["Kepentingan penegakan hukum atas permintaan penyidik sesuai ketentuan", "Keperluan promosi rumah sakit", "Permintaan wartawan", "Bahan gosip antarpetugas", "Permintaan perusahaan asuransi tanpa persetujuan"], 0, "Pembukaan rahasia dibenarkan untuk kepentingan hukum dan keadaan tertentu menurut peraturan."],
+  ["Rekam medis diatur dalam \u2026", ["Permenkes 24/2022", "Permenkes 11/2017", "Permenkes 36/2012", "Permenkes 67/2016", "Permenkes 52/2017"], 0, "Permenkes 24/2022 mengatur Rekam Medis, termasuk rekam medis elektronik."],
+  ["Isi rekam medis pada dasarnya adalah milik \u2026", ["Pasien, sedangkan berkasnya milik fasilitas pelayanan kesehatan", "Dokter yang merawat", "Keluarga pasien sepenuhnya", "Pemerintah daerah", "Perusahaan asuransi"], 0, "Isi rekam medis milik pasien; berkas/dokumen milik fasyankes."],
+  ["Dokter wajib membuat rekam medis \u2026", ["Segera setelah pasien menerima pelayanan, lengkap dan jelas", "Hanya untuk pasien rawat inap", "Bila diminta pasien saja", "Setelah pasien pulang seminggu", "Hanya untuk kasus hukum"], 0, "Rekam medis dibuat segera, lengkap, dan jelas untuk setiap pelayanan."],
+  ["Penanggulangan tuberkulosis diatur dalam \u2026", ["Permenkes 67/2016", "Permenkes 52/2017", "Permenkes 11/2017", "Permenkes 24/2022", "Permenkes 36/2012"], 0, "Permenkes 67/2016 tentang Penanggulangan Tuberkulosis."],
+  ["Eliminasi penularan HIV, sifilis, dan hepatitis B dari ibu ke anak diatur dalam \u2026", ["Permenkes 52/2017", "Permenkes 67/2016", "Permenkes 11/2017", "Permenkes 24/2022", "Permenkes 36/2012"], 0, "Permenkes 52/2017 mengatur eliminasi penularan dari ibu ke anak (triple eliminasi)."],
+  ["Panduan Praktik Klinis bagi Dokter di FKTP ditetapkan dengan \u2026", ["Kepmenkes HK.01.07/MENKES/1936/2022", "Permenkes 11/2017", "KepmenPAN 139/2003", "Permenkes 67/2016", "Permenkes 52/2017"], 0, "Kepmenkes 1936/2022 tentang Panduan Praktik Klinis bagi Dokter di FKTP."],
+  ["Jabatan fungsional dokter diatur antara lain dalam \u2026", ["KepmenPAN 139/KEP/M.PAN/11/2003", "Permenkes 24/2022", "UU 20/2023 saja", "Permenkes 11/2017", "Kepmenkes 1936/2022"], 0, "KepmenPAN 139/2003 tentang Jabatan Fungsional Dokter dan Angka Kreditnya."],
+  ["FKTP adalah singkatan dari \u2026", ["Fasilitas Kesehatan Tingkat Pertama", "Fasilitas Kesehatan Tingkat Primer", "Fasilitas Kesehatan Terpadu Primer", "Fasilitas Kesehatan Tingkat Perifer", "Fasilitas Kesehatan Tingkat Pertama dan Rujukan"], 0, "FKTP = Fasilitas Kesehatan Tingkat Pertama (Puskesmas, klinik pratama, praktik dokter)."],
+  ["FKRTL adalah \u2026", ["Fasilitas Kesehatan Rujukan Tingkat Lanjutan", "Fasilitas Kesehatan Rujukan Tingkat Pertama", "Fasilitas Kesehatan Rumah Tangga Lanjutan", "Fasilitas Kesehatan Regional Tingkat Lanjut", "Fasilitas Kesehatan Rujukan Terpadu Lengkap"], 0, "FKRTL = rumah sakit rujukan tingkat lanjutan."],
+  ["Sistem rujukan berjenjang dalam JKN pada prinsipnya dimulai dari \u2026", ["FKTP tempat peserta terdaftar", "Rumah sakit kelas A", "Dokter spesialis langsung", "Instalasi gawat darurat untuk semua kasus", "Klinik swasta mana pun"], 0, "Peserta JKN berobat dulu ke FKTP, dirujuk berjenjang bila perlu."],
+  ["Kasus gawat darurat dalam JKN dapat langsung ditangani di \u2026", ["Fasilitas kesehatan terdekat tanpa rujukan berjenjang", "Hanya FKTP terdaftar", "Hanya rumah sakit kelas A", "Kantor BPJS Kesehatan", "Apotek"], 0, "Kegawatdaruratan dikecualikan dari rujukan berjenjang."],
+  ["Standar kompetensi dokter mencakup area kompetensi, salah satunya \u2026", ["Komunikasi efektif", "Manajemen keuangan rumah sakit", "Pemasaran layanan", "Teknik laboratorium canggih", "Rekayasa alat kesehatan"], 0, "SKDI memuat area komunikasi efektif, profesionalitas, landasan ilmiah, keterampilan klinis, pengelolaan masalah kesehatan, pengelolaan informasi, dan mawas diri."],
+  ["Area kompetensi pengelolaan informasi dalam SKDI mencakup \u2026", ["Pencatatan rekam medis dan pemanfaatan teknologi informasi kesehatan", "Promosi di media sosial", "Penjualan data pasien", "Pengarsipan keuangan", "Pembuatan iklan layanan"], 0, "Pengelolaan informasi meliputi dokumentasi dan teknologi informasi kesehatan."],
+  ["Mawas diri dan pengembangan diri berarti dokter \u2026", ["Menyadari keterbatasan dan terus belajar sepanjang hayat", "Merasa paling kompeten", "Menolak kritik sejawat", "Berhenti belajar setelah lulus", "Hanya belajar untuk ujian"], 0, "Lifelong learning dan kesadaran batas kompetensi."],
+  ["Profesionalitas luhur dokter tercermin pada \u2026", ["Menjaga etika, disiplin, dan mengutamakan kepentingan pasien", "Mengejar keuntungan pribadi", "Menolak pasien miskin", "Mengiklankan diri berlebihan", "Membuka rahasia pasien"], 0, "Profesionalitas: etika, disiplin, altruisme."],
+  ["Insiden keselamatan pasien yang belum sampai mencederai pasien disebut \u2026", ["Kejadian nyaris cedera (near miss)", "Kejadian tidak diharapkan", "Kejadian sentinel", "Kejadian tidak cedera", "Malpraktik"], 0, "Near miss adalah kejadian nyaris cedera."],
+  ["Kejadian sentinel adalah insiden yang \u2026", ["Mengakibatkan kematian atau cedera serius yang tidak diharapkan", "Tidak menimbulkan cedera", "Nyaris terjadi", "Selalu disengaja", "Hanya kesalahan administrasi"], 0, "Sentinel: kematian/cedera serius tak diharapkan, wajib dianalisis akar masalah."],
+  ["Pelaporan insiden keselamatan pasien bertujuan utama untuk \u2026", ["Pembelajaran dan perbaikan sistem, bukan menghukum individu", "Mencari kambing hitam", "Menambah beban administrasi", "Publikasi ke media", "Mengurangi gaji petugas"], 0, "Budaya keselamatan bersifat tidak menyalahkan (no blame) demi perbaikan sistem."],
+  ["Analisis akar masalah (root cause analysis) dilakukan untuk \u2026", ["Menemukan penyebab sistemik insiden agar tidak berulang", "Menentukan hukuman petugas", "Menghitung kerugian finansial saja", "Mengganti rekam medis", "Menutup laporan insiden"], 0, "RCA mencari akar penyebab sistemik."],
+  ["Risiko jatuh pada pasien dinilai dan dicegah antara lain dengan \u2026", ["Penilaian risiko jatuh dan pemasangan tanda/gelang risiko jatuh", "Mengikat semua pasien", "Melarang pasien bangun", "Memberi obat penenang semua pasien", "Menutup akses kamar mandi"], 0, "Skrining risiko jatuh dan intervensi pencegahan sesuai risiko."],
+  ["Surgical safety checklist WHO dilakukan pada fase \u2026", ["Sign in, time out, sign out", "Hanya sebelum operasi", "Hanya setelah operasi", "Saat pasien pulang", "Saat pendaftaran"], 0, "Checklist keselamatan bedah: sign in, time out, sign out."],
+  ["Time out sebelum insisi bertujuan memastikan \u2026", ["Pasien, lokasi, dan prosedur yang benar", "Jadwal makan tim bedah", "Ketersediaan parkir", "Biaya operasi lunas", "Keluarga sudah pulang"], 0, "Time out verifikasi tepat pasien, tepat lokasi, tepat prosedur."],
+  ["Pencegahan infeksi daerah operasi antara lain dengan \u2026", ["Antibiotik profilaksis tepat waktu dan teknik aseptik", "Antibiotik spektrum luas seminggu untuk semua", "Tidak mencuci tangan", "Mencukur rambut dengan pisau tumpul jauh sebelum operasi", "Membuka luka setiap jam"], 0, "Profilaksis tepat waktu dan asepsis menurunkan infeksi daerah operasi."],
+  ["Bundle pencegahan infeksi aliran darah terkait kateter sentral meliputi \u2026", ["Kebersihan tangan, barier maksimal, antisepsis kulit, pemilihan lokasi optimal, evaluasi harian kebutuhan kateter", "Antibiotik terus-menerus", "Mengganti kateter setiap hari rutin", "Tidak perlu evaluasi", "Memakai sarung tangan nonsteril"], 0, "Bundle CLABSI mencakup lima elemen tersebut."],
+  ["Dokter sebagai ASN wajib menjunjung nilai dasar BerAKHLAK, huruf K kedua berarti \u2026", ["Kolaboratif", "Kompeten", "Kreatif", "Konsisten", "Kritis"], 0, "BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif."],
+  ["Pelayanan kesehatan primer menekankan pendekatan \u2026", ["Promotif dan preventif serta kesinambungan pelayanan", "Hanya kuratif spesialistik", "Hanya rehabilitatif", "Hanya pelayanan rumah sakit", "Hanya pengobatan tradisional"], 0, "Layanan primer: promotif-preventif, komprehensif, berkesinambungan."],
+  ["Upaya kesehatan masyarakat esensial di Puskesmas meliputi \u2026", ["Promosi kesehatan, kesehatan lingkungan, KIA-KB, gizi, pencegahan pengendalian penyakit", "Bedah mayor", "Hemodialisis", "Kemoterapi", "Transplantasi organ"], 0, "UKM esensial Puskesmas mencakup lima upaya tersebut."],
+  ["Posyandu merupakan bentuk \u2026", ["Upaya Kesehatan Bersumberdaya Masyarakat (UKBM)", "Rumah sakit mini", "Apotek desa", "Laboratorium keliling", "Kantor dinas kesehatan"], 0, "Posyandu adalah UKBM yang dikelola masyarakat dengan bimbingan petugas."],
+  ["Keluarga berencana bertujuan antara lain \u2026", ["Mengatur jarak dan jumlah kelahiran demi kesehatan ibu dan anak", "Melarang semua kelahiran", "Menambah jumlah anak tanpa batas", "Mengganti imunisasi", "Mengatur jenis kelamin anak"], 0, "KB mengatur kelahiran untuk kesehatan dan kesejahteraan keluarga."],
+  ["Imunisasi dasar lengkap pada bayi bertujuan \u2026", ["Melindungi dari penyakit yang dapat dicegah dengan imunisasi", "Mengganti ASI", "Menambah berat badan langsung", "Mengobati penyakit yang sudah ada", "Mengganti vitamin A"], 0, "Imunisasi memberi kekebalan terhadap PD3I."],
+  ["Surveilans epidemiologi bertujuan \u2026", ["Memantau kejadian penyakit untuk deteksi dini dan respons wabah", "Menghitung pendapatan fasyankes", "Menentukan harga obat", "Mengawasi parkir pasien", "Menilai kinerja satpam"], 0, "Surveilans untuk kewaspadaan dini dan penanggulangan KLB/wabah."],
+  ["Kejadian luar biasa (KLB) adalah \u2026", ["Timbulnya kejadian kesakitan/kematian yang meningkat bermakna pada suatu daerah dan waktu", "Setiap pasien gawat darurat", "Kecelakaan lalu lintas", "Kebakaran rumah sakit", "Kenaikan harga obat"], 0, "KLB: peningkatan bermakna kasus penyakit dalam waktu dan wilayah tertentu."]
+];
+var DOKTER_KHUSUS = [
+  ["Pasien demam tinggi, menggigil, nyeri kepala, trombosit 60.000, hematokrit meningkat. Diagnosis paling mungkin \u2026", ["Demam berdarah dengue", "Demam tifoid", "Malaria", "Leptospirosis", "Influenza"], 0, "Demam, trombositopenia, dan hemokonsentrasi khas DBD."],
+  ["Tanda bahaya (warning sign) dengue antara lain \u2026", ["Nyeri perut hebat dan muntah terus-menerus", "Nafsu makan meningkat", "Demam turun tanpa gejala lain", "Kulit kering", "Batuk berdahak"], 0, "Warning sign: nyeri perut, muntah persisten, perdarahan mukosa, letargi, hepatomegali, kenaikan hematokrit dengan penurunan trombosit cepat."],
+  ["Terapi utama DBD tanpa syok adalah \u2026", ["Cairan kristaloid sesuai kebutuhan dan pemantauan ketat", "Antibiotik spektrum luas", "Transfusi trombosit rutin", "Kortikosteroid dosis tinggi", "Antivirus"], 0, "Penanganan DBD suportif dengan cairan dan monitoring; transfusi trombosit tidak rutin."],
+  ["Pasien batuk lebih dari 2 minggu, keringat malam, berat badan turun, dahak BTA positif. Pengobatan TB paru kasus baru adalah \u2026", ["OAT 2HRZE/4HR", "OAT 2HRZE/7HR", "Antibiotik 7 hari", "Kortikosteroid saja", "Obat batuk saja"], 0, "Regimen TB sensitif obat: 2 bulan HRZE dilanjutkan 4 bulan HR."],
+  ["Pemeriksaan penunjang utama untuk diagnosis TB paru saat ini adalah \u2026", ["Tes cepat molekuler (TCM) GeneXpert", "Foto toraks saja", "LED darah", "Tes Mantoux saja", "Kultur darah"], 0, "TCM merupakan pemeriksaan awal yang direkomendasikan untuk terduga TB."],
+  ["Pasien hipertensi 160/100 mmHg tanpa komplikasi, terapi awal yang tepat selain modifikasi gaya hidup adalah \u2026", ["Antihipertensi lini pertama, misalnya amlodipin atau ACE inhibitor", "Diuretik loop dosis tinggi", "Beta blocker untuk semua pasien", "Antibiotik", "Tidak perlu obat"], 0, "Lini pertama: CCB, ACE-I/ARB, atau diuretik tiazid."],
+  ["Target tekanan darah umum pasien hipertensi dewasa menurut pedoman adalah \u2026", ["Di bawah 130/80 mmHg bila dapat ditoleransi", "Di bawah 160/100 mmHg", "Tepat 120/80 untuk semua", "Di bawah 90/60 mmHg", "Tidak ada target"], 0, "Target umum <130/80 mmHg bila toleransi baik."],
+  ["Pasien diabetes melitus tipe 2, HbA1c 8,5%, tanpa kontraindikasi. Obat lini pertama \u2026", ["Metformin", "Insulin untuk semua pasien baru", "Sulfonilurea dosis maksimal langsung", "Antibiotik", "Vitamin"], 0, "Metformin lini pertama DM tipe 2 bila eGFR memungkinkan."],
+  ["Hipoglikemia pada pasien sadar ditangani dengan \u2026", ["Karbohidrat cepat serap 15 gram, periksa ulang gula darah 15 menit kemudian", "Insulin tambahan", "Air putih saja", "Menunggu 2 jam", "Olahraga berat"], 0, "Aturan 15-15 untuk hipoglikemia pasien sadar."],
+  ["Nyeri dada khas angina: menjalar ke lengan kiri, keringat dingin, EKG elevasi ST. Diagnosis \u2026", ["STEMI", "GERD", "Pneumotoraks", "Kostokondritis", "Ansietas saja"], 0, "Nyeri dada khas + elevasi ST = STEMI, perlu reperfusi segera."],
+  ["Obat yang diberikan segera pada sindrom koroner akut tanpa kontraindikasi antara lain \u2026", ["Aspirin kunyah", "Antibiotik", "Antasida saja", "Vitamin K", "Diuretik loop"], 0, "Aspirin loading merupakan terapi awal SKA."],
+  ["Pasien sesak, mengi, riwayat asma, serangan akut sedang. Terapi awal \u2026", ["Nebulisasi salbutamol dan kortikosteroid sistemik", "Antibiotik saja", "Antihistamin saja", "Obat batuk", "Diuretik"], 0, "Serangan asma: bronkodilator kerja singkat + steroid sistemik."],
+  ["PPOK eksaserbasi dengan hipoksemia, target saturasi oksigen umumnya \u2026", ["88\u201392%", "100% selalu", "75\u201380%", "Di atas 98% dengan oksigen aliran tinggi", "Tidak perlu dipantau"], 0, "Target SpO2 PPOK 88\u201392% untuk menghindari hiperkapnia."],
+  ["Pasien diare akut tanpa darah, dehidrasi ringan-sedang. Terapi utama \u2026", ["Oralit dan zinc pada anak", "Antibiotik untuk semua", "Antidiare opioid", "Puasa total", "Infus untuk semua kasus"], 0, "Rehidrasi oral adalah terapi utama diare akut."],
+  ["Tanda dehidrasi berat pada anak diare adalah \u2026", ["Letargis/tidak sadar, mata cekung, turgor sangat lambat", "Anak aktif dan haus", "Mata normal", "Turgor cepat", "Kencing banyak"], 0, "Dehidrasi berat: letargi, mata cekung, cubitan kulit kembali sangat lambat."],
+  ["Demam tifoid disebabkan oleh \u2026", ["Salmonella typhi", "Escherichia coli", "Staphylococcus aureus", "Mycobacterium tuberculosis", "Plasmodium falciparum"], 0, "Tifoid disebabkan Salmonella enterica serotipe Typhi."],
+  ["Malaria falciparum berat ditandai antara lain \u2026", ["Gangguan kesadaran, kejang, anemia berat, atau gagal ginjal", "Demam ringan saja", "Batuk berdahak", "Nyeri sendi saja", "Ruam kulit"], 0, "Malaria berat memiliki tanda disfungsi organ."],
+  ["Pengobatan malaria falciparum tanpa komplikasi di Indonesia menggunakan \u2026", ["Artemisinin-based combination therapy (ACT)", "Klorokuin saja", "Antibiotik saja", "Antivirus", "Parasetamol saja"], 0, "ACT adalah terapi lini pertama malaria falciparum."],
+  ["Pasien HIV dengan CD4 rendah dan batuk, sesak, infiltrat difus. Infeksi oportunistik yang perlu dipikirkan \u2026", ["Pneumonia Pneumocystis jirovecii", "Influenza biasa", "Sinusitis", "Bronkitis akut", "Asma"], 0, "PCP khas pada HIV lanjut dengan CD4 <200."],
+  ["Terapi antiretroviral (ARV) pada orang dengan HIV dimulai \u2026", ["Sesegera mungkin setelah diagnosis, tanpa menunggu CD4", "Hanya bila CD4 di bawah 50", "Setelah timbul AIDS saja", "Setelah 5 tahun", "Tidak perlu ARV"], 0, "ARV dimulai segera untuk semua ODHA (test and treat)."],
+  ["Ibu hamil trimester pertama, skrining triple eliminasi meliputi pemeriksaan \u2026", ["HIV, sifilis, dan hepatitis B", "HIV saja", "Hepatitis A dan C", "Tifoid dan malaria", "Gula darah saja"], 0, "Triple eliminasi: HIV, sifilis, hepatitis B pada ibu hamil."],
+  ["Bayi baru lahir dari ibu HBsAg positif perlu mendapat \u2026", ["Vaksin hepatitis B dan HBIG sesegera mungkin", "Antibiotik saja", "Tidak perlu tindakan", "Vaksin BCG saja", "Transfusi darah"], 0, "Profilaksis bayi dari ibu HBsAg positif: vaksin HB + HBIG <12 jam."],
+  ["Preeklamsia ditandai hipertensi pada kehamilan di atas 20 minggu disertai \u2026", ["Proteinuria atau tanda disfungsi organ", "Demam tinggi", "Nyeri perut bawah saja", "Mual muntah saja", "Edema kaki ringan saja"], 0, "Preeklamsia: hipertensi + proteinuria/disfungsi organ setelah 20 minggu."],
+  ["Obat untuk mencegah kejang pada preeklamsia berat/eklamsia adalah \u2026", ["Magnesium sulfat", "Diazepam sebagai pilihan utama", "Fenitoin", "Kalsium glukonas", "Oksitosin"], 0, "MgSO4 adalah antikejang pilihan pada eklamsia."],
+  ["Perdarahan postpartum paling sering disebabkan oleh \u2026", ["Atonia uteri", "Ruptur uteri", "Koagulopati", "Retensio plasenta saja", "Laserasi jalan lahir saja"], 0, "Atonia uteri penyebab tersering perdarahan postpartum."],
+  ["Tindakan awal atonia uteri adalah \u2026", ["Masase uterus dan oksitosin", "Histerektomi langsung", "Antibiotik saja", "Menunggu perdarahan berhenti sendiri", "Kompres hangat perut"], 0, "Masase fundus dan uterotonika adalah langkah awal."],
+  ["Anak demam, batuk, napas cepat, tarikan dinding dada ke dalam. Klasifikasi pneumonia IMN adalah \u2026", ["Pneumonia berat", "Bukan pneumonia", "Batuk bukan pneumonia", "Pneumonia ringan tanpa tanda bahaya saja", "Asma"], 0, "Tarikan dinding dada ke dalam menandakan pneumonia berat pada klasifikasi MTBS/IMN."],
+  ["Tanda bahaya umum pada anak sakit menurut MTBS antara lain \u2026", ["Tidak bisa minum/menyusu, muntah semua, kejang, letargis/tidak sadar", "Demam ringan", "Batuk pilek", "Nafsu makan berkurang sedikit", "Rewel ringan"], 0, "Tanda bahaya umum MTBS memerlukan rujukan segera."],
+  ["Gizi buruk pada anak ditandai antara lain \u2026", ["BB/TB sangat kurus, edema bilateral, atau LILA sangat kecil", "Anak aktif bermain", "Berat badan naik", "Nafsu makan baik", "Tinggi badan normal"], 0, "Gizi buruk: wasting berat, edema, atau MUAC <11,5 cm pada balita."],
+  ["Stunting adalah kondisi \u2026", ["Tinggi badan menurut umur di bawah -2 SD akibat kekurangan gizi kronis", "Berat badan kurang sesaat", "Anak pendek karena keturunan saja", "Kelebihan berat badan", "Kekurangan vitamin A saja"], 0, "Stunting mencerminkan masalah gizi kronis."],
+  ["Pasien stroke iskemik akut dalam jendela waktu trombolisis perlu \u2026", ["CT scan kepala segera untuk menyingkirkan perdarahan", "Aspirin sebelum CT", "Antikoagulan langsung", "Menunggu 24 jam", "MRI wajib sebelum tindakan apa pun"], 0, "CT kepala nonkontras segera membedakan iskemik dan perdarahan."],
+  ["Kejang demam sederhana pada anak ditandai \u2026", ["Kejang umum kurang dari 15 menit, sekali dalam 24 jam, tanpa defisit neurologis", "Kejang fokal berulang", "Kejang lebih dari 30 menit", "Disertai kaku kuduk", "Usia di bawah 1 bulan"], 0, "Kejang demam sederhana bersifat umum, singkat, tidak berulang dalam 24 jam."],
+  ["Meningitis bakterial dicurigai bila demam disertai \u2026", ["Kaku kuduk, nyeri kepala, muntah, penurunan kesadaran", "Batuk pilek saja", "Diare", "Nyeri sendi saja", "Ruam gatal"], 0, "Trias meningitis: demam, kaku kuduk, perubahan kesadaran."],
+  ["Fraktur terbuka memerlukan tindakan awal \u2026", ["Imobilisasi, tutup luka steril, antibiotik, dan rujuk untuk debridemen", "Memasukkan tulang yang menonjol kembali", "Pijat area fraktur", "Kompres panas", "Menunggu seminggu"], 0, "Fraktur terbuka adalah kegawatdaruratan ortopedi."],
+  ["Luka bakar luas dihitung dengan \u2026", ["Rule of nines (aturan sembilan) pada dewasa", "Perkiraan bebas", "Berat badan saja", "Tinggi badan saja", "Luas telapak tangan pemeriksa"], 0, "Rule of nines untuk estimasi luas luka bakar dewasa."],
+  ["Keracunan organofosfat ditandai gejala \u2026", ["Miosis, hipersalivasi, bronkore, diare, fasikulasi", "Midriasis dan kulit kering", "Demam tinggi dan ruam", "Kejang saja tanpa gejala lain", "Hipertensi dan takikardia saja"], 0, "Sindrom kolinergik SLUDGE khas organofosfat."],
+  ["Antidotum keracunan organofosfat adalah \u2026", ["Atropin", "Nalokson", "Flumazenil", "Vitamin K", "Desferoksamin"], 0, "Atropin melawan efek muskarinik organofosfat."],
+  ["Overdosis opioid dengan depresi napas ditangani dengan \u2026", ["Nalokson", "Atropin", "Flumazenil", "N-asetilsistein", "Protamin"], 0, "Nalokson antagonis opioid."],
+  ["Keracunan parasetamol antidotumnya adalah \u2026", ["N-asetilsistein", "Nalokson", "Atropin", "Vitamin K", "Kalsium glukonas"], 0, "N-asetilsistein mencegah hepatotoksisitas parasetamol."],
+  ["Syok hipovolemik ditandai \u2026", ["Takikardia, hipotensi, akral dingin, produksi urin menurun", "Hipertensi dan bradikardia", "Akral hangat dan nadi kuat", "Demam dan ruam", "Sesak dan mengi saja"], 0, "Syok hipovolemik: perfusi jaringan tidak adekuat akibat kehilangan volume."],
+  ["Syok anafilaksis terapi lini pertama \u2026", ["Adrenalin intramuskular", "Antihistamin oral", "Kortikosteroid saja", "Antibiotik", "Diuretik"], 0, "Adrenalin IM adalah terapi utama anafilaksis."],
+  ["Henti jantung pada dewasa, tindakan awal selain meminta bantuan adalah \u2026", ["Kompresi dada berkualitas tinggi", "Memberi minum", "Memeriksa gula darah dulu", "Memasang infus dulu", "Menunggu EKG 12 sadapan"], 0, "RJP dimulai dengan kompresi dada 100\u2013120 kali/menit."],
+  ["Kedalaman kompresi dada dewasa yang dianjurkan sekitar \u2026", ["5\u20136 cm", "2\u20133 cm", "8\u201310 cm", "1 cm", "Sebatas terasa"], 0, "Kompresi dewasa 5\u20136 cm dengan recoil penuh."],
+  ["Pasien dengan nyeri ulu hati, mual, riwayat NSAID lama, muntah darah. Diagnosis mungkin \u2026", ["Perdarahan saluran cerna atas", "Apendisitis", "Kolelitiasis", "Pankreatitis saja", "Hernia"], 0, "Hematemesis pada pengguna NSAID mengarah perdarahan SCBA."],
+  ["Apendisitis akut khas ditandai nyeri yang berpindah ke \u2026", ["Kuadran kanan bawah (titik McBurney)", "Kuadran kiri atas", "Ulu hati saja", "Punggung bawah", "Suprapubik saja"], 0, "Nyeri migrasi ke McBurney khas apendisitis."],
+  ["Infeksi saluran kemih bawah tanpa komplikasi pada perempuan umumnya disebabkan \u2026", ["Escherichia coli", "Staphylococcus aureus", "Mycobacterium tuberculosis", "Candida albicans saja", "Proteus mirabilis saja"], 0, "E. coli penyebab tersering ISK."],
+  ["Batu saluran kemih dengan kolik ginjal, pemeriksaan pencitraan pilihan \u2026", ["CT scan abdomen tanpa kontras", "Foto polos saja selalu cukup", "USG tidak pernah berguna", "MRI rutin", "BNO-IVP untuk semua"], 0, "CT nonkontras paling sensitif untuk batu saluran kemih."],
+  ["Anemia defisiensi besi ditandai laboratorium \u2026", ["MCV rendah, feritin rendah", "MCV tinggi, B12 rendah", "Retikulosit sangat tinggi saja", "Trombosit rendah", "Leukosit tinggi"], 0, "Anemia mikrositik hipokromik dengan feritin rendah."],
+  ["Pasien pucat, ikterus, splenomegali, retikulositosis mengarah pada \u2026", ["Anemia hemolitik", "Anemia defisiensi besi", "Anemia aplastik", "Polisitemia", "Leukemia saja"], 0, "Hemolisis menimbulkan ikterus dan retikulositosis."],
+  ["Dokter di FKTP menemukan kasus di luar kompetensi dan kewenangannya, tindakan yang tepat \u2026", ["Merujuk sesuai sistem rujukan dengan surat rujukan dan stabilisasi bila perlu", "Tetap menangani sendiri", "Menolak pasien tanpa penjelasan", "Menyuruh pasien mencari sendiri", "Memberi obat coba-coba"], 0, "Rujukan tepat waktu adalah bagian kompetensi dokter layanan primer."]
+];
+var DOKTER_FREE = [
+  ["UU Kesehatan yang berlaku saat ini adalah \u2026", ["UU 17/2023", "UU 36/2009", "UU 44/2009", "UU 29/2004", "UU 36/2014"], 0, "UU 17/2023 tentang Kesehatan."],
+  ["Permenkes 11/2017 mengatur \u2026", ["Keselamatan Pasien", "Rekam Medis", "Tuberkulosis", "Rahasia Kedokteran", "Triple eliminasi"], 0, "Keselamatan Pasien."],
+  ["Identifikasi pasien minimal menggunakan \u2026", ["Dua identitas", "Nomor kamar", "Warna gelang", "Diagnosis", "Nama keluarga"], 0, "Minimal dua penanda identitas."],
+  ["Kebersihan tangan dilakukan pada \u2026", ["Lima momen WHO", "Satu momen saja", "Saat ingat saja", "Setelah pulang", "Sebelum makan saja"], 0, "Five moments hand hygiene."],
+  ["Informed consent berarti persetujuan setelah \u2026", ["Penjelasan yang cukup", "Membayar biaya", "Keluarga setuju tanpa penjelasan", "Menandatangani formulir kosong", "Izin kepala RS"], 0, "Persetujuan setelah penjelasan."],
+  ["STR adalah bukti \u2026", ["Registrasi tenaga medis", "Izin tempat praktik", "Kepemilikan RS", "Kelulusan spesialis", "Keanggotaan IDI"], 0, "Surat Tanda Registrasi."],
+  ["Permenkes 24/2022 mengatur \u2026", ["Rekam Medis", "Keselamatan Pasien", "TB", "HIV", "Rahasia Kedokteran"], 0, "Rekam Medis."],
+  ["Permenkes 67/2016 mengatur penanggulangan \u2026", ["Tuberkulosis", "HIV", "Dengue", "Malaria", "Hepatitis"], 0, "Penanggulangan TB."],
+  ["Triple eliminasi meliputi HIV, sifilis, dan \u2026", ["Hepatitis B", "Hepatitis A", "TB", "Malaria", "Dengue"], 0, "HIV, sifilis, hepatitis B."],
+  ["FKTP kepanjangannya \u2026", ["Fasilitas Kesehatan Tingkat Pertama", "Fasilitas Kesehatan Tingkat Primer", "Fasilitas Kesehatan Terpadu", "Fasilitas Kesehatan Tingkat Perifer", "Fasilitas Kesehatan Tingkat Lanjutan"], 0, "FKTP."],
+  ["Prinsip beneficence berarti \u2026", ["Berbuat baik bagi pasien", "Tidak merugikan", "Otonomi pasien", "Keadilan", "Kerahasiaan"], 0, "Berbuat baik."],
+  ["Kejadian nyaris cedera disebut \u2026", ["Near miss", "Sentinel", "KTD", "Malpraktik", "Komplikasi"], 0, "Near miss."],
+  ["DBD ditandai trombosit \u2026", ["Menurun dengan hematokrit meningkat", "Meningkat", "Normal selalu", "Tidak berubah", "Menurun dengan hematokrit menurun"], 0, "Trombositopenia dan hemokonsentrasi."],
+  ["Regimen TB paru kasus baru \u2026", ["2HRZE/4HR", "2HRZE/7HR", "6HR saja", "Antibiotik 7 hari", "Steroid saja"], 0, "2HRZE/4HR."],
+  ["Obat lini pertama DM tipe 2 \u2026", ["Metformin", "Insulin semua pasien", "Antibiotik", "Vitamin", "Diuretik"], 0, "Metformin."],
+  ["Elevasi ST pada nyeri dada khas menunjukkan \u2026", ["STEMI", "GERD", "Asma", "Pneumotoraks", "Ansietas"], 0, "STEMI."],
+  ["Serangan asma akut terapi awal \u2026", ["Salbutamol nebulisasi + steroid sistemik", "Antibiotik saja", "Antihistamin saja", "Diuretik", "Obat batuk"], 0, "Bronkodilator + steroid."],
+  ["Diare akut terapi utama \u2026", ["Rehidrasi oralit", "Antibiotik semua kasus", "Puasa", "Opioid", "Infus semua kasus"], 0, "Oralit."],
+  ["ARV dimulai \u2026", ["Segera setelah diagnosis HIV", "Menunggu CD4 <50", "Setelah AIDS", "Setelah 5 tahun", "Tidak perlu"], 0, "Test and treat."],
+  ["Antikejang pilihan eklamsia \u2026", ["Magnesium sulfat", "Diazepam utama", "Fenitoin", "Oksitosin", "Kalsium"], 0, "MgSO4."],
+  ["Penyebab tersering perdarahan postpartum \u2026", ["Atonia uteri", "Ruptur uteri", "Koagulopati", "Laserasi", "Retensio plasenta"], 0, "Atonia uteri."],
+  ["Terapi utama anafilaksis \u2026", ["Adrenalin IM", "Antihistamin oral", "Steroid saja", "Antibiotik", "Diuretik"], 0, "Adrenalin intramuskular."],
+  ["Kompresi dada dewasa kedalaman \u2026", ["5\u20136 cm", "2 cm", "10 cm", "1 cm", "3 cm"], 0, "5\u20136 cm."],
+  ["Antidotum overdosis opioid \u2026", ["Nalokson", "Atropin", "Flumazenil", "Vitamin K", "N-asetilsistein"], 0, "Nalokson."]
+];
+var GIGI_UMUM = [
+  ["UU payung kesehatan yang berlaku saat ini adalah \u2026", ["UU 17/2023 tentang Kesehatan", "UU 36/2009", "UU 29/2004", "UU 44/2009", "UU 36/2014"], 0, "UU 17/2023 mencabut undang-undang kesehatan sebelumnya."],
+  ["Permenkes tentang Puskesmas yang berlaku saat ini adalah \u2026", ["Permenkes 19/2024", "Permenkes 43/2019", "Permenkes 11/2017", "Permenkes 24/2022", "Permenkes 67/2016"], 0, "Permenkes 43/2019 dicabut dan diganti Permenkes 19/2024 tentang Puskesmas."],
+  ["Sistem Kesehatan Nasional diatur dalam \u2026", ["Perpres 72/2012", "UU 17/2023 saja", "Permenkes 19/2024", "PP 28/2024", "Perpres 82/2018"], 0, "Perpres 72/2012 tentang Sistem Kesehatan Nasional."],
+  ["Subsistem SKN antara lain \u2026", ["Upaya kesehatan, pembiayaan, sumber daya manusia, sediaan farmasi dan alkes, manajemen informasi, pemberdayaan masyarakat, penelitian pengembangan", "Hanya rumah sakit", "Hanya pembiayaan", "Hanya tenaga kesehatan", "Hanya obat"], 0, "SKN terdiri atas tujuh subsistem."],
+  ["JKN adalah singkatan dari \u2026", ["Jaminan Kesehatan Nasional", "Jaminan Kesehatan Negara", "Jaringan Kesehatan Nasional", "Jaminan Keselamatan Nasional", "Jaminan Kesehatan Nusantara"], 0, "JKN diselenggarakan BPJS Kesehatan."],
+  ["Penyelenggara JKN adalah \u2026", ["BPJS Kesehatan", "Kementerian Kesehatan langsung", "Dinas kesehatan", "Rumah sakit", "Asuransi swasta wajib"], 0, "BPJS Kesehatan menyelenggarakan program JKN."],
+  ["GERMAS adalah singkatan dari \u2026", ["Gerakan Masyarakat Hidup Sehat", "Gerakan Masyarakat Hidup Sejahtera", "Gerakan Medis Hidup Sehat", "Gerakan Masyarakat Higiene Sanitasi", "Gerakan Makan Sehat"], 0, "GERMAS: aktivitas fisik, buah sayur, cek kesehatan berkala, tidak merokok, dll."],
+  ["SDGs bidang kesehatan terutama terdapat pada tujuan ke-\u2026", ["3: Kehidupan sehat dan sejahtera", "1: Tanpa kemiskinan", "4: Pendidikan berkualitas", "6: Air bersih dan sanitasi", "13: Penanganan perubahan iklim"], 0, "SDG 3 adalah kesehatan dan kesejahteraan."],
+  ["Standar profesi kedokteran gigi antara lain diatur dalam \u2026", ["PP 2/2018", "PP 28/2024", "Perpres 72/2012", "Permenkes 19/2024", "UU 20/2023"], 0, "PP 2/2018 tentang Standar Pelayanan Minimal memuat standar profesi terkait; materi pokok menyebut PP 2/2018."],
+  ["Etika profesi dokter gigi menuntut dokter gigi \u2026", ["Mengutamakan kepentingan pasien dan menjaga kerahasiaan", "Mengiklankan diri berlebihan", "Menolak pasien gawat darurat gigi", "Membuka rekam medis ke publik", "Memilih pasien berdasarkan kemampuan bayar saja"], 0, "Kode etik kedokteran gigi mengutamakan pasien."],
+  ["Informed consent dalam tindakan kedokteran gigi berarti \u2026", ["Persetujuan pasien setelah penjelasan tindakan, risiko, dan alternatif", "Tanda tangan tanpa penjelasan", "Persetujuan keluarga saja", "Izin dinas kesehatan", "Surat keterangan sehat"], 0, "Persetujuan setelah penjelasan yang cukup."],
+  ["STR dokter gigi adalah bukti \u2026", ["Registrasi setelah memenuhi syarat kompetensi", "Izin praktik di klinik tertentu", "Kepemilikan klinik", "Kelulusan spesialis", "Keanggotaan PDGI"], 0, "STR bukti registrasi; SIP izin praktik di fasyankes."],
+  ["Pencegahan narkoba di lingkungan pelayanan kesehatan meliputi \u2026", ["Tidak menyalahgunakan obat golongan narkotika dan melaporkan penyalahgunaan sesuai ketentuan", "Memberi narkotika bebas", "Menyimpan narkotika tanpa catatan", "Menjual obat keras tanpa resep", "Mengabaikan resep palsu"], 0, "Pengelolaan narkotika ketat dan tercatat."],
+  ["Puskesmas berfungsi sebagai \u2026", ["Fasilitas pelayanan kesehatan tingkat pertama yang menyelenggarakan UKM dan UKP", "Rumah sakit rujukan", "Laboratorium daerah", "Kantor dinas kesehatan", "Apotek pemerintah"], 0, "Puskesmas menyelenggarakan upaya kesehatan masyarakat dan perseorangan tingkat pertama."],
+  ["Upaya kesehatan gigi masyarakat di Puskesmas antara lain \u2026", ["UKGS dan penyuluhan kesehatan gigi", "Bedah mayor mulut", "Implan gigi untuk semua", "Ortodonti cekat massal", "Transplantasi gigi"], 0, "Usaha Kesehatan Gigi Sekolah (UKGS) adalah program UKM gigi."],
+  ["UKGS adalah singkatan dari \u2026", ["Usaha Kesehatan Gigi Sekolah", "Unit Kesehatan Gigi Sekolah", "Usaha Kesehatan Gigi Siswa", "Unit Kerja Gigi Sekolah", "Usaha Kebersihan Gigi Sekolah"], 0, "UKGS: Usaha Kesehatan Gigi Sekolah."],
+  ["Indikator kesehatan gigi masyarakat yang umum dipakai adalah \u2026", ["Indeks DMF-T", "Indeks massa tubuh", "Tekanan darah", "Kadar gula darah", "Indeks Barthel"], 0, "DMF-T mengukur pengalaman karies gigi permanen."],
+  ["DMF-T terdiri atas komponen \u2026", ["Decayed, Missing, Filled Teeth", "Dental, Medical, Facial Teeth", "Decayed, Molar, Front Teeth", "Disease, Mouth, Function Teeth", "Decayed, Missing, Fracture Teeth"], 0, "D=gigi karies, M=hilang karena karies, F=ditambal."],
+  ["Indeks def-t digunakan untuk \u2026", ["Gigi sulung", "Gigi permanen dewasa", "Gusi", "Tulang rahang", "Sendi temporomandibula"], 0, "def-t untuk gigi desidui/sulung."],
+  ["Karies gigi disebabkan interaksi antara \u2026", ["Host gigi, mikroorganisme plak, substrat karbohidrat, dan waktu", "Hanya gula saja", "Hanya bakteri saja", "Hanya keturunan", "Hanya kekurangan vitamin"], 0, "Empat faktor karies: host, agen, substrat, waktu."],
+  ["Bakteri utama penyebab karies adalah \u2026", ["Streptococcus mutans", "Staphylococcus aureus", "Escherichia coli", "Mycobacterium tuberculosis", "Candida albicans saja"], 0, "S. mutans berperan utama dalam karies."],
+  ["Fluoride mencegah karies terutama dengan \u2026", ["Memperkuat email dan membantu remineralisasi", "Membunuh semua bakteri mulut", "Menghilangkan plak mekanis", "Memutihkan gigi", "Menambah saliva"], 0, "Fluoride meningkatkan ketahanan email terhadap asam."],
+  ["Konsentrasi fluoride pasta gigi anak yang dianjurkan umumnya sekitar \u2026", ["1000 ppm", "100 ppm", "5000 ppm untuk semua anak", "Tanpa fluoride", "10000 ppm"], 0, "Pasta gigi berfluoride \xB11000 ppm dianjurkan sejak gigi pertama tumbuh dengan jumlah sesuai usia."],
+  ["Jumlah pasta gigi untuk anak di bawah 3 tahun adalah \u2026", ["Sebesar sebutir beras", "Sepanjang bulu sikat penuh", "Sebesar kacang polong", "Dua kali lipat dewasa", "Tidak perlu pasta gigi"], 0, "Di bawah 3 tahun: sebutir beras; 3\u20136 tahun: sebesar kacang polong."],
+  ["Menyikat gigi yang dianjurkan adalah \u2026", ["Dua kali sehari, pagi setelah sarapan dan malam sebelum tidur", "Sekali seminggu", "Hanya pagi hari", "Setiap jam", "Hanya bila sakit gigi"], 0, "Sikat gigi 2x sehari dengan pasta berfluoride."],
+  ["Plak gigi adalah \u2026", ["Lapisan biofilm bakteri yang melekat pada permukaan gigi", "Karang gigi yang sudah mengeras", "Sisa makanan besar", "Lapisan email", "Air liur kering"], 0, "Plak adalah biofilm; kalkulus adalah plak yang termineralisasi."],
+  ["Kalkulus (karang gigi) terbentuk dari \u2026", ["Plak yang termineralisasi oleh mineral saliva", "Email yang menebal", "Tambalan lama", "Gigi yang tumbuh berlebih", "Jaringan gusi"], 0, "Kalkulus adalah plak terkalsifikasi."],
+  ["Gingivitis ditandai \u2026", ["Gusi merah, bengkak, mudah berdarah tanpa kehilangan perlekatan", "Gigi goyang berat", "Tulang alveolar hilang banyak", "Abses besar", "Gigi berubah warna"], 0, "Gingivitis peradangan gusi reversibel."],
+  ["Periodontitis berbeda dari gingivitis karena terdapat \u2026", ["Kehilangan perlekatan dan tulang alveolar", "Hanya kemerahan gusi", "Hanya plak", "Hanya bau mulut", "Hanya karies"], 0, "Periodontitis merusak jaringan penyangga gigi."],
+  ["Pencegahan penyakit periodontal utama adalah \u2026", ["Kontrol plak dengan sikat gigi dan benang gigi", "Antibiotik rutin", "Obat kumur saja tanpa sikat", "Scaling setiap minggu", "Menghindari makan"], 0, "Kontrol plak mekanis adalah kunci."],
+  ["Keselamatan pasien di klinik gigi meliputi \u2026", ["Identifikasi pasien, kebersihan tangan, sterilisasi alat", "Memakai alat sekali pakai berulang", "Tidak perlu sarung tangan", "Mencuci alat dengan air saja", "Mengabaikan alergi pasien"], 0, "Kewaspadaan standar dan sterilisasi mencegah infeksi silang."],
+  ["Sterilisasi alat kedokteran gigi yang kritis dilakukan dengan \u2026", ["Autoklaf uap bertekanan", "Direndam air biasa", "Dilap alkohol saja", "Dijemur matahari", "Dicuci sabun saja"], 0, "Alat kritis disterilkan dengan autoklaf."],
+  ["Alat yang menembus jaringan lunak termasuk kategori \u2026", ["Kritis, harus steril", "Nonkritis", "Semikritis saja cukup desinfeksi rendah", "Tidak perlu dibersihkan", "Sekali pakai semua"], 0, "Klasifikasi Spaulding: kritis wajib steril."],
+  ["Kebersihan tangan petugas dilakukan \u2026", ["Sebelum dan sesudah kontak pasien serta sebelum tindakan aseptik", "Hanya pagi hari", "Hanya bila tangan kotor terlihat", "Setelah pulang", "Tidak perlu bila memakai sarung tangan"], 0, "Sarung tangan tidak menggantikan kebersihan tangan."],
+  ["Rekam medis kedokteran gigi wajib dibuat untuk \u2026", ["Setiap pasien yang menerima pelayanan", "Pasien rawat inap saja", "Pasien yang meminta saja", "Kasus hukum saja", "Pasien spesialis saja"], 0, "Rekam medis wajib untuk setiap pelayanan."],
+  ["Odontogram adalah \u2026", ["Bagan pencatatan kondisi gigi geligi", "Foto rontgen gigi", "Alat pencabutan gigi", "Bahan tambalan", "Obat kumur"], 0, "Odontogram memetakan status tiap gigi."],
+  ["Rujukan pasien gigi dilakukan bila \u2026", ["Kasus di luar kompetensi/kewenangan atau memerlukan spesialis", "Pasien meminta obat murah", "Klinik sedang sepi", "Dokter gigi ingin istirahat", "Semua kasus karies"], 0, "Rujukan sesuai kompetensi dan sistem rujukan."],
+  ["Dokter gigi spesialis konservasi gigi menangani terutama \u2026", ["Perawatan saluran akar dan restorasi gigi", "Pencabutan gigi bungsu impaksi kompleks", "Kawat gigi", "Gigi tiruan lengkap", "Penyakit mulut saja"], 0, "Konservasi gigi: endodontik dan restoratif."],
+  ["Spesialis bedah mulut dan maksilofasial menangani \u2026", ["Impaksi, trauma wajah, dan bedah rahang", "Tambalan sederhana saja", "Scaling saja", "Kawat gigi", "Gigi tiruan"], 0, "Bedah mulut menangani kasus bedah rongga mulut dan wajah."],
+  ["Ortodontis menangani \u2026", ["Maloklusi dengan alat ortodonti", "Karies", "Abses gigi", "Gigi tiruan", "Penyakit gusi saja"], 0, "Ortodonti memperbaiki susunan gigi dan rahang."],
+  ["Prostodontis menangani \u2026", ["Gigi tiruan dan rehabilitasi prostetik", "Kawat gigi", "Bedah rahang", "Perawatan saluran akar", "Penyakit mulut"], 0, "Prostodonsia: gigi tiruan lepasan/cekat/implan prostetik."],
+  ["Periodontis menangani \u2026", ["Penyakit jaringan penyangga gigi", "Karies anak", "Maloklusi", "Gigi tiruan", "Trauma wajah"], 0, "Periodonsia menangani gusi dan tulang penyangga."],
+  ["Dokter gigi anak (pedodontis) menangani \u2026", ["Kesehatan gigi anak", "Gigi lansia saja", "Bedah rahang dewasa", "Kawat gigi dewasa saja", "Implan"], 0, "Kedokteran gigi anak."],
+  ["Promosi kesehatan gigi di masyarakat bertujuan \u2026", ["Mengubah perilaku menjaga kesehatan gigi dan mulut", "Menjual produk gigi", "Mengumpulkan pasien", "Mengganti pengobatan", "Menakut-nakuti masyarakat"], 0, "Promosi kesehatan memberdayakan masyarakat."],
+  ["Faktor risiko kanker rongga mulut antara lain \u2026", ["Merokok, alkohol, dan mengunyah pinang/sirih", "Minum air putih", "Menyikat gigi", "Makan sayur", "Olahraga"], 0, "Tembakau, alkohol, pinang meningkatkan risiko kanker mulut."],
+  ["Lesion mulut yang tidak sembuh lebih dari 2 minggu perlu \u2026", ["Evaluasi dan rujukan untuk menyingkirkan keganasan", "Dibiarkan saja", "Diberi antibiotik terus", "Dibakar sendiri", "Ditambal"], 0, "Ulkus persisten >2 minggu perlu pemeriksaan lanjut/biopsi."],
+  ["Narkotika dalam praktik kedokteran gigi \u2026", ["Hanya untuk indikasi medis dengan pencatatan ketat", "Bebas diresepkan", "Boleh dijual ke pasien", "Tidak perlu dicatat", "Boleh untuk rekreasi"], 0, "Penggunaan narkotika diawasi ketat."],
+  ["Obat keras dalam kedokteran gigi diserahkan berdasarkan \u2026", ["Resep dokter gigi", "Permintaan bebas pasien", "Iklan", "Saran teman", "Tanpa catatan"], 0, "Obat keras memerlukan resep."],
+  ["Pembiayaan pelayanan gigi dalam JKN di FKTP bersifat \u2026", ["Kapitasi untuk pelayanan dasar sesuai ketentuan", "Bayar per tindakan tanpa batas", "Gratis tanpa pembiayaan", "Ditanggung pasien seluruhnya", "Ditanggung dokter gigi"], 0, "FKTP dibayar kapitasi; pelayanan gigi dasar termasuk di dalamnya sesuai ketentuan."],
+  ["Dokter gigi sebagai ASN menjunjung nilai BerAKHLAK, huruf A kedua berarti \u2026", ["Adaptif", "Akuntabel", "Amanah", "Aktif", "Andal"], 0, "Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif."]
+];
+var GIGI_KHUSUS = [
+  ["Karies mencapai dentin dengan nyeri rangsang dingin yang hilang cepat, diagnosis \u2026", ["Pulpitis reversibel", "Pulpitis ireversibel", "Nekrosis pulpa", "Abses apikal akut", "Periodontitis apikal kronis"], 0, "Nyeri rangsang singkat khas pulpitis reversibel."],
+  ["Nyeri spontan berdenyut, bertambah saat berbaring, nyeri malam hari menunjukkan \u2026", ["Pulpitis ireversibel", "Pulpitis reversibel", "Gingivitis", "Karies email", "Hipersensitivitas dentin"], 0, "Nyeri spontan dan nokturnal khas pulpitis ireversibel."],
+  ["Perawatan saluran akar bertujuan \u2026", ["Membersihkan, membentuk, dan mengisi saluran akar untuk mempertahankan gigi", "Mencabut gigi", "Memutihkan gigi", "Menambal permukaan saja", "Menghilangkan gusi"], 0, "Endodontik mempertahankan gigi dengan pulpa sakit/mati."],
+  ["Bahan pengisi saluran akar yang umum adalah \u2026", ["Gutta-percha dengan sealer", "Amalgam", "Komposit", "Semen ionomer kaca saja", "Kapas"], 0, "Gutta-percha dan sealer adalah bahan obturasi standar."],
+  ["Abses periapikal akut ditandai \u2026", ["Nyeri berdenyut, gigi terasa memanjang, nyeri perkusi, kadang bengkak", "Tanpa gejala", "Hanya perubahan warna gigi", "Gusi berdarah saja", "Gigi goyang tanpa nyeri"], 0, "Abses apikal akut menimbulkan nyeri hebat dan nyeri perkusi."],
+  ["Prinsip penanganan abses odontogenik adalah \u2026", ["Drainase, menghilangkan sumber infeksi, antibiotik bila ada penyebaran sistemik", "Antibiotik saja selalu cukup", "Kompres panas dan menunggu", "Mencabut semua gigi", "Obat kumur saja"], 0, "Sumber infeksi harus dihilangkan/didrainase."],
+  ["Tanda penyebaran infeksi odontogenik yang berbahaya adalah \u2026", ["Sulit membuka mulut, sulit menelan/bernapas, bengkak meluas", "Nyeri ringan", "Gusi merah setempat", "Bau mulut", "Karies kecil"], 0, "Trismus, disfagia, dispnea menandakan infeksi ruang fasial, rujuk segera."],
+  ["Angina Ludwig adalah infeksi \u2026", ["Ruang submandibula bilateral yang mengancam jalan napas", "Jantung", "Tenggorok ringan", "Gusi setempat", "Sinus maksilaris"], 0, "Angina Ludwig kegawatdaruratan jalan napas."],
+  ["Pencabutan gigi kontraindikasi relatif pada \u2026", ["Hipertensi tidak terkontrol dan gangguan pembekuan darah belum terkoreksi", "Karies email", "Gingivitis ringan", "Pasien sehat", "Gigi goyang derajat III"], 0, "Kondisi sistemik tidak terkontrol perlu konsultasi dan penundaan elektif."],
+  ["Pasien mengonsumsi antikoagulan akan dicabut giginya, tindakan tepat \u2026", ["Konsultasi dokter yang merawat, jangan menghentikan obat sendiri tanpa persetujuan", "Hentikan obat seminggu sendiri", "Cabut tanpa persiapan", "Beri vitamin K rutin", "Tolak selamanya"], 0, "Penghentian antikoagulan harus atas persetujuan dokter penanggung jawab."],
+  ["Dry socket (alveolar osteitis) ditandai \u2026", ["Nyeri hebat 2\u20134 hari pasca pencabutan, soket kosong tanpa bekuan", "Bengkak besar dan demam tinggi", "Perdarahan terus", "Gigi tetangga goyang", "Tidak ada nyeri"], 0, "Dry socket akibat hilangnya bekuan darah soket."],
+  ["Perdarahan pasca pencabutan ditangani awal dengan \u2026", ["Tekanan kasa steril digigit 30 menit dan posisi kepala tegak", "Berkumur keras", "Meludah terus-menerus", "Kompres panas", "Minum alkohol"], 0, "Tekanan langsung membantu hemostasis."],
+  ["Anestesi lokal yang umum dipakai kedokteran gigi adalah \u2026", ["Lidokain dengan epinefrin", "Morfin", "Diazepam", "Atropin", "Adrenalin saja"], 0, "Lidokain 2% dengan epinefrin 1:100.000 umum digunakan."],
+  ["Teknik anestesi blok nervus alveolaris inferior digunakan untuk \u2026", ["Gigi-gigi rahang bawah satu sisi", "Gigi depan rahang atas saja", "Seluruh mulut", "Gusi rahang atas saja", "Lidah saja"], 0, "Blok IAN menganestesi gigi mandibula ipsilateral."],
+  ["Infiltrasi bukal cukup untuk pencabutan gigi \u2026", ["Rahang atas karena tulang kortikal lebih tipis/porus", "Molar bawah selalu", "Semua gigi bawah", "Gigi impaksi dalam", "Tidak pernah cukup"], 0, "Tulang maksila porus sehingga infiltrasi efektif."],
+  ["Reaksi alergi berat terhadap anestesi lokal ditangani dengan \u2026", ["Hentikan tindakan, adrenalin IM bila anafilaksis, panggil bantuan", "Lanjutkan tindakan", "Beri air minum", "Antihistamin oral saja untuk anafilaksis", "Pulang sendiri"], 0, "Anafilaksis memerlukan adrenalin IM segera."],
+  ["Sinkop vasovagal saat perawatan gigi ditangani dengan \u2026", ["Baringkan pasien kaki ditinggikan, longgarkan pakaian, pantau tanda vital", "Dudukkan tegak", "Beri kopi", "Lanjutkan pencabutan", "Siram air dingin"], 0, "Posisi Trendelenburg ringan membantu pemulihan sinkop."],
+  ["Bahan tambal sewarna gigi yang umum adalah \u2026", ["Resin komposit", "Amalgam", "Emas cor", "Semen fosfat", "Gutta-percha"], 0, "Komposit resin sewarna gigi."],
+  ["Semen ionomer kaca melepaskan \u2026", ["Fluoride", "Merkuri", "Formaldehid", "Antibiotik", "Hidrogen peroksida"], 0, "GIC melepaskan fluoride dan melekat kimiawi pada gigi."],
+  ["Amalgam mengandung \u2026", ["Merkuri yang berikatan dengan serbuk paduan logam", "Fluoride tinggi", "Resin saja", "Kalsium hidroksida", "Eugenol"], 0, "Amalgam adalah paduan merkuri dengan logam lain."],
+  ["Karies pada permukaan oklusal molar termasuk klasifikasi Black kelas \u2026", ["I", "II", "III", "IV", "V"], 0, "Kelas I: pit dan fisura oklusal."],
+  ["Karies proksimal gigi posterior termasuk kelas \u2026", ["II", "I", "III", "IV", "V"], 0, "Kelas II proksimal posterior."],
+  ["Karies proksimal gigi anterior tanpa mengenai sudut insisal kelas \u2026", ["III", "II", "IV", "V", "VI"], 0, "Kelas III proksimal anterior tanpa sudut insisal."],
+  ["Karies servikal (leher gigi) termasuk kelas \u2026", ["V", "I", "II", "III", "IV"], 0, "Kelas V di sepertiga gingival."],
+  ["Fissure sealant diindikasikan untuk \u2026", ["Pit dan fisura dalam gigi molar anak yang baru erupsi", "Karies besar berlubang", "Gigi goyang", "Abses gigi", "Gigi tiruan"], 0, "Sealant mencegah karies fisura."],
+  ["Aplikasi fluoride topikal profesional bertujuan \u2026", ["Mencegah karies pada pasien risiko tinggi", "Memutihkan gigi", "Menghilangkan karang gigi", "Mengobati abses", "Mengganti tambalan"], 0, "Fluoride varnish/gel untuk pencegahan karies."],
+  ["Scaling adalah tindakan \u2026", ["Menghilangkan kalkulus dan plak dari permukaan gigi", "Menambal gigi", "Mencabut gigi", "Memutihkan gigi", "Meratakan gigi"], 0, "Scaling membersihkan karang gigi."],
+  ["Root planing bertujuan \u2026", ["Menghaluskan permukaan akar dan menghilangkan kalkulus subgingiva", "Memotong akar", "Menambal akar", "Mencabut gigi", "Memasang kawat"], 0, "Root planing bagian terapi periodontal nonbedah."],
+  ["Gigi bungsu impaksi mesioangular berarti mahkota miring ke \u2026", ["Mesial (ke arah gigi di depannya)", "Distal", "Horizontal penuh", "Vertikal normal", "Terbalik"], 0, "Mesioangular miring ke mesial."],
+  ["Perikoronitis adalah peradangan \u2026", ["Jaringan lunak di sekitar mahkota gigi yang erupsi sebagian", "Pulpa gigi", "Tulang rahang", "Sendi rahang", "Kelenjar ludah"], 0, "Perikoronitis sering pada molar ketiga bawah."],
+  ["Trauma avulsi gigi permanen, tindakan terbaik \u2026", ["Replantasi segera atau simpan dalam susu dan segera ke dokter gigi", "Buang gigi", "Simpan kering di tisu", "Cuci dengan sabun dan sikat akar", "Tunggu seminggu"], 0, "Avulsi: replantasi secepatnya, pegang mahkota, simpan di susu/saliva."],
+  ["Fraktur mahkota dengan pulpa terbuka memerlukan \u2026", ["Perawatan pulpa (pulp capping/pulpotomi/PSA) sesuai kondisi", "Dibiarkan terbuka", "Dicabut selalu", "Ditambal tanpa perawatan pulpa selalu", "Antibiotik saja"], 0, "Pulpa terbuka harus dilindungi/dirawat."],
+  ["Maloklusi kelas II Angle ditandai molar pertama bawah \u2026", ["Lebih distal dari hubungan normal terhadap molar atas", "Lebih mesial", "Normal", "Tidak ada molar", "Berputar 90 derajat"], 0, "Kelas II: molar bawah distal."],
+  ["Overjet adalah jarak \u2026", ["Horizontal gigi depan atas terhadap gigi depan bawah", "Vertikal tumpang gigit", "Antar molar", "Lebar lengkung gigi", "Panjang akar"], 0, "Overjet jarak horizontal insisivus."],
+  ["Overbite adalah \u2026", ["Tumpang gigit vertikal gigi depan", "Jarak horizontal", "Gigitan silang", "Gigi berjejal", "Celah antar gigi"], 0, "Overbite tumpang vertikal."],
+  ["Crossbite adalah \u2026", ["Gigitan silang, gigi bawah berada di luar gigi atas pada segmen tertentu", "Gigi berjejal", "Gigi renggang", "Gigi impaksi", "Gigi goyang"], 0, "Crossbite hubungan bukolingual terbalik."],
+  ["Gigi tiruan lengkap diindikasikan untuk \u2026", ["Rahang yang kehilangan seluruh gigi", "Satu gigi hilang", "Gigi berjejal", "Karies kecil", "Gusi berdarah"], 0, "Denture lengkap untuk edentulus total."],
+  ["Jembatan gigi (bridge) menggantikan gigi hilang dengan dukungan \u2026", ["Gigi penyangga di kedua sisi celah", "Gusi saja", "Kawat gigi", "Implan saja selalu", "Tambalan sementara"], 0, "Bridge cekat didukung abutment."],
+  ["Implan gigi memerlukan \u2026", ["Tulang yang cukup dan kesehatan umum terkontrol", "Tidak perlu tulang", "Gusi berdarah aktif", "Diabetes tidak terkontrol", "Merokok berat tanpa henti"], 0, "Kualitas/kuantitas tulang menentukan keberhasilan implan."],
+  ["Stomatitis aftosa rekuren (sariawan) umumnya \u2026", ["Sembuh sendiri 7\u201314 hari, terapi simptomatik", "Selalu kanker", "Perlu antibiotik selalu", "Menular lewat udara", "Perlu pencabutan gigi"], 0, "SAR bersifat self-limiting."],
+  ["Kandidiasis oral ditandai \u2026", ["Plak putih dapat dikerok meninggalkan dasar kemerahan", "Plak putih tidak dapat dikerok", "Lepuh berisi cairan", "Ulkus keras bertepi tidak rata", "Bercak hitam"], 0, "Pseudomembran kandidiasis dapat dikerok."],
+  ["Leukoplakia adalah lesi putih yang \u2026", ["Tidak dapat dikerok dan tidak dapat dikarakterisasi sebagai penyakit lain, berpotensi ganas", "Selalu jinak", "Sembuh dengan antibiotik", "Akibat jamur saja", "Normal"], 0, "Leukoplakia lesi berpotensi ganas perlu evaluasi."],
+  ["Xerostomia adalah \u2026", ["Mulut kering akibat berkurangnya saliva", "Produksi saliva berlebih", "Bau mulut", "Gusi bengkak", "Gigi sensitif"], 0, "Xerostomia meningkatkan risiko karies."],
+  ["Halitosis paling sering berasal dari \u2026", ["Rongga mulut, terutama lidah dan penyakit periodontal", "Paru-paru selalu", "Lambung selalu", "Ginjal selalu", "Kulit"], 0, "Mayoritas halitosis berasal dari mulut."],
+  ["Radiograf periapikal digunakan untuk melihat \u2026", ["Seluruh gigi dan jaringan sekitar apeks", "Seluruh rahang sekaligus", "Sendi rahang saja", "Sinus saja", "Kelenjar ludah"], 0, "Periapikal menampilkan gigi utuh dan periapeks."],
+  ["Radiograf panoramik berguna untuk \u2026", ["Gambaran menyeluruh kedua rahang dan gigi impaksi", "Detail karies proksimal kecil", "Satu gigi sangat detail", "Jaringan lunak saja", "Kelenjar tiroid"], 0, "Panoramik untuk survei rahang."],
+  ["Bitewing terutama untuk mendeteksi \u2026", ["Karies proksimal dan ketinggian tulang alveolar", "Impaksi molar ketiga", "Fraktur rahang", "Kista besar", "Sendi rahang"], 0, "Bitewing unggul untuk karies interproksimal."],
+  ["Proteksi radiasi kedokteran gigi meliputi \u2026", ["Justifikasi, optimisasi, apron tiroid, kolimasi", "Foto untuk semua pasien rutin tanpa indikasi", "Tanpa apron", "Paparan berulang bebas", "Jarak dekat sumber"], 0, "Prinsip ALARA dalam radiologi gigi."],
+  ["Ibu hamil memerlukan foto gigi, tindakan tepat \u2026", ["Dapat dilakukan bila terindikasi dengan proteksi apron, tunda elektif bila memungkinkan", "Dilarang mutlak dalam segala keadaan", "Tanpa proteksi", "Foto panoramik berulang", "Cabut tanpa foto selalu"], 0, "Radiografi dental dosis rendah dengan proteksi dapat dilakukan bila perlu."],
+  ["Pemulihan kesehatan gigi dan mulut pasca penyakit meliputi \u2026", ["Rehabilitasi fungsi kunyah, bicara, dan estetik dengan prostetik/perawatan lanjutan", "Hanya obat nyeri", "Hanya pencabutan", "Tidak perlu tindak lanjut", "Hanya kumur"], 0, "Pemulihan mengembalikan fungsi dan kualitas hidup."]
+];
+var GIGI_FREE = [
+  ["Permenkes Puskesmas yang berlaku \u2026", ["19/2024", "43/2019", "11/2017", "24/2022", "67/2016"], 0, "Permenkes 19/2024 menggantikan 43/2019."],
+  ["UU Kesehatan yang berlaku \u2026", ["17/2023", "36/2009", "29/2004", "44/2009", "36/2014"], 0, "UU 17/2023."],
+  ["SKN diatur dalam \u2026", ["Perpres 72/2012", "PP 28/2024", "Permenkes 19/2024", "UU 20/2023", "Perpres 82/2018"], 0, "Perpres 72/2012."],
+  ["GERMAS kepanjangannya \u2026", ["Gerakan Masyarakat Hidup Sehat", "Gerakan Medis Sehat", "Gerakan Makan Sehat", "Gerakan Masyarakat Higiene", "Gerakan Hidup Sejahtera"], 0, "GERMAS."],
+  ["Indeks karies gigi permanen \u2026", ["DMF-T", "BMI", "def-t", "OHI-S saja", "CPITN"], 0, "DMF-T."],
+  ["Bakteri utama karies \u2026", ["Streptococcus mutans", "E. coli", "S. aureus", "M. tuberculosis", "Candida"], 0, "S. mutans."],
+  ["Sikat gigi dianjurkan \u2026", ["2x sehari pagi setelah sarapan dan malam sebelum tidur", "Seminggu sekali", "Hanya pagi", "Setiap jam", "Bila sakit saja"], 0, "Dua kali sehari."],
+  ["Gingivitis ditandai gusi \u2026", ["Merah bengkak mudah berdarah", "Gigi goyang berat", "Tulang hilang", "Abses besar", "Gigi berubah warna"], 0, "Peradangan gusi."],
+  ["Sterilisasi alat kritis gigi dengan \u2026", ["Autoklaf", "Air biasa", "Lap alkohol", "Jemur", "Sabun saja"], 0, "Autoklaf."],
+  ["Bagan pencatatan kondisi gigi geligi disebut \u2026", ["Bagan kondisi gigi", "Foto rontgen", "Alat cabut", "Bahan tambal", "Obat kumur"], 0, "Bagan gigi."],
+  ["Nyeri spontan malam hari menunjukkan \u2026", ["Pulpitis ireversibel", "Pulpitis reversibel", "Gingivitis", "Karies email", "Sensitivitas"], 0, "Pulpitis ireversibel."],
+  ["Bahan isi saluran akar \u2026", ["Gutta-percha", "Amalgam", "Komposit", "Kapas", "Semen fosfat"], 0, "Gutta-percha + sealer."],
+  ["Anestesi lokal gigi umum \u2026", ["Lidokain + epinefrin", "Morfin", "Diazepam", "Atropin", "Adrenalin saja"], 0, "Lidokain."],
+  ["Tambal sewarna gigi \u2026", ["Komposit resin", "Amalgam", "Emas", "Gutta-percha", "Semen fosfat"], 0, "Komposit."],
+  ["Karies oklusal kelas Black \u2026", ["I", "II", "III", "IV", "V"], 0, "Kelas I."],
+  ["Scaling menghilangkan \u2026", ["Kalkulus dan plak", "Karies", "Gigi goyang", "Tambalan", "Email"], 0, "Karang gigi."],
+  ["Avulsi gigi permanen disimpan dalam \u2026", ["Susu", "Tisu kering", "Air sabun", "Alkohol", "Pasir"], 0, "Susu/saliva, replantasi segera."],
+  ["Jarak horizontal gigi depan atas terhadap gigi depan bawah disebut \u2026", ["Horizontal gigi depan", "Vertikal", "Antar molar", "Lebar rahang", "Panjang akar"], 0, "Horizontal."],
+  ["Sariawan umumnya sembuh \u2026", ["7\u201314 hari sendiri", "Tidak pernah", "1 hari selalu", "6 bulan", "Perlu operasi"], 0, "Self-limiting."],
+  ["Bitewing untuk deteksi \u2026", ["Karies proksimal", "Impaksi", "Fraktur rahang", "Kista", "Sendi rahang"], 0, "Karies interproksimal."],
+  ["UKGS kepanjangannya \u2026", ["Usaha Kesehatan Gigi Sekolah", "Unit Kerja Gigi Siswa", "Usaha Kebersihan Gigi", "Unit Kesehatan Umum Sekolah", "Usaha Kesehatan Gigi Siswa"], 0, "UKGS."],
+  ["SDG kesehatan adalah tujuan ke-\u2026", ["3", "1", "4", "6", "13"], 0, "SDG 3."],
+  ["Dry socket nyeri muncul \u2026", ["2\u20134 hari pasca cabut", "Sebelum cabut", "Sebulan kemudian", "Tidak nyeri", "Saat anestesi"], 0, "Alveolar osteitis."],
+  ["JKN diselenggarakan oleh \u2026", ["BPJS Kesehatan", "Kemenkes langsung", "Dinkes", "RS", "Asuransi swasta"], 0, "BPJS Kesehatan."]
+];
+var PERAWAT_T_UMUM = [
+  ["Etika keperawatan menuntut perawat \u2026", ["Menghormati martabat dan hak pasien", "Memilih pasien berdasarkan status sosial", "Membuka rahasia pasien", "Menolak pasien gawat", "Mengutamakan keuntungan pribadi"], 0, "Kode etik perawat mengutamakan martabat pasien."],
+  ["Prinsip autonomy dalam keperawatan berarti \u2026", ["Menghormati hak pasien menentukan keputusan perawatan", "Perawat menentukan segalanya", "Keluarga menentukan tanpa pasien", "Dokter menentukan tanpa penjelasan", "Pasien tidak boleh bertanya"], 0, "Otonomi pasien dihormati melalui informed consent."],
+  ["Praktik keperawatan berdasarkan legal berarti perawat bekerja \u2026", ["Sesuai kewenangan, standar profesi, dan peraturan perundang-undangan", "Bebas tanpa batas", "Hanya berdasarkan kebiasaan", "Tanpa dokumentasi", "Di luar kompetensi bila diminta keluarga"], 0, "Legalitas praktik: kewenangan dan standar."],
+  ["STR perawat adalah bukti \u2026", ["Registrasi setelah memenuhi syarat kompetensi", "Izin praktik di RS tertentu", "Kepemilikan klinik", "Kelulusan spesialis", "Keanggotaan PPNI saja"], 0, "STR bukti registrasi; SIP izin praktik."],
+  ["Peka budaya dalam asuhan keperawatan berarti \u2026", ["Menghargai nilai, keyakinan, dan kebiasaan pasien dalam perawatan", "Memaksakan budaya perawat", "Mengabaikan keyakinan pasien", "Menolak pasien berbeda budaya", "Menggunakan bahasa yang tidak dipahami pasien"], 0, "Asuhan transkultural menghargai budaya pasien."],
+  ["Proses keperawatan terdiri atas tahap \u2026", ["Pengkajian, diagnosis, perencanaan, implementasi, evaluasi", "Pendaftaran, pembayaran, pulang", "Anamnesis, resep, obat", "Observasi saja", "Dokumentasi saja"], 0, "ADPIE: assessment, diagnosis, planning, implementation, evaluation."],
+  ["Diagnosis keperawatan berbeda dari diagnosis medis karena fokus pada \u2026", ["Respons pasien terhadap masalah kesehatan", "Penyakitnya saja", "Obat yang diberikan", "Hasil laboratorium saja", "Tindakan operasi"], 0, "Diagnosis keperawatan berfokus respons manusia."],
+  ["Tanda vital yang dinilai rutin meliputi \u2026", ["Suhu, nadi, pernapasan, tekanan darah", "Berat badan saja", "Tinggi badan saja", "Lingkar kepala saja", "Kadar gula saja"], 0, "Empat tanda vital utama."],
+  ["Suhu tubuh normal dewasa sekitar \u2026", ["36,5\u201337,5 \xB0C", "35\u201336 \xB0C", "38\u201339 \xB0C", "39\u201340 \xB0C", "34\u201335 \xB0C"], 0, "Rentang normal suhu tubuh."],
+  ["Frekuensi nadi normal dewasa istirahat \u2026", ["60\u2013100 kali/menit", "40\u201350 kali/menit", "100\u2013120 kali/menit", "120\u2013140 kali/menit", "20\u201330 kali/menit"], 0, "Nadi normal dewasa 60\u2013100x/menit."],
+  ["Frekuensi napas normal dewasa \u2026", ["12\u201320 kali/menit", "8\u201310 kali/menit", "24\u201330 kali/menit", "30\u201340 kali/menit", "40\u201350 kali/menit"], 0, "Napas normal dewasa 12\u201320x/menit."],
+  ["Tekanan darah normal dewasa umumnya di bawah \u2026", ["120/80 mmHg", "140/90 mmHg", "160/100 mmHg", "90/60 mmHg selalu", "180/110 mmHg"], 0, "Normal <120/80 mmHg."],
+  ["Kebersihan tangan dilakukan \u2026", ["Pada lima momen WHO", "Hanya pagi hari", "Hanya bila kotor terlihat", "Setelah pulang", "Tidak perlu bila pakai sarung tangan"], 0, "Five moments hand hygiene."],
+  ["Prinsip pemberian obat yang benar meliputi \u2026", ["Benar pasien, obat, dosis, rute, waktu, dokumentasi", "Benar harga saja", "Benar warna obat", "Benar kemasan saja", "Benar keluarga"], 0, "Prinsip 6 benar pemberian obat."],
+  ["Sebelum memberi obat, perawat wajib memeriksa \u2026", ["Identitas pasien dengan dua penanda dan alergi obat", "Nomor kamar saja", "Warna gelang saja", "Nama keluarga", "Diagnosis saja"], 0, "Identifikasi pasien dan riwayat alergi."],
+  ["Obat high-alert memerlukan \u2026", ["Double check oleh dua petugas", "Pemberian tanpa label", "Penyimpanan bebas", "Tanpa dokumentasi", "Dosis perkiraan"], 0, "High-alert medication perlu pemeriksaan ganda."],
+  ["Posisi Fowler digunakan untuk pasien \u2026", ["Sesak napas agar paru mengembang lebih baik", "Syok hipovolemik", "Pingsan", "Pasca operasi mata saja", "Nyeri perut saja"], 0, "Fowler 45\u201360 derajat membantu pernapasan."],
+  ["Posisi miring mantap (recovery) untuk pasien tidak sadar bertujuan \u2026", ["Menjaga jalan napas dan mencegah aspirasi", "Mempercepat pencernaan", "Menurunkan demam", "Mengurangi nyeri", "Memperbaiki penglihatan"], 0, "Recovery position melindungi jalan napas."],
+  ["Pencegahan luka tekan (dekubitus) antara lain \u2026", ["Alih baring berkala dan menjaga kulit tetap bersih kering", "Membiarkan pasien berbaring terus", "Menggosok kulit keras-keras", "Memberi bedak berlebihan", "Menutup luka dengan plastik"], 0, "Reposisi 2 jam sekali mencegah dekubitus."],
+  ["Skala nyeri numerik 0\u201310, nilai 0 berarti \u2026", ["Tidak nyeri", "Nyeri ringan", "Nyeri sedang", "Nyeri berat", "Nyeri tak tertahankan"], 0, "0 tidak nyeri, 10 nyeri terberat."],
+  ["Dokumentasi keperawatan harus \u2026", ["Akurat, tepat waktu, jelas, dan ditandatangani", "Ditulis seminggu kemudian", "Menggunakan singkatan tidak baku bebas", "Dihapus bila salah tanpa paraf", "Ditulis pensil"], 0, "Dokumentasi legal harus akurat dan tepat waktu."],
+  ["Kesalahan pencatatan pada rekam medis diperbaiki dengan \u2026", ["Coret satu garis, paraf, tulis perbaikan, jangan menghapus", "Tip-ex", "Sobek halaman", "Tulis ulang seluruh berkas", "Biarkan saja"], 0, "Koreksi rekam medis tidak boleh menghilangkan tulisan asal."],
+  ["Komunikasi terapeutik ditandai \u2026", ["Empati, mendengarkan aktif, dan umpan balik", "Memotong pembicaraan pasien", "Menghakimi pasien", "Memberi nasihat tanpa mendengar", "Mengabaikan keluhan"], 0, "Komunikasi terapeutik berpusat pada pasien."],
+  ["SBAR dalam serah terima pasien adalah \u2026", ["Situation, Background, Assessment, Recommendation", "Subjective, Background, Action, Result", "Situation, Behavior, Assessment, Report", "Summary, Background, Action, Recommendation", "Situation, Background, Analysis, Review"], 0, "SBAR untuk komunikasi efektif antarpetugas."],
+  ["Keselamatan pasien: identifikasi pasien menggunakan \u2026", ["Minimal dua identitas", "Nomor kamar", "Diagnosis", "Warna gelang", "Nama panggilan"], 0, "Dua penanda identitas."],
+  ["Risiko jatuh pasien dinilai dengan \u2026", ["Skala Morse atau skala risiko jatuh yang berlaku", "Perkiraan bebas", "Berat badan saja", "Usia saja", "Diagnosis saja"], 0, "Penilaian risiko jatuh terstandar."],
+  ["Gelang identitas pasien alergi umumnya berwarna \u2026", ["Merah", "Putih", "Biru", "Kuning", "Hijau"], 0, "Gelang merah menandakan alergi (sesuai kebijakan fasyankes)."],
+  ["Infeksi terkait pelayanan kesehatan dicegah dengan \u2026", ["Kewaspadaan standar dan bundle pencegahan", "Antibiotik untuk semua pasien", "Isolasi semua pasien", "Tidak mencuci tangan", "Sarung tangan untuk semua tindakan tanpa ganti"], 0, "Kewaspadaan standar adalah fondasi PPI."],
+  ["Pembuangan jarum suntik bekas ke \u2026", ["Safety box tahan tusuk", "Tempat sampah biasa", "Kantong plastik hitam", "Wastafel", "Saku baju"], 0, "Limbah tajam ke safety box."],
+  ["Limbah infeksius dibuang ke kantong berwarna \u2026", ["Kuning", "Hitam", "Merah", "Biru", "Hijau"], 0, "Kantong kuning untuk limbah infeksius."],
+  ["Perawat menemukan pasien jatuh dari tempat tidur, tindakan pertama \u2026", ["Nilai kondisi pasien, jangan langsung mengangkat bila dicurigai cedera, panggil bantuan, laporkan insiden", "Angkat sendiri segera", "Sembunyikan kejadian", "Salahkan pasien", "Pulang tanpa laporan"], 0, "Penilaian kondisi dan pelaporan insiden."],
+  ["Hak pasien antara lain \u2026", ["Mendapat informasi dan memberikan persetujuan tindakan", "Menentukan obat sendiri tanpa resep", "Membaca rekam medis pasien lain", "Menolak semua aturan RS", "Meminta tindakan di luar kompetensi"], 0, "Hak atas informasi dan informed consent."],
+  ["Kewajiban pasien antara lain \u2026", ["Memberi informasi kesehatan yang jujur dan mematuhi aturan fasyankes", "Membayar di muka selalu", "Membawa obat sendiri bebas", "Menentukan jadwal petugas", "Memotret pasien lain"], 0, "Kewajiban pasien memberi informasi benar."],
+  ["Delegasi tugas keperawatan harus mempertimbangkan \u2026", ["Kompetensi penerima delegasi dan kondisi pasien", "Keinginan pribadi saja", "Siapa yang paling dekat", "Tanpa pengawasan", "Tugas di luar kewenangan"], 0, "Delegasi aman sesuai kompetensi."],
+  ["Area praktik keperawatan profesional meliputi \u2026", ["Asuhan keperawatan berdasarkan standar dan etika", "Menentukan diagnosis medis", "Mereseptkan obat bebas", "Melakukan operasi", "Menentukan tarif RS"], 0, "Praktik profesional sesuai standar profesi."],
+  ["Perawat terampil bekerja di bawah \u2026", ["Supervisi dan delegasi sesuai kewenangan jabatan fungsionalnya", "Tanpa supervisi sama sekali", "Perintah keluarga pasien", "Perintah pasien lain", "Kebiasaan ruangan saja"], 0, "Jabatan terampil melaksanakan asuhan sesuai kewenangan."],
+  ["Pengkajian keperawatan sumber data primer adalah \u2026", ["Pasien sendiri", "Keluarga", "Rekam medis", "Petugas lain", "Hasil lab"], 0, "Data primer dari pasien."],
+  ["Data subjektif adalah data yang \u2026", ["Dirasakan dan disampaikan pasien, misalnya nyeri", "Diukur petugas", "Hasil laboratorium", "Tanda vital", "Observasi luka"], 0, "Subjektif dari keluhan pasien."],
+  ["Data objektif contohnya \u2026", ["Suhu 38,5 \xB0C dan nadi 110x/menit", "Pasien merasa pusing", "Pasien merasa mual", "Pasien cemas", "Pasien merasa nyeri"], 0, "Objektif dapat diukur/diobservasi."],
+  ["Evaluasi keperawatan menilai \u2026", ["Respons pasien terhadap intervensi dan pencapaian tujuan", "Kinerja dokter", "Biaya perawatan", "Jadwal dinas", "Stok obat"], 0, "Evaluasi membandingkan hasil dengan tujuan."],
+  ["Rencana pulang (discharge planning) dimulai \u2026", ["Sejak pasien masuk rumah sakit", "Saat pasien sudah di pintu keluar", "Setelah pulang", "Tidak perlu", "Hanya untuk pasien VIP"], 0, "Discharge planning sejak admisi."],
+  ["Edukasi pasien pulang meliputi \u2026", ["Obat, diet, aktivitas, tanda bahaya, dan kontrol ulang", "Hanya biaya", "Hanya jadwal dokter", "Tidak perlu edukasi", "Hanya nomor telepon RS"], 0, "Edukasi pulang komprehensif."],
+  ["Perawat wajib melaporkan kejadian tidak diharapkan melalui \u2026", ["Sistem pelaporan insiden keselamatan pasien", "Media sosial", "Keluarga pasien lain", "Tidak perlu dilaporkan", "Buku tamu"], 0, "Pelaporan insiden untuk pembelajaran sistem."],
+  ["Budaya keselamatan pasien bersifat \u2026", ["Tidak menyalahkan individu, fokus perbaikan sistem", "Mencari kambing hitam", "Menghukum pelapor", "Menyembunyikan insiden", "Mengabaikan near miss"], 0, "No-blame culture."],
+  ["Transfusi darah sebelum diberikan wajib memeriksa \u2026", ["Kecocokan identitas pasien, golongan darah, dan kantong darah oleh dua petugas", "Warna kantong saja", "Nama keluarga", "Nomor kamar", "Tanggal saja"], 0, "Verifikasi ganda transfusi."],
+  ["Reaksi transfusi berat ditandai \u2026", ["Demam, menggigil, sesak, hipotensi", "Nafsu makan naik", "Kulit kering", "Mengantuk ringan saja", "Lapar"], 0, "Reaksi transfusi perlu penghentian dan penanganan segera."],
+  ["Kateter urin dipasang dengan teknik \u2026", ["Aseptik steril", "Bersih biasa", "Tanpa sarung tangan", "Tanpa antiseptik", "Menggunakan kateter bekas"], 0, "Pemasangan kateter urin steril."],
+  ["Perawatan luka bersih dilakukan dengan prinsip \u2026", ["Aseptik dan tidak menyentuh permukaan steril", "Bebas tanpa sarung tangan", "Menggunakan kasa bekas", "Mencuci luka dengan air keran untuk luka steril", "Menutup luka kotor tanpa dibersihkan"], 0, "Teknik aseptik perawatan luka."],
+  ["Oksigen diberikan kepada pasien dengan \u2026", ["Hipoksemia/saturasi rendah sesuai indikasi", "Semua pasien rutin", "Pasien sehat", "Tanpa pemantauan", "Aliran maksimal selalu"], 0, "Oksigen adalah obat, perlu indikasi dan target saturasi."],
+  ["Saturasi oksigen normal umumnya \u2026", ["95\u2013100%", "85\u201390%", "75\u201380%", "100% harus selalu", "Di bawah 90% normal"], 0, "SpO2 normal 95\u2013100%."]
+];
+var PERAWAT_T_KHUSUS = [
+  ["Pemberdayaan masyarakat dalam keperawatan komunitas bertujuan \u2026", ["Masyarakat mampu menjaga kesehatannya secara mandiri", "Masyarakat bergantung pada petugas", "Menjual produk kesehatan", "Mengumpulkan data saja", "Mengganti peran pemerintah"], 0, "Pemberdayaan meningkatkan kemandirian kesehatan masyarakat."],
+  ["Kader posyandu berperan \u2026", ["Membantu pelayanan kesehatan dasar di masyarakat", "Mereseptkan obat", "Melakukan operasi kecil", "Menentukan diagnosis", "Mengelola RS"], 0, "Kader adalah penggerak UKBM."],
+  ["Asuhan keperawatan medikal bedah: pasien pasca operasi dipantau terutama \u2026", ["Jalan napas, tanda vital, perdarahan, dan nyeri", "Nafsu makan saja", "Warna kulit saja", "Rambut pasien", "Pakaian pasien"], 0, "Pemantauan pascaoperasi fokus ABC dan komplikasi."],
+  ["Latihan napas dalam dan batuk efektif pasca operasi bertujuan mencegah \u2026", ["Atelektasis dan pneumonia", "Dekubitus", "Kontraktur", "Trombosis saja", "Infeksi luka saja"], 0, "Mobilisasi dan latihan napas mencegah komplikasi paru."],
+  ["Mobilisasi dini pasca operasi bermanfaat mencegah \u2026", ["Trombosis vena dalam dan kekakuan sendi", "Perdarahan", "Infeksi selalu", "Nyeri hilang total", "Demam"], 0, "Mobilisasi dini mencegah DVT dan komplikasi imobilisasi."],
+  ["Pasien diabetes dengan luka kaki perlu edukasi \u2026", ["Perawatan kaki, alas kaki tepat, kontrol gula darah", "Berjalan tanpa alas kaki", "Merendam kaki air panas", "Memotong kuku sangat dalam", "Mengabaikan luka kecil"], 0, "Perawatan kaki diabetik mencegah ulkus."],
+  ["Hipoglikemia ditandai \u2026", ["Keringat dingin, gemetar, lapar, berdebar", "Haus berlebihan", "Kencing banyak", "Kulit kering", "Napas bau aseton"], 0, "Gejala hipoglikemia adrenergik."],
+  ["Hiperglikemia berat dengan napas cepat dalam dan bau aseton menunjukkan \u2026", ["Ketoasidosis diabetik", "Hipoglikemia", "Syok anafilaksis", "Stroke", "Asma"], 0, "Kussmaul dan bau aseton khas KAD."],
+  ["Pasien hipertensi perlu edukasi diet \u2026", ["Rendah garam, banyak sayur buah, batasi lemak", "Tinggi garam", "Bebas makanan kaleng", "Tanpa sayur", "Kopi berlebihan"], 0, "Diet DASH rendah garam."],
+  ["Tanda stroke yang perlu dikenali masyarakat (SEGERA) antara lain \u2026", ["Senyum tidak simetris, gerak separuh badan melemah, bicara pelo", "Demam tinggi", "Nyeri perut", "Batuk berdahak", "Ruam kulit"], 0, "SEGERA KE RS untuk stroke."],
+  ["Pasien stroke dengan gangguan menelan berisiko \u2026", ["Aspirasi", "Dekubitus saja", "Kontraktur saja", "Infeksi saluran kemih saja", "Hipoglikemia"], 0, "Disfagia meningkatkan risiko pneumonia aspirasi."],
+  ["Asuhan maternitas: tanda bahaya kehamilan antara lain \u2026", ["Perdarahan, nyeri kepala hebat, pandangan kabur, bengkak wajah/tangan", "Mual ringan pagi hari", "Sering kencing trimester akhir", "Nyeri punggung ringan", "Keputihan fisiologis"], 0, "Tanda bahaya kehamilan perlu segera ke fasyankes."],
+  ["Ibu nifas perlu dipantau \u2026", ["Involusi uterus, lokia, perdarahan, dan tanda infeksi", "Warna rambut", "Nafsu makan saja", "Berat badan saja", "Tekanan darah saja tanpa lain"], 0, "Pemantauan nifas mencegah perdarahan dan infeksi."],
+  ["ASI eksklusif diberikan selama \u2026", ["6 bulan pertama tanpa makanan/minuman lain", "3 bulan", "1 tahun tanpa MPASI", "Hanya 1 bulan", "Bersama susu formula sejak lahir"], 0, "ASI eksklusif 0\u20136 bulan."],
+  ["Tanda bayi menyusu dengan perlekatan baik adalah \u2026", ["Mulut terbuka lebar, dagu menempel payudara, areola bawah lebih banyak masuk", "Hanya puting yang masuk", "Bayi menangis terus", "Pipi kempot", "Ibu nyeri hebat"], 0, "Perlekatan baik mencegah puting lecet."],
+  ["Asuhan anak: demam pada anak ditangani awal dengan \u2026", ["Kompres hangat, cukup cairan, antipiretik sesuai dosis bila perlu", "Kompres air es", "Selimut tebal berlapis", "Antibiotik selalu", "Puasa"], 0, "Penanganan demam anak suportif."],
+  ["Tanda bahaya umum anak sakit MTBS \u2026", ["Tidak bisa minum/menyusu, muntah semua, kejang, letargis", "Batuk pilek ringan", "Demam ringan aktif", "Nafsu makan sedikit turun", "Rewel ringan"], 0, "Tanda bahaya umum perlu rujukan."],
+  ["Imunisasi dasar lengkap bertujuan melindungi anak dari \u2026", ["Penyakit yang dapat dicegah dengan imunisasi", "Semua penyakit", "Kecelakaan", "Kekurangan gizi saja", "Cacingan saja"], 0, "PD3I."],
+  ["Anak diare dehidrasi ringan-sedang diberi \u2026", ["Oralit dan zinc", "Antibiotik selalu", "Antidiare opioid", "Puasa", "Infus selalu"], 0, "Rehidrasi oral + zinc 10 hari."],
+  ["Asuhan jiwa: pasien dengan halusinasi perlu pendekatan \u2026", ["Bina hubungan saling percaya, ajarkan menghardik halusinasi dan aktivitas terjadwal", "Membentak pasien", "Mengurung pasien", "Mengabaikan pasien", "Menyetujui isi halusinasi"], 0, "Strategi pelaksanaan halusinasi."],
+  ["Pasien risiko bunuh diri perlu \u2026", ["Pengawasan ketat, jauhkan benda berbahaya, libatkan keluarga dan tim", "Dibiarkan sendiri", "Diberi benda tajam", "Diabaikan", "Dihukum"], 0, "Keselamatan pasien risiko bunuh diri prioritas."],
+  ["Komunikasi dengan pasien jiwa yang curiga sebaiknya \u2026", ["Sikap tenang, jujur, tidak berbisik di depan pasien", "Berbisik-bisik", "Tertawa di depan pasien", "Memaksa bercerita", "Menghindar"], 0, "Pendekatan jujur dan konsisten."],
+  ["Asuhan komunitas: kunjungan rumah bertujuan \u2026", ["Menilai kondisi keluarga dan lingkungan serta memberi asuhan sesuai kebutuhan", "Menagih biaya", "Mengumpulkan gosip", "Memeriksa kekayaan", "Mengganti peran keluarga"], 0, "Home visit dalam keperawatan komunitas/keluarga."],
+  ["Perawatan kesehatan masyarakat (Perkesmas) sasarannya \u2026", ["Individu, keluarga, kelompok, dan masyarakat di wilayah kerja Puskesmas", "Hanya pasien RS", "Hanya lansia", "Hanya balita", "Hanya ibu hamil"], 0, "Perkesmas berbasis wilayah."],
+  ["Kelompok risiko tinggi di masyarakat antara lain \u2026", ["Ibu hamil, balita, lansia, penderita penyakit kronis", "Remaja sehat saja", "Pekerja kantoran saja", "Atlet", "Mahasiswa"], 0, "Kelompok rentan prioritas Perkesmas."],
+  ["Pasien TB paru perlu edukasi \u2026", ["Minum OAT teratur sampai tuntas dan etika batuk", "Berhenti obat bila merasa sehat", "Berbagi obat dengan keluarga", "Tidak perlu masker", "Mengisolasi diri selamanya"], 0, "Kepatuhan OAT mencegah resistensi."],
+  ["Pengawas menelan obat (PMO) TB bertugas \u2026", ["Mengawasi dan memotivasi pasien minum obat teratur", "Mereseptkan obat", "Menentukan diagnosis", "Membayar obat", "Mengisolasi pasien"], 0, "PMO mendukung kepatuhan pengobatan TB."],
+  ["Etika batuk yang benar adalah \u2026", ["Menutup mulut hidung dengan tisu/lengan, buang tisu ke tempat sampah, cuci tangan", "Batuk ke arah orang lain", "Meludah sembarangan", "Tidak menutup mulut", "Memakai masker di dagu"], 0, "Etika batuk mencegah penularan droplet."],
+  ["Pasien asma perlu diajarkan penggunaan inhaler \u2026", ["Kocok, hembuskan napas, hirup perlahan sambil menekan, tahan napas", "Tekan berkali-kali tanpa hirup", "Hirup secepat mungkin", "Tidak perlu berkumur setelah steroid inhalasi", "Simpan di tempat panas"], 0, "Teknik inhaler menentukan deposisi obat."],
+  ["Setelah inhalasi kortikosteroid pasien dianjurkan \u2026", ["Berkumur untuk mencegah kandidiasis mulut", "Makan segera", "Tidur", "Olahraga berat", "Minum kopi"], 0, "Kumur mencegah jamur mulut."],
+  ["Luka bakar ringan ditangani awal dengan \u2026", ["Aliri air bersih mengalir 10\u201320 menit", "Olesi pasta gigi", "Olesi mentega", "Pecahkan lepuh", "Kompres es langsung lama"], 0, "Pendinginan air mengalir adalah pertolongan pertama luka bakar."],
+  ["Fraktur dicurigai, tindakan perawat \u2026", ["Imobilisasi dengan bidai dan jangan menggerakkan bagian cedera", "Pijat area fraktur", "Tarik tulang agar lurus paksa", "Kompres panas", "Suruh berjalan"], 0, "Imobilisasi mencegah cedera lanjutan."],
+  ["Pasien tidak sadar dan tidak bernapas normal, tindakan \u2026", ["Panggil bantuan dan mulai RJP kompresi dada", "Beri minum", "Tunggu sadar sendiri", "Periksa gula darah dulu lama", "Pindahkan ke kamar"], 0, "Henti jantung memerlukan RJP segera."],
+  ["Kompresi dada dewasa kecepatan \u2026", ["100\u2013120 kali/menit", "60 kali/menit", "80 kali/menit", "140 kali/menit", "Sebebasnya"], 0, "Kecepatan kompresi RJP."],
+  ["AED digunakan untuk \u2026", ["Menganalisis irama jantung dan memberi kejut bila terindikasi", "Mengukur tekanan darah", "Memberi oksigen", "Memeriksa gula darah", "Merekam EKG 12 sadapan"], 0, "Automated external defibrillator."],
+  ["Pasien lansia berisiko jatuh di rumah dicegah dengan \u2026", ["Pencahayaan cukup, lantai tidak licin, pegangan kamar mandi", "Karpet tebal bergelombang", "Kabel berserakan", "Lampu redup", "Tangga tanpa pegangan"], 0, "Modifikasi lingkungan mencegah jatuh lansia."],
+  ["Demensia pada lansia ditandai \u2026", ["Penurunan daya ingat dan fungsi kognitif yang mengganggu aktivitas", "Demam tinggi", "Nyeri sendi", "Sesak napas", "Gangguan penglihatan saja"], 0, "Demensia adalah gangguan kognitif progresif."],
+  ["Perawatan paliatif bertujuan \u2026", ["Meningkatkan kualitas hidup pasien penyakit serius dan keluarganya", "Menyembuhkan semua penyakit", "Mempercepat kematian", "Menghentikan semua perawatan", "Hanya untuk pasien kanker stadium akhir saja tanpa dukungan keluarga"], 0, "Paliatif fokus kualitas hidup."],
+  ["Nyeri kanker ditangani bertahap sesuai \u2026", ["Tangga analgesik WHO", "Antibiotik", "Vitamin", "Obat herbal saja", "Menahan nyeri"], 0, "WHO analgesic ladder."],
+  ["Pasien kemoterapi dengan mual muntah perlu \u2026", ["Antiemetik sesuai resep dan makan porsi kecil sering", "Puasa total", "Makan pedas berlemak", "Berhenti kemoterapi sendiri", "Minum alkohol"], 0, "Manajemen mual muntah kemoterapi."],
+  ["Neutropenia pada pasien kemoterapi meningkatkan risiko \u2026", ["Infeksi", "Perdarahan saja", "Anemia saja", "Alergi", "Hipertensi"], 0, "Neutrofil rendah rentan infeksi."],
+  ["Trombositopenia meningkatkan risiko \u2026", ["Perdarahan", "Infeksi", "Sesak", "Kejang", "Dehidrasi"], 0, "Trombosit rendah risiko perdarahan."],
+  ["Anemia ditandai gejala \u2026", ["Pucat, lemas, mudah lelah, berdebar", "Kulit kemerahan", "Berat badan naik", "Demam tinggi", "Ruam gatal"], 0, "Gejala anemia."],
+  ["Pasien gagal ginjal kronis perlu diet \u2026", ["Rendah garam, batasi kalium dan fosfor sesuai anjuran", "Tinggi garam", "Bebas protein tinggi", "Banyak pisang dan jeruk", "Minum sebanyak-banyaknya"], 0, "Diet ginjal membatasi natrium, kalium, fosfor, cairan."],
+  ["Hemodialisis berfungsi \u2026", ["Menggantikan fungsi penyaringan ginjal", "Menyembuhkan ginjal rusak total", "Menambah darah", "Menurunkan gula darah saja", "Mengobati infeksi"], 0, "Dialisis menyaring limbah dan cairan berlebih."],
+  ["Fistula AV untuk hemodialisis tidak boleh \u2026", ["Diukur tekanan darah dan diambil darah pada lengan fistula", "Diraba getarannya", "Dijaga kebersihannya", "Dilaporkan bila tidak ada thrill", "Dilindungi dari tekanan"], 0, "Lengan fistula dilindungi dari tusukan dan tekanan."],
+  ["Pasien sesak dengan edema dan bunyi crackles mengarah gagal jantung, posisi terbaik \u2026", ["Duduk tegak/Fowler tinggi dengan kaki menggantung", "Berbaring datar", "Trendelenburg", "Tengkurap", "Miring kanan selalu"], 0, "Posisi duduk mengurangi beban jantung dan sesak."],
+  ["Diet jantung umumnya \u2026", ["Rendah garam dan lemak jenuh", "Tinggi garam", "Banyak gorengan", "Bebas daging berlemak", "Tanpa sayur"], 0, "Diet jantung sehat."],
+  ["Edukasi berhenti merokok menggunakan pendekatan \u2026", ["5A: Ask, Advise, Assess, Assist, Arrange", "Memaksa tanpa diskusi", "Mengancam pasien", "Mengabaikan", "Memberi rokok pengganti bebas"], 0, "Pendekatan 5A berhenti merokok."],
+  ["Pengabdian masyarakat perawat contohnya \u2026", ["Penyuluhan kesehatan dan bakti sosial pemeriksaan kesehatan", "Menjual obat", "Membuka praktik tanpa izin", "Mengumpulkan pasien untuk RS tertentu", "Promosi produk"], 0, "Pengabdian kepada masyarakat bagian tugas fungsional."]
+];
+var PERAWAT_T_FREE = [
+  ["Proses keperawatan dimulai dengan \u2026", ["Pengkajian", "Evaluasi", "Implementasi", "Diagnosis", "Perencanaan"], 0, "Pengkajian dulu."],
+  ["Nadi normal dewasa \u2026", ["60\u2013100x/menit", "40\u201350", "100\u2013120", "120\u2013140", "20\u201330"], 0, "60\u2013100."],
+  ["Napas normal dewasa \u2026", ["12\u201320x/menit", "8\u201310", "24\u201330", "30\u201340", "40\u201350"], 0, "12\u201320."],
+  ["Prinsip benar obat meliputi benar pasien, obat, dosis, rute, waktu, dan \u2026", ["Dokumentasi", "Harga", "Warna", "Kemasan", "Keluarga"], 0, "6 benar."],
+  ["Posisi Fowler untuk pasien \u2026", ["Sesak napas", "Pingsan", "Syok", "Nyeri perut", "Pasca mata"], 0, "Membantu pernapasan."],
+  ["Pencegahan dekubitus dengan \u2026", ["Alih baring berkala", "Berbaring terus", "Gosok keras", "Bedak banyak", "Plastik"], 0, "Reposisi."],
+  ["SBAR kepanjangannya \u2026", ["Situation Background Assessment Recommendation", "Subjective Background Action Result", "Summary Behavior Analysis Report", "Situation Behavior Assessment Review", "Subjective Behavior Action Recommendation"], 0, "SBAR."],
+  ["Kantong limbah infeksius berwarna \u2026", ["Kuning", "Hitam", "Merah", "Biru", "Hijau"], 0, "Kuning."],
+  ["Jarum bekas dibuang ke \u2026", ["Safety box", "Sampah biasa", "Kantong hitam", "Wastafel", "Saku"], 0, "Safety box."],
+  ["Data subjektif contohnya \u2026", ["Pasien merasa nyeri", "Suhu 38,5", "Nadi 110", "Hasil lab", "Luka terlihat"], 0, "Keluhan pasien."],
+  ["ASI eksklusif selama \u2026", ["6 bulan", "3 bulan", "1 bulan", "1 tahun tanpa MPASI", "Bersama formula"], 0, "0\u20136 bulan."],
+  ["Tanda bahaya kehamilan \u2026", ["Perdarahan dan nyeri kepala hebat", "Mual ringan", "Sering kencing", "Nyeri punggung ringan", "Keputihan fisiologis"], 0, "Segera ke fasyankes."],
+  ["Anak diare diberi \u2026", ["Oralit dan zinc", "Antibiotik selalu", "Opioid", "Puasa", "Infus selalu"], 0, "Rehidrasi oral."],
+  ["Pasien halusinasi diajarkan \u2026", ["Menghardik halusinasi", "Mengikuti suara", "Mengurung diri", "Berteriak ke orang lain", "Mengabaikan jadwal"], 0, "Strategi pelaksanaan."],
+  ["PMO TB bertugas \u2026", ["Mengawasi minum obat", "Mereseptkan", "Mendiagnosis", "Membayar", "Mengisolasi"], 0, "Pengawas menelan obat."],
+  ["Luka bakar ringan dialiri \u2026", ["Air bersih mengalir", "Pasta gigi", "Mentega", "Es lama", "Minyak"], 0, "Air mengalir 10\u201320 menit."],
+  ["Kompresi dada kecepatan \u2026", ["100\u2013120x/menit", "60", "80", "140", "Bebas"], 0, "100\u2013120."],
+  ["Nilai SpO2 normal umumnya \u2026", ["95\u2013100%", "85\u201390%", "75\u201380%", "Di bawah 90%", "Harus 100%"], 0, "95\u2013100%."],
+  ["Gelang alergi umumnya \u2026", ["Merah", "Putih", "Biru", "Kuning", "Hijau"], 0, "Merah."],
+  ["Kader posyandu membantu \u2026", ["Pelayanan kesehatan dasar masyarakat", "Operasi", "Resep obat", "Diagnosis", "Mengelola RS"], 0, "UKBM."],
+  ["Gejala gula darah rendah antara lain \u2026", ["Keringat dingin dan gemetar", "Haus", "Kencing banyak", "Kulit kering", "Bau aseton"], 0, "Gejala adrenergik."],
+  ["Fistula AV tidak boleh untuk \u2026", ["Ukur tensi dan ambil darah", "Raba thrill", "Jaga kebersihan", "Lapor bila hilang thrill", "Lindungi"], 0, "Lindungi lengan fistula."],
+  ["Diet hipertensi \u2026", ["Rendah garam", "Tinggi garam", "Bebas kaleng", "Tanpa sayur", "Kopi banyak"], 0, "Rendah garam."],
+  ["Etika keperawatan mengutamakan \u2026", ["Martabat dan hak pasien", "Status sosial", "Keuntungan", "Rahasia dibuka", "Menolak gawat"], 0, "Kode etik perawat."]
+];
+var BIDAN_UMUM = [
+  ["UU tentang Kebidanan adalah \u2026", ["UU 4/2019", "UU 17/2023 saja", "UU 36/2009", "UU 44/2009", "UU 20/2023"], 0, "UU 4/2019 tentang Kebidanan."],
+  ["UU payung kesehatan yang berlaku \u2026", ["UU 17/2023 tentang Kesehatan", "UU 36/2009", "UU 36/2014", "UU 29/2004", "UU 44/2009"], 0, "UU 17/2023."],
+  ["Peraturan pelaksanaan UU Kesehatan adalah \u2026", ["PP 28/2024", "PP 51/2009", "PP 2/2018", "PP 23/2021", "PP 72/2012"], 0, "PP 28/2024 pelaksanaan UU 17/2023."],
+  ["Etika profesi bidan menuntut bidan \u2026", ["Menghormati hak dan martabat perempuan serta menjaga kerahasiaan", "Memilih pasien kaya saja", "Membuka rahasia pasien", "Menolak persalinan gawat", "Mengutamakan keuntungan"], 0, "Kode etik bidan."],
+  ["STR bidan adalah bukti \u2026", ["Registrasi setelah memenuhi syarat kompetensi", "Izin praktik di tempat tertentu", "Kepemilikan klinik", "Kelulusan spesialis", "Keanggotaan IBI saja"], 0, "STR registrasi; SIPB izin praktik bidan."],
+  ["Keselamatan pasien diatur dalam \u2026", ["Permenkes 11/2017", "Permenkes 21/2021", "Permenkes 27/2017", "Permenkes 24/2022", "UU 4/2019 saja"], 0, "Permenkes 11/2017 Keselamatan Pasien."],
+  ["Pencegahan dan pengendalian infeksi diatur antara lain dalam \u2026", ["Permenkes 27/2017", "Permenkes 11/2017", "Permenkes 21/2021", "Permenkes 24/2022", "PP 28/2024 saja"], 0, "Permenkes 27/2017 tentang PPI di fasyankes."],
+  ["Pelayanan kesehatan masa sebelum hamil, hamil, persalinan, dan sesudah melahirkan diatur dalam \u2026", ["Permenkes 21/2021", "Permenkes 11/2017", "Permenkes 27/2017", "Permenkes 24/2022", "Permenkes 67/2016"], 0, "Permenkes 21/2021."],
+  ["Kunjungan antenatal (ANC) minimal selama kehamilan menurut Permenkes 21/2021 adalah \u2026", ["6 kali", "4 kali", "2 kali", "8 kali", "12 kali"], 0, "ANC minimal 6 kali: 2x trimester I, 1x trimester II, 3x trimester III."],
+  ["Kunjungan nifas minimal adalah \u2026", ["4 kali", "2 kali", "1 kali", "6 kali", "3 kali"], 0, "Kunjungan nifas 4 kali."],
+  ["Kunjungan neonatal minimal adalah \u2026", ["3 kali", "1 kali", "2 kali", "4 kali", "6 kali"], 0, "Kunjungan bayi baru lahir 3 kali."],
+  ["Pemeriksaan kehamilan oleh dokter dengan USG dilakukan minimal pada \u2026", ["Trimester I dan III", "Setiap bulan", "Hanya trimester II", "Tidak perlu", "Saat persalinan saja"], 0, "ANC 6 kali termasuk 2x oleh dokter dengan USG trimester I dan III."],
+  ["Tablet tambah darah ibu hamil diberikan minimal \u2026", ["90 tablet selama kehamilan", "30 tablet", "10 tablet", "180 tablet wajib semua", "Tidak perlu"], 0, "TTD minimal 90 tablet."],
+  ["Imunisasi TT pada ibu hamil bertujuan mencegah \u2026", ["Tetanus neonatorum", "Campak", "Polio", "Hepatitis B saja", "Tuberkulosis"], 0, "TT mencegah tetanus pada ibu dan bayi."],
+  ["Skrining triple eliminasi ibu hamil meliputi \u2026", ["HIV, sifilis, hepatitis B", "HIV saja", "Hepatitis A", "Tifoid", "Malaria saja"], 0, "Triple eliminasi."],
+  ["Tanda bahaya kehamilan antara lain \u2026", ["Perdarahan, nyeri kepala hebat, pandangan kabur, bengkak wajah/tangan, gerakan janin berkurang", "Mual ringan", "Sering kencing", "Nyeri punggung ringan", "Keputihan fisiologis"], 0, "Tanda bahaya perlu segera ke fasyankes."],
+  ["Preeklamsia ditandai \u2026", ["Hipertensi setelah 20 minggu disertai proteinuria/disfungsi organ", "Demam", "Perdarahan", "Nyeri perut bawah", "Mual muntah saja"], 0, "Preeklamsia."],
+  ["Anemia pada ibu hamil bila Hb \u2026", ["Di bawah 11 g/dL", "Di bawah 13 g/dL", "Di bawah 10 g/dL saja", "Di bawah 12 g/dL", "Di bawah 9 g/dL"], 0, "Anemia kehamilan Hb <11 g/dL."],
+  ["Kekurangan energi kronis (KEK) ibu hamil ditandai LILA \u2026", ["Di bawah 23,5 cm", "Di bawah 25 cm", "Di bawah 20 cm", "Di atas 23,5 cm", "Tepat 30 cm"], 0, "LILA <23,5 cm risiko KEK."],
+  ["Pemeriksaan Leopold bertujuan menentukan \u2026", ["Letak, presentasi, dan posisi janin serta tinggi fundus", "Berat badan ibu", "Tekanan darah", "Golongan darah", "Kadar Hb"], 0, "Palpasi Leopold."],
+  ["Denyut jantung janin normal \u2026", ["120\u2013160 kali/menit", "80\u2013100", "100\u2013120", "160\u2013180", "60\u201380"], 0, "DJJ normal 120\u2013160x/menit."],
+  ["Tinggi fundus uteri setinggi pusat kira-kira usia kehamilan \u2026", ["20 minggu", "12 minggu", "28 minggu", "36 minggu", "40 minggu"], 0, "Fundus setinggi umbilikus \xB120 minggu."],
+  ["Persalinan normal ditolong dengan prinsip \u2026", ["Asuhan sayang ibu dan pencegahan infeksi", "Intervensi rutin episiotomi semua", "Induksi semua ibu", "Posisi telentang wajib", "Tanpa pendamping"], 0, "Asuhan persalinan normal."],
+  ["Kala I persalinan adalah fase \u2026", ["Pembukaan serviks sampai lengkap 10 cm", "Pengeluaran bayi", "Pengeluaran plasenta", "Pengawasan 2 jam postpartum", "Pecah ketuban saja"], 0, "Kala I pembukaan."],
+  ["Kala II persalinan adalah \u2026", ["Pembukaan lengkap sampai bayi lahir", "Pembukaan awal", "Plasenta lahir", "Nifas", "Ketuban pecah"], 0, "Kala II pengeluaran janin."],
+  ["Kala III persalinan adalah \u2026", ["Bayi lahir sampai plasenta lahir", "Pembukaan serviks", "Bayi lahir", "2 jam postpartum", "Menyusui pertama"], 0, "Kala III pengeluaran plasenta."],
+  ["Kala IV adalah \u2026", ["Pengawasan 2 jam setelah plasenta lahir", "Pembukaan", "Pengeluaran bayi", "Pengeluaran plasenta", "Nifas 6 minggu"], 0, "Kala IV observasi postpartum."],
+  ["Manajemen aktif kala III meliputi \u2026", ["Oksitosin, penegangan tali pusat terkendali, masase fundus", "Menunggu plasenta tanpa tindakan selalu", "Menarik tali pusat keras", "Memijat perut keras sebelum plasenta lepas", "Antibiotik rutin"], 0, "MAK III mencegah perdarahan postpartum."],
+  ["Oksitosin untuk MAK III diberikan \u2026", ["10 IU intramuskular segera setelah bayi lahir", "Oral", "Setelah plasenta lahir saja", "Intravena bolus cepat selalu", "Tidak perlu"], 0, "Oksitosin 10 IU IM."],
+  ["Inisiasi menyusu dini (IMD) dilakukan \u2026", ["Segera setelah lahir, bayi diletakkan di dada ibu minimal 1 jam", "Setelah 24 jam", "Setelah ibu pulang", "Hanya bila bayi menangis", "Tidak perlu"], 0, "IMD dalam 1 jam pertama."],
+  ["Partograf digunakan untuk \u2026", ["Memantau kemajuan persalinan dan kondisi ibu-janin", "Menghitung biaya", "Menentukan jenis kelamin", "Mencatat imunisasi", "Mengukur Hb"], 0, "Partograf alat pemantauan persalinan."],
+  ["Garis waspada partograf terlampaui berarti \u2026", ["Kemajuan persalinan lambat, perlu evaluasi/rujukan", "Persalinan normal cepat", "Bayi pasti lahir", "Tidak perlu tindakan", "Ibu boleh pulang"], 0, "Melewati garis waspada perlu tindakan."],
+  ["APGAR score dinilai pada menit \u2026", ["1 dan 5 menit setelah lahir", "10 dan 20 menit", "30 menit", "1 jam", "Saat pulang"], 0, "APGAR menit 1 dan 5."],
+  ["Komponen APGAR adalah \u2026", ["Appearance, Pulse, Grimace, Activity, Respiration", "Age, Pulse, Growth, Activity, Reflex", "Appearance, Pressure, Grimace, Age, Rate", "Activity, Pulse, Growth, Appearance, Respiration", "Appearance, Pulse, Grimace, Age, Respiration"], 0, "Lima komponen APGAR."],
+  ["Bayi baru lahir normal beratnya \u2026", ["2500\u20134000 gram", "1500\u20132500 gram", "4000\u20135000 gram", "Di bawah 2500 gram", "Di atas 4000 gram"], 0, "BBL normal 2500\u20134000 g."],
+  ["Bayi berat lahir rendah (BBLR) adalah berat \u2026", ["Di bawah 2500 gram", "Di bawah 3000 gram", "Di bawah 2000 gram saja", "Di bawah 1500 gram saja", "Di bawah 3500 gram"], 0, "BBLR <2500 g."],
+  ["Perawatan metode kanguru untuk BBLR bertujuan \u2026", ["Menjaga kehangatan dan meningkatkan ikatan ibu-bayi serta menyusui", "Memisahkan bayi dari ibu", "Mengganti ASI", "Menambah berat badan instan", "Mengobati infeksi"], 0, "Kangaroo mother care."],
+  ["Hipotermia bayi baru lahir dicegah dengan \u2026", ["Mengeringkan, kontak kulit ke kulit, selimut hangat, tunda mandi", "Memandikan segera air dingin", "Meletakkan di ruangan dingin", "Tanpa pakaian", "Kipas angin langsung"], 0, "Rantai hangat bayi baru lahir."],
+  ["Vitamin K1 bayi baru lahir diberikan untuk mencegah \u2026", ["Perdarahan akibat defisiensi vitamin K", "Anemia", "Infeksi", "Kuning", "Kejang"], 0, "Vitamin K profilaksis perdarahan."],
+  ["Salep mata antibiotik bayi baru lahir mencegah \u2026", ["Oftalmia neonatorum", "Katarak", "Glaukoma", "Rabun", "Mata juling"], 0, "Profilaksis infeksi mata bayi."],
+  ["Imunisasi HB0 diberikan \u2026", ["Dalam 24 jam pertama setelah lahir", "Usia 1 bulan", "Usia 2 bulan", "Usia 9 bulan", "Tidak perlu"], 0, "HB0 <24 jam."],
+  ["Nifas berlangsung selama \u2026", ["6 minggu (42 hari) setelah persalinan", "2 minggu", "1 minggu", "3 bulan", "6 bulan"], 0, "Masa nifas 42 hari."],
+  ["Lokia rubra adalah lokia berwarna \u2026", ["Merah pada hari-hari pertama nifas", "Putih kekuningan akhir nifas", "Coklat kemerahan pertengahan", "Jernih", "Hijau berbau"], 0, "Lokia rubra hari 1\u20133."],
+  ["Involusi uterus normal fundus turun kira-kira \u2026", ["1 cm per hari setelah persalinan", "5 cm per hari", "Tidak turun", "Naik setiap hari", "Turun setelah sebulan"], 0, "Fundus turun \xB11 jari/cm per hari."],
+  ["Tanda infeksi nifas antara lain \u2026", ["Demam, nyeri perut bawah, lokia berbau", "Lokia berkurang", "ASI keluar", "Fundus turun", "Ibu aktif"], 0, "Infeksi puerperalis perlu penanganan."],
+  ["Mastitis ditandai \u2026", ["Payudara merah, nyeri, bengkak, demam", "ASI banyak", "Puting lecet ringan saja", "Payudara lembek", "Bayi menyusu baik"], 0, "Mastitis peradangan payudara."],
+  ["Penanganan awal bendungan ASI adalah \u2026", ["Tetap menyusui sering dan kompres hangat sebelum menyusui", "Berhenti menyusui", "Kompres es terus", "Antibiotik selalu", "Memijat keras"], 0, "Pengosongan payudara teratur."],
+  ["Konseling KB bertujuan \u2026", ["Membantu klien memilih metode kontrasepsi sesuai kebutuhan dan kondisi", "Memaksa satu metode", "Menjual alat kontrasepsi", "Menentukan jumlah anak klien", "Mengabaikan efek samping"], 0, "Konseling KB informed choice."],
+  ["Metode kontrasepsi jangka panjang (MKJP) meliputi \u2026", ["IUD, implan, tubektomi, vasektomi", "Pil dan suntik saja", "Kondom", "Senggama terputus", "Kalender"], 0, "MKJP efektif jangka panjang."],
+  ["Dokumentasi asuhan kebidanan menggunakan metode \u2026", ["SOAP: Subjective, Objective, Assessment, Plan", "SBAR saja", "ADPIE saja tanpa SOAP", "Narasi bebas tanpa struktur", "Tidak perlu dokumentasi"], 0, "Pendokumentasian SOAP."]
+];
+var BIDAN_KHUSUS = [
+  ["Pelayanan kesehatan ibu meliputi \u2026", ["Prakonsepsi, kehamilan, persalinan, nifas, dan KB", "Hanya persalinan", "Hanya kehamilan", "Hanya KB", "Hanya nifas"], 0, "Kesinambungan asuhan ibu."],
+  ["Skrining prakonsepsi bertujuan \u2026", ["Mendeteksi risiko sebelum kehamilan agar dapat ditangani", "Menentukan jenis kelamin anak", "Menunda kehamilan selamanya", "Mengganti ANC", "Memilih tanggal lahir"], 0, "Persiapan kehamilan sehat."],
+  ["Asam folat prakonsepsi mencegah \u2026", ["Cacat tabung saraf janin", "Anemia saja", "Preeklamsia", "Diabetes gestasional", "Infeksi"], 0, "Folat mencegah neural tube defect."],
+  ["Hiperemesis gravidarum ditandai \u2026", ["Mual muntah berlebihan sampai dehidrasi dan penurunan berat badan", "Mual ringan pagi", "Nafsu makan naik", "Demam", "Perdarahan"], 0, "Hiperemesis perlu penanganan cairan dan nutrisi."],
+  ["Abortus imminens ditandai \u2026", ["Perdarahan pervaginam, serviks tertutup, janin masih hidup", "Serviks terbuka dan jaringan keluar", "Janin sudah keluar seluruhnya", "Tidak ada perdarahan", "Demam tinggi"], 0, "Abortus mengancam."],
+  ["Kehamilan ektopik dicurigai bila \u2026", ["Nyeri perut bawah, amenore, perdarahan, nyeri goyang serviks", "Mual ringan", "Gerakan janin aktif", "Fundus sesuai usia", "DJJ normal"], 0, "Kehamilan di luar rahim kegawatdaruratan."],
+  ["Plasenta previa ditandai perdarahan \u2026", ["Tanpa nyeri pada trimester akhir", "Dengan nyeri hebat dan uterus tegang", "Sedikit coklat awal kehamilan", "Setelah persalinan", "Disertai demam"], 0, "Perdarahan tanpa nyeri khas plasenta previa."],
+  ["Solusio plasenta ditandai \u2026", ["Nyeri perut hebat, uterus tegang seperti papan, perdarahan", "Perdarahan tanpa nyeri", "Tidak ada nyeri", "Gerakan janin meningkat", "Serviks lunak"], 0, "Abrupsio plasenta kegawatdaruratan."],
+  ["Ketuban pecah dini adalah ketuban pecah \u2026", ["Sebelum tanda persalinan", "Saat pembukaan lengkap", "Setelah bayi lahir", "Setelah plasenta lahir", "Saat kala II"], 0, "KPD sebelum inpartu."],
+  ["Persalinan preterm adalah persalinan sebelum usia kehamilan \u2026", ["37 minggu", "40 minggu", "42 minggu", "28 minggu saja", "34 minggu saja"], 0, "Preterm <37 minggu."],
+  ["Kortikosteroid antenatal pada ancaman persalinan preterm bertujuan \u2026", ["Mempercepat pematangan paru janin", "Menghentikan persalinan selamanya", "Menambah berat janin instan", "Mencegah infeksi ibu", "Menurunkan tekanan darah"], 0, "Steroid antenatal untuk maturasi paru."],
+  ["Presentasi bokong adalah janin dengan \u2026", ["Bokong/kaki sebagai bagian terendah", "Kepala di bawah", "Bahu di bawah", "Muka di bawah", "Dahi di bawah"], 0, "Presentasi sungsang."],
+  ["Letak lintang janin memerlukan \u2026", ["Rujukan dan umumnya seksio sesarea", "Persalinan normal di rumah", "Induksi persalinan", "Versi luar tanpa pengawasan", "Menunggu sampai lahir sendiri"], 0, "Letak lintang tidak dapat lahir pervaginam."],
+  ["Distosia bahu ditangani awal dengan manuver \u2026", ["McRoberts dan tekanan suprapubik", "Menarik kepala keras", "Tekanan fundus keras", "Memutar kepala paksa", "Episiotomi saja tanpa manuver"], 0, "McRoberts langkah awal distosia bahu."],
+  ["Prolaps tali pusat tindakan awal \u2026", ["Posisi knee-chest/Trendelenburg, dorong bagian terendah janin, rujuk segera", "Dorong tali pusat masuk paksa", "Tarik tali pusat", "Suruh ibu mengejan", "Tunggu di rumah"], 0, "Prolaps tali pusat kegawatdaruratan."],
+  ["Perdarahan postpartum dini terjadi dalam \u2026", ["24 jam pertama setelah persalinan", "Setelah 24 jam sampai 6 minggu", "Saat kehamilan", "Kala I", "Kala II saja"], 0, "PPH primer <24 jam."],
+  ["Penyebab tersering perdarahan postpartum adalah \u2026", ["Atonia uteri", "Laserasi", "Retensio plasenta", "Koagulopati", "Ruptur uteri"], 0, "4T: Tone, Tissue, Trauma, Thrombin; tone tersering."],
+  ["Kompresi bimanual uterus dilakukan untuk \u2026", ["Mengatasi atonia uteri yang tidak respons uterotonika", "Mengeluarkan plasenta", "Menjahit laserasi", "Memeriksa serviks", "Mengukur fundus"], 0, "KBI pada atonia."],
+  ["Laserasi perineum derajat III mengenai \u2026", ["Sfingter ani", "Kulit saja", "Otot perineum tanpa sfingter", "Mukosa rektum", "Serviks"], 0, "Derajat III sampai sfingter ani; IV sampai mukosa rektum."],
+  ["Eklamsia ditandai preeklamsia disertai \u2026", ["Kejang", "Demam", "Perdarahan", "Nyeri perut", "Sesak saja"], 0, "Kejang pada preeklamsia = eklamsia."],
+  ["Antikejang pilihan eklamsia adalah \u2026", ["Magnesium sulfat", "Diazepam utama", "Fenitoin", "Oksitosin", "Kalsium glukonas"], 0, "MgSO4."],
+  ["Tanda toksisitas magnesium sulfat adalah \u2026", ["Refleks patela hilang, napas lambat, urin sedikit", "Refleks meningkat", "Hipertensi", "Demam", "Kejang bertambah"], 0, "Pantau refleks, napas, urin selama MgSO4."],
+  ["Antidotum toksisitas MgSO4 adalah \u2026", ["Kalsium glukonas", "Nalokson", "Atropin", "Vitamin K", "Flumazenil"], 0, "Kalsium glukonas IV."],
+  ["Pelayanan kesehatan anak oleh bidan meliputi \u2026", ["Pemantauan tumbuh kembang, imunisasi, ASI, dan deteksi dini gangguan", "Operasi anak", "Kemoterapi", "Dialisis", "Bedah jantung"], 0, "Asuhan bayi dan anak dasar."],
+  ["Stimulasi tumbuh kembang anak bertujuan \u2026", ["Mengoptimalkan perkembangan motorik, bahasa, kognitif, dan sosial", "Mempercepat pubertas", "Menambah berat badan saja", "Mengganti imunisasi", "Mengobati penyakit"], 0, "SDIDTK."],
+  ["Deteksi dini tumbuh kembang menggunakan \u2026", ["KPSP dan buku KIA", "Foto rontgen", "Tes darah saja", "USG", "EKG"], 0, "Kuesioner Pra Skrining Perkembangan."],
+  ["MPASI mulai diberikan pada usia \u2026", ["6 bulan sambil ASI diteruskan", "3 bulan", "1 bulan", "12 bulan baru mulai", "Tidak perlu MPASI"], 0, "MPASI 6 bulan."],
+  ["Tanda bayi cukup ASI antara lain \u2026", ["BAK minimal 6 kali sehari dan berat badan naik", "Menangis terus", "BAK sedikit pekat", "Berat badan turun terus", "Tidur terus tanpa menyusu"], 0, "Kecukupan ASI dinilai dari BAK dan kenaikan BB."],
+  ["Kesehatan reproduksi perempuan meliputi \u2026", ["Menstruasi, KB, pencegahan infeksi menular seksual, deteksi kanker serviks/payudara", "Hanya kehamilan", "Hanya persalinan", "Hanya KB", "Hanya menopause"], 0, "Kespro sepanjang siklus hidup."],
+  ["Skrining kanker serviks dapat dilakukan dengan \u2026", ["IVA test atau Pap smear/HPV DNA", "USG perut", "Foto toraks", "Tes darah saja", "Mammografi"], 0, "IVA/Pap/HPV untuk serviks."],
+  ["SADARI adalah \u2026", ["Pemeriksaan payudara sendiri untuk deteksi dini benjolan", "Pemeriksaan serviks", "Tes kehamilan", "Pemeriksaan darah", "USG payudara"], 0, "SADARI deteksi dini kanker payudara."],
+  ["Infeksi menular seksual dicegah dengan \u2026", ["Perilaku seks aman dan kondom", "Antibiotik rutin tanpa indikasi", "Jamu", "Berganti pasangan bebas", "Tidak perlu skrining"], 0, "Pencegahan IMS."],
+  ["Keputihan patologis ditandai \u2026", ["Gatal, bau, warna berubah, nyeri", "Jernih tanpa bau", "Sedikit saat ovulasi", "Tanpa keluhan", "Berubah sesuai siklus normal"], 0, "Keputihan abnormal perlu evaluasi."],
+  ["Dismenore primer umumnya \u2026", ["Nyeri haid tanpa kelainan panggul, membaik dengan NSAID/kompres hangat", "Selalu karena tumor", "Perlu operasi selalu", "Disertai demam tinggi", "Perdarahan hebat selalu"], 0, "Dismenore primer fungsional."],
+  ["Menopause adalah berhentinya haid selama \u2026", ["12 bulan berturut-turut", "3 bulan", "6 bulan", "1 bulan", "24 bulan"], 0, "Menopause amenore 12 bulan."],
+  ["Kontrasepsi suntik 3 bulan mengandung \u2026", ["Progestin saja", "Estrogen saja", "Kombinasi estrogen-progestin", "Tanpa hormon", "Testosteron"], 0, "DMPA progestin."],
+  ["Pil KB kombinasi tidak dianjurkan pada \u2026", ["Perempuan menyusui <6 bulan dan perokok usia >35 tahun", "Remaja sehat", "Perempuan tanpa riwayat penyakit", "Pasangan baru menikah sehat", "Ibu pasca keguguran tanpa komplikasi"], 0, "Estrogen kontraindikasi pada kondisi tertentu."],
+  ["IUD tembaga bekerja terutama dengan \u2026", ["Menghambat fertilisasi dan implantasi melalui reaksi lokal uterus", "Menghentikan ovulasi selalu", "Menebalkan lendir serviks saja", "Membunuh sperma di vagina saja", "Mengubah hormon seluruh tubuh"], 0, "Mekanisme IUD lokal."],
+  ["Implan kontrasepsi dipasang di \u2026", ["Bawah kulit lengan atas bagian dalam", "Rahim", "Vagina", "Perut", "Paha"], 0, "Implan subdermal lengan."],
+  ["Kondom efektif mencegah \u2026", ["Kehamilan dan infeksi menular seksual", "Kehamilan saja tanpa IMS", "Kanker serviks sepenuhnya", "Infertilitas", "Menopause"], 0, "Kondom proteksi ganda."],
+  ["Komunikasi, informasi, edukasi dan konseling (KIE) bidan harus \u2026", ["Jelas, empatik, menghormati privasi, dan memastikan pemahaman klien", "Satu arah tanpa tanya jawab", "Menggunakan istilah rumit", "Di depan umum tanpa privasi", "Memaksa keputusan klien"], 0, "KIE efektif dan empatik."],
+  ["Konseling menyusui yang baik meliputi \u2026", ["Posisi, perlekatan, frekuensi, dan tanda cukup ASI", "Menyarankan susu formula", "Membatasi lama menyusu", "Jadwal kaku 4 jam", "Memberi air putih bayi baru lahir"], 0, "Konseling laktasi."],
+  ["Pengelolaan pelayanan kebidanan meliputi \u2026", ["Perencanaan, pengorganisasian, pelaksanaan, pengawasan, dan evaluasi pelayanan", "Hanya pelayanan pasien", "Hanya keuangan", "Hanya promosi", "Hanya pencatatan"], 0, "Manajemen pelayanan kebidanan."],
+  ["Pencatatan dan pelaporan kebidanan berguna untuk \u2026", ["Pemantauan program KIA dan pengambilan keputusan", "Hiasan administrasi", "Menambah beban tanpa guna", "Publikasi nama pasien", "Mengganti pelayanan"], 0, "Data KIA untuk perencanaan program."],
+  ["Kohort ibu dan bayi digunakan untuk \u2026", ["Memantau pelayanan ibu hamil, bersalin, nifas, dan bayi di wilayah kerja", "Menghitung gaji", "Mencatat stok obat saja", "Jadwal dinas", "Daftar hadir"], 0, "Register kohort KIA."],
+  ["Kemitraan bidan dan dukun bayi bertujuan \u2026", ["Mengalihkan persalinan ke tenaga kesehatan dan dukun sebagai pendamping", "Dukun tetap menolong persalinan sendiri", "Melarang dukun berhubungan masyarakat", "Bidan belajar mantra", "Menghilangkan tradisi tanpa pendekatan"], 0, "Kemitraan untuk persalinan aman."],
+  ["Desa siaga bertujuan \u2026", ["Masyarakat siap menghadapi masalah kesehatan termasuk kegawatdaruratan ibu-bayi", "Desa tanpa petugas", "Desa wisata", "Desa bebas pajak", "Desa tanpa posyandu"], 0, "Desa siaga kesehatan."],
+  ["Ambulans desa dan donor darah berjalan adalah unsur \u2026", ["Kesiapsiagaan masyarakat menghadapi kegawatdaruratan maternal", "Promosi wisata", "Program KB saja", "Imunisasi saja", "Gizi saja"], 0, "P4K dan desa siaga."],
+  ["Program P4K adalah \u2026", ["Perencanaan Persalinan dan Pencegahan Komplikasi", "Program Pelayanan Persalinan Klinik", "Perencanaan Pembiayaan Persalinan Keluarga", "Program Pencegahan Penyakit Keluarga", "Perencanaan Pengasuhan dan Pencegahan Kematian"], 0, "P4K dengan stiker."],
+  ["Stiker P4K ditempel di rumah ibu hamil berisi \u2026", ["Nama ibu, taksiran persalinan, penolong, tempat, pendamping, transportasi, donor darah", "Harga persalinan", "Nama bidan saja", "Jenis kelamin bayi", "Golongan darah saja"], 0, "Stiker P4K memuat rencana persalinan."]
+];
+var BIDAN_FREE = [
+  ["UU Kebidanan adalah \u2026", ["UU 4/2019", "UU 17/2023", "UU 36/2009", "UU 44/2009", "UU 20/2023"], 0, "UU 4/2019."],
+  ["ANC minimal \u2026", ["6 kali", "4 kali", "2 kali", "8 kali", "12 kali"], 0, "6 kali."],
+  ["Kunjungan nifas minimal \u2026", ["4 kali", "2 kali", "1 kali", "6 kali", "3 kali"], 0, "4 kali."],
+  ["Kunjungan neonatal minimal \u2026", ["3 kali", "1 kali", "2 kali", "4 kali", "6 kali"], 0, "3 kali."],
+  ["Tablet tambah darah ibu hamil minimal \u2026", ["90 tablet", "30", "10", "180 wajib", "Tidak perlu"], 0, "90 tablet."],
+  ["DJJ normal \u2026", ["120\u2013160x/menit", "80\u2013100", "100\u2013120", "160\u2013180", "60\u201380"], 0, "120\u2013160."],
+  ["Kala II adalah \u2026", ["Pembukaan lengkap sampai bayi lahir", "Pembukaan awal", "Plasenta lahir", "Nifas", "Ketuban pecah"], 0, "Pengeluaran janin."],
+  ["Oksitosin MAK III \u2026", ["10 IU IM setelah bayi lahir", "Oral", "Setelah plasenta saja", "IV bolus cepat", "Tidak perlu"], 0, "10 IU IM."],
+  ["IMD dilakukan \u2026", ["Segera setelah lahir minimal 1 jam", "24 jam kemudian", "Setelah pulang", "Bila menangis", "Tidak perlu"], 0, "1 jam pertama."],
+  ["APGAR dinilai menit \u2026", ["1 dan 5", "10 dan 20", "30", "60", "Saat pulang"], 0, "Menit 1 dan 5."],
+  ["BBLR berat di bawah \u2026", ["2500 gram", "3000", "2000 saja", "1500 saja", "3500"], 0, "<2500 g."],
+  ["HB0 diberikan \u2026", ["<24 jam setelah lahir", "1 bulan", "2 bulan", "9 bulan", "Tidak perlu"], 0, "24 jam pertama."],
+  ["Nifas berlangsung \u2026", ["42 hari", "14 hari", "7 hari", "3 bulan", "6 bulan"], 0, "6 minggu."],
+  ["MKJP meliputi \u2026", ["IUD, implan, tubektomi, vasektomi", "Pil suntik", "Kondom", "Kalender", "Senggama terputus"], 0, "MKJP."],
+  ["Dokumentasi kebidanan \u2026", ["SOAP", "SBAR saja", "Narasi bebas", "Tanpa struktur", "Tidak perlu"], 0, "SOAP."],
+  ["Plasenta previa perdarahan \u2026", ["Tanpa nyeri trimester akhir", "Nyeri hebat", "Awal kehamilan coklat", "Setelah lahir", "Demam"], 0, "Tanpa nyeri."],
+  ["Penyebab tersering PPH \u2026", ["Atonia uteri", "Laserasi", "Retensio", "Koagulopati", "Ruptur"], 0, "Atonia."],
+  ["Antikejang eklamsia \u2026", ["Magnesium sulfat", "Diazepam utama", "Fenitoin", "Oksitosin", "Kalsium"], 0, "MgSO4."],
+  ["MPASI mulai usia \u2026", ["6 bulan", "3 bulan", "1 bulan", "12 bulan", "Tidak perlu"], 0, "6 bulan."],
+  ["Skrining kanker serviks dengan \u2026", ["IVA/Pap smear", "USG perut", "Foto toraks", "Tes darah", "Mammografi"], 0, "IVA/Pap."],
+  ["SADARI untuk deteksi \u2026", ["Benjolan payudara", "Kanker serviks", "Kehamilan", "Anemia", "Diabetes"], 0, "Payudara sendiri."],
+  ["Implan dipasang di \u2026", ["Lengan atas bawah kulit", "Rahim", "Vagina", "Perut", "Paha"], 0, "Subdermal lengan."],
+  ["P4K kepanjangannya \u2026", ["Perencanaan Persalinan dan Pencegahan Komplikasi", "Program Persalinan Klinik", "Perencanaan Pembiayaan Keluarga", "Program Pencegahan Penyakit", "Pengasuhan dan Pencegahan Kematian"], 0, "P4K."],
+  ["Anemia ibu hamil Hb di bawah \u2026", ["11 g/dL", "13", "12", "10 saja", "9"], 0, "<11 g/dL."]
+];
+var RADIO_UMUM = [
+  ["Standar kompetensi radiografer menjadi acuan \u2026", ["Kemampuan minimal radiografer dalam pelayanan radiologi", "Tarif pemeriksaan", "Jadwal dinas", "Harga alat", "Promosi layanan"], 0, "Standar kompetensi profesi radiografer."],
+  ["Kode etik radiografer menuntut radiografer \u2026", ["Mengutamakan keselamatan pasien dan menjaga kerahasiaan", "Memotret hasil untuk media sosial", "Menolak pasien gawat", "Membuka data pasien", "Mengutamakan keuntungan"], 0, "Etika profesi radiografer."],
+  ["SKKNI radiografer ditetapkan dengan \u2026", ["Kepmenaker 237/2020", "Permenkes 11/2017", "UU 17/2023", "PP 28/2024", "Kepmenkes 1936/2022"], 0, "SKKNI/Kepmenaker 237/2020."],
+  ["Prinsip proteksi radiasi adalah \u2026", ["Justifikasi, optimisasi (ALARA), dan limitasi dosis", "Paparan sebesar-besarnya", "Foto berulang tanpa indikasi", "Tanpa pelindung", "Jarak sedekat mungkin"], 0, "Tiga prinsip proteksi radiasi."],
+  ["ALARA berarti \u2026", ["Dosis serendah mungkin yang dapat dicapai secara wajar", "Dosis setinggi mungkin", "Tanpa batas dosis", "Paparan tanpa justifikasi", "Foto untuk semua pasien"], 0, "As Low As Reasonably Achievable."],
+  ["Tiga cara mengurangi paparan radiasi eksternal adalah \u2026", ["Waktu singkat, jarak jauh, perisai (shielding)", "Waktu lama, jarak dekat, tanpa perisai", "Hanya apron", "Hanya jarak", "Hanya waktu"], 0, "Time, distance, shielding."],
+  ["Hukum kuadrat terbalik menyatakan intensitas radiasi \u2026", ["Berkurang sebanding kuadrat jarak dari sumber", "Bertambah dengan jarak", "Tetap berapa pun jarak", "Berkurang linear saja", "Tidak berhubungan jarak"], 0, "Intensitas \u221D 1/jarak\xB2."],
+  ["Apron timbal digunakan untuk melindungi \u2026", ["Tubuh petugas/pasien dari radiasi hambur", "Mata saja", "Tangan saja", "Alat dari debu", "Film dari cahaya"], 0, "Apron Pb pelindung radiasi."],
+  ["Dosimeter personal (TLD/film badge) berfungsi \u2026", ["Memantau dosis radiasi yang diterima petugas", "Mengukur tekanan darah", "Menentukan kualitas gambar", "Mengkalibrasi alat", "Mengukur suhu ruangan"], 0, "Pemantauan dosis personal."],
+  ["Dosimeter dipakai pada \u2026", ["Badan setinggi dada, di luar apron untuk pemantauan umum sesuai ketentuan", "Saku celana", "Di rumah", "Di dalam laci", "Hanya saat inspeksi"], 0, "Dosimeter dipakai selama bekerja di area radiasi."],
+  ["Nilai batas dosis (NBD) pekerja radiasi ditetapkan untuk \u2026", ["Membatasi dosis agar risiko efek stokastik dapat diterima", "Menjamin tidak ada risiko sama sekali", "Menentukan tarif", "Menghitung gaji", "Menentukan jadwal"], 0, "Limitasi dosis pekerja radiasi."],
+  ["Efek deterministik radiasi ditandai \u2026", ["Memiliki dosis ambang dan keparahan meningkat dengan dosis", "Tanpa ambang", "Hanya kanker", "Selalu menurun ke anak", "Tidak berhubungan dosis"], 0, "Efek deterministik berambang."],
+  ["Efek stokastik radiasi contohnya \u2026", ["Kanker dan efek genetik", "Kulit terbakar", "Katarak dosis tinggi", "Rambut rontok akut", "Mual akut"], 0, "Stokastik tanpa ambang, probabilitas naik dengan dosis."],
+  ["Jaringan yang paling radiosensitif antara lain \u2026", ["Sumsum tulang, gonad, dan jaringan limfoid", "Otot dewasa", "Tulang dewasa", "Saraf dewasa", "Kulit dewasa saja"], 0, "Sel membelah cepat lebih sensitif."],
+  ["K3 radiologi bertujuan \u2026", ["Melindungi pasien, petugas, dan masyarakat dari bahaya radiasi", "Mempercepat pemeriksaan saja", "Mengurangi biaya saja", "Menambah jumlah foto", "Promosi layanan"], 0, "Keselamatan dan kesehatan kerja radiologi."],
+  ["Tanda radiasi (trefoil) berwarna \u2026", ["Kuning/magenta dengan simbol radiasi", "Hijau polos", "Biru polos", "Putih polos", "Hitam polos"], 0, "Simbol bahaya radiasi."],
+  ["Lampu tanda radiasi menyala berarti \u2026", ["Sedang ada paparan sinar-X, jangan masuk ruangan", "Ruangan kosong", "Alat rusak", "Pasien selesai", "Petugas istirahat"], 0, "Warning light paparan."],
+  ["Komunikasi efektif radiografer dengan pasien meliputi \u2026", ["Menjelaskan prosedur, memastikan identitas, dan instruksi tahan napas", "Berteriak dari jauh", "Tanpa penjelasan", "Mengabaikan pertanyaan", "Menggunakan istilah rumit"], 0, "Komunikasi menunjang kualitas dan keselamatan."],
+  ["Identifikasi pasien sebelum pemeriksaan menggunakan \u2026", ["Minimal dua identitas dan cocokkan dengan permintaan pemeriksaan", "Nomor kamar saja", "Warna baju", "Nama keluarga saja", "Diagnosis saja"], 0, "Tepat pasien tepat pemeriksaan."],
+  ["Manajemen logistik radiologi meliputi \u2026", ["Perencanaan, pengadaan, penyimpanan, dan pengendalian film/kontras/bahan habis pakai", "Hanya pembelian alat besar", "Hanya jadwal petugas", "Promosi", "Penagihan saja"], 0, "Logistik menunjang kelancaran pelayanan."],
+  ["Bahan kontras disimpan sesuai \u2026", ["Suhu dan ketentuan pabrikan, jauh dari radiasi dan cahaya berlebih", "Di bawah sinar matahari", "Di ruangan radiasi", "Tanpa label", "Dicampur semua jenis"], 0, "Penyimpanan kontras sesuai standar."],
+  ["Manajemen radiologi meliputi \u2026", ["Perencanaan pelayanan, SDM, mutu, dan keselamatan radiasi", "Hanya keuangan", "Hanya alat", "Hanya pasien", "Hanya promosi"], 0, "Manajemen unit radiologi."],
+  ["Manajemen mutu radiologi bertujuan \u2026", ["Gambar diagnostik optimal dengan dosis serendah mungkin", "Gambar paling terang", "Dosis tertinggi", "Pemeriksaan tercepat tanpa mutu", "Foto sebanyak-banyaknya"], 0, "Mutu gambar dan dosis seimbang."],
+  ["QA (quality assurance) radiologi adalah \u2026", ["Program menyeluruh menjamin mutu pelayanan radiologi", "Uji alat harian saja", "Kalibrasi saja", "Audit keuangan", "Promosi mutu"], 0, "QA program jaminan mutu."],
+  ["QC (quality control) radiologi adalah \u2026", ["Pengujian teknis berkala peralatan untuk memastikan kinerja sesuai standar", "Program mutu menyeluruh saja", "Pemeriksaan pasien", "Pengadaan alat", "Pelatihan petugas saja"], 0, "QC uji kinerja alat."],
+  ["Uji kesesuaian pesawat sinar-X dilakukan oleh \u2026", ["Lembaga uji yang berwenang/BAPETEN sesuai ketentuan", "Pasien", "Keluarga pasien", "Petugas kebersihan", "Tidak perlu uji"], 0, "Uji kesesuaian untuk izin pemanfaatan."],
+  ["Izin pemanfaatan tenaga nuklir/radiasi pengion diterbitkan oleh \u2026", ["BAPETEN", "BPJS Kesehatan", "Dinas pariwisata", "Kementerian keuangan", "Rumah sakit sendiri"], 0, "BAPETEN badan pengawas tenaga nuklir."],
+  ["Petugas proteksi radiasi (PPR) bertugas \u2026", ["Mengawasi pelaksanaan proteksi dan keselamatan radiasi di instalasi", "Menentukan diagnosis", "Mengoperasikan semua alat sendiri", "Menagih pasien", "Memperbaiki alat"], 0, "PPR bertanggung jawab proteksi radiasi."],
+  ["Kolimasi berkas sinar-X bertujuan \u2026", ["Membatasi lapangan penyinaran sesuai area pemeriksaan dan mengurangi radiasi hambur", "Memperluas lapangan", "Menambah dosis", "Mempercepat foto", "Menghilangkan kontras"], 0, "Kolimasi mengurangi dosis dan hamburan."],
+  ["Grid digunakan untuk \u2026", ["Menyerap radiasi hambur dan meningkatkan kontras gambar", "Menambah radiasi hambur", "Melindungi pasien", "Mengurangi ketajaman selalu", "Mengganti kolimasi"], 0, "Grid antihambur."],
+  ["Faktor eksposi utama adalah \u2026", ["kV, mA, dan waktu (mAs)", "Jarak saja", "Ukuran kaset saja", "Jenis film saja", "Posisi pasien saja"], 0, "kVp menentukan penetrasi, mAs kuantitas radiasi."],
+  ["kV yang lebih tinggi menghasilkan \u2026", ["Penetrasi lebih besar dan kontras lebih rendah", "Penetrasi lebih kecil", "Kontras lebih tinggi selalu", "Dosis selalu lebih besar", "Gambar lebih gelap selalu"], 0, "kVp dan kontras berbanding terbalik."],
+  ["mAs yang lebih besar menghasilkan \u2026", ["Densitas/kuantitas radiasi lebih besar", "Penetrasi lebih besar", "Kontras berubah utama", "Jarak fokus berubah", "Ukuran lapangan berubah"], 0, "mAs mengendalikan kuantitas."],
+  ["SID adalah \u2026", ["Jarak sumber sinar-X ke reseptor gambar", "Jarak objek ke reseptor", "Jarak sumber ke objek", "Ukuran lapangan", "Tebal pasien"], 0, "Source to Image Distance."],
+  ["OID yang besar menyebabkan \u2026", ["Magnifikasi dan ketidaktajaman gambar meningkat", "Gambar lebih tajam", "Dosis menurun selalu", "Kontras meningkat", "Lapangan mengecil"], 0, "Object to Image Distance besar memperbesar bayangan."],
+  ["Distorsi gambar terjadi akibat \u2026", ["Posisi objek tidak sejajar reseptor atau berkas tidak tegak lurus", "kV terlalu rendah saja", "mAs terlalu kecil saja", "Grid terbalik saja", "Film kedaluwarsa saja"], 0, "Distorsi bentuk dan ukuran."],
+  ["Penanda kanan-kiri (marker) pada radiograf bertujuan \u2026", ["Menunjukkan sisi anatomi yang benar", "Hiasan gambar", "Menentukan dosis", "Mengukur ketebalan", "Menandai harga"], 0, "Marker R/L wajib benar."],
+  ["Radiografi digital CR menggunakan \u2026", ["Imaging plate fotostimulabel", "Film konvensional saja", "Detektor langsung saja", "Kertas foto", "Layar fluoroskopi saja"], 0, "Computed radiography."],
+  ["DR (direct radiography) menggunakan \u2026", ["Detektor flat panel yang langsung menghasilkan gambar digital", "Film dan cairan developer", "Imaging plate yang discan", "Kertas termal", "Kamera biasa"], 0, "Digital radiography langsung."],
+  ["PACS adalah sistem untuk \u2026", ["Menyimpan, mengelola, dan mendistribusikan gambar medis digital", "Mengukur dosis", "Menjadwal pasien saja", "Menagih biaya", "Mengkalibrasi alat"], 0, "Picture Archiving and Communication System."],
+  ["DICOM adalah standar \u2026", ["Format dan komunikasi gambar medis digital", "Dosis radiasi", "Keselamatan listrik", "Mutu film", "Proteksi radiasi"], 0, "Digital Imaging and Communications in Medicine."],
+  ["Kontras radiografi dipengaruhi terutama oleh \u2026", ["kV dan radiasi hambur", "mAs saja", "SID saja", "Ukuran kaset", "Marker"], 0, "kVp menentukan kontras subjek."],
+  ["Ketajaman gambar dipengaruhi \u2026", ["Focal spot, OID, gerakan pasien, dan reseptor", "kV saja", "Harga alat", "Warna ruangan", "Jenis apron"], 0, "Faktor ketajaman geometrik dan gerakan."],
+  ["Gerakan pasien saat eksposi menyebabkan \u2026", ["Gambar kabur (motion unsharpness)", "Gambar lebih tajam", "Kontras meningkat", "Dosis menurun", "Lapangan mengecil"], 0, "Motion blur."],
+  ["Instruksi tahan napas pada foto toraks bertujuan \u2026", ["Mengurangi gerakan dan mengembangkan paru", "Menambah dosis", "Mempercepat pemeriksaan", "Menghilangkan jantung dari gambar", "Mengurangi kontras"], 0, "Inspirasi penuh foto toraks."],
+  ["Pemeriksaan radiologi pada ibu hamil harus \u2026", ["Dijustifikasi ketat, proteksi abdomen bila tidak mengganggu, pertimbangkan alternatif nonradiasi", "Selalu dilakukan rutin", "Tanpa proteksi", "Berulang-ulang", "Tanpa memberi tahu pasien"], 0, "Prinsip justifikasi kehamilan."],
+  ["Aturan 10 hari dalam radiologi berkaitan dengan \u2026", ["Penjadwalan pemeriksaan abdomen/panggul perempuan usia subur terkait siklus haid (kebijakan setempat)", "Batas dosis 10 hari", "Kalibrasi 10 hari", "Penyimpanan film 10 hari", "Jadwal dinas"], 0, "Pertimbangan kehamilan pada pemeriksaan pelvis."],
+  ["Anak-anak lebih sensitif terhadap radiasi karena \u2026", ["Sel membelah aktif dan harapan hidup lebih panjang", "Tubuh lebih besar", "Tulang lebih tebal", "Tidak bisa diam saja", "Dosis selalu lebih besar"], 0, "Radiosensitivitas anak lebih tinggi."],
+  ["Imobilisasi anak saat pemeriksaan bertujuan \u2026", ["Mengurangi pengulangan foto akibat gerakan", "Menambah dosis", "Mempercepat tanpa mutu", "Mengganti proteksi", "Menghilangkan marker"], 0, "Menghindari repeat exposure."],
+  ["Pengulangan foto (repeat) harus diminimalkan karena \u2026", ["Menambah dosis pasien dan biaya", "Memperbaiki mutu selalu", "Tidak berpengaruh", "Menambah pengalaman", "Menghabiskan film saja"], 0, "Repeat analysis bagian QA."]
+];
+var RADIO_KHUSUS = [
+  ["Foto toraks PA posisi pasien \u2026", ["Berdiri menghadap reseptor, berkas dari belakang", "Berbaring telentang berkas dari depan", "Miring kanan", "Duduk membelakangi reseptor", "Tengkurap"], 0, "PA toraks mengurangi magnifikasi jantung."],
+  ["Foto toraks AP umumnya untuk pasien \u2026", ["Tidak mampu berdiri, misalnya di tempat tidur/ICU", "Sehat rawat jalan selalu", "Anak sehat", "Pemeriksaan rutin karyawan", "Atlet"], 0, "AP supine untuk pasien lemah."],
+  ["Kriteria foto toraks inspirasi cukup terlihat dari \u2026", ["9\u201310 iga posterior di atas diafragma", "5 iga posterior", "Diafragma sangat tinggi", "Jantung sangat besar", "Klavikula tidak simetris"], 0, "Inspirasi adekuat."],
+  ["Foto abdomen polos (BNO) posisi supine menilai \u2026", ["Distribusi gas usus dan bayangan radiopak", "Fungsi ginjal", "Aliran darah", "Kepadatan tulang saja", "Sendi"], 0, "Plain abdomen."],
+  ["Foto abdomen tegak/erect berguna menilai \u2026", ["Udara bebas di bawah diafragma dan air-fluid level", "Fungsi hati", "Aliran urin", "Tulang belakang saja", "Paru saja"], 0, "Erect abdomen untuk perforasi/obstruksi."],
+  ["Posisi lateral dekubitus abdomen digunakan bila pasien \u2026", ["Tidak mampu berdiri untuk menilai udara bebas", "Sehat", "Hamil", "Anak aktif", "Rawat jalan"], 0, "Left lateral decubitus."],
+  ["Foto servikal lateral menilai \u2026", ["Lordosis, korpus vertebra, dan jaringan lunak leher", "Sinus paranasal", "Sendi bahu", "Tulang tengkorak saja", "Paru"], 0, "C-spine lateral."],
+  ["Foto lumbal AP dan lateral menilai \u2026", ["Korpus vertebra, diskus, dan kelengkungan lumbal", "Panggul saja", "Ginjal saja", "Usus saja", "Paru"], 0, "Lumbosakral."],
+  ["Foto pelvis AP posisi kaki \u2026", ["Rotasi internal sedikit agar leher femur terlihat jelas", "Rotasi eksternal maksimal", "Fleksi penuh", "Abduksi maksimal", "Satu kaki diangkat"], 0, "Pelvis AP standar."],
+  ["Foto sendi lutut AP dan lateral, lateral dilakukan dengan lutut \u2026", ["Fleksi sekitar 20\u201330 derajat", "Ekstensi penuh selalu", "Fleksi 90 derajat wajib", "Rotasi penuh", "Hiperekstensi"], 0, "Lateral knee fleksi ringan."],
+  ["Foto ankle mortise adalah proyeksi \u2026", ["AP dengan rotasi internal 15\u201320 derajat", "Lateral murni", "PA", "Oblique eksternal 45 derajat", "Tangensial"], 0, "Mortise view ankle."],
+  ["Foto tangan PA dan oblique menilai \u2026", ["Fraktur dan sendi-sendi tangan", "Pergelangan saja", "Siku", "Bahu", "Tulang belakang"], 0, "Hand series."],
+  ["Foto tengkorak (skull) proyeksi Caldwell menilai \u2026", ["Sinus frontalis dan etmoidalis", "Sinus maksilaris saja", "Mastoid", "Mandibula", "Servikal"], 0, "Caldwell PA aksial."],
+  ["Proyeksi Waters menilai terutama \u2026", ["Sinus maksilaris", "Sinus frontalis saja", "Mastoid", "Sella tursika", "Orbita saja"], 0, "Waters occipitomental."],
+  ["Foto sinus paranasal dilakukan posisi tegak untuk menilai \u2026", ["Air-fluid level sinus", "Tulang hidung saja", "Gigi saja", "Telinga", "Leher"], 0, "Posisi erect sinus."],
+  ["Mammografi adalah pemeriksaan \u2026", ["Payudara dengan sinar-X dosis rendah untuk deteksi kanker", "Paru", "Tulang", "Abdomen", "Kepala"], 0, "Mammografi skrining/diagnostik."],
+  ["Kompresi payudara pada mammografi bertujuan \u2026", ["Mengurangi ketebalan, dosis, dan hamburan serta meningkatkan ketajaman", "Menambah nyeri saja", "Memperbesar gambar", "Menghilangkan jaringan", "Mengganti marker"], 0, "Kompresi mammografi."],
+  ["CT scan menghasilkan gambar \u2026", ["Irisan aksial tubuh dengan rekonstruksi komputer", "Foto datar biasa", "Gelombang suara", "Medan magnet saja", "Cahaya tampak"], 0, "Computed tomography."],
+  ["Satuan Hounsfield Unit (HU) air adalah \u2026", ["0 HU", "-1000 HU", "1000 HU", "50 HU", "-100 HU"], 0, "Air 0 HU, udara -1000 HU."],
+  ["HU udara sekitar \u2026", ["-1000", "0", "1000", "50", "-50"], 0, "Udara -1000 HU."],
+  ["Window width dan window level pada CT mengatur \u2026", ["Kontras dan kecerahan tampilan jaringan", "Dosis radiasi", "Kecepatan gantry", "Ketebalan irisan saja", "Jumlah irisan"], 0, "Windowing CT."],
+  ["CT kepala tanpa kontras indikasi utama \u2026", ["Trauma kepala dan stroke akut untuk menyingkirkan perdarahan", "Skrining sehat rutin", "Nyeri kepala ringan semua", "Demam saja", "Batuk"], 0, "CT kepala emergensi."],
+  ["Kontras intravena pada CT abdomen bertujuan \u2026", ["Meningkatkan visualisasi organ dan pembuluh darah", "Mengurangi dosis", "Mempercepat scan saja", "Mengganti persiapan usus", "Menghilangkan artefak gerak"], 0, "Kontras iodin IV."],
+  ["Sebelum pemberian kontras iodin perlu ditanyakan \u2026", ["Riwayat alergi kontras, fungsi ginjal, dan metformin sesuai kebijakan", "Warna kesukaan", "Pekerjaan saja", "Golongan darah saja", "Tinggi badan saja"], 0, "Skrining keamanan kontras."],
+  ["Reaksi alergi berat kontras ditangani dengan \u2026", ["Hentikan kontras, adrenalin IM bila anafilaksis, panggil tim emergensi", "Lanjutkan scan", "Beri minum saja", "Antihistamin oral saja untuk anafilaksis", "Pulang sendiri"], 0, "Anafilaksis kontras."],
+  ["CT dosis rendah (low dose) toraks digunakan untuk \u2026", ["Skrining kanker paru kelompok risiko tinggi", "Semua anak sehat", "Foto toraks rutin semua", "Abdomen", "Kepala"], 0, "LDCT skrining paru."],
+  ["Artefak gerak pada CT dikurangi dengan \u2026", ["Instruksi tahan napas dan waktu scan cepat", "Menambah dosis selalu", "Menggerakkan pasien", "Tanpa instruksi", "Memperpanjang scan"], 0, "Motion artifact."],
+  ["Pitch pada CT helikal adalah perbandingan \u2026", ["Gerakan meja per rotasi terhadap lebar berkas/kolimasi", "kV terhadap mA", "Dosis terhadap waktu", "Ketebalan terhadap jarak", "Kontras terhadap densitas"], 0, "Pitch CT."],
+  ["Rekonstruksi multiplanar (MPR) CT menghasilkan tampilan \u2026", ["Koronal dan sagital dari data aksial", "Gambar 3D saja", "Foto polos", "USG", "MRI"], 0, "MPR."],
+  ["Fluoroskopi adalah pencitraan \u2026", ["Sinar-X real-time bergerak", "Foto statis saja", "Gelombang suara", "Medan magnet", "Radioisotop saja"], 0, "Fluoroskopi dinamis."],
+  ["Pemeriksaan barium meal menilai \u2026", ["Esofagus, lambung, dan duodenum", "Usus besar saja", "Ginjal", "Paru", "Tulang"], 0, "Upper GI series."],
+  ["Barium enema menilai \u2026", ["Usus besar", "Lambung", "Esofagus", "Ginjal", "Kandung empedu"], 0, "Lower GI series."],
+  ["IVP/urografi menilai \u2026", ["Saluran kemih dengan kontras intravena", "Usus", "Paru", "Tulang", "Otak"], 0, "Intravenous pyelography."],
+  ["HSG adalah pemeriksaan \u2026", ["Rahim dan tuba falopi dengan kontras", "Payudara", "Ginjal", "Usus besar", "Kandung empedu"], 0, "Histerosalpingografi."],
+  ["Angiografi adalah pencitraan \u2026", ["Pembuluh darah dengan kontras", "Tulang", "Paru saja", "Usus saja", "Sendi"], 0, "Angiografi vaskular."],
+  ["MRI menggunakan \u2026", ["Medan magnet kuat dan gelombang radio, tanpa radiasi pengion", "Sinar-X", "Sinar gamma", "Gelombang suara", "Cahaya laser saja"], 0, "MRI nonpengion."],
+  ["Kontraindikasi MRI antara lain \u2026", ["Alat pacu jantung non-MRI-conditional dan benda logam feromagnetik tertentu", "Semua tambalan gigi", "Kawat gigi selalu mutlak", "Usia tua", "Berat badan normal"], 0, "Skrining keamanan MRI."],
+  ["USG menggunakan \u2026", ["Gelombang suara frekuensi tinggi", "Sinar-X", "Medan magnet", "Radioisotop", "Sinar gamma"], 0, "Ultrasonografi."],
+  ["Gel USG berfungsi \u2026", ["Menghilangkan udara antara transduser dan kulit agar gelombang diteruskan", "Mendinginkan kulit saja", "Membersihkan kulit", "Menambah dosis", "Mewarnai gambar"], 0, "Coupling medium."],
+  ["Doppler USG menilai \u2026", ["Aliran darah", "Tulang saja", "Udara paru saja", "Kepadatan tulang", "Fungsi ginjal saja"], 0, "USG Doppler vaskular."],
+  ["Kedokteran nuklir menggunakan \u2026", ["Radiofarmaka yang memancarkan radiasi gamma dari dalam tubuh", "Sinar-X eksternal saja", "Medan magnet", "Gelombang suara", "Cahaya tampak"], 0, "Pencitraan emisi."],
+  ["Bone scan menilai \u2026", ["Metabolisme tulang dan metastasis", "Fraktur saja selalu", "Sendi saja", "Otot saja", "Kulit"], 0, "Skintigrafi tulang."],
+  ["Proteksi radiasi pada fluoroskopi meliputi \u2026", ["Waktu fluoroskopi singkat, kolimasi, jarak, dan apron", "Fluoroskopi lama bebas", "Tanpa apron", "Jarak dekat sumber", "Lapangan luas selalu"], 0, "Dosis fluoroskopi tinggi bila lama."],
+  ["Last image hold pada fluoroskopi bermanfaat \u2026", ["Mengurangi paparan karena tidak perlu fluoroskopi ulang untuk melihat gambar terakhir", "Menambah dosis", "Mempercepat pasien pulang saja", "Mengganti dokumentasi", "Menghilangkan kontras"], 0, "Fitur pengurang dosis."],
+  ["Pemeriksaan radiografi fraktur minimal dilakukan \u2026", ["Dua proyeksi tegak lurus", "Satu proyeksi saja selalu", "Tiga proyeksi miring sama", "Tanpa proyeksi", "Hanya proyeksi oblik"], 0, "Dua proyeksi ortogonal."],
+  ["Foto perbandingan sisi sehat pada anak berguna untuk \u2026", ["Membedakan lempeng pertumbuhan normal dari fraktur", "Menambah dosis tanpa guna", "Mempercepat pemeriksaan", "Mengganti marker", "Menghilangkan nyeri"], 0, "Comparison view pediatrik."],
+  ["Tanda fraktur pada radiograf antara lain \u2026", ["Diskontinuitas korteks dan garis fraktur", "Tulang utuh", "Sendi normal", "Jaringan lunak saja", "Tidak ada perubahan"], 0, "Garis fraktur."],
+  ["Dislokasi adalah \u2026", ["Pergeseran permukaan sendi dari posisi normal", "Patah tulang", "Robekan otot", "Peradangan sendi", "Penumpukan cairan saja"], 0, "Dislokasi sendi."],
+  ["Osteoporosis pada radiograf tampak \u2026", ["Densitas tulang menurun dan korteks menipis", "Tulang sangat padat", "Sendi menyempit saja", "Osteofit besar saja", "Fraktur selalu"], 0, "Penurunan massa tulang."],
+  ["Pemeriksaan DEXA mengukur \u2026", ["Kepadatan mineral tulang", "Aliran darah", "Fungsi paru", "Ukuran jantung", "Kadar gula"], 0, "Dual-energy X-ray absorptiometry."]
+];
+var RADIO_FREE = [
+  ["Prinsip proteksi radiasi \u2026", ["Justifikasi, optimisasi, limitasi", "Paparan bebas", "Foto berulang", "Tanpa perisai", "Jarak dekat"], 0, "Tiga prinsip."],
+  ["ALARA berarti dosis \u2026", ["Serendah mungkin wajar dicapai", "Setinggi mungkin", "Tanpa batas", "Tanpa justifikasi", "Untuk semua"], 0, "ALARA."],
+  ["Mengurangi paparan dengan waktu, jarak, dan \u2026", ["Perisai", "Warna", "Suara", "Suhu", "Cahaya"], 0, "Time distance shielding."],
+  ["Dosimeter berfungsi memantau \u2026", ["Dosis petugas", "Tekanan darah", "Mutu gambar", "Suhu", "Kalibrasi"], 0, "Dosis personal."],
+  ["SKKNI radiografer Kepmenaker \u2026", ["237/2020", "11/2017", "17/2023", "28/2024", "1936/2022"], 0, "237/2020."],
+  ["Kolimasi bertujuan membatasi \u2026", ["Lapangan penyinaran", "Waktu dinas", "Jumlah pasien", "Ukuran ruangan", "Harga"], 0, "Mengurangi hamburan."],
+  ["Grid menyerap \u2026", ["Radiasi hambur", "Radiasi primer saja", "Cahaya", "Suara", "Panas"], 0, "Antihambur."],
+  ["kV tinggi menghasilkan penetrasi \u2026", ["Lebih besar, kontras lebih rendah", "Lebih kecil", "Kontras lebih tinggi selalu", "Dosis selalu besar", "Gambar selalu gelap"], 0, "kVp."],
+  ["mAs mengendalikan \u2026", ["Kuantitas radiasi", "Penetrasi utama", "Jarak", "Lapangan", "Marker"], 0, "Kuantitas."],
+  ["SID adalah jarak sumber ke \u2026", ["Reseptor gambar", "Objek", "Pasien saja", "Lantai", "Apron"], 0, "Source to image."],
+  ["PACS untuk menyimpan dan mendistribusikan \u2026", ["Gambar medis digital", "Obat", "Jadwal saja", "Tagihan", "Alat"], 0, "PACS."],
+  ["Foto toraks PA pasien menghadap \u2026", ["Reseptor", "Sumber sinar", "Samping", "Atas", "Bawah"], 0, "PA toraks."],
+  ["Foto abdomen tegak menilai udara bebas di bawah \u2026", ["Diafragma", "Jantung", "Hati saja", "Ginjal", "Usus saja"], 0, "Perforasi."],
+  ["Waters menilai sinus \u2026", ["Maksilaris", "Frontalis saja", "Mastoid", "Sella", "Orbita saja"], 0, "Waters."],
+  ["Mammografi memeriksa \u2026", ["Payudara", "Paru", "Tulang", "Abdomen", "Kepala"], 0, "Payudara."],
+  ["HU air \u2026", ["0", "-1000", "1000", "50", "-100"], 0, "0 HU."],
+  ["HU udara \u2026", ["-1000", "0", "1000", "50", "-50"], 0, "-1000 HU."],
+  ["MRI tanpa \u2026", ["Radiasi pengion", "Medan magnet", "Gelombang radio", "Komputer", "Meja pasien"], 0, "Nonpengion."],
+  ["Ultrasonografi bekerja dengan gelombang \u2026", ["Suara frekuensi tinggi", "Sinar-X", "Gamma", "Magnet", "Cahaya"], 0, "Ultrasound."],
+  ["DEXA mengukur \u2026", ["Kepadatan tulang", "Aliran darah", "Fungsi paru", "Jantung", "Gula darah"], 0, "BMD."],
+  ["Fraktur minimal dua proyeksi \u2026", ["Tegak lurus", "Sama arah", "Miring sama", "Satu saja", "Tanpa proyeksi"], 0, "Ortogonal."],
+  ["Marker R/L menunjukkan \u2026", ["Sisi anatomi", "Dosis", "Harga", "Ketebalan", "Hiasan"], 0, "Sisi benar."],
+  ["BAPETEN mengawasi pemanfaatan \u2026", ["Tenaga nuklir/radiasi pengion", "Obat", "Makanan", "Transportasi", "Pendidikan"], 0, "Badan pengawas."],
+  ["Gerakan pasien menyebabkan gambar \u2026", ["Kabur", "Lebih tajam", "Kontras naik", "Dosis turun", "Lapangan kecil"], 0, "Motion blur."]
+];
+var ASISTEN_UMUM = [
+  ["CPOB adalah singkatan dari \u2026", ["Cara Pembuatan Obat yang Baik", "Cara Pengelolaan Obat yang Baik", "Cara Penyimpanan Obat yang Baik", "Cara Pembuatan Obat Bahan Alam", "Cara Pelayanan Obat yang Baik"], 0, "CPOB: Good Manufacturing Practice."],
+  ["CPKB adalah singkatan dari \u2026", ["Cara Pembuatan Kosmetika yang Baik", "Cara Pembuatan Obat yang Baik", "Cara Pengelolaan Kosmetika yang Baik", "Cara Penyimpanan Kosmetika yang Baik", "Cara Pelayanan Kosmetika yang Baik"], 0, "CPKB untuk kosmetika."],
+  ["Produksi sediaan farmasi menurut CPOB harus dilakukan dengan \u2026", ["Prosedur tertulis, personel terlatih, dan dokumentasi batch", "Cara bebas tanpa catatan", "Tanpa pengawasan mutu", "Alat seadanya tanpa kalibrasi", "Tanpa label"], 0, "CPOB menjamin mutu konsisten."],
+  ["Menimbang bahan obat harus menggunakan \u2026", ["Timbangan terkalibrasi dan sesuai ketelitian yang dibutuhkan", "Timbangan dapur bebas", "Perkiraan sendok", "Timbangan rusak", "Tanpa wadah"], 0, "Penimbangan akurat dengan alat terkalibrasi."],
+  ["Kalibrasi timbangan bertujuan memastikan \u2026", ["Hasil penimbangan akurat sesuai standar", "Timbangan terlihat baru", "Penimbangan lebih cepat saja", "Menghemat bahan", "Mengganti label"], 0, "Kalibrasi menjamin akurasi."],
+  ["Bahan yang ditimbang harus diberi label berisi \u2026", ["Nama bahan, jumlah, nomor bets, tanggal, dan petugas", "Harga saja", "Nama petugas saja", "Warna bahan", "Tanpa label"], 0, "Label mencegah tertukar."],
+  ["Pengemasan sediaan farmasi bertujuan \u2026", ["Melindungi produk dan memberi informasi identitas serta cara pakai", "Memperindah saja", "Menambah berat", "Menyembunyikan cacat", "Mengurangi mutu"], 0, "Kemasan melindungi dan menginformasikan."],
+  ["Nomor bets (batch number) berguna untuk \u2026", ["Penelusuran produk bila ada keluhan/penarikan kembali", "Menentukan harga", "Hiasan kemasan", "Menentukan warna", "Mengganti tanggal kedaluwarsa"], 0, "Traceability batch."],
+  ["Tanggal kedaluwarsa menunjukkan \u2026", ["Batas waktu produk masih memenuhi mutu bila disimpan sesuai ketentuan", "Tanggal produksi", "Tanggal pembelian", "Batas promosi", "Tanggal pengiriman"], 0, "Expiry date."],
+  ["Penyimpanan sediaan farmasi harus memperhatikan \u2026", ["Suhu, kelembapan, cahaya, dan keamanan sesuai ketentuan produk", "Diletakkan di bawah matahari", "Dicampur bahan kimia berbahaya", "Tanpa label", "Di lantai lembap"], 0, "Kondisi penyimpanan menjaga stabilitas."],
+  ["Obat yang harus disimpan di lemari es umumnya suhu \u2026", ["2\u20138 \xB0C", "Di bawah 0 \xB0C selalu", "25\u201330 \xB0C", "Di atas 30 \xB0C", "Suhu ruangan bebas"], 0, "Cold chain 2\u20138 \xB0C."],
+  ["Suhu ruang terkendali untuk penyimpanan obat umumnya \u2026", ["15\u201325 \xB0C", "2\u20138 \xB0C", "30\u201340 \xB0C", "Di bawah 0 \xB0C", "Bebas"], 0, "Suhu ruang terkendali."],
+  ["Rantai dingin (cold chain) vaksin harus dijaga agar \u2026", ["Potensi vaksin tetap terjaga", "Vaksin membeku selalu", "Vaksin hangat", "Vaksin terpapar cahaya", "Vaksin tanpa label"], 0, "Cold chain menjaga potensi."],
+  ["Vaksin yang sensitif beku rusak bila \u2026", ["Membeku", "Disimpan 2\u20138 \xB0C", "Dijaga dari cahaya", "Dibawa dengan cold box", "Dicatat suhunya"], 0, "Freeze-sensitive vaccine."],
+  ["FEFO berarti \u2026", ["First Expired First Out, yang kedaluwarsa lebih dulu dikeluarkan dulu", "First In First Out", "First Entered First Out saja", "Fast Expired Fast Out", "First Expired Free Out"], 0, "FEFO berdasarkan tanggal kedaluwarsa."],
+  ["FIFO berarti \u2026", ["First In First Out, yang datang dulu dikeluarkan dulu", "First Expired First Out", "Fast In Fast Out", "First In Free Out", "Free In First Out"], 0, "FIFO berdasarkan urutan datang."],
+  ["Bila dua bets obat berbeda tanggal kedaluwarsa, yang dikeluarkan dulu adalah \u2026", ["Bets dengan kedaluwarsa lebih dekat (FEFO)", "Bets terbaru", "Bets terbesar", "Bets termahal", "Bebas"], 0, "FEFO mencegah kedaluwarsa."],
+  ["Obat LASA adalah obat yang \u2026", ["Rupa dan ucapan mirip (Look Alike Sound Alike)", "Harga mahal", "Dosis besar", "Bentuk cair", "Tanpa label"], 0, "LASA berisiko tertukar."],
+  ["Penyimpanan obat LASA sebaiknya \u2026", ["Tidak berdekatan dan diberi penandaan khusus", "Berdampingan tanpa tanda", "Dicampur satu wadah", "Tanpa label", "Di tempat gelap"], 0, "Mencegah kesalahan pengambilan."],
+  ["Obat high-alert contohnya \u2026", ["Insulin, heparin, kalium klorida pekat", "Vitamin C", "Antasida", "Parasetamol tablet biasa", "Obat batuk herbal"], 0, "High-alert berisiko cedera serius."],
+  ["Payung hukum kesehatan Indonesia saat ini adalah \u2026", ["UU 17/2023", "UU 36/2009", "UU 36/2014", "UU 29/2004", "UU 44/2009"], 0, "UU 17/2023."],
+  ["Peraturan pelaksanaan UU Kesehatan di bidang kefarmasian adalah \u2026", ["PP 28/2024", "PP 51/2009 sebagai rujukan berlaku", "PP 2/2018", "PP 23/2021", "Perpres 72/2012"], 0, "PP 51/2009 dicabut PP 28/2024."],
+  ["Sediaan farmasi menurut UU 17/2023 meliputi \u2026", ["Obat, bahan obat, obat bahan alam, dan kosmetika", "Hanya obat jadi", "Hanya kosmetika", "Hanya alat kesehatan", "Hanya makanan"], 0, "Definisi sediaan farmasi."],
+  ["Praktik kefarmasian meliputi \u2026", ["Pengelolaan sediaan farmasi dan pelayanan farmasi klinik", "Hanya penjualan obat", "Hanya produksi", "Hanya promosi", "Hanya penyimpanan"], 0, "Praktik kefarmasian komprehensif."],
+  ["Tenaga teknis kefarmasian bekerja di bawah \u2026", ["Pengawasan apoteker sesuai ketentuan", "Tanpa pengawasan", "Perintah pasien", "Perintah sales obat", "Kebiasaan toko"], 0, "Asisten apoteker membantu apoteker."],
+  ["STR tenaga teknis kefarmasian adalah bukti \u2026", ["Registrasi setelah memenuhi syarat kompetensi", "Izin membuka apotek", "Kepemilikan apotek", "Kelulusan apoteker", "Keanggotaan organisasi saja"], 0, "STR registrasi."],
+  ["Rencana praktik kefarmasian disusun berdasarkan \u2026", ["Kebutuhan pelayanan, sumber daya, dan standar pelayanan kefarmasian", "Keinginan pribadi saja", "Promosi industri", "Harga termurah saja", "Tanpa data"], 0, "Perencanaan berbasis kebutuhan."],
+  ["Perencanaan kebutuhan obat dapat menggunakan metode \u2026", ["Konsumsi, epidemiologi/morbiditas, dan kombinasi", "Tebakan", "Promosi sales", "Stok lama saja tanpa analisis", "Keinginan pasien"], 0, "Metode perencanaan obat."],
+  ["Lead time dalam pengadaan adalah \u2026", ["Waktu antara pemesanan sampai barang diterima", "Waktu kedaluwarsa", "Waktu promosi", "Waktu pembayaran saja", "Waktu penyimpanan"], 0, "Lead time pengadaan."],
+  ["Stok pengaman (buffer stock) bertujuan \u2026", ["Mengantisipasi keterlambatan pengiriman dan lonjakan kebutuhan", "Menumpuk obat kedaluwarsa", "Menghabiskan anggaran", "Mengganti perencanaan", "Menjual obat"], 0, "Buffer stock mencegah kekosongan."],
+  ["Pelayanan farmasi klinik meliputi \u2026", ["Pengkajian resep, dispensing, PIO, konseling, PTO, MESO", "Hanya penjualan", "Hanya pengemasan", "Hanya penyimpanan", "Hanya promosi"], 0, "Farmasi klinik berorientasi pasien."],
+  ["Pengkajian resep meliputi pemeriksaan \u2026", ["Administratif, farmasetik, dan klinis", "Harga saja", "Warna kertas", "Nama dokter saja", "Alamat pasien saja"], 0, "Tiga aspek pengkajian resep."],
+  ["Aspek administratif resep antara lain \u2026", ["Nama pasien, umur, nama dokter, tanggal, tanda tangan/paraf dokter", "Dosis obat", "Interaksi obat", "Stabilitas obat", "Bentuk sediaan"], 0, "Administratif resep."],
+  ["Aspek farmasetik resep antara lain \u2026", ["Bentuk sediaan, dosis, jumlah, stabilitas, kompatibilitas", "Nama pasien", "Alamat dokter", "Tanggal resep", "Paraf dokter"], 0, "Farmasetik resep."],
+  ["Aspek klinis resep antara lain \u2026", ["Indikasi, dosis tepat, interaksi, kontraindikasi, alergi", "Nama pasien saja", "Bentuk sediaan saja", "Jumlah obat saja", "Tanggal saja"], 0, "Klinis resep."],
+  ["Dispensing adalah \u2026", ["Penyiapan dan penyerahan obat disertai informasi kepada pasien", "Penjualan bebas tanpa informasi", "Pengemasan pabrik", "Penyimpanan obat", "Promosi obat"], 0, "Dispensing oleh tenaga kefarmasian."],
+  ["PIO adalah singkatan dari \u2026", ["Pelayanan Informasi Obat", "Pelayanan Informasi Kesehatan", "Program Informasi Obat", "Pusat Informasi Obat saja", "Pelayanan Instalasi Obat"], 0, "PIO untuk pasien dan tenaga kesehatan."],
+  ["Konseling obat bertujuan \u2026", ["Meningkatkan pemahaman dan kepatuhan pasien menggunakan obat", "Menjual obat lebih banyak", "Mengganti diagnosis dokter", "Menakut-nakuti pasien", "Mengumpulkan data pribadi untuk promosi"], 0, "Konseling farmasi."],
+  ["PTO adalah \u2026", ["Pemantauan Terapi Obat", "Pelayanan Terapi Obat", "Program Terapi Obat", "Pemantauan Toksisitas Obat saja", "Pemeriksaan Terapi Obat"], 0, "PTO menilai efektivitas dan keamanan terapi."],
+  ["MESO adalah \u2026", ["Monitoring Efek Samping Obat", "Manajemen Efek Samping Obat saja", "Monitoring Efektivitas Sediaan Obat", "Program Efek Samping", "Pemeriksaan Efek Samping"], 0, "MESO/farmakovigilans."],
+  ["Rekonsiliasi obat dilakukan untuk \u2026", ["Memastikan daftar obat pasien akurat saat perpindahan pelayanan", "Menambah obat", "Menghentikan semua obat", "Mengganti resep dokter", "Menghitung biaya"], 0, "Medication reconciliation."],
+  ["Drug Related Problems (DRP) contohnya \u2026", ["Dosis terlalu tinggi, interaksi obat, obat tanpa indikasi", "Pasien patuh", "Obat tepat indikasi", "Dosis tepat", "Tidak ada efek samping"], 0, "Masalah terkait obat."],
+  ["Penggunaan obat rasional berarti obat \u2026", ["Tepat indikasi, tepat obat, tepat dosis, tepat pasien, dan waspada efek samping", "Termahal", "Terbaru selalu", "Sebanyak mungkin", "Tanpa resep untuk obat keras"], 0, "Rasionalitas penggunaan obat."],
+  ["Obat generik adalah obat dengan \u2026", ["Nama resmi zat berkhasiat sesuai INN, mutu setara obat bermerek", "Mutu lebih rendah selalu", "Tanpa zat aktif", "Hanya untuk hewan", "Tanpa izin edar"], 0, "Generik berstandar mutu sama."],
+  ["Izin edar obat diterbitkan oleh \u2026", ["BPOM", "BPJS Kesehatan", "Dinas kesehatan kabupaten saja", "Apotek", "Industri sendiri"], 0, "BPOM mengawasi obat dan makanan."],
+  ["Obat bebas ditandai lingkaran \u2026", ["Hijau", "Biru", "Merah", "Hitam", "Kuning"], 0, "Obat bebas lingkaran hijau."],
+  ["Obat bebas terbatas ditandai lingkaran \u2026", ["Biru", "Hijau", "Merah", "Hitam", "Putih"], 0, "Bebas terbatas lingkaran biru."],
+  ["Obat keras ditandai lingkaran \u2026", ["Merah dengan huruf K", "Hijau", "Biru", "Kuning", "Putih"], 0, "Obat keras lingkaran merah K."],
+  ["Narkotika ditandai \u2026", ["Palang merah dalam lingkaran", "Lingkaran hijau", "Lingkaran biru", "Huruf K merah saja", "Tanpa tanda"], 0, "Tanda narkotika."],
+  ["Penyerahan obat keras pada prinsipnya berdasarkan \u2026", ["Resep dokter, dengan pengecualian tertentu menurut ketentuan", "Permintaan bebas", "Iklan", "Saran teman", "Tanpa catatan"], 0, "PP 28/2024 mengatur penyerahan obat keras."]
+];
+var ASISTEN_KHUSUS = [
+  ["Kegiatan pelayanan farmasi klinik oleh asisten apoteker dilakukan \u2026", ["Sesuai kewenangan dan di bawah pengawasan apoteker", "Mandiri tanpa apoteker selalu", "Tanpa standar", "Berdasarkan permintaan pasien saja", "Di luar kompetensi"], 0, "Kewenangan tenaga teknis kefarmasian."],
+  ["Saat menerima resep, langkah pertama adalah \u2026", ["Memeriksa kelengkapan resep dan identitas pasien", "Langsung mengambil obat tanpa membaca", "Menagih pembayaran dulu selalu", "Menyerahkan obat bebas", "Mengabaikan alergi"], 0, "Skrining resep."],
+  ["Resep tidak jelas tulisannya, tindakan tepat \u2026", ["Konfirmasi kepada dokter penulis resep/apoteker, jangan menebak", "Tebak nama obat mirip", "Serahkan obat lain", "Tolak tanpa penjelasan", "Minta pasien menebak"], 0, "Keselamatan pasien, jangan menebak."],
+  ["Etiket obat harus memuat \u2026", ["Nama pasien, nama obat, aturan pakai, tanggal, dan nama apotek/fasyankes", "Harga saja", "Nama sales", "Warna obat", "Tanpa aturan pakai"], 0, "Etiket lengkap mencegah kesalahan."],
+  ["Etiket biru digunakan untuk obat \u2026", ["Pemakaian luar", "Pemakaian dalam", "Suntikan saja", "Obat keras saja", "Vitamin saja"], 0, "Etiket biru obat luar, putih obat dalam."],
+  ["Etiket putih digunakan untuk obat \u2026", ["Pemakaian dalam/oral", "Pemakaian luar", "Tetes mata saja", "Salep saja", "Obat oles"], 0, "Etiket putih obat dalam."],
+  ["Informasi yang wajib disampaikan saat penyerahan obat antara lain \u2026", ["Cara pakai, dosis, waktu, efek samping yang perlu diwaspadai, dan penyimpanan", "Harga promosi", "Nama distributor", "Keuntungan apotek", "Obat lain yang dijual"], 0, "Informasi obat kepada pasien."],
+  ["Komunikasi efektif dengan pasien lanjut usia sebaiknya \u2026", ["Berbicara jelas perlahan, huruf etiket besar bila perlu, libatkan keluarga", "Berbicara cepat", "Menggunakan istilah rumit", "Tanpa kontak mata", "Menyuruh membaca sendiri tanpa bantuan"], 0, "Komunikasi disesuaikan pasien."],
+  ["Pasien tidak bisa membaca, edukasi obat dibantu dengan \u2026", ["Simbol/gambar aturan pakai dan penjelasan lisan serta keluarga", "Etiket tulisan kecil saja", "Tanpa penjelasan", "Menolak melayani", "Memberi brosur saja"], 0, "Piktogram membantu pemahaman."],
+  ["Pengelolaan sediaan farmasi meliputi tahap \u2026", ["Perencanaan, pengadaan, penerimaan, penyimpanan, pendistribusian, pemusnahan, pengendalian, pencatatan pelaporan", "Hanya pembelian", "Hanya penjualan", "Hanya penyimpanan", "Hanya pemusnahan"], 0, "Siklus pengelolaan obat."],
+  ["Penerimaan obat dari distributor harus diperiksa \u2026", ["Kesesuaian nama, jumlah, nomor bets, tanggal kedaluwarsa, dan kondisi kemasan dengan faktur/surat jalan", "Harga saja", "Warna kemasan", "Nama pengirim saja", "Tanpa pemeriksaan"], 0, "Pemeriksaan penerimaan barang."],
+  ["Obat rusak atau kedaluwarsa harus \u2026", ["Dipisahkan, diberi tanda, dicatat, dan dimusnahkan sesuai prosedur", "Tetap dijual diskon", "Dicampur stok baik", "Dibuang ke sampah biasa tanpa catatan", "Diberikan gratis"], 0, "Penanganan obat rusak/kedaluwarsa."],
+  ["Pemusnahan narkotika dan psikotropika dilakukan \u2026", ["Sesuai ketentuan dengan berita acara dan saksi berwenang", "Dibakar sendiri tanpa catatan", "Dibuang ke sungai", "Dijual kembali", "Diberikan ke pasien"], 0, "Pemusnahan terkendali."],
+  ["Kartu stok obat berfungsi \u2026", ["Mencatat mutasi masuk-keluar dan sisa stok setiap obat", "Mencatat pasien", "Mencatat harga saja", "Jadwal dinas", "Daftar distributor"], 0, "Kartu stok pengendalian persediaan."],
+  ["Stok opname dilakukan untuk \u2026", ["Mencocokkan stok fisik dengan catatan", "Menambah stok", "Menjual obat", "Menghitung keuntungan saja", "Mengganti label"], 0, "Inventarisasi berkala."],
+  ["Selisih stok narkotika harus \u2026", ["Segera ditelusuri dan dilaporkan sesuai ketentuan", "Diabaikan", "Ditutupi dengan stok lain", "Diubah catatannya", "Dijual"], 0, "Pengawasan narkotika ketat."],
+  ["Penyimpanan narkotika dan psikotropika harus di \u2026", ["Lemari khusus terkunci sesuai ketentuan", "Rak terbuka", "Meja kasir", "Gudang umum tanpa kunci", "Tas petugas"], 0, "Keamanan narkotika/psikotropika."],
+  ["Obat emergensi di unit pelayanan harus \u2026", ["Selalu tersedia, mudah dijangkau, dan diperiksa kedaluwarsanya berkala", "Dikunci jauh tanpa kunci", "Tidak perlu diperiksa", "Dicampur obat rutin tanpa tanda", "Hanya ada di apotek pusat"], 0, "Troli emergensi siap pakai."],
+  ["Alat kesehatan contohnya \u2026", ["Termometer, tensimeter, spuit, kateter", "Obat tablet", "Vitamin", "Kosmetika", "Makanan"], 0, "Alkes."],
+  ["BMHP adalah singkatan dari \u2026", ["Bahan Medis Habis Pakai", "Bahan Makanan Habis Pakai", "Barang Medis Habis Pakai saja", "Bahan Medis Harian Pasien", "Barang Modal Habis Pakai"], 0, "BMHP."],
+  ["Contoh BMHP adalah \u2026", ["Kasa, kapas, sarung tangan, spuit sekali pakai", "Tensimeter", "Tempat tidur", "Komputer", "Lemari obat"], 0, "Bahan medis habis pakai."],
+  ["Spuit bekas pakai dibuang ke \u2026", ["Safety box", "Sampah biasa", "Kantong hitam", "Wastafel", "Tempat obat"], 0, "Limbah tajam."],
+  ["Perhitungan dosis anak berdasarkan berat badan: dosis 10 mg/kgBB/hari untuk anak 20 kg adalah \u2026", ["200 mg/hari", "20 mg/hari", "100 mg/hari", "400 mg/hari", "10 mg/hari"], 0, "10 x 20 = 200 mg/hari."],
+  ["Sirup mengandung 125 mg/5 mL, dosis sekali minum 250 mg, volume yang diminum \u2026", ["10 mL", "5 mL", "2,5 mL", "15 mL", "20 mL"], 0, "250/125 x 5 mL = 10 mL."],
+  ["Tablet 500 mg, dosis 250 mg sekali minum, jumlah tablet \u2026", ["Setengah tablet bila tablet dapat dibagi sesuai ketentuan", "2 tablet", "1 tablet", "Seperempat tablet", "4 tablet"], 0, "250/500 = 0,5 tablet."],
+  ["Obat diminum 3 kali sehari selama 5 hari, jumlah tablet yang disiapkan \u2026", ["15 tablet", "5 tablet", "8 tablet", "10 tablet", "20 tablet"], 0, "3 x 5 = 15."],
+  ["Konversi 1 gram sama dengan \u2026", ["1000 mg", "100 mg", "10 mg", "10000 mg", "500 mg"], 0, "1 g = 1000 mg."],
+  ["Konversi 0,5 mg sama dengan \u2026", ["500 mikrogram", "50 mikrogram", "5 mikrogram", "5000 mikrogram", "0,5 mikrogram"], 0, "1 mg = 1000 mcg."],
+  ["Larutan 1% berarti \u2026", ["1 gram zat dalam 100 mL larutan", "1 mg dalam 100 mL", "10 gram dalam 100 mL", "1 gram dalam 10 mL", "0,1 gram dalam 100 mL"], 0, "Persen b/v."],
+  ["Pengenceran: 10 mL larutan 10% diencerkan menjadi 100 mL, kadar akhir \u2026", ["1%", "10%", "0,1%", "5%", "100%"], 0, "V1C1=V2C2, 10x10=100x1."],
+  ["Antibiotik harus diminum \u2026", ["Sampai habis sesuai resep meskipun gejala membaik", "Berhenti saat merasa sehat", "Berbagi dengan keluarga", "Disimpan untuk sakit berikutnya", "Dosis digandakan bila lupa dua hari"], 0, "Kepatuhan antibiotik mencegah resistensi."],
+  ["Obat yang diminum sebelum makan umumnya \u2026", ["30 menit sebelum makan", "Bersama makanan berlemak", "Setelah makan kenyang", "Sebelum tidur saja", "Kapan saja tanpa aturan"], 0, "Aturan pakai obat."],
+  ["Obat sublingual digunakan dengan cara \u2026", ["Diletakkan di bawah lidah dan dibiarkan larut", "Ditelan langsung", "Dikunyah", "Dilarutkan air panas", "Dioleskan"], 0, "Sublingual penyerapan cepat."],
+  ["Inhaler dosis terukur perlu dikocok dan pasien dianjurkan \u2026", ["Berkumur setelah kortikosteroid inhalasi", "Menelan kapsul inhalasi", "Menghirup secepat mungkin selalu", "Tidak perlu teknik", "Berbagi inhaler"], 0, "Teknik inhaler."],
+  ["Tetes mata digunakan dengan \u2026", ["Menarik kelopak bawah, teteskan, jangan sentuh ujung botol ke mata", "Menyentuh ujung botol ke mata", "Berbagi tetes mata", "Memakai setelah kedaluwarsa", "Meneteskan ke telinga"], 0, "Teknik tetes mata steril."],
+  ["Suppositoria disimpan umumnya di \u2026", ["Tempat sejuk/lemari es sesuai ketentuan agar tidak meleleh", "Tempat panas", "Sinar matahari", "Freezer selalu", "Saku"], 0, "Penyimpanan suppositoria."],
+  ["Insulin yang sedang digunakan dapat disimpan \u2026", ["Suhu ruang sesuai ketentuan produk, jangan dibekukan", "Dibekukan", "Di bawah matahari", "Di mobil panas", "Tanpa label"], 0, "Penyimpanan insulin."],
+  ["Obat yang berubah warna, bau, atau mengendap tidak wajar sebaiknya \u2026", ["Tidak digunakan dan konsultasikan ke apoteker", "Tetap diminum", "Dicampur obat lain", "Dijual murah", "Diberikan ke orang lain"], 0, "Tanda kerusakan obat."],
+  ["Pelayanan kefarmasian di Puskesmas tanpa apoteker dilakukan \u2026", ["Terbatas oleh tenaga teknis kefarmasian di bawah pembinaan dan pengawasan apoteker yang ditunjuk", "Bebas tanpa pengawasan", "Oleh pasien", "Oleh kader saja", "Tidak boleh ada pelayanan sama sekali"], 0, "Permenkes 74/2016 jo 26/2020 Pasal 6."],
+  ["Standar pelayanan kefarmasian di rumah sakit diatur dalam \u2026", ["Permenkes 72/2016", "Permenkes 73/2016", "Permenkes 74/2016", "Permenkes 11/2017", "Permenkes 24/2022"], 0, "RS: 72/2016."],
+  ["Standar pelayanan kefarmasian di apotek diatur dalam \u2026", ["Permenkes 73/2016", "Permenkes 72/2016", "Permenkes 74/2016", "Permenkes 11/2025 saja", "Permenkes 27/2017"], 0, "Apotek: 73/2016."],
+  ["Standar pelayanan kefarmasian di Puskesmas diatur dalam \u2026", ["Permenkes 74/2016 jo. 26/2020", "Permenkes 72/2016", "Permenkes 73/2016", "Permenkes 11/2017", "Permenkes 67/2016"], 0, "Puskesmas: 74/2016 jo 26/2020."],
+  ["Swamedikasi adalah \u2026", ["Pengobatan sendiri untuk keluhan ringan dengan obat bebas/bebas terbatas secara rasional", "Mengobati penyakit berat sendiri", "Memakai obat keras tanpa resep", "Memakai antibiotik sisa", "Mengobati orang lain"], 0, "Self-medication terbatas."],
+  ["Keluhan yang harus dirujuk dari swamedikasi antara lain \u2026", ["Demam tinggi berkepanjangan, sesak, nyeri hebat, perdarahan", "Pilek ringan 1 hari", "Pusing ringan", "Nyeri otot ringan", "Sariawan kecil"], 0, "Tanda bahaya perlu dokter."],
+  ["Parasetamol dosis dewasa umumnya \u2026", ["500\u20131000 mg tiap 4\u20136 jam, maks 4 gram/hari", "2000 mg tiap jam", "100 mg sehari", "Tanpa batas", "500 mg tiap 30 menit"], 0, "Dosis parasetamol dewasa."],
+  ["Overdosis parasetamol berbahaya bagi \u2026", ["Hati", "Ginjal saja", "Paru", "Mata", "Kulit"], 0, "Hepatotoksisitas parasetamol."],
+  ["Antasida diminum umumnya \u2026", ["1 jam setelah makan dan sebelum tidur", "Bersama obat lain selalu", "Sebelum makan pagi saja", "Dengan susu selalu", "Tanpa aturan"], 0, "Waktu antasida."],
+  ["Interaksi obat contohnya \u2026", ["Antasida mengurangi penyerapan beberapa antibiotik", "Vitamin C dan air", "Parasetamol dan makanan ringan", "Obat dan etiket", "Sirup dan sendok"], 0, "Interaksi absorpsi."],
+  ["Penyampaian informasi alat kesehatan harus \u2026", ["Tepat, akurat, terkini, relevan, dan mudah dipahami", "Menakut-nakuti", "Promosi berlebihan", "Tanpa sumber", "Mengabaikan cara pakai"], 0, "Informasi sediaan farmasi dan alkes."],
+  ["Etika tenaga teknis kefarmasian menuntut \u2026", ["Jujur, menjaga kerahasiaan pasien, dan bekerja sesuai kewenangan", "Menjual obat keras bebas", "Membuka data pasien", "Memalsukan catatan stok", "Menerima suap distributor"], 0, "Etika profesi."]
+];
+var ASISTEN_FREE = [
+  ["CPOB kepanjangannya \u2026", ["Cara Pembuatan Obat yang Baik", "Cara Pengelolaan Obat", "Cara Penyimpanan Obat", "Cara Pelayanan Obat", "Cara Pembuatan Kosmetika"], 0, "CPOB."],
+  ["CPKB untuk \u2026", ["Kosmetika", "Obat", "Makanan", "Alkes", "Vaksin"], 0, "Kosmetika."],
+  ["FEFO berarti yang \u2026", ["Kedaluwarsa dulu keluar dulu", "Datang dulu keluar dulu", "Mahal keluar dulu", "Besar keluar dulu", "Baru keluar dulu"], 0, "FEFO."],
+  ["FIFO berarti yang \u2026", ["Datang dulu keluar dulu", "Kedaluwarsa dulu", "Mahal dulu", "Besar dulu", "Baru dulu"], 0, "FIFO."],
+  ["Obat LASA adalah rupa dan ucapan \u2026", ["Mirip", "Berbeda", "Mahal", "Cair", "Besar"], 0, "Look alike sound alike."],
+  ["Suhu lemari es obat \u2026", ["2\u20138 \xB0C", "Di bawah 0 selalu", "25\u201330", "Di atas 30", "Bebas"], 0, "Cold chain."],
+  ["Obat bebas lingkaran \u2026", ["Hijau", "Biru", "Merah", "Hitam", "Kuning"], 0, "Hijau."],
+  ["Obat bebas terbatas lingkaran \u2026", ["Biru", "Hijau", "Merah", "Hitam", "Putih"], 0, "Biru."],
+  ["Obat keras lingkaran merah huruf \u2026", ["K", "H", "B", "N", "P"], 0, "K."],
+  ["Etiket biru untuk obat \u2026", ["Luar", "Dalam", "Suntik", "Keras", "Vitamin"], 0, "Obat luar."],
+  ["Etiket putih untuk obat \u2026", ["Dalam", "Luar", "Salep", "Tetes mata saja", "Oles"], 0, "Obat dalam."],
+  ["PIO kepanjangannya \u2026", ["Pelayanan Informasi Obat", "Program Informasi Obat", "Pusat Instalasi Obat", "Pelayanan Instalasi Obat", "Program Instalasi Obat"], 0, "PIO."],
+  ["MESO adalah monitoring \u2026", ["Efek samping obat", "Efektivitas saja", "Stok obat", "Harga obat", "Distribusi"], 0, "Efek samping."],
+  ["Sirup 125 mg/5 mL dosis 250 mg volumenya \u2026", ["10 mL", "5 mL", "2,5 mL", "15 mL", "20 mL"], 0, "10 mL."],
+  ["1 gram sama dengan \u2026", ["1000 mg", "100 mg", "10 mg", "10000 mg", "500 mg"], 0, "1000 mg."],
+  ["Antibiotik diminum \u2026", ["Sampai habis sesuai resep", "Berhenti saat sehat", "Berbagi keluarga", "Disimpan sisa", "Digandakan"], 0, "Sampai habis."],
+  ["Kartu stok mencatat \u2026", ["Mutasi dan sisa stok", "Pasien", "Harga saja", "Jadwal", "Distributor"], 0, "Mutasi stok."],
+  ["Narkotika disimpan di \u2026", ["Lemari khusus terkunci", "Rak terbuka", "Meja kasir", "Gudang bebas", "Tas"], 0, "Terkunci."],
+  ["BMHP kepanjangannya \u2026", ["Bahan Medis Habis Pakai", "Barang Modal Habis Pakai", "Bahan Makanan Habis Pakai", "Barang Medis Harian Pasien", "Bahan Medis Harian Pasien"], 0, "BMHP."],
+  ["Standar kefarmasian RS Permenkes \u2026", ["72/2016", "73/2016", "74/2016", "11/2017", "24/2022"], 0, "72/2016."],
+  ["Standar kefarmasian apotek Permenkes \u2026", ["73/2016", "72/2016", "74/2016", "11/2017", "27/2017"], 0, "73/2016."],
+  ["Standar kefarmasian Puskesmas Permenkes \u2026", ["74/2016", "72/2016", "73/2016", "11/2017", "67/2016"], 0, "74/2016."],
+  ["PP pelaksanaan UU Kesehatan \u2026", ["28/2024", "51/2009 berlaku", "2/2018", "23/2021", "72/2012"], 0, "PP 28/2024."],
+  ["Resep tidak jelas harus \u2026", ["Konfirmasi, jangan menebak", "Tebak obat mirip", "Serahkan lain", "Tolak diam", "Minta pasien tebak"], 0, "Konfirmasi."]
+];
+var LAB_UMUM = [
+  ["Fase pra-analitik pemeriksaan laboratorium meliputi \u2026", ["Persiapan pasien, pengambilan, penanganan, pengiriman, dan penyimpanan spesimen", "Pembacaan hasil saja", "Pelaporan saja", "Kalibrasi saja", "Pengarsipan saja"], 0, "Pra-analitik sumber kesalahan terbesar."],
+  ["Fase analitik adalah tahap \u2026", ["Pemeriksaan spesimen dengan metode dan alat laboratorium", "Pengambilan darah", "Pengiriman spesimen", "Pelaporan hasil", "Persiapan pasien"], 0, "Analitik."],
+  ["Fase pasca-analitik meliputi \u2026", ["Validasi, pelaporan hasil, dan penyimpanan spesimen/arsip", "Pengambilan spesimen", "Pemeriksaan spesimen", "Persiapan reagen", "Kalibrasi"], 0, "Pasca-analitik."],
+  ["Identifikasi pasien sebelum pengambilan spesimen menggunakan \u2026", ["Minimal dua identitas dan cocokkan dengan formulir permintaan", "Nomor kamar saja", "Warna baju", "Nama keluarga saja", "Diagnosis saja"], 0, "Tepat pasien tepat spesimen."],
+  ["Label spesimen harus memuat \u2026", ["Nama pasien, nomor rekam medis, tanggal/jam pengambilan, jenis spesimen", "Harga pemeriksaan", "Nama petugas saja", "Diagnosis saja", "Tanpa label"], 0, "Label lengkap mencegah tertukar."],
+  ["Antikoagulan EDTA digunakan untuk pemeriksaan \u2026", ["Darah lengkap/hematologi", "Kimia darah saja", "Koagulasi saja", "Gas darah saja", "Kultur darah"], 0, "EDTA tabung ungu untuk hematologi."],
+  ["Antikoagulan sitrat digunakan untuk pemeriksaan \u2026", ["Koagulasi (PT/APTT)", "Darah lengkap", "Gula darah", "Kultur", "Urinalisis"], 0, "Sitrat tabung biru muda."],
+  ["Tabung dengan natrium fluorida digunakan untuk \u2026", ["Glukosa darah agar tidak terjadi glikolisis", "Hematologi", "Koagulasi", "Kultur", "Golongan darah"], 0, "Fluorida menghambat glikolisis."],
+  ["Heparin digunakan sebagai antikoagulan untuk \u2026", ["Gas darah dan beberapa kimia darah", "Hematologi rutin utama", "Koagulasi PT", "Kultur darah", "Urinalisis"], 0, "Heparin."],
+  ["Hemolisis spesimen dapat menyebabkan hasil \u2026", ["Kalium dan LDH meningkat palsu", "Semua hasil normal", "Glukosa meningkat", "Trombosit meningkat", "Tidak berpengaruh"], 0, "Hemolisis mengganggu banyak pemeriksaan."],
+  ["Penyebab hemolisis antara lain \u2026", ["Pengambilan darah sulit, jarum terlalu kecil, pengocokan terlalu keras", "Pasien puasa", "Tabung terisi cukup", "Teknik lembut", "Label benar"], 0, "Teknik pengambilan memengaruhi hemolisis."],
+  ["Spesimen darah untuk pemeriksaan gula puasa pasien harus \u2026", ["Puasa 8\u201310 jam", "Makan kenyang", "Minum manis", "Olahraga berat", "Tidak perlu persiapan"], 0, "Puasa gula darah."],
+  ["Pengambilan darah vena sebaiknya tourniquet tidak lebih dari \u2026", ["1 menit agar tidak hemokonsentrasi", "10 menit", "30 menit", "Tanpa batas", "5 menit selalu"], 0, "Tourniquet lama mengubah hasil."],
+  ["Urutan pengisian tabung darah (order of draw) bertujuan \u2026", ["Mencegah kontaminasi aditif antar tabung", "Mempercepat pengambilan", "Menghemat tabung", "Menentukan harga", "Memilih warna favorit"], 0, "Order of draw standar."],
+  ["Spesimen urin untuk urinalisis sebaiknya \u2026", ["Urin pancar tengah (midstream) segar", "Urin 24 jam tanpa pengawet untuk rutin", "Urin pertama bercampur kotoran", "Urin lama di suhu ruang seharian", "Urin dari kantong lama"], 0, "Midstream clean catch."],
+  ["Spesimen dahak untuk BTA yang baik adalah \u2026", ["Dahak kental purulen dari saluran napas bawah, bukan air liur", "Air liur saja", "Dahak encer berbusa", "Sisa makanan", "Dahak kering"], 0, "Kualitas dahak menentukan hasil BTA."],
+  ["Pengiriman spesimen ke laboratorium rujukan harus memperhatikan \u2026", ["Kemasan tiga lapis, label, suhu, dan dokumen pengiriman", "Tanpa kemasan", "Dicampur makanan", "Tanpa label", "Suhu bebas"], 0, "Triple packaging spesimen infeksius."],
+  ["Penyimpanan spesimen serum untuk pemeriksaan ulang umumnya di \u2026", ["Lemari es/freezer sesuai ketentuan pemeriksaan", "Suhu ruang berhari-hari", "Bawah matahari", "Tanpa label", "Dicampur reagen"], 0, "Stabilitas spesimen."],
+  ["Kontrol mutu internal (IQC) bertujuan \u2026", ["Memantau ketepatan dan ketelitian pemeriksaan harian", "Menentukan tarif", "Melatih pasien", "Mengkalibrasi ruangan", "Mengarsip hasil"], 0, "Internal quality control."],
+  ["Bahan kontrol dijalankan \u2026", ["Setiap hari/shift sebelum atau bersama pemeriksaan pasien sesuai prosedur", "Setahun sekali", "Hanya bila alat rusak", "Tidak perlu", "Setelah hasil dilaporkan saja"], 0, "IQC rutin."],
+  ["Grafik Levey-Jennings digunakan untuk \u2026", ["Memantau hasil kontrol mutu dari waktu ke waktu", "Menggambar anatomi", "Menghitung biaya", "Menjadwal petugas", "Mencatat pasien"], 0, "Levey-Jennings chart."],
+  ["Aturan Westgard digunakan untuk \u2026", ["Menilai penerimaan/penolakan hasil kontrol mutu", "Menentukan diagnosis", "Menghitung dosis obat", "Menentukan tarif", "Memilih reagen"], 0, "Westgard multirules."],
+  ["Hasil kontrol di luar batas (out of control) berarti \u2026", ["Pemeriksaan pasien ditunda sampai penyebab diperbaiki dan kontrol kembali baik", "Hasil pasien tetap dilaporkan", "Kontrol diabaikan", "Alat dibuang", "Reagen diganti tanpa cek"], 0, "Jangan laporkan hasil bila QC gagal."],
+  ["Verifikasi pengendalian mutu internal meliputi \u2026", ["Memastikan bahan kontrol, prosedur, dan hasil sesuai standar sebelum pelayanan", "Hanya membeli bahan kontrol", "Hanya mencatat suhu", "Hanya membersihkan alat", "Hanya melatih petugas"], 0, "Verifikasi IQC."],
+  ["Uji mutu eksternal (PME/EQA) bertujuan \u2026", ["Membandingkan kinerja laboratorium dengan laboratorium lain/penyelenggara", "Menentukan gaji", "Melatih pasien", "Mengkalibrasi alat saja", "Promosi laboratorium"], 0, "Pemantapan mutu eksternal."],
+  ["Kalibrasi alat laboratorium bertujuan \u2026", ["Memastikan hasil pengukuran akurat sesuai standar acuan", "Memperindah alat", "Menghemat reagen", "Mempercepat pemeriksaan saja", "Mengganti kontrol mutu"], 0, "Kalibrasi berkala."],
+  ["Quality management laboratorium meliputi \u2026", ["Organisasi, dokumen, proses, mutu, keselamatan, dan perbaikan berkelanjutan", "Hanya pemeriksaan", "Hanya keuangan", "Hanya SDM", "Hanya alat"], 0, "Sistem manajemen mutu lab."],
+  ["Dokumen mutu laboratorium antara lain \u2026", ["Panduan mutu, SOP, instruksi kerja, dan formulir rekaman", "Brosur promosi", "Daftar harga saja", "Jadwal libur", "Foto kegiatan"], 0, "Hierarki dokumen mutu."],
+  ["SOP harus \u2026", ["Tertulis, disahkan, mudah diakses, dan ditinjau berkala", "Dihafal saja", "Rahasia dari petugas", "Tidak pernah diubah", "Tanpa pengesahan"], 0, "Standar prosedur operasional."],
+  ["Keselamatan kerja laboratorium meliputi \u2026", ["APD, kewaspadaan standar, pengelolaan limbah dan bahan kimia", "Makan di laboratorium", "Memipet dengan mulut", "Tanpa sarung tangan", "Menyimpan makanan di kulkas spesimen"], 0, "Biosafety laboratorium."],
+  ["Memipet cairan spesimen dengan mulut \u2026", ["Dilarang, gunakan pipet filler/alat bantu", "Dianjurkan", "Boleh bila cepat", "Boleh untuk urin", "Boleh untuk darah"], 0, "Larangan pipet mulut."],
+  ["Limbah infeksius laboratorium dibuang ke \u2026", ["Kantong kuning dan diolah sesuai ketentuan", "Sampah biasa", "Wastafel", "Kantong hitam", "Halaman"], 0, "Limbah B3 medis."],
+  ["Benda tajam laboratorium dibuang ke \u2026", ["Safety box", "Kantong plastik biasa", "Tempat sampah kertas", "Wastafel", "Laci"], 0, "Safety box."],
+  ["Tumpahan bahan infeksius ditangani dengan \u2026", ["Isolasi area, APD, desinfektan sesuai prosedur, bersihkan dari luar ke dalam", "Lap kering biasa", "Siram air saja", "Biarkan kering", "Sapu ke saluran air"], 0, "Penanganan tumpahan biologis."],
+  ["Sistem pelayanan laboratorium yang baik ditandai \u2026", ["Hasil akurat, tepat waktu, dan dapat ditelusur", "Hasil cepat tanpa mutu", "Tanpa dokumentasi", "Tanpa kontrol mutu", "Harga termurah saja"], 0, "Mutu pelayanan lab."],
+  ["Turnaround time (TAT) adalah \u2026", ["Waktu sejak spesimen diterima sampai hasil dilaporkan", "Waktu pengambilan darah saja", "Waktu kalibrasi", "Waktu penyimpanan", "Waktu pengiriman saja"], 0, "TAT laboratorium."],
+  ["Nilai kritis hasil laboratorium harus \u2026", ["Segera dilaporkan kepada dokter/perawat penanggung jawab dan didokumentasikan", "Ditunda besok", "Diumumkan ke publik", "Diabaikan", "Diberikan ke keluarga pasien lain"], 0, "Pelaporan nilai kritis."],
+  ["Contoh nilai kritis adalah \u2026", ["Kalium sangat tinggi atau glukosa sangat rendah", "Hb normal", "Trombosit normal", "Suhu ruangan", "Berat badan"], 0, "Nilai yang mengancam nyawa."],
+  ["Reagen kedaluwarsa \u2026", ["Tidak boleh digunakan untuk pemeriksaan pasien", "Boleh bila masih jernih", "Boleh dicampur reagen baru", "Boleh untuk kontrol saja selalu", "Boleh dijual murah"], 0, "Reagen kedaluwarsa tidak valid."],
+  ["Penyimpanan reagen mengikuti \u2026", ["Suhu dan ketentuan pabrikan pada label/kit insert", "Suhu bebas", "Bawah matahari", "Dicampur semua", "Tanpa label"], 0, "Kit insert reagen."],
+  ["Air suling/aquades laboratorium digunakan untuk \u2026", ["Pelarut dan pencucian sesuai kebutuhan mutu air", "Minum petugas", "Mengganti serum", "Mengencerkan spesimen bebas", "Membersihkan lantai saja"], 0, "Mutu air laboratorium."],
+  ["Sentrifugasi darah bertujuan \u2026", ["Memisahkan serum/plasma dari sel darah", "Menghancurkan sel", "Memanaskan spesimen", "Mencampur reagen", "Mengeringkan spesimen"], 0, "Sentrifus."],
+  ["Kecepatan dan waktu sentrifugasi mengikuti \u2026", ["Prosedur pemeriksaan dan ketentuan tabung/alat", "Perkiraan bebas", "Keinginan petugas", "Semakin lama selalu baik", "Tanpa penutup"], 0, "Standar sentrifugasi."],
+  ["Mikroskop perlu dirawat dengan \u2026", ["Membersihkan lensa dengan kertas lensa dan menutup setelah digunakan", "Mengelap lensa dengan kain kasar", "Menyentuh lensa dengan jari", "Membiarkan terbuka berdebu", "Menyimpan di tempat lembap"], 0, "Perawatan mikroskop."],
+  ["Perbesaran total mikroskop adalah \u2026", ["Perbesaran lensa okuler dikali lensa objektif", "Okuler ditambah objektif", "Objektif saja", "Okuler saja", "Jarak lensa"], 0, "Perbesaran total."],
+  ["Minyak imersi digunakan pada objektif \u2026", ["100x untuk meningkatkan resolusi", "4x", "10x", "40x selalu", "Tanpa objektif"], 0, "Oil immersion."],
+  ["Pewarnaan Gram membedakan bakteri berdasarkan \u2026", ["Struktur dinding sel: Gram positif ungu, Gram negatif merah", "Ukuran saja", "Bentuk saja", "Motilitas", "Spora saja"], 0, "Gram stain."],
+  ["Pewarnaan Ziehl-Neelsen digunakan untuk \u2026", ["Bakteri tahan asam seperti Mycobacterium tuberculosis", "Jamur saja", "Virus", "Parasit darah", "Sel darah"], 0, "BTA stain."],
+  ["Kultur darah diambil sebelum \u2026", ["Pemberian antibiotik bila memungkinkan, dengan teknik aseptik", "Setelah antibiotik seminggu", "Tanpa antisepsis kulit", "Dari infus lama selalu", "Tanpa label"], 0, "Blood culture aseptik."],
+  ["Antibiogram bertujuan \u2026", ["Menentukan kepekaan bakteri terhadap antibiotik", "Menghitung sel darah", "Menentukan golongan darah", "Mengukur gula", "Melihat parasit"], 0, "Uji sensitivitas antibiotik."]
+];
+var LAB_KHUSUS = [
+  ["Pemeriksaan darah lengkap meliputi \u2026", ["Hb, hematokrit, eritrosit, leukosit, trombosit, dan indeks eritrosit", "Gula darah saja", "Fungsi hati saja", "Urinalisis", "Kultur darah"], 0, "Complete blood count."],
+  ["Hemoglobin normal laki-laki dewasa sekitar \u2026", ["13\u201317 g/dL", "10\u201312 g/dL", "17\u201320 g/dL", "8\u201310 g/dL", "20\u201322 g/dL"], 0, "Hb laki-laki."],
+  ["Hemoglobin normal perempuan dewasa sekitar \u2026", ["12\u201316 g/dL", "10\u201312 g/dL", "16\u201318 g/dL", "8\u201310 g/dL", "18\u201320 g/dL"], 0, "Hb perempuan."],
+  ["Hematokrit adalah \u2026", ["Persentase volume eritrosit dalam darah", "Jumlah leukosit", "Kadar hemoglobin saja", "Jumlah trombosit", "Kecepatan endap darah"], 0, "PCV/hematokrit."],
+  ["MCV menunjukkan \u2026", ["Volume rata-rata eritrosit", "Kadar Hb per eritrosit", "Jumlah eritrosit", "Lebar distribusi eritrosit", "Jumlah retikulosit"], 0, "Mean corpuscular volume."],
+  ["MCV rendah menunjukkan anemia \u2026", ["Mikrositik, misalnya defisiensi besi", "Makrositik", "Normositik selalu", "Hemolitik selalu", "Aplastik selalu"], 0, "Mikrositik."],
+  ["MCV tinggi menunjukkan anemia \u2026", ["Makrositik, misalnya defisiensi B12/folat", "Mikrositik", "Defisiensi besi", "Talasemia saja", "Perdarahan akut saja"], 0, "Makrositik."],
+  ["Leukosit normal dewasa sekitar \u2026", ["4.000\u201311.000/\xB5L", "1.000\u20132.000/\xB5L", "15.000\u201320.000/\xB5L", "50.000/\xB5L", "100.000/\xB5L"], 0, "WBC normal."],
+  ["Leukositosis dengan neutrofilia mengarah pada \u2026", ["Infeksi bakterial akut", "Infeksi virus saja selalu", "Alergi saja", "Parasit saja", "Anemia"], 0, "Neutrofilia infeksi bakteri."],
+  ["Eosinofilia sering ditemukan pada \u2026", ["Infeksi parasit cacing dan alergi", "Infeksi bakteri akut", "Perdarahan", "Dehidrasi", "Kanker saja"], 0, "Eosinofil."],
+  ["Trombosit normal sekitar \u2026", ["150.000\u2013400.000/\xB5L", "50.000\u2013100.000/\xB5L", "500.000\u2013800.000/\xB5L", "10.000\u201350.000/\xB5L", "1.000.000/\xB5L"], 0, "Platelet normal."],
+  ["Risiko utama trombositopenia adalah \u2026", ["Perdarahan", "Pembekuan berlebihan saja", "Infeksi", "Anemia saja", "Sesak"], 0, "Trombosit rendah."],
+  ["LED (laju endap darah) meningkat pada \u2026", ["Peradangan dan infeksi", "Kesehatan sempurna selalu", "Dehidrasi saja", "Polisitemia saja", "Anemia sel sabit saja"], 0, "ESR penanda inflamasi nonspesifik."],
+  ["PT dan APTT menilai \u2026", ["Jalur pembekuan darah ekstrinsik dan intrinsik", "Fungsi hati saja", "Jumlah trombosit saja", "Fungsi ginjal", "Gula darah"], 0, "Koagulasi."],
+  ["INR digunakan untuk memantau terapi \u2026", ["Warfarin", "Heparin saja", "Aspirin saja", "Insulin", "Antibiotik"], 0, "INR warfarin."],
+  ["Golongan darah ABO ditentukan oleh \u2026", ["Antigen A dan B pada eritrosit", "Antibodi saja", "Faktor Rh saja", "Hemoglobin", "Trombosit"], 0, "Sistem ABO."],
+  ["Rhesus positif berarti eritrosit memiliki antigen \u2026", ["D", "A", "B", "AB", "O"], 0, "Antigen D Rh."],
+  ["Crossmatch sebelum transfusi bertujuan \u2026", ["Memastikan kecocokan darah donor dan resipien", "Menentukan golongan darah saja", "Menghitung Hb", "Memeriksa infeksi saja", "Menentukan harga darah"], 0, "Uji cocok serasi."],
+  ["Urinalisis meliputi pemeriksaan \u2026", ["Fisik, kimia, dan mikroskopik urin", "Darah saja", "Feses saja", "Dahak", "Cairan otak"], 0, "Urinalisis lengkap."],
+  ["Proteinuria dapat menunjukkan \u2026", ["Gangguan ginjal atau preeklamsia pada kehamilan", "Infeksi saluran kemih saja selalu", "Diabetes saja", "Dehidrasi saja", "Normal selalu"], 0, "Protein urin."],
+  ["Glukosuria ditemukan pada \u2026", ["Diabetes melitus tidak terkontrol", "Anemia", "Infeksi paru", "Gagal jantung saja", "Hipotiroid"], 0, "Glukosa urin."],
+  ["Nitrit urin positif mengarah pada \u2026", ["Infeksi saluran kemih oleh bakteri penghasil nitrit", "Batu ginjal saja", "Diabetes saja", "Gagal ginjal saja", "Kehamilan"], 0, "Nitrit ISK."],
+  ["Sedimen urin dengan eritrosit banyak menunjukkan \u2026", ["Hematuria", "Proteinuria saja", "Glukosuria", "Ketonuria", "Bilirubinuria"], 0, "Sel darah merah urin."],
+  ["Pemeriksaan feses lengkap menilai \u2026", ["Konsistensi, darah, lendir, telur cacing, dan parasit", "Gula darah", "Fungsi hati", "Bakteri darah", "Sel darah putih saja"], 0, "Feses rutin."],
+  ["Darah samar feses (FOBT) untuk skrining \u2026", ["Perdarahan saluran cerna/kanker kolorektal", "Anemia saja", "Infeksi usus saja", "Wasir saja", "Diare"], 0, "Fecal occult blood."],
+  ["Kimia darah: ureum dan kreatinin menilai \u2026", ["Fungsi ginjal", "Fungsi hati", "Gula darah", "Lemak darah", "Elektrolit saja"], 0, "Fungsi ginjal."],
+  ["SGOT/AST dan SGPT/ALT meningkat pada \u2026", ["Kerusakan sel hati", "Gagal ginjal saja", "Anemia", "Infeksi saluran kemih", "Diabetes saja"], 0, "Enzim hati."],
+  ["Bilirubin meningkat menyebabkan \u2026", ["Ikterus/kuning", "Pucat", "Sianosis", "Ruam", "Edema saja"], 0, "Hiperbilirubinemia."],
+  ["Kolesterol total, LDL, HDL, trigliserida adalah profil \u2026", ["Lipid darah", "Fungsi ginjal", "Fungsi hati", "Koagulasi", "Elektrolit"], 0, "Profil lipid."],
+  ["HbA1c mencerminkan rata-rata gula darah selama \u2026", ["2\u20133 bulan terakhir", "1 hari", "1 minggu", "1 tahun", "1 jam"], 0, "HbA1c."],
+  ["Elektrolit utama yang diperiksa adalah \u2026", ["Natrium, kalium, klorida", "Kalsium saja", "Besi saja", "Fosfor saja", "Magnesium saja"], 0, "Elektrolit serum."],
+  ["Kalium sangat tinggi berbahaya karena dapat menyebabkan \u2026", ["Aritmia jantung fatal", "Anemia", "Sesak saja", "Kejang saja", "Demam"], 0, "Hiperkalemia."],
+  ["Gas darah arteri menilai \u2026", ["pH, pO2, pCO2, dan bikarbonat", "Gula darah", "Hb saja", "Elektrolit saja", "Fungsi hati"], 0, "Analisis gas darah."],
+  ["pH darah normal \u2026", ["7,35\u20137,45", "7,0\u20137,2", "7,5\u20137,7", "6,8\u20137,0", "8,0\u20138,2"], 0, "pH darah."],
+  ["Cairan serebrospinal normal tampak \u2026", ["Jernih seperti air", "Keruh purulen", "Merah darah", "Kuning pekat", "Berbusa"], 0, "LCS normal jernih."],
+  ["LCS keruh dengan neutrofil dominan mengarah \u2026", ["Meningitis bakterial", "Meningitis virus", "Perdarahan subaraknoid saja", "Normal", "Migrain"], 0, "Meningitis bakteri."],
+  ["Pemeriksaan imunologi dasar contohnya \u2026", ["HBsAg, anti-HIV, VDRL/TPHA, Widal", "Darah lengkap", "Urinalisis", "Feses", "Gas darah"], 0, "Serologi/imunologi."],
+  ["HBsAg positif menunjukkan \u2026", ["Infeksi virus hepatitis B", "Kekebalan hepatitis B", "Hepatitis A", "Hepatitis C", "Sirosis saja"], 0, "HBsAg."],
+  ["Anti-HBs positif umumnya menunjukkan \u2026", ["Kekebalan terhadap hepatitis B", "Infeksi akut selalu", "Hepatitis C", "Gagal hati", "Tidak bermakna"], 0, "Anti-HBs protektif."],
+  ["Tes HIV skrining reaktif harus \u2026", ["Dikonfirmasi sesuai algoritma pemeriksaan HIV nasional", "Langsung diumumkan ke publik", "Diabaikan", "Diulang dengan tes yang sama saja tanpa algoritma", "Diberikan ke keluarga"], 0, "Algoritma HIV."],
+  ["VDRL dan TPHA digunakan untuk skrining/konfirmasi \u2026", ["Sifilis", "HIV", "Hepatitis B", "Tifoid", "Malaria"], 0, "Serologi sifilis."],
+  ["Pemeriksaan mikroskopik BTA dahak untuk diagnosis \u2026", ["Tuberkulosis paru", "Pneumonia saja", "Asma", "Bronkitis", "Kanker paru saja"], 0, "BTA TB."],
+  ["Tes cepat molekuler TB (GeneXpert) mendeteksi \u2026", ["DNA Mycobacterium tuberculosis dan resistensi rifampisin", "Antibodi TB saja", "Virus influenza", "Jamur paru", "Sel kanker"], 0, "TCM TB."],
+  ["Pemeriksaan malaria mikroskopik menggunakan \u2026", ["Sediaan darah tebal dan tipis dengan pewarnaan Giemsa", "Urin", "Dahak", "Feses", "Serum saja"], 0, "Apusan darah malaria."],
+  ["Plasmodium falciparum dapat menyebabkan malaria \u2026", ["Berat dengan komplikasi organ", "Ringan selalu", "Tanpa demam", "Hanya ruam", "Hanya diare"], 0, "Falciparum berat."],
+  ["Telur cacing Ascaris ditemukan pada pemeriksaan \u2026", ["Feses", "Urin", "Darah", "Dahak", "LCS"], 0, "Helmintologi feses."],
+  ["Entamoeba histolytica menyebabkan \u2026", ["Disentri ameba", "Diare berair saja selalu", "Demam tifoid", "Kolera", "Hepatitis"], 0, "Amebiasis."],
+  ["Pemeriksaan mikologi KOH digunakan untuk melihat \u2026", ["Hifa/spora jamur pada kulit, kuku, rambut", "Bakteri Gram", "Parasit darah", "Sel darah", "Telur cacing"], 0, "KOH jamur."],
+  ["Sito-histoteknologi berkaitan dengan \u2026", ["Pembuatan dan pewarnaan sediaan sitologi serta jaringan histopatologi", "Pemeriksaan darah saja", "Kultur bakteri saja", "Kimia darah", "Urinalisis"], 0, "Histoteknik."],
+  ["Diagnostik molekuler PCR bekerja dengan \u2026", ["Mengamplifikasi DNA/RNA target untuk dideteksi", "Menghitung sel", "Mewarnai jaringan", "Mengukur enzim saja", "Mengultur bakteri"], 0, "PCR."]
+];
+var LAB_FREE = [
+  ["Fase pra-analitik meliputi \u2026", ["Pengambilan dan penanganan spesimen", "Pembacaan hasil", "Pelaporan", "Kalibrasi saja", "Arsip"], 0, "Pra-analitik."],
+  ["EDTA untuk pemeriksaan \u2026", ["Darah lengkap", "Koagulasi", "Kultur", "Gula saja", "Urin"], 0, "Hematologi."],
+  ["Sitrat untuk pemeriksaan \u2026", ["Koagulasi", "Darah lengkap", "Kultur", "Urin", "Feses"], 0, "PT/APTT."],
+  ["Hemolisis meningkatkan palsu \u2026", ["Kalium", "Glukosa", "Trombosit", "Hb saja", "Semua normal"], 0, "Kalium."],
+  ["IQC bertujuan memantau \u2026", ["Ketepatan pemeriksaan harian", "Tarif", "Jadwal", "Promosi", "Arsip"], 0, "Kontrol mutu internal."],
+  ["Grafik Levey-Jennings untuk \u2026", ["Kontrol mutu", "Anatomi", "Biaya", "Jadwal", "Pasien"], 0, "QC chart."],
+  ["Nilai kritis harus \u2026", ["Segera dilaporkan dan didokumentasikan", "Ditunda", "Diumumkan publik", "Diabaikan", "Ke keluarga lain"], 0, "Nilai kritis."],
+  ["Warna kantong untuk limbah infeksius adalah \u2026", ["Kuning", "Hitam", "Merah", "Biru", "Hijau"], 0, "Kuning."],
+  ["Hb laki-laki normal \u2026", ["13\u201317 g/dL", "10\u201312", "17\u201320", "8\u201310", "20\u201322"], 0, "13\u201317."],
+  ["Trombosit normal \u2026", ["150\u2013400 ribu/\xB5L", "50\u2013100 ribu", "500\u2013800 ribu", "10\u201350 ribu", "1 juta"], 0, "150\u2013400 ribu."],
+  ["MCV rendah anemia \u2026", ["Mikrositik", "Makrositik", "Normositik selalu", "Hemolitik selalu", "Aplastik"], 0, "Mikrositik."],
+  ["Ureum kreatinin menilai \u2026", ["Ginjal", "Hati", "Gula", "Lemak", "Koagulasi"], 0, "Fungsi ginjal."],
+  ["SGOT SGPT meningkat pada kerusakan \u2026", ["Hati", "Ginjal saja", "Paru", "Tulang", "Kulit"], 0, "Enzim hati."],
+  ["HbA1c mencerminkan gula \u2026", ["2\u20133 bulan", "1 hari", "1 minggu", "1 tahun", "1 jam"], 0, "2\u20133 bulan."],
+  ["Rentang pH darah normal adalah \u2026", ["7,35\u20137,45", "7,0\u20137,2", "7,5\u20137,7", "6,8\u20137,0", "8,0\u20138,2"], 0, "7,35\u20137,45."],
+  ["HBsAg positif berarti infeksi \u2026", ["Hepatitis B", "Hepatitis A", "Hepatitis C", "HIV", "Sifilis"], 0, "HBV."],
+  ["BTA dahak untuk \u2026", ["Tuberkulosis", "Asma", "Bronkitis", "Kanker saja", "Pneumonia saja"], 0, "TB."],
+  ["Malaria diperiksa dengan apusan darah pewarnaan \u2026", ["Giemsa", "Gram", "Ziehl-Neelsen", "KOH", "HE"], 0, "Giemsa."],
+  ["PCR mengamplifikasi \u2026", ["DNA/RNA target", "Sel darah", "Jaringan", "Enzim saja", "Bakteri kultur"], 0, "Molekuler."],
+  ["Proteinuria pada hamil dapat menunjukkan \u2026", ["Preeklamsia", "Normal selalu", "Diabetes saja", "Dehidrasi saja", "Infeksi saja selalu"], 0, "Preeklamsia."],
+  ["INR memantau terapi \u2026", ["Warfarin", "Heparin saja", "Aspirin", "Insulin", "Antibiotik"], 0, "Warfarin."],
+  ["Golongan darah ditentukan antigen \u2026", ["A dan B eritrosit", "Rh saja", "Antibodi saja", "Hb", "Trombosit"], 0, "ABO."],
+  ["Memipet dengan mulut \u2026", ["Dilarang", "Dianjurkan", "Boleh cepat", "Boleh urin", "Boleh darah"], 0, "Dilarang."],
+  ["Reagen yang sudah melewati tanggal kedaluwarsa \u2026", ["Tidak boleh dipakai pasien", "Boleh jernih", "Dicampur baru", "Dijual murah", "Untuk kontrol selalu"], 0, "Tidak valid."]
+];
+var ANESTESI_UMUM = [
+  ["Etik dan legal penata anestesi menuntut bekerja \u2026", ["Sesuai kewenangan, standar profesi, dan di bawah tanggung jawab dokter anestesi", "Mandiri tanpa dokter selalu", "Tanpa dokumentasi", "Di luar kompetensi", "Berdasarkan permintaan keluarga"], 0, "Kewenangan penata anestesi."],
+  ["Keselamatan pasien di kamar operasi meliputi \u2026", ["Identifikasi pasien, surgical safety checklist, dan pemantauan tanda vital", "Tanpa checklist", "Identifikasi nomor kamar", "Mengabaikan alergi", "Tanpa pemantauan"], 0, "Keselamatan perioperatif."],
+  ["Sign in dilakukan \u2026", ["Sebelum induksi anestesi", "Setelah operasi selesai", "Saat pasien pulang", "Sebelum pasien masuk RS", "Setelah insisi"], 0, "Checklist WHO sign in."],
+  ["Time out dilakukan \u2026", ["Sebelum insisi, verifikasi pasien lokasi prosedur", "Setelah operasi", "Sebelum induksi saja", "Saat pendaftaran", "Setelah pasien sadar"], 0, "Time out."],
+  ["Sign out dilakukan \u2026", ["Sebelum pasien meninggalkan kamar operasi, hitung kasa/alat dan spesimen", "Sebelum induksi", "Sebelum insisi", "Saat masuk RS", "Di ruang pemulihan saja"], 0, "Sign out."],
+  ["Informed consent anestesi mencakup penjelasan \u2026", ["Teknik anestesi, risiko, manfaat, dan alternatif", "Biaya saja", "Nama dokter saja", "Jadwal operasi saja", "Tanpa risiko"], 0, "Persetujuan anestesi."],
+  ["Pengembangan diri penata anestesi meliputi \u2026", ["Pendidikan berkelanjutan dan mengikuti perkembangan ilmu anestesi", "Berhenti belajar", "Hanya pengalaman", "Menolak pelatihan", "Belajar tanpa sumber"], 0, "Profesionalisme berkelanjutan."],
+  ["Komunikasi efektif di kamar operasi menggunakan \u2026", ["Closed-loop communication: perintah diulang dan dikonfirmasi", "Berteriak", "Isyarat tanpa konfirmasi", "Mengabaikan perintah", "Berbicara sendiri"], 0, "Komunikasi tertutup."],
+  ["SBAR digunakan untuk \u2026", ["Serah terima pasien secara terstruktur", "Menentukan dosis obat", "Menghitung biaya", "Menjadwal operasi", "Memesan alat"], 0, "SBAR handover."],
+  ["Landasan biomedik anestesi meliputi fisiologi \u2026", ["Pernapasan, kardiovaskular, saraf, dan farmakologi obat anestesi", "Pencernaan saja", "Kulit saja", "Tulang saja", "Mata saja"], 0, "Biomedik anestesi."],
+  ["Jalan napas atas terdiri atas \u2026", ["Hidung, mulut, faring, dan laring", "Trakea dan bronkus saja", "Alveolus saja", "Diafragma", "Pleura"], 0, "Anatomi jalan napas."],
+  ["Otot pernapasan utama adalah \u2026", ["Diafragma", "Otot perut saja", "Otot leher saja", "Interkostal saja tanpa diafragma", "Otot lengan"], 0, "Diafragma."],
+  ["Pertukaran gas terjadi di \u2026", ["Alveolus", "Bronkus besar", "Trakea", "Faring", "Hidung"], 0, "Alveolus."],
+  ["Saturasi oksigen normal \u2026", ["95\u2013100%", "85\u201390%", "75\u201380%", "Di bawah 90% normal", "Harus 100% selalu"], 0, "SpO2 normal."],
+  ["Kapnografi mengukur \u2026", ["CO2 akhir ekspirasi (EtCO2)", "Oksigen darah saja", "Tekanan darah", "Suhu", "Gula darah"], 0, "EtCO2."],
+  ["EtCO2 normal sekitar \u2026", ["35\u201345 mmHg", "10\u201320 mmHg", "50\u201360 mmHg", "70\u201380 mmHg", "0 mmHg"], 0, "EtCO2 normal."],
+  ["Tekanan darah dipengaruhi oleh \u2026", ["Curah jantung dan resistensi vaskular sistemik", "Suhu saja", "Berat badan saja", "Usia saja", "Golongan darah"], 0, "TD = CO x SVR."],
+  ["Tanda klinis syok hipovolemik antara lain \u2026", ["Takikardia, hipotensi, akral dingin", "Hipertensi bradikardia", "Akral hangat nadi kuat", "Demam ruam", "Sesak mengi saja"], 0, "Syok hipovolemik."],
+  ["Obat anestesi inhalasi contohnya \u2026", ["Sevofluran dan isofluran", "Propofol", "Ketamin", "Midazolam", "Fentanil"], 0, "Agen volatil."],
+  ["Obat anestesi intravena contohnya \u2026", ["Propofol, ketamin, etomidat", "Sevofluran", "Isofluran", "Desfluran", "Nitrous oxide"], 0, "Agen IV."],
+  ["Opioid yang umum dalam anestesi adalah \u2026", ["Fentanil dan morfin", "Propofol", "Rokuronium", "Atropin", "Ondansetron"], 0, "Opioid analgesik."],
+  ["Pelumpuh otot (muscle relaxant) contohnya \u2026", ["Rokuronium dan atrakurium", "Propofol", "Fentanil", "Midazolam", "Sevofluran"], 0, "Neuromuscular blocker."],
+  ["Suksinilkolin adalah pelumpuh otot \u2026", ["Depolarisasi kerja singkat", "Nondepolarisasi lama", "Anestesi inhalasi", "Opioid", "Benzodiazepin"], 0, "Suksinilkolin."],
+  ["Antagonis pelumpuh otot nondepolarisasi adalah \u2026", ["Neostigmin dengan atropin/glikopirolat atau sugammadeks", "Nalokson", "Flumazenil", "Vitamin K", "Protamin"], 0, "Reversal NMB."],
+  ["Antagonis opioid adalah \u2026", ["Nalokson", "Flumazenil", "Neostigmin", "Atropin saja", "Sugammadeks"], 0, "Nalokson."],
+  ["Antagonis benzodiazepin adalah \u2026", ["Flumazenil", "Nalokson", "Neostigmin", "Protamin", "Vitamin K"], 0, "Flumazenil."],
+  ["Anestesi spinal dilakukan dengan menyuntikkan anestesi lokal ke ruang \u2026", ["Subaraknoid", "Epidural", "Intravena", "Otot", "Sendi"], 0, "Spinal/subaraknoid."],
+  ["Anestesi epidural menyuntikkan obat ke ruang \u2026", ["Epidural di luar dura", "Subaraknoid", "Intravaskular", "Intraoseus", "Subkutan saja"], 0, "Epidural."],
+  ["Komplikasi anestesi spinal antara lain \u2026", ["Hipotensi dan nyeri kepala pasca pungsi dura", "Hipertensi selalu", "Demam selalu", "Kejang selalu", "Buta"], 0, "Komplikasi spinal."],
+  ["Mesin anestesi berfungsi \u2026", ["Mengalirkan gas medis dan uap anestesi inhalasi secara terkontrol", "Mengukur gula darah", "Memompa darah", "Mendinginkan ruangan", "Merekam EKG saja"], 0, "Mesin anestesi."],
+  ["Vaporizer berfungsi \u2026", ["Mengubah anestesi cair volatil menjadi uap dengan konsentrasi terukur", "Menghasilkan oksigen", "Menyerap CO2", "Mengukur tekanan darah", "Memventilasi paru"], 0, "Vaporizer."],
+  ["Soda lime pada sirkuit anestesi berfungsi \u2026", ["Menyerap karbon dioksida", "Menghasilkan oksigen", "Memanaskan gas", "Menyaring bakteri saja", "Mengukur EtCO2"], 0, "CO2 absorber."],
+  ["Soda lime yang jenuh ditandai \u2026", ["Perubahan warna indikator dan EtCO2 inspirasi meningkat", "Warna tetap", "Gas berbau wangi", "Tekanan menurun", "Suhu dingin"], 0, "Absorber jenuh."],
+  ["Oksigen medis dalam tabung berwarna \u2026", ["Hijau atau putih sesuai standar setempat, periksa label", "Merah", "Biru tua selalu", "Kuning", "Hitam"], 0, "Identifikasi gas dari label tabung."],
+  ["Nitrous oxide (N2O) adalah gas \u2026", ["Anestesi inhalasi lemah dengan efek analgesik", "Oksigen", "Udara tekan saja", "Karbon dioksida", "Helium"], 0, "N2O."],
+  ["Hipoksia difusi setelah N2O dicegah dengan \u2026", ["Memberi oksigen 100% beberapa menit setelah N2O dihentikan", "Menghentikan oksigen", "Memberi udara saja", "Menambah N2O", "Membangunkan paksa"], 0, "Diffusion hypoxia."],
+  ["Laringoskop digunakan untuk \u2026", ["Visualisasi glotis saat intubasi endotrakeal", "Mengukur tekanan darah", "Memventilasi", "Mengisap sekret saja", "Memasang infus"], 0, "Laringoskopi."],
+  ["Pipa endotrakeal (ETT) dipasang ke \u2026", ["Trakea melalui mulut/hidung", "Esofagus", "Bronkus kanan selalu", "Faring saja", "Lambung"], 0, "Intubasi trakea."],
+  ["Konfirmasi posisi ETT yang paling andal adalah \u2026", ["Kapnografi gelombang CO2 berkelanjutan", "Suara napas saja", "Kabut pada pipa saja", "Gerakan dada saja", "Saturasi saja"], 0, "EtCO2 konfirmasi ETT."],
+  ["Laryngeal mask airway (LMA) dipasang di \u2026", ["Hipofaring di atas glotis", "Trakea", "Esofagus", "Bronkus", "Hidung"], 0, "Supraglottic airway."],
+  ["Guedel airway (oropharyngeal) digunakan untuk \u2026", ["Menjaga jalan napas pasien tidak sadar agar lidah tidak menyumbat", "Intubasi trakea", "Memberi obat", "Mengisap sekret", "Ventilasi jangka panjang"], 0, "OPA."],
+  ["Suction digunakan untuk \u2026", ["Mengisap sekret/darah dari jalan napas", "Memberi oksigen", "Mengukur EtCO2", "Memasang ETT", "Menilai kesadaran"], 0, "Pengisapan jalan napas."],
+  ["Preoksigenasi sebelum induksi bertujuan \u2026", ["Mengisi cadangan oksigen paru dan mencegah hipoksemia saat apnea", "Menidurkan pasien", "Menurunkan tekanan darah", "Menghilangkan nyeri", "Mengganti ventilasi"], 0, "Preoksigenasi."],
+  ["Puasa sebelum anestesi umum bertujuan mencegah \u2026", ["Aspirasi isi lambung", "Hipoglikemia", "Hipotensi", "Demam", "Nyeri"], 0, "Puasa preoperatif."],
+  ["Lama puasa makanan padat sebelum anestesi elektif umumnya \u2026", ["6\u20138 jam", "1 jam", "30 menit", "24 jam", "Tidak perlu"], 0, "Puasa padat 6\u20138 jam."],
+  ["Cairan jernih boleh diminum sampai \u2026", ["2 jam sebelum anestesi elektif sesuai pedoman", "30 menit sebelum", "Saat induksi", "12 jam sebelum saja", "Tidak boleh sama sekali"], 0, "Clear fluid 2 jam."],
+  ["Klasifikasi ASA menilai \u2026", ["Status fisik pasien sebelum anestesi", "Risiko perdarahan saja", "Jenis operasi", "Lama operasi", "Biaya anestesi"], 0, "ASA physical status."],
+  ["ASA I adalah pasien \u2026", ["Sehat normal tanpa penyakit sistemik", "Penyakit sistemik berat", "Hampir meninggal", "Mati batang otak donor", "Penyakit ringan"], 0, "ASA I."],
+  ["Monitor standar anestesi meliputi \u2026", ["EKG, tekanan darah, pulse oximetry, kapnografi, dan suhu bila terindikasi", "Hanya tensi", "Hanya nadi", "Hanya saturasi", "Tanpa monitor"], 0, "Monitoring standar."],
+  ["Dokumentasi anestesi meliputi \u2026", ["Obat, dosis, tanda vital, kejadian, dan tindakan selama anestesi", "Biaya saja", "Nama keluarga", "Menu makanan", "Jadwal dinas"], 0, "Rekam anestesi."]
+];
+var ANESTESI_KHUSUS = [
+  ["Asuhan pra-anestesi meliputi \u2026", ["Kunjungan pra-anestesi, penilaian jalan napas, puasa, dan persiapan alat obat", "Hanya memasang infus", "Hanya memberi obat tidur", "Tanpa penilaian", "Menentukan tarif"], 0, "Pra-anestesi."],
+  ["Penilaian jalan napas sulit antara lain dengan \u2026", ["Mallampati, jarak tiromental, dan mobilitas leher", "Tekanan darah saja", "Berat badan saja", "Golongan darah", "Suhu tubuh"], 0, "Airway assessment."],
+  ["Mallampati kelas IV menunjukkan \u2026", ["Hanya palatum durum terlihat, jalan napas berpotensi sulit", "Seluruh uvula terlihat", "Jalan napas mudah selalu", "Tidak ada gigi", "Leher sangat lentur"], 0, "Mallampati IV."],
+  ["Persiapan alat anestesi sebelum induksi meliputi pemeriksaan \u2026", ["Mesin anestesi, oksigen, suction, alat jalan napas, monitor, dan obat emergensi", "Hanya meja operasi", "Hanya lampu", "Hanya kursi", "Tanpa pemeriksaan"], 0, "Machine check."],
+  ["Obat emergensi yang harus siap di kamar operasi antara lain \u2026", ["Adrenalin, atropin, efedrin/fenilefrin", "Vitamin", "Antibiotik oral", "Obat batuk", "Antasida saja"], 0, "Obat emergensi anestesi."],
+  ["Induksi anestesi umum adalah fase \u2026", ["Dari pasien sadar sampai tidak sadar dan jalan napas diamankan", "Pemeliharaan anestesi", "Pemulihan sadar", "Pra-anestesi", "Pascabedah"], 0, "Induksi."],
+  ["Pemeliharaan anestesi bertujuan \u2026", ["Menjaga kedalaman anestesi, analgesia, relaksasi, dan stabilitas hemodinamik", "Membangunkan pasien", "Menghentikan monitor", "Menambah nyeri", "Mengurangi oksigen"], 0, "Maintenance."],
+  ["Emergence adalah fase \u2026", ["Pemulihan kesadaran setelah anestesi dihentikan", "Induksi", "Pra-anestesi", "Insisi", "Penjahitan saja"], 0, "Emergence."],
+  ["Ekstubasi dilakukan bila pasien \u2026", ["Sadar, bernapas adekuat, refleks jalan napas kembali, dan hemodinamik stabil", "Masih lumpuh penuh", "Tidak bernapas", "Hipotensi berat", "Belum sadar sama sekali"], 0, "Kriteria ekstubasi."],
+  ["Laringospasme ditandai \u2026", ["Stridor, sulit ventilasi, desaturasi akibat penutupan glotis", "Mengi saja", "Batuk produktif", "Demam", "Ruam"], 0, "Laringospasme."],
+  ["Penanganan awal laringospasme adalah \u2026", ["Oksigen 100%, CPAP dengan bag-mask, jauhkan rangsang, obat sesuai dokter anestesi", "Cabut ETT paksa", "Beri minum", "Tinggalkan pasien", "Turunkan oksigen"], 0, "Tatalaksana laringospasme."],
+  ["Bronkospasme ditandai \u2026", ["Mengi, ekspirasi memanjang, tekanan jalan napas meningkat", "Stridor inspirasi saja", "Demam", "Ruam gatal saja", "Bradikardia saja"], 0, "Bronkospasme."],
+  ["Aspirasi isi lambung dicegah dengan \u2026", ["Puasa, induksi cepat urutan (RSI) pada risiko tinggi, dan posisi sesuai", "Memberi makan sebelum induksi", "Tanpa suction", "Ekstubasi saat dalam", "Menekan perut"], 0, "Pencegahan aspirasi."],
+  ["Rapid sequence induction digunakan pada pasien \u2026", ["Risiko aspirasi tinggi, misalnya lambung penuh/ileus", "Sehat puasa cukup selalu", "Anak sehat", "Operasi mata lokal", "Pasien sadar penuh tanpa risiko"], 0, "RSI."],
+  ["Hipotensi setelah induksi/spinal ditangani dengan \u2026", ["Cairan, vasopresor, posisi, dan evaluasi penyebab sesuai dokter anestesi", "Diuretik", "Menurunkan oksigen", "Menambah anestesi dalam", "Mengabaikan"], 0, "Hipotensi perioperatif."],
+  ["Hipertensi intraoperatif dapat disebabkan \u2026", ["Anestesi dangkal, nyeri, hipoksia, hiperkapnia", "Anestesi terlalu dalam selalu", "Hipovolemia saja", "Bradikardia saja", "Hipotermia saja"], 0, "Penyebab hipertensi intraop."],
+  ["Bradikardia intraoperatif ditangani antara lain dengan \u2026", ["Atropin dan mengatasi penyebab seperti hipoksia/vagal", "Beta blocker", "Diuretik", "Menambah opioid", "Mengabaikan"], 0, "Bradikardia."],
+  ["Hipertermia maligna dipicu oleh \u2026", ["Anestesi volatil dan suksinilkolin pada individu rentan", "Propofol", "Oksigen", "Antibiotik", "Cairan kristaloid"], 0, "Malignant hyperthermia."],
+  ["Tanda hipertermia maligna antara lain \u2026", ["EtCO2 meningkat cepat, kekakuan otot, takikardia, suhu naik", "Suhu turun", "Bradikardia saja", "Ruam saja", "Hipotensi saja"], 0, "MH."],
+  ["Obat spesifik hipertermia maligna adalah \u2026", ["Dantrolen", "Nalokson", "Flumazenil", "Atropin", "Adrenalin saja"], 0, "Dantrolen."],
+  ["Anafilaksis intraoperatif ditandai \u2026", ["Hipotensi, bronkospasme, ruam/angioedema", "Hipertensi", "Demam saja", "Nyeri saja", "Bradikardia saja"], 0, "Anafilaksis."],
+  ["Terapi utama anafilaksis adalah \u2026", ["Adrenalin dan menghentikan pencetus serta cairan/oksigen", "Antihistamin oral saja", "Steroid saja", "Antibiotik", "Diuretik"], 0, "Adrenalin."],
+  ["Asuhan pasca-anestesi di ruang pemulihan meliputi pemantauan \u2026", ["Jalan napas, pernapasan, sirkulasi, kesadaran, nyeri, dan mual muntah", "Hanya biaya", "Hanya luka", "Tanpa monitor", "Makanan saja"], 0, "PACU monitoring."],
+  ["Skor Aldrete menilai \u2026", ["Kesiapan pasien keluar ruang pemulihan", "Risiko jatuh saja", "Nyeri saja", "Kesadaran saja tanpa lain", "Biaya"], 0, "Aldrete score."],
+  ["Mual muntah pascaoperasi (PONV) dicegah/diobati dengan \u2026", ["Ondansetron/deksametason sesuai resep dan hidrasi cukup", "Antibiotik", "Diuretik", "Opioid tambahan selalu", "Puasa berkepanjangan tanpa cairan"], 0, "PONV."],
+  ["Nyeri pascaoperasi dinilai dengan \u2026", ["Skala nyeri numerik/visual dan respons pasien", "Perkiraan petugas saja", "Tekanan darah saja", "Suhu saja", "Lama operasi"], 0, "Penilaian nyeri."],
+  ["Analgesia multimodal berarti \u2026", ["Kombinasi beberapa modalitas/obat untuk mengurangi opioid dan efek samping", "Opioid dosis besar saja", "Tanpa analgesik", "Satu obat saja selalu", "Herbal saja"], 0, "Multimodal analgesia."],
+  ["Hipotermia perioperatif dicegah dengan \u2026", ["Penghangat cairan/blanket warmer dan memantau suhu", "Ruangan sangat dingin", "Cairan dingin banyak", "Tanpa selimut", "Kipas angin"], 0, "Normotermia perioperatif."],
+  ["Posisi pasien di meja operasi harus memperhatikan \u2026", ["Perlindungan saraf perifer, mata, dan titik tekan", "Kenyamanan petugas saja", "Tanpa bantalan", "Lengan menggantung bebas", "Mata terbuka tanpa perlindungan"], 0, "Positioning injury prevention."],
+  ["Tatalaksana obat anestesi meliputi prinsip \u2026", ["Benar obat, dosis, rute, waktu, pasien, dan dokumentasi serta label spuit", "Spuit tanpa label", "Menebak dosis", "Berbagi spuit antar pasien", "Tanpa dokumentasi"], 0, "Medication safety anestesi."],
+  ["Spuit obat anestesi wajib diberi label \u2026", ["Nama obat dan konsentrasi", "Warna saja", "Nama petugas saja", "Harga", "Tanpa label bila ingat"], 0, "Label spuit."],
+  ["Gas medis yang umum di kamar operasi adalah \u2026", ["Oksigen, nitrous oxide, dan udara tekan medis", "Karbon dioksida saja", "Helium saja", "Nitrogen cair", "Gas elpiji"], 0, "Medical gases."],
+  ["Pemeriksaan mesin anestesi sebelum digunakan meliputi \u2026", ["Sumber gas, kebocoran sirkuit, vaporizer, ventilator, dan alarm", "Hanya menyalakan monitor", "Tanpa cek oksigen", "Hanya membersihkan meja", "Tanpa suction"], 0, "Anesthesia machine check."],
+  ["Ventilator anestesi berfungsi \u2026", ["Memberi ventilasi mekanik terkontrol selama anestesi", "Mengukur gula", "Memompa darah", "Mendinginkan pasien", "Merekam EKG"], 0, "Ventilator."],
+  ["Mode ventilasi volume control berarti \u2026", ["Volume tidal yang diberikan tetap sesuai setelan", "Tekanan tetap", "Pasien bernapas spontan saja", "Tanpa volume", "Frekuensi bebas"], 0, "VCV."],
+  ["PEEP adalah \u2026", ["Tekanan positif akhir ekspirasi untuk menjaga alveolus tetap terbuka", "Tekanan inspirasi puncak saja", "Volume tidal", "Frekuensi napas", "Konsentrasi oksigen"], 0, "Positive end-expiratory pressure."],
+  ["FiO2 adalah \u2026", ["Fraksi oksigen inspirasi", "Tekanan oksigen darah", "Saturasi oksigen", "Volume tidal", "EtCO2"], 0, "FiO2."],
+  ["Anestesi pada kegawatdaruratan memperhatikan prinsip \u2026", ["ABC, stabilisasi, lambung dianggap penuh, dan persiapan transfusi bila perdarahan", "Tanpa penilaian", "Puasa ditunggu selalu", "Tanpa monitor", "Tanpa akses IV"], 0, "Emergency anesthesia."],
+  ["Akses intravena besar pada trauma/perdarahan bertujuan \u2026", ["Resusitasi cairan dan transfusi cepat", "Memberi obat oral", "Mengukur tekanan darah", "Mengambil sampel saja", "Promosi"], 0, "Large bore IV."],
+  ["Transfusi masif perlu waspada terhadap \u2026", ["Hipotermia, hipokalsemia, hiperkalemia, dan koagulopati", "Hipertensi saja", "Demam saja", "Ruam saja", "Hipoglikemia saja"], 0, "Komplikasi transfusi masif."],
+  ["Anestesi pada bencana: triase bertujuan \u2026", ["Memprioritaskan korban berdasarkan kegawatan dan peluang selamat", "Menolong yang paling dekat saja", "Menolong yang mampu membayar", "Mengabaikan korban berat selalu", "Tanpa penilaian"], 0, "Triage bencana."],
+  ["Kategori triase merah berarti \u2026", ["Gawat darurat, perlu tindakan segera", "Luka ringan", "Meninggal", "Dapat menunggu lama", "Tidak perlu tindakan"], 0, "Triase merah."],
+  ["Kategori triase hijau berarti \u2026", ["Luka ringan, dapat berjalan/menunggu", "Gawat darurat", "Meninggal", "Perlu operasi segera", "Tidak sadar"], 0, "Triase hijau."],
+  ["Kategori triase hitam berarti \u2026", ["Meninggal atau tidak ada tanda kehidupan", "Luka ringan", "Gawat", "Dapat menunggu", "Sehat"], 0, "Triase hitam."],
+  ["Anestesi anak memperhatikan \u2026", ["Dosis berdasarkan berat badan, jalan napas kecil, dan risiko hipotermia", "Dosis dewasa sama", "Tanpa pemantauan suhu", "Puasa sama dewasa selalu", "Alat ukuran dewasa"], 0, "Pediatric anesthesia."],
+  ["Anestesi obstetri memperhatikan \u2026", ["Risiko aspirasi, aortocaval compression, dan keselamatan janin", "Tanpa posisi miring kiri", "Puasa tidak perlu", "Tekanan darah tidak penting", "Janin diabaikan"], 0, "Obstetric anesthesia."],
+  ["Posisi miring kiri pada ibu hamil terlentang bertujuan \u2026", ["Mengurangi penekanan vena cava oleh uterus", "Mempercepat persalinan saja", "Menurunkan nyeri saja", "Mengurangi mual saja", "Memudahkan intubasi saja"], 0, "Left uterine displacement."],
+  ["Anestesi spinal untuk seksio sesarea umumnya dipilih karena \u2026", ["Ibu sadar, jalan napas tidak diinstrumentasi, dan analgesia baik", "Tanpa risiko hipotensi", "Tanpa pemantauan", "Janin tidak terpengaruh sama sekali tanpa kecuali", "Tidak perlu puasa"], 0, "Spinal SC."],
+  ["Blok perifer (regional) bertujuan \u2026", ["Anestesi/analgesia area tubuh tertentu dengan anestesi lokal di sekitar saraf", "Menidurkan seluruh tubuh selalu", "Melumpuhkan jantung", "Menghentikan napas", "Mengganti monitor"], 0, "Peripheral nerve block."],
+  ["Toksisitas anestesi lokal sistemik (LAST) ditandai \u2026", ["Kesemutan mulut, tinitus, kejang, aritmia", "Demam saja", "Ruam saja", "Nyeri saja", "Mual saja"], 0, "LAST."]
+];
+var ANESTESI_FREE = [
+  ["Time out dilakukan sebelum \u2026", ["Insisi", "Induksi saja", "Pulang", "Pendaftaran", "Sadar"], 0, "Sebelum insisi."],
+  ["EtCO2 normal \u2026", ["35\u201345 mmHg", "10\u201320", "50\u201360", "70\u201380", "0"], 0, "35\u201345."],
+  ["Anestesi inhalasi contohnya \u2026", ["Sevofluran", "Propofol", "Ketamin", "Fentanil", "Midazolam"], 0, "Sevofluran."],
+  ["Pelumpuh otot contohnya \u2026", ["Rokuronium", "Propofol", "Fentanil", "Atropin", "Ondansetron"], 0, "Rokuronium."],
+  ["Antagonis opioid \u2026", ["Nalokson", "Flumazenil", "Neostigmin", "Protamin", "Vitamin K"], 0, "Nalokson."],
+  ["Spinal disuntikkan ke ruang \u2026", ["Subaraknoid", "Epidural", "IV", "Otot", "Sendi"], 0, "Subaraknoid."],
+  ["Soda lime menyerap \u2026", ["CO2", "O2", "N2O", "Uap air saja", "Bakteri saja"], 0, "Karbon dioksida."],
+  ["Konfirmasi ETT paling andal \u2026", ["Kapnografi", "Suara saja", "Kabut pipa", "Gerakan dada", "Saturasi saja"], 0, "EtCO2."],
+  ["Puasa padat sebelum anestesi \u2026", ["6\u20138 jam", "1 jam", "30 menit", "24 jam", "Tidak perlu"], 0, "6\u20138 jam."],
+  ["ASA I pasien \u2026", ["Sehat normal", "Sakit berat", "Hampir meninggal", "Donor mati otak", "Sakit ringan"], 0, "Sehat."],
+  ["Mallampati IV jalan napas \u2026", ["Berpotensi sulit", "Mudah selalu", "Normal", "Tanpa gigi", "Leher lentur"], 0, "Sulit."],
+  ["Ekstubasi bila pasien \u2026", ["Sadar dan bernapas adekuat", "Lumpuh penuh", "Tidak bernapas", "Hipotensi berat", "Belum sadar"], 0, "Kriteria ekstubasi."],
+  ["Hipertermia maligna obatnya \u2026", ["Dantrolen", "Nalokson", "Atropin", "Flumazenil", "Adrenalin saja"], 0, "Dantrolen."],
+  ["Anafilaksis terapi utama \u2026", ["Adrenalin", "Antihistamin oral saja", "Steroid saja", "Antibiotik", "Diuretik"], 0, "Adrenalin."],
+  ["Skor Aldrete menilai kesiapan keluar \u2026", ["Ruang pemulihan", "RS saja", "Kamar operasi saja", "ICU saja", "Pendaftaran"], 0, "PACU."],
+  ["PEEP menjaga \u2026", ["Alveolus tetap terbuka", "Tekanan darah", "Suhu", "Gula darah", "Kesadaran"], 0, "Alveolus."],
+  ["Triase merah berarti \u2026", ["Gawat darurat segera", "Luka ringan", "Meninggal", "Menunggu lama", "Sehat"], 0, "Merah."],
+  ["Triase hijau berarti \u2026", ["Luka ringan", "Gawat", "Meninggal", "Operasi segera", "Tidak sadar"], 0, "Hijau."],
+  ["Spuit obat wajib label nama dan \u2026", ["Konsentrasi", "Harga", "Warna saja", "Petugas saja", "Tanpa label"], 0, "Konsentrasi."],
+  ["Preoksigenasi bertujuan mengisi cadangan \u2026", ["Oksigen paru", "Karbon dioksida", "Cairan", "Obat", "Darah"], 0, "Oksigen."],
+  ["LMA dipasang di \u2026", ["Hipofaring di atas glotis", "Trakea", "Esofagus", "Bronkus", "Hidung"], 0, "Supraglotik."],
+  ["Vaporizer mengubah anestesi cair menjadi \u2026", ["Uap terukur", "Oksigen", "CO2", "Cairan IV", "Gas darah"], 0, "Uap volatil."],
+  ["Komunikasi closed-loop berarti perintah \u2026", ["Diulang dan dikonfirmasi", "Diteriakkan", "Diabaikan", "Isyarat saja", "Sendiri"], 0, "Closed loop."],
+  ["Monitor standar anestesi meliputi EKG, tensi, saturasi, dan \u2026", ["Kapnografi", "Gula darah saja", "Berat badan", "Suhu ruangan", "Golongan darah"], 0, "Kapnografi."]
+];
+var ELEKTROMEDIS_UMUM = [
+  ["Regulasi pengelolaan alat elektromedik bertujuan menjamin \u2026", ["Keamanan, mutu, dan manfaat alat kesehatan bagi pasien dan petugas", "Harga alat termurah", "Promosi alat", "Jumlah alat terbanyak", "Tanpa standar"], 0, "Pengelolaan alkes aman bermutu."],
+  ["Alat kesehatan yang beredar di Indonesia harus memiliki \u2026", ["Izin edar dari Kementerian Kesehatan", "Izin promosi saja", "Sertifikat sales", "Tanpa izin", "Izin parkir"], 0, "Izin edar alkes."],
+  ["Kalibrasi alat kesehatan bertujuan \u2026", ["Memastikan hasil pengukuran/pengeluaran alat akurat sesuai standar", "Memperindah alat", "Menghemat listrik saja", "Mempercepat pemeriksaan saja", "Mengganti pemeliharaan"], 0, "Kalibrasi alkes."],
+  ["Pengujian alat kesehatan dilakukan untuk \u2026", ["Memastikan keamanan dan kinerja alat sebelum/selama digunakan", "Menentukan harga jual", "Promosi", "Melatih pasien", "Mengarsip dokumen saja"], 0, "Pengujian alkes."],
+  ["Pemeliharaan alat kesehatan meliputi \u2026", ["Pemeliharaan preventif dan korektif", "Hanya perbaikan saat rusak berat", "Hanya pembersihan ruangan", "Hanya penggantian alat", "Tanpa jadwal"], 0, "Maintenance alkes."],
+  ["Pemeliharaan preventif dilakukan \u2026", ["Terjadwal berkala sebelum alat rusak", "Setelah alat rusak total", "Hanya bila ada keluhan", "Tidak perlu", "Setahun sekali tanpa catatan"], 0, "Preventive maintenance."],
+  ["Pemeliharaan korektif dilakukan \u2026", ["Perbaikan setelah ditemukan kerusakan/ketidaksesuaian", "Terjadwal rutin tanpa kerusakan", "Pembersihan saja", "Penggantian label", "Kalibrasi saja"], 0, "Corrective maintenance."],
+  ["Jabatan fungsional teknisi elektromedis bertugas \u2026", ["Mengelola pelayanan elektromedis: pemeliharaan, perbaikan, pengujian/kalibrasi, pengkajian teknis, instalasi", "Menentukan diagnosis pasien", "Mereseptkan obat", "Mengelola keuangan RS", "Menjadi dokter"], 0, "Tugas elektromedis."],
+  ["Pengembangan karir elektromedis dilakukan melalui \u2026", ["Pendidikan, pelatihan, sertifikasi kompetensi, dan angka kredit jabatan fungsional", "Tanpa belajar", "Promosi jabatan tanpa kompetensi", "Pengalaman saja tanpa dokumen", "Menunggu pensiun"], 0, "Pengembangan profesi."],
+  ["Kode etik elektromedis menuntut \u2026", ["Mengutamakan keselamatan pasien dan kejujuran dalam pengujian alat", "Memalsukan hasil kalibrasi", "Menerima suap vendor", "Mengabaikan alat rusak", "Membuka data pasien"], 0, "Etika profesi elektromedis."],
+  ["Area kompetensi elektromedis meliputi \u2026", ["Teknik elektromedik, manajemen alat, keselamatan, dan mutu pelayanan", "Farmakologi saja", "Bedah saja", "Radiologi saja", "Gizi saja"], 0, "Kompetensi elektromedis."],
+  ["Alur pelayanan elektromedis dimulai dari \u2026", ["Permintaan/keluhan unit pengguna, identifikasi masalah, tindakan, pengujian, dan serah terima", "Langsung membuang alat", "Menagih biaya dulu", "Tanpa dokumentasi", "Menunggu alat rusak total"], 0, "Alur kerja elektromedis."],
+  ["Dokumentasi pemeliharaan alat dicatat dalam \u2026", ["Kartu riwayat alat/logbook dan sistem informasi manajemen alkes", "Buku tamu", "Media sosial", "Tidak perlu dicatat", "Kertas lepas tanpa arsip"], 0, "Riwayat alat."],
+  ["Inventarisasi alat kesehatan bertujuan \u2026", ["Mengetahui jumlah, kondisi, lokasi, dan usia alat untuk perencanaan", "Menjual alat", "Menghitung gaji", "Promosi RS", "Menentukan tarif"], 0, "Inventaris alkes."],
+  ["Label alat kesehatan yang sudah dikalibrasi memuat \u2026", ["Tanggal kalibrasi, tanggal kalibrasi berikutnya, dan hasil laik/tidak laik", "Harga alat", "Nama pasien", "Nama sales", "Tanpa tanggal"], 0, "Stiker kalibrasi."],
+  ["Alat yang tidak laik pakai harus \u2026", ["Diberi tanda, dipisahkan/ditarik dari pelayanan, dan diperbaiki atau dihapuskan sesuai prosedur", "Tetap dipakai", "Dijual ke pasien", "Disembunyikan", "Dipakai untuk pasien ringan saja"], 0, "Alat tidak laik."],
+  ["Keselamatan listrik alat medis meliputi perlindungan terhadap \u2026", ["Arus bocor, sengatan listrik, dan kebakaran", "Suara bising saja", "Cahaya saja", "Getaran saja", "Debu saja"], 0, "Electrical safety."],
+  ["Arus bocor (leakage current) yang berlebihan dapat menyebabkan \u2026", ["Sengatan listrik pada pasien/petugas", "Gambar lebih jelas", "Alat lebih awet", "Penghematan listrik", "Tidak berpengaruh"], 0, "Leakage current berbahaya."],
+  ["Grounding/pembumian alat medis bertujuan \u2026", ["Mengalirkan arus gangguan ke tanah dan melindungi pengguna", "Menambah tegangan", "Menghemat kabel", "Mempercepat alat", "Menghilangkan alarm"], 0, "Grounding."],
+  ["Kelas proteksi listrik alat medis ditentukan oleh \u2026", ["Cara perlindungan terhadap sengatan listrik (isolasi dan pembumian)", "Harga alat", "Ukuran alat", "Warna alat", "Negara asal"], 0, "Kelas I, II, dan sumber internal."],
+  ["Bagian terapan (applied part) tipe CF digunakan untuk \u2026", ["Kontak langsung dengan jantung, batas arus bocor paling ketat", "Kontak kulit biasa", "Tanpa kontak pasien", "Pengukuran suhu ruangan", "Pencahayaan"], 0, "Tipe CF cardiac floating."],
+  ["UPS pada alat kritis berfungsi \u2026", ["Menyediakan daya cadangan sesaat saat listrik padam", "Menambah dosis radiasi", "Mendinginkan ruangan", "Mengkalibrasi alat", "Mengganti generator selamanya"], 0, "Uninterruptible power supply."],
+  ["Generator set rumah sakit harus \u2026", ["Siap menyala otomatis dan diuji berkala untuk beban kritis", "Tidak pernah diuji", "Hanya untuk lampu taman", "Tanpa bahan bakar", "Dimatikan saat padam"], 0, "Genset darurat."],
+  ["Gas medis di rumah sakit contohnya \u2026", ["Oksigen, udara tekan medis, vakum, nitrous oxide", "Elpiji dapur", "Gas helium balon", "Karbon monoksida", "Gas alam rumah tangga"], 0, "Medical gas system."],
+  ["Warna tabung oksigen medis dan labelnya harus \u2026", ["Diidentifikasi dari label dan warna sesuai standar, tidak tertukar dengan gas lain", "Bebas", "Sama semua gas", "Tanpa label", "Ditentukan petugas"], 0, "Identifikasi gas medis."],
+  ["Sterilisator/autoklaf digunakan untuk \u2026", ["Mensterilkan alat dengan uap bertekanan", "Mendinginkan alat", "Mengeringkan pakaian", "Memasak makanan", "Mengukur tekanan darah"], 0, "Autoklaf."],
+  ["Parameter sterilisasi uap yang dipantau adalah \u2026", ["Suhu, tekanan, dan waktu", "Warna alat", "Berat alat saja", "Harga alat", "Jumlah alat saja"], 0, "Parameter autoklaf."],
+  ["Indikator biologis sterilisasi menggunakan \u2026", ["Spora bakteri tahan panas untuk memastikan sterilitas", "Kertas warna saja", "Termometer ruangan", "Label harga", "Air suling"], 0, "Biological indicator."],
+  ["Defibrillator berfungsi \u2026", ["Memberi kejut listrik untuk mengatasi fibrilasi ventrikel/takikardia ventrikel tanpa nadi", "Mengukur tekanan darah", "Memventilasi paru", "Mengukur gula darah", "Merekam EKG saja"], 0, "Defibrilasi."],
+  ["Energi kejut defibrillator dinyatakan dalam \u2026", ["Joule", "Volt saja", "Ampere saja", "Watt saja", "Ohm"], 0, "Joule."],
+  ["Patient monitor mengukur antara lain \u2026", ["EKG, SpO2, NIBP, respirasi, dan suhu", "Gula darah saja", "Berat badan saja", "Golongan darah", "Fungsi hati"], 0, "Monitor pasien."],
+  ["Pulse oximeter mengukur \u2026", ["Saturasi oksigen dan denyut nadi", "Tekanan darah", "Suhu tubuh", "Gula darah", "EtCO2"], 0, "SpO2."],
+  ["Prinsip pulse oximeter adalah penyerapan cahaya \u2026", ["Merah dan inframerah oleh hemoglobin", "Ultraviolet", "Sinar-X", "Gelombang suara", "Medan magnet"], 0, "Prinsip oximetri."],
+  ["EKG merekam \u2026", ["Aktivitas listrik jantung", "Tekanan darah", "Saturasi oksigen", "Suara jantung saja", "Aliran darah saja"], 0, "Elektrokardiogram."],
+  ["Elektroda EKG yang terlepas menyebabkan \u2026", ["Artefak/garis datar pada rekaman", "Gambar lebih baik", "Dosis meningkat", "Alat rusak permanen selalu", "Tidak berpengaruh"], 0, "Artefak EKG."],
+  ["Ventilator berfungsi \u2026", ["Membantu/menggantikan pernapasan pasien dengan aliran gas terkontrol", "Mengukur tekanan darah", "Memompa darah", "Mensterilkan alat", "Mengukur suhu"], 0, "Ventilator."],
+  ["Infusion pump berfungsi \u2026", ["Mengalirkan cairan/obat intravena dengan kecepatan terkontrol akurat", "Mengisap sekret", "Mengukur EKG", "Memberi kejut listrik", "Mensterilkan alat"], 0, "Pompa infus."],
+  ["Syringe pump digunakan untuk \u2026", ["Pemberian obat volume kecil dengan ketelitian tinggi", "Cairan volume besar cepat saja", "Transfusi saja", "Mengisap darah", "Mengukur tekanan"], 0, "Syringe pump."],
+  ["Suction pump berfungsi \u2026", ["Mengisap cairan/sekret dari jalan napas atau luka", "Memberi oksigen", "Mengalirkan infus", "Mengukur saturasi", "Memberi kejut"], 0, "Suction."],
+  ["Lampu operasi harus memberikan pencahayaan \u2026", ["Cukup terang, fokus, dan minim bayangan serta panas pada lapangan operasi", "Redup", "Berwarna-warni", "Panas berlebihan", "Berbayang besar"], 0, "Operating lamp."],
+  ["Meja operasi harus dapat \u2026", ["Diatur posisi dan ketinggiannya dengan aman serta terkunci stabil", "Bergerak bebas saat operasi", "Tanpa rem", "Tanpa bantalan", "Miring tanpa pengunci"], 0, "Operating table."],
+  ["ESU (electrosurgical unit) digunakan untuk \u2026", ["Memotong dan mengkoagulasi jaringan dengan arus frekuensi tinggi", "Mengukur EKG", "Memventilasi", "Mensterilkan alat", "Mengalirkan infus"], 0, "Diathermy bedah."],
+  ["Elektroda netral/plate ESU harus \u2026", ["Menempel sempurna pada kulit pasien untuk mencegah luka bakar", "Longgar", "Di atas pakaian tebal", "Tidak perlu dipasang", "Dipasang di meja logam"], 0, "Return electrode ESU."],
+  ["Inkubator bayi menjaga \u2026", ["Suhu dan kelembapan lingkungan bayi prematur/BBLR", "Tekanan darah bayi", "Gula darah", "Saturasi saja", "Berat badan saja"], 0, "Infant incubator."],
+  ["Phototherapy unit digunakan untuk \u2026", ["Menurunkan bilirubin bayi kuning dengan cahaya biru", "Menghangatkan bayi saja", "Mengukur saturasi", "Memberi oksigen", "Mensterilkan botol"], 0, "Fototerapi neonatal."],
+  ["Hemodialysis machine berfungsi \u2026", ["Menyaring darah pasien gagal ginjal melalui dializer", "Memompa jantung", "Memventilasi paru", "Mengukur EKG", "Mensterilkan alat"], 0, "Mesin hemodialisis."],
+  ["Anesthesia machine mengalirkan \u2026", ["Gas medis dan uap anestesi inhalasi terkontrol", "Cairan infus", "Darah", "Oksigen saja tanpa kontrol", "Udara ruangan saja"], 0, "Mesin anestesi."],
+  ["Ultrasonografi menggunakan \u2026", ["Gelombang suara frekuensi tinggi", "Sinar-X", "Medan magnet", "Radioisotop", "Cahaya laser saja"], 0, "USG."],
+  ["CT scan menggunakan \u2026", ["Sinar-X berputar dan rekonstruksi komputer", "Gelombang suara", "Medan magnet saja", "Cahaya tampak", "Radioisotop saja"], 0, "CT."],
+  ["Teknologi MRI memanfaatkan \u2026", ["Medan magnet kuat dan gelombang radio", "Sinar-X", "Sinar gamma", "Gelombang suara", "Arus listrik ke pasien"], 0, "MRI."]
+];
+var ELEKTROMEDIS_KHUSUS = [
+  ["Pemeliharaan preventif patient monitor meliputi \u2026", ["Pembersihan, pemeriksaan kabel/elektroda, uji alarm, dan uji fungsi parameter", "Membongkar total tanpa prosedur", "Mengganti semua modul", "Tanpa catatan", "Hanya menyalakan"], 0, "PM monitor."],
+  ["Alarm alat medis tidak boleh \u2026", ["Dimatikan permanen tanpa alasan dan tanpa pemantauan pengganti", "Diatur batasnya sesuai pasien", "Diuji berkala", "Didengar petugas", "Didokumentasikan"], 0, "Alarm safety."],
+  ["Kalibrasi tensimeter/NIBP menggunakan \u2026", ["Manometer acuan/simulator tekanan yang tertelusur", "Perkiraan", "Tensimeter lain tanpa acuan", "Penggaris", "Stopwatch saja"], 0, "Kalibrasi NIBP."],
+  ["Pengujian defibrillator meliputi \u2026", ["Energi keluaran, sinkronisasi, dan kondisi baterai/paddle", "Warna alat", "Berat alat saja", "Harga alat", "Suara alarm saja"], 0, "Uji defibrillator."],
+  ["Baterai alat medis portabel harus \u2026", ["Diperiksa kapasitasnya dan diganti bila tidak memenuhi standar", "Dibiarkan habis", "Dicharge berlebihan", "Tanpa catatan", "Dipakai sampai bocor"], 0, "Manajemen baterai."],
+  ["Perbaikan alat medis dimulai dengan \u2026", ["Identifikasi gejala, pemeriksaan visual, pengukuran, dan analisis rangkaian sesuai manual", "Mengganti semua komponen", "Membongkar tanpa manual", "Menebak kerusakan", "Membuang alat"], 0, "Troubleshooting."],
+  ["Service manual alat berguna untuk \u2026", ["Panduan perawatan, perbaikan, dan spesifikasi teknis pabrikan", "Promosi alat", "Menentukan tarif", "Melatih pasien", "Mengarsip harga"], 0, "Manual servis."],
+  ["Penggantian suku cadang alat medis harus \u2026", ["Sesuai spesifikasi dan diuji kembali keamanan serta kinerjanya", "Asal mirip", "Tanpa pengujian", "Tanpa dokumentasi", "Dari alat bekas tanpa cek"], 0, "Spare part sesuai standar."],
+  ["Setelah perbaikan, alat harus \u2026", ["Diuji fungsi dan keselamatan sebelum diserahkan kembali ke pengguna", "Langsung dipakai tanpa uji", "Diberi label rusak", "Disimpan tanpa catatan", "Dijual"], 0, "Uji pascaperbaikan."],
+  ["Pengujian keselamatan listrik meliputi pengukuran \u2026", ["Resistansi pembumian, arus bocor, dan isolasi", "Suhu ruangan", "Berat alat", "Kecerahan layar saja", "Suara alarm saja"], 0, "Electrical safety test."],
+  ["Electrical safety analyzer digunakan untuk \u2026", ["Mengukur parameter keselamatan listrik alat medis", "Mengukur gula darah", "Merekam EKG pasien", "Mengkalibrasi timbangan saja", "Mengukur radiasi"], 0, "ESA."],
+  ["Simulator pasien (patient simulator) digunakan untuk \u2026", ["Menguji monitor/EKG dengan sinyal tiruan terstandar", "Melatih pasien", "Mengganti pasien", "Mengukur tekanan darah petugas", "Promosi alat"], 0, "Simulator."],
+  ["Kalibrasi infusion pump menguji \u2026", ["Keakuratan laju aliran dan volume yang dialirkan", "Warna cairan", "Tekanan darah", "Suhu cairan saja", "Berat alat"], 0, "Uji pompa infus."],
+  ["Oklusi pada selang infus pump harus memicu \u2026", ["Alarm oklusi dan penghentian aliran sesuai setelan", "Aliran bertambah", "Alat mati tanpa alarm", "Kebocoran", "Tidak ada respons"], 0, "Alarm oklusi."],
+  ["Pengujian ventilator meliputi \u2026", ["Volume tidal, frekuensi, tekanan, FiO2, dan alarm", "Warna selang", "Berat alat saja", "Harga alat", "Suara saja"], 0, "Uji ventilator."],
+  ["Test lung digunakan untuk \u2026", ["Mensimulasikan paru saat pengujian ventilator/mesin anestesi", "Melatih pasien bernapas", "Mengukur saturasi", "Mensterilkan alat", "Mengganti filter"], 0, "Test lung."],
+  ["Kalibrasi sensor oksigen ventilator/anestesi dilakukan dengan \u2026", ["Gas acuan/udara dan oksigen 100% sesuai prosedur alat", "Perkiraan", "Air suling", "Tanpa gas", "Menutup sensor"], 0, "Kalibrasi O2 sensor."],
+  ["Pengkajian teknis alat baru meliputi \u2026", ["Kebutuhan klinis, spesifikasi, keamanan, kompatibilitas, dan biaya siklus hidup", "Harga termurah saja", "Merek terkenal saja", "Promosi sales", "Warna alat"], 0, "Technology assessment."],
+  ["Spesifikasi teknis alat harus disusun berdasarkan \u2026", ["Kebutuhan pelayanan dan standar keselamatan/kinerja", "Keinginan vendor", "Brosur saja tanpa verifikasi", "Alat lama tanpa evaluasi", "Anggaran saja"], 0, "Penyusunan spesifikasi."],
+  ["Penerimaan alat baru harus disertai \u2026", ["Uji fungsi, pelatihan pengguna, dokumen manual, dan garansi", "Langsung dipakai tanpa uji", "Tanpa pelatihan", "Tanpa dokumen", "Tanpa inventarisasi"], 0, "Acceptance test."],
+  ["Instalasi alat elektromedik harus memperhatikan \u2026", ["Daya listrik, pembumian, ventilasi, ruang gerak, dan keamanan pengguna", "Warna ruangan saja", "Harga alat", "Jarak ke kantin", "Tanpa sumber listrik"], 0, "Instalasi alat."],
+  ["Alat ukur standar untuk kalibrasi harus \u2026", ["Tertelusur ke standar nasional/internasional dan terkalibrasi berkala", "Asal ada", "Tanpa sertifikat", "Rusak ringan boleh", "Tidak pernah dikalibrasi"], 0, "Traceability."],
+  ["Ketertelusuran pengukuran berarti \u2026", ["Hasil ukur dapat dikaitkan ke standar acuan melalui rantai kalibrasi terdokumentasi", "Alat dapat dilacak lokasinya saja", "Harga alat jelas", "Alat bermerek", "Petugas dikenal"], 0, "Metrological traceability."],
+  ["Ketidakpastian pengukuran perlu dipertimbangkan untuk \u2026", ["Menilai keandalan hasil kalibrasi/pengujian", "Menentukan harga", "Memilih warna label", "Menjadwal dinas", "Promosi"], 0, "Measurement uncertainty."],
+  ["Hasil kalibrasi dinyatakan laik bila \u2026", ["Penyimpangan masih dalam batas toleransi yang ditetapkan", "Alat menyala saja", "Petugas merasa baik", "Tidak ada keluhan", "Harga mahal"], 0, "Kriteria laik."],
+  ["Sertifikat kalibrasi memuat \u2026", ["Identitas alat, hasil pengukuran, ketidakpastian, tanggal, dan petugas/lembaga", "Harga alat", "Nama pasien", "Promosi lembaga", "Tanpa hasil"], 0, "Sertifikat kalibrasi."],
+  ["Penghapusan alat kesehatan dilakukan bila \u2026", ["Rusak berat, tidak ekonomis diperbaiki, atau tidak laik dan sesuai prosedur aset", "Alat masih baik", "Petugas bosan", "Ada alat baru tanpa prosedur", "Tanpa berita acara"], 0, "Penghapusan aset alkes."],
+  ["Alat radiologi sinar-X memerlukan izin \u2026", ["Pemanfaatan dari BAPETEN dan uji kesesuaian", "Izin parkir", "Izin promosi", "Tanpa izin", "Izin apotek"], 0, "Izin BAPETEN."],
+  ["Proteksi radiasi saat pengujian pesawat sinar-X meliputi \u2026", ["Jarak, perisai, apron, dosimeter, dan membatasi area", "Berdiri dekat berkas", "Tanpa apron", "Menahan berkas dengan tangan", "Tanpa dosimeter"], 0, "Proteksi radiasi."],
+  ["Kebocoran radiasi pesawat sinar-X diuji untuk memastikan \u2026", ["Radiasi di luar berkas berguna masih dalam batas aman", "Gambar lebih terang", "Alat lebih cepat", "Harga alat", "Suara alat"], 0, "Leakage radiation test."],
+  ["Kolimator pesawat sinar-X berfungsi \u2026", ["Membatasi lapangan penyinaran", "Menambah dosis", "Memperbesar gambar saja", "Menyaring cahaya", "Mengukur tekanan"], 0, "Kolimasi."],
+  ["Pengujian kVp dan waktu paparan sinar-X menggunakan \u2026", ["kVp meter/dosimeter noninvasif terkalibrasi", "Stopwatch biasa saja", "Perkiraan", "Termometer", "Multimeter tanpa probe khusus saja"], 0, "Uji kVp/timer."],
+  ["Dosis radiasi diukur dengan \u2026", ["Dosimeter/ionization chamber terkalibrasi", "Termometer", "Manometer", "Ohmmeter saja", "Luxmeter"], 0, "Dosimetri."],
+  ["Luxmeter digunakan untuk mengukur \u2026", ["Intensitas pencahayaan, misalnya negatoskop/lampu operasi", "Radiasi", "Tekanan", "Suhu", "Arus bocor"], 0, "Luxmeter."],
+  ["Multimeter digunakan untuk mengukur \u2026", ["Tegangan, arus, dan resistansi rangkaian", "Radiasi", "Tekanan gas", "Suhu tubuh", "Saturasi oksigen"], 0, "Multimeter."],
+  ["Osiloskop digunakan untuk \u2026", ["Melihat bentuk gelombang sinyal listrik", "Mengukur berat", "Melihat bakteri", "Mengukur tekanan darah", "Mensterilkan alat"], 0, "Oscilloscope."],
+  ["Soldering komponen elektronik harus memperhatikan \u2026", ["Suhu solder, anti-statik (ESD), dan keselamatan kerja", "Tanpa ventilasi", "Menyentuh ujung panas", "Tanpa kacamata", "Di dekat bahan mudah terbakar"], 0, "Keselamatan solder."],
+  ["ESD (electrostatic discharge) dapat merusak \u2026", ["Komponen elektronik sensitif", "Kabel saja", "Casing plastik saja", "Meja kerja", "Label alat"], 0, "Anti-statik."],
+  ["Firmware alat medis diperbarui \u2026", ["Sesuai rekomendasi pabrikan dengan dokumentasi dan uji ulang", "Bebas dari internet tanpa verifikasi", "Tanpa uji", "Oleh pasien", "Tidak pernah"], 0, "Update firmware."],
+  ["Keamanan siber alat medis terhubung jaringan perlu \u2026", ["Kata sandi kuat, pembaruan keamanan, dan pembatasan akses", "Kata sandi dibagikan", "Tanpa antivirus selamanya", "Akses bebas publik", "Mengabaikan peringatan pabrikan"], 0, "Medical device cybersecurity."],
+  ["Data pasien pada alat medis harus \u2026", ["Dijaga kerahasiaannya dan dihapus/diarsipkan sesuai ketentuan sebelum alat dipindahkan", "Dibagikan ke vendor bebas", "Diumumkan", "Dibiarkan pada alat bekas yang dijual", "Dicetak untuk promosi"], 0, "Privasi data pasien."],
+  ["Kontrak pemeliharaan dengan pihak ketiga harus memuat \u2026", ["Ruang lingkup, waktu respons, suku cadang, dan standar kinerja", "Harga saja", "Nama sales saja", "Tanpa sanksi", "Tanpa jadwal"], 0, "Service contract."],
+  ["Downtime alat kritis harus diminimalkan karena \u2026", ["Mengganggu pelayanan dan keselamatan pasien", "Menghemat listrik", "Menambah pengalaman", "Tidak berpengaruh", "Mengurangi beban petugas"], 0, "Downtime."],
+  ["Mean time between failures (MTBF) menunjukkan \u2026", ["Rata-rata waktu antar kerusakan sebagai indikator keandalan alat", "Harga alat", "Lama garansi saja", "Waktu perbaikan saja", "Usia pasien"], 0, "MTBF."],
+  ["Analisis kebutuhan alat berdasarkan \u2026", ["Beban pelayanan, jenis kasus, standar fasyankes, dan kondisi alat existing", "Keinginan petugas saja", "Promosi vendor", "Alat termahal", "Tanpa data"], 0, "Need assessment."],
+  ["Standar alat kesehatan Puskesmas/RS menjadi acuan \u2026", ["Kelengkapan minimal alat sesuai kelas dan pelayanan fasyankes", "Harga alat", "Merek alat", "Jumlah petugas", "Tarif pelayanan"], 0, "Standar alkes fasyankes."],
+  ["Pengelolaan alat di instalasi pemeliharaan sarana RS (IPSRS) meliputi \u2026", ["Alat medis, sarana prasarana, dan utilitas rumah sakit", "Hanya alat medis saja tanpa utilitas", "Hanya gedung", "Hanya kendaraan", "Hanya komputer"], 0, "IPSRS."],
+  ["Utilitas rumah sakit contohnya \u2026", ["Listrik, air bersih, gas medis, tata udara, dan pengolahan limbah", "Obat-obatan", "Makanan pasien", "Seragam petugas", "Ambulans saja"], 0, "Utilitas RS."],
+  ["Kualitas air untuk hemodialisis harus \u2026", ["Memenuhi standar kemurnian dan dipantau mikrobiologi/endotoksin berkala", "Air keran langsung", "Tanpa pengujian", "Berwarna jernih saja cukup", "Dicampur desinfektan bebas"], 0, "Water treatment HD."],
+  ["Sistem tata udara kamar operasi menjaga \u2026", ["Suhu, kelembapan, tekanan positif, dan kebersihan udara", "Suara musik", "Cahaya berwarna", "Bau wangi saja", "Tanpa filter"], 0, "HVAC kamar operasi."]
+];
+var ELEKTROMEDIS_FREE = [
+  ["Kalibrasi bertujuan memastikan alat \u2026", ["Akurat sesuai standar", "Indah", "Murah", "Cepat saja", "Baru"], 0, "Akurasi."],
+  ["Pemeliharaan preventif alat dilakukan \u2026", ["Terjadwal sebelum rusak", "Setelah rusak total", "Bila keluhan saja", "Tidak perlu", "Tanpa catatan"], 0, "Preventif."],
+  ["Alat tidak laik harus \u2026", ["Ditarik dari pelayanan dan diberi tanda", "Tetap dipakai", "Dijual pasien", "Disembunyikan", "Dipakai ringan saja"], 0, "Tidak laik."],
+  ["Grounding melindungi dari \u2026", ["Sengatan listrik", "Suara", "Cahaya", "Debu", "Getaran"], 0, "Pembumian."],
+  ["Defibrillator memberi \u2026", ["Kejut listrik jantung", "Oksigen", "Infus", "Suhu", "Gula darah"], 0, "Defibrilasi."],
+  ["Energi defibrillator dalam \u2026", ["Joule", "Volt saja", "Ampere saja", "Ohm", "Lux"], 0, "Joule."],
+  ["Alat pulse oximeter digunakan untuk mengukur \u2026", ["Saturasi oksigen", "Tekanan darah", "Suhu", "Gula", "EtCO2"], 0, "SpO2."],
+  ["EKG merekam aktivitas listrik \u2026", ["Jantung", "Otak", "Otot saja", "Paru", "Ginjal"], 0, "Jantung."],
+  ["Ventilator membantu \u2026", ["Pernapasan", "Sirkulasi darah saja", "Pencernaan", "Penglihatan", "Pendengaran"], 0, "Ventilasi."],
+  ["Infusion pump mengalirkan cairan dengan \u2026", ["Kecepatan terkontrol", "Bebas", "Tanpa alarm", "Tekanan tinggi selalu", "Tanpa selang"], 0, "Terkontrol."],
+  ["Autoklaf mensterilkan dengan \u2026", ["Uap bertekanan", "Air dingin", "Cahaya", "Udara kering saja selalu", "Sabun"], 0, "Uap bertekanan."],
+  ["Inkubator bayi berfungsi menjaga \u2026", ["Suhu dan kelembapan", "Tekanan darah", "Gula", "Saturasi saja", "Berat saja"], 0, "Inkubator."],
+  ["Fototerapi menurunkan \u2026", ["Bilirubin bayi", "Suhu bayi saja", "Gula darah", "Tekanan darah", "Berat badan"], 0, "Bilirubin."],
+  ["MRI menggunakan medan \u2026", ["Magnet kuat", "Sinar-X", "Gamma", "Suara", "Listrik ke pasien"], 0, "Magnet."],
+  ["Prinsip kerja USG adalah gelombang \u2026", ["Suara frekuensi tinggi", "Sinar-X", "Gamma", "Magnet", "Cahaya"], 0, "Ultrasound."],
+  ["Alarm alat tidak boleh \u2026", ["Dimatikan permanen tanpa pemantauan", "Diatur sesuai pasien", "Diuji", "Didengar", "Didokumentasikan"], 0, "Alarm safety."],
+  ["Setelah perbaikan alat harus \u2026", ["Diuji fungsi dan keselamatan", "Langsung dipakai", "Dijual", "Disimpan tanpa catatan", "Diberi label rusak"], 0, "Uji ulang."],
+  ["Alat ukur standar harus \u2026", ["Tertelusur dan terkalibrasi", "Asal ada", "Tanpa sertifikat", "Rusak boleh", "Tidak dikalibrasi"], 0, "Traceability."],
+  ["Izin pesawat sinar-X dari \u2026", ["BAPETEN", "BPJS", "Apotek", "Dinas pariwisata", "RS sendiri"], 0, "BAPETEN."],
+  ["Multimeter mengukur tegangan, arus, dan \u2026", ["Resistansi", "Radiasi", "Tekanan gas", "Suhu tubuh", "Saturasi"], 0, "Resistansi."],
+  ["Luxmeter mengukur \u2026", ["Pencahayaan", "Radiasi", "Tekanan", "Suhu", "Arus bocor"], 0, "Lux."],
+  ["Plate ESU harus menempel sempurna mencegah \u2026", ["Luka bakar", "Infeksi saja", "Perdarahan saja", "Nyeri saja", "Demam"], 0, "Return electrode."],
+  ["UPS menyediakan daya \u2026", ["Cadangan sesaat", "Radiasi", "Pendingin", "Kalibrasi", "Generator selamanya"], 0, "UPS."],
+  ["Kode etik elektromedis melarang \u2026", ["Memalsukan hasil kalibrasi", "Mengutamakan keselamatan", "Jujur pengujian", "Menolak suap", "Menjaga data pasien"], 0, "Etika."]
+];
+var SKB_BATCH3_EXAMS = {
+  "skb-dokter-gratis": { track: "skb", durationMin: 25, questions: mk2(UMUM2, DOKTER_FREE) },
+  "skb-dokter": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, DOKTER_UMUM), ...mk2(KHUSUS2, DOKTER_KHUSUS)] },
+  "skb-dokter-gigi-gratis": { track: "skb", durationMin: 25, questions: mk2(UMUM2, GIGI_FREE) },
+  "skb-dokter-gigi": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, GIGI_UMUM), ...mk2(KHUSUS2, GIGI_KHUSUS)] },
+  "skb-perawat-terampil-gratis": { track: "skb", durationMin: 25, questions: mk2(UMUM2, PERAWAT_T_FREE) },
+  "skb-perawat-terampil": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, PERAWAT_T_UMUM), ...mk2(KHUSUS2, PERAWAT_T_KHUSUS)] },
+  "skb-bidan-gratis": { track: "skb", durationMin: 25, questions: mk2(UMUM2, BIDAN_FREE) },
+  "skb-bidan": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, BIDAN_UMUM), ...mk2(KHUSUS2, BIDAN_KHUSUS)] },
+  "skb-radiografer-gratis": { track: "skb", durationMin: 25, questions: mk2(UMUM2, RADIO_FREE) },
+  "skb-radiografer": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, RADIO_UMUM), ...mk2(KHUSUS2, RADIO_KHUSUS)] },
+  "skb-asisten-apoteker-gratis": { track: "skb", durationMin: 25, questions: mk2(UMUM2, ASISTEN_FREE) },
+  "skb-asisten-apoteker": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, ASISTEN_UMUM), ...mk2(KHUSUS2, ASISTEN_KHUSUS)] },
+  "skb-pranata-lab-gratis": { track: "skb", durationMin: 25, questions: mk2(UMUM2, LAB_FREE) },
+  "skb-pranata-lab": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, LAB_UMUM), ...mk2(KHUSUS2, LAB_KHUSUS)] },
+  "skb-penata-anestesi-gratis": { track: "skb", durationMin: 25, questions: mk2(UMUM2, ANESTESI_FREE) },
+  "skb-penata-anestesi": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, ANESTESI_UMUM), ...mk2(KHUSUS2, ANESTESI_KHUSUS)] },
+  "skb-teknisi-elektromedis-gratis": { track: "skb", durationMin: 25, questions: mk2(UMUM2, ELEKTROMEDIS_FREE) },
+  "skb-teknisi-elektromedis": { track: "skb", durationMin: 90, questions: [...mk2(UMUM2, ELEKTROMEDIS_UMUM), ...mk2(KHUSUS2, ELEKTROMEDIS_KHUSUS)] }
+};
+
+// src/questions-skb.ts
+function shuffled3(stem, items, answer) {
+  let seed = 0;
+  for (let i = 0;i < stem.length; i++)
+    seed = seed * 31 + stem.charCodeAt(i) >>> 0;
+  const order = items.map((_, i) => i);
+  for (let i = order.length - 1;i > 0; i--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed = seed >>> 0;
+    const j = (seed >>> 8) % (i + 1);
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return {
+    items: order.map((i) => items[i]),
+    answer: order.indexOf(answer)
+  };
+}
+var mk3 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled3(stem, options, answer);
+  return { subtest, stem, options: s.items, answer: s.answer, explanation };
+});
+var UMUM3 = "Kemampuan Umum";
+var KHUSUS3 = "Kemampuan Khusus";
 var POLHUT_UMUM = [
   ["Tiga unsur yang harus ada agar api dapat menyala (segitiga api) adalah \u2026", ["Bahan bakar, oksigen, dan sumber panas", "Air, angin, dan bahan bakar", "Oksigen, karbon dioksida, dan panas", "Bahan bakar, air, dan tanah", "Panas, asap, dan bara"], 0, "Segitiga api terdiri atas bahan bakar, oksigen, dan sumber panas; memutus salah satu unsur akan memadamkan api."],
   ["Kebakaran yang membakar lapisan bahan organik di bawah permukaan tanah gambut disebut kebakaran \u2026", ["Tajuk", "Permukaan", "Bawah tanah", "Serasah", "Pohon berdiri"], 2, "Kebakaran bawah tanah membakar gambut/bahan organik di bawah permukaan dan sulit dipadamkan karena membara lama."],
@@ -8006,48 +9224,49 @@ var SKB_EXAMS = {
   "skb-polhut-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk2(UMUM2, POLHUT_FREE)
+    questions: mk3(UMUM3, POLHUT_FREE)
   },
   "skb-polhut": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk2(UMUM2, POLHUT_UMUM), ...mk2(KHUSUS2, POLHUT_KHUSUS)]
+    questions: [...mk3(UMUM3, POLHUT_UMUM), ...mk3(KHUSUS3, POLHUT_KHUSUS)]
   },
   "skb-perawat-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk2(UMUM2, PERAWAT_FREE)
+    questions: mk3(UMUM3, PERAWAT_FREE)
   },
   "skb-perawat": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk2(UMUM2, PERAWAT_UMUM), ...mk2(KHUSUS2, PERAWAT_KHUSUS)]
+    questions: [...mk3(UMUM3, PERAWAT_UMUM), ...mk3(KHUSUS3, PERAWAT_KHUSUS)]
   },
   "skb-apoteker-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk2(UMUM2, APOTEKER_FREE)
+    questions: mk3(UMUM3, APOTEKER_FREE)
   },
   "skb-apoteker": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk2(UMUM2, APOTEKER_UMUM), ...mk2(KHUSUS2, APOTEKER_KHUSUS)]
+    questions: [...mk3(UMUM3, APOTEKER_UMUM), ...mk3(KHUSUS3, APOTEKER_KHUSUS)]
   },
   "skb-dosen-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk2(KHUSUS2, DOSEN_FREE)
+    questions: mk3(KHUSUS3, DOSEN_FREE)
   },
   "skb-dosen": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk2(KHUSUS2, DOSEN_KHUSUS), ...mk2(UMUM2, DOSEN_UMUM)]
+    questions: [...mk3(KHUSUS3, DOSEN_KHUSUS), ...mk3(UMUM3, DOSEN_UMUM)]
   },
-  ...SKB_BATCH2_EXAMS
+  ...SKB_BATCH2_EXAMS,
+  ...SKB_BATCH3_EXAMS
 };
 
 // src/questions.ts
-function shuffled3(stem, items, answer) {
+function shuffled4(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
     seed = seed * 31 + stem.charCodeAt(i) >>> 0;
@@ -8068,12 +9287,12 @@ function shuffled3(stem, items, answer) {
     order
   };
 }
-var mk3 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled3(stem, options, answer);
+var mk4 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled4(stem, options, answer);
   return { subtest, stem, options: s.items, answer: s.answer, explanation };
 });
 var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled3(stem, options, answer);
+  const s = shuffled4(stem, options, answer);
   return {
     subtest,
     passage,
@@ -8086,7 +9305,7 @@ var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanat
 var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
   const weights = opts.map((o) => o[1]);
   const best = weights.indexOf(Math.max(...weights));
-  const s = shuffled3(stem, opts, best);
+  const s = shuffled4(stem, opts, best);
   return {
     subtest: "TKP",
     stem,
@@ -8096,7 +9315,7 @@ var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
     explanation
   };
 });
-var TWK = mk3("TWK", [
+var TWK = mk4("TWK", [
   [
     "Bunyi sila ketiga Pancasila adalah \u2026",
     ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia", "Ketuhanan Yang Maha Esa"],
@@ -8236,7 +9455,7 @@ var TWK = mk3("TWK", [
     "Indonesia Raya diperdengarkan secara instrumental pada Kongres Pemuda II, 28 Oktober 1928."
   ]
 ]);
-var TIU = mk3("TIU", [
+var TIU = mk4("TIU", [
   [
     "Sinonim kata \u201Cabsah\u201D adalah \u2026",
     ["Batal", "Sah", "Ragu", "Palsu", "Lama"],
@@ -8631,7 +9850,7 @@ var TKP = tkp([
     "Anti-radikalisme dan intoleransi: jangan menyebar hasutan, ingatkan, dan laporkan melalui jalur yang ada."
   ]
 ]);
-var PU = mk3("Penalaran Umum", [
+var PU = mk4("Penalaran Umum", [
   [
     "Pola bilangan: 4, 9, 16, 25, 36, \u2026 Bilangan berikutnya adalah \u2026",
     ["42", "45", "48", "49", "64"],
@@ -8771,7 +9990,7 @@ var PU = mk3("Penalaran Umum", [
     "Pola Fibonacci: tiap bilangan jumlah dua sebelumnya. 13 + 21 = 34."
   ]
 ]);
-var KUANTITATIF = mk3("Kuantitatif", [
+var KUANTITATIF = mk4("Kuantitatif", [
   [
     "Jika 3x + 7 = 25, nilai x adalah \u2026",
     ["4", "5", "6", "7", "8"],
@@ -9065,7 +10284,7 @@ var LITERASI = [
     ]
   ])
 ];
-var TWK_EXTRA = mk3("TWK", [
+var TWK_EXTRA = mk4("TWK", [
   [
     "Piagam Jakarta dirumuskan pada tanggal \u2026",
     ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "28 Oktober 1928"],
@@ -9157,7 +10376,7 @@ var TWK_EXTRA = mk3("TWK", [
     "Pasal 36A mengatur lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
   ]
 ]);
-var TIU_EXTRA = mk3("TIU", [
+var TIU_EXTRA = mk4("TIU", [
   [
     "Sinonim kata \u201Ceksklusif\u201D adalah \u2026",
     ["Umum", "Khusus", "Terbuka", "Biasa", "Murah"],
@@ -9611,7 +10830,7 @@ var TKP_EXTRA = tkp([
     "Anti-radikalisme: cegah penyebaran paham kekerasan melalui jalur resmi."
   ]
 ]);
-var PU_EXTRA = mk3("Penalaran Umum", [
+var PU_EXTRA = mk4("Penalaran Umum", [
   [
     "Pola: 3, 7, 15, 31, 63, \u2026 Berikutnya adalah \u2026",
     ["95", "111", "127", "128", "135"],
@@ -9763,7 +10982,7 @@ var PU_EXTRA = mk3("Penalaran Umum", [
     "Dadu 6 kemungkinan \xD7 koin 2 kemungkinan = 12 hasil."
   ]
 ]);
-var KUANTITATIF_EXTRA = mk3("Kuantitatif", [
+var KUANTITATIF_EXTRA = mk4("Kuantitatif", [
   [
     "Jika 2x \u2212 5 = 11, nilai x adalah \u2026",
     ["6", "7", "8", "9", "16"],
@@ -10108,7 +11327,7 @@ var EXAMS = {
       {
         track: "cpns",
         durationMin: 100,
-        questions: [...mk3("TWK", extra.twk), ...mk3("TIU", extra.tiu), ...tkp(extra.tkp)],
+        questions: [...mk4("TWK", extra.twk), ...mk4("TIU", extra.tiu), ...tkp(extra.tkp)],
         targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
       }
     ];
@@ -11337,8 +12556,515 @@ var SKB_BATCH2_BELAJAR_PAGES = [
   }
 ];
 
-// src/belajar-skb.ts
+// src/belajar-skb-batch3.ts
 var SUMBER2 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
+var LINKS2 = [
+  { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+  { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+];
+var INFO2 = (formasi) => [
+  { label: "Formasi 2026", value: formasi },
+  { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+  { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+  { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
+];
+var SKB_BATCH3_BELAJAR_PAGES = [
+  {
+    id: "skb-dokter",
+    track: "skb",
+    title: "SKB Dokter Ahli Pertama",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024 no. 70",
+    info: INFO2("Dokter umum 4.325 formasi di Kemenkes"),
+    intro: "Materi pokok Dokter Ahli Pertama (B/5457/2024 no. 70): Kemampuan Umum meliputi penjabaran Pancasila, Standar Kompetensi Dokter Indonesia (SKDI) 2012, UU 17/2023 tentang Kesehatan, dan Permenkes 11/2017 tentang Keselamatan Pasien. Kemampuan Khusus meliputi KepmenPAN 139/KEP/M.PAN/11/2003 tentang Jabatan Fungsional Dokter, SKDI 2012, Kepmenkes HK.01.07/MENKES/1936/2022 tentang Panduan Praktik Klinis bagi Dokter di FKTP, UU 17/2023, Permenkes 11/2017, Permenkes 52/2017 (eliminasi penularan HIV, sifilis, hepatitis B dari ibu ke anak), Permenkes 67/2016 (penanggulangan tuberkulosis), Permenkes 24/2022 (rekam medis), dan Permenkes 36/2012 (rahasia kedokteran). Metode SKB Kemenkes untuk tenaga medis: CAT BKN 65% + portofolio 25% + wawancara 10%. " + SUMBER2,
+    tips: [
+      "Hafalkan pasangan nomor peraturan: UU 17/2023 Kesehatan, Permenkes 11/2017 Keselamatan Pasien, 24/2022 Rekam Medis, 36/2012 Rahasia Kedokteran, 52/2017 triple eliminasi, 67/2016 TB.",
+      "Kuasai sasaran keselamatan pasien, lima momen kebersihan tangan, dan komunikasi read-back perintah lisan.",
+      "Latih kasus klinis FKTP: dengue, TB, hipertensi, diabetes, SKA, asma, diare anak, preeklamsia, dan kegawatdaruratan.",
+      "Ingat regimen TB 2HRZE/4HR, target SpO2 PPOK 88\u201392%, dan terapi lini pertama anafilaksis (adrenalin IM)."
+    ],
+    topics: [
+      "Umum: Penjabaran Pancasila dalam Pelayanan Kedokteran",
+      "Umum: Standar Kompetensi Dokter Indonesia (SKDI) 2012",
+      "Umum: UU 17/2023 tentang Kesehatan",
+      "Umum: Permenkes 11/2017 Keselamatan Pasien",
+      "Khusus: Jabatan Fungsional Dokter (KepmenPAN 139/2003)",
+      "Khusus: Panduan Praktik Klinis Dokter di FKTP (Kepmenkes 1936/2022)",
+      "Khusus: Permenkes 52/2017 Triple Eliminasi HIV, Sifilis, Hepatitis B",
+      "Khusus: Permenkes 67/2016 Penanggulangan Tuberkulosis",
+      "Khusus: Permenkes 24/2022 Rekam Medis",
+      "Khusus: Permenkes 36/2012 Rahasia Kedokteran"
+    ],
+    videos: [],
+    links: LINKS2,
+    syncNote: "Tryout SKB Dokter Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 70, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Regulasi, SKDI, dan etika kedokteran",
+        body: "UU 17/2023 tentang Kesehatan adalah payung hukum kesehatan yang mencabut antara lain UU 36/2009, UU 44/2009, UU 29/2004, dan UU 36/2014. SKDI 2012 memuat area kompetensi dokter: profesionalitas luhur, mawas diri dan pengembangan diri, komunikasi efektif, pengelolaan informasi, landasan ilmiah ilmu kedokteran, keterampilan klinis, dan pengelolaan masalah kesehatan. Prinsip etika: beneficence (berbuat baik), non-maleficence (tidak merugikan), autonomy (menghormati keputusan pasien melalui informed consent), dan justice (keadilan). STR adalah bukti registrasi, SIP izin praktik di fasilitas tertentu. Rekam medis diatur Permenkes 24/2022; isi rekam medis milik pasien, berkasnya milik fasyankes. Rahasia kedokteran diatur Permenkes 36/2012 dan hanya dibuka untuk kepentingan tertentu menurut peraturan, misalnya penegakan hukum.",
+        points: ["UU 17/2023 payung kesehatan.", "STR registrasi, SIP izin praktik.", "Permenkes 24/2022 rekam medis; 36/2012 rahasia kedokteran."],
+        sync: "Soal tryout menanyakan nomor peraturan, area SKDI, prinsip etika, dan informed consent.",
+        examples: [{ question: "Permenkes tentang Rekam Medis adalah \u2026", options: ["Permenkes 11/2017", "Permenkes 24/2022", "Permenkes 67/2016", "Permenkes 36/2012"], answerIndex: 1, explanation: "Permenkes 24/2022 mengatur Rekam Medis." }]
+      },
+      {
+        heading: "Keselamatan pasien",
+        body: "Permenkes 11/2017 mengatur keselamatan pasien dengan sasaran: identifikasi pasien dengan benar (minimal dua identitas), komunikasi efektif (perintah lisan ditulis, dibaca ulang, dikonfirmasi), keamanan obat high-alert, tepat lokasi/prosedur/pasien operasi (sign in, time out, sign out), pengurangan risiko infeksi (kebersihan tangan lima momen), dan pengurangan risiko jatuh. Insiden meliputi kejadian nyaris cedera (near miss), kejadian tidak cedera, kejadian tidak diharapkan, dan kejadian sentinel (kematian/cedera serius). Pelaporan insiden bersifat tidak menyalahkan (no blame) untuk pembelajaran sistem, dilengkapi analisis akar masalah (root cause analysis).",
+        points: ["Dua identitas pasien.", "Read-back perintah lisan.", "Near miss \u2260 sentinel."],
+        sync: "Soal tryout menguji sasaran keselamatan pasien, insiden, dan checklist bedah."
+      },
+      {
+        heading: "Program prioritas: TB dan triple eliminasi",
+        body: "Permenkes 67/2016 mengatur penanggulangan tuberkulosis: terduga TB diperiksa tes cepat molekuler (TCM/GeneXpert), regimen TB sensitif obat kasus baru 2HRZE/4HR, pengobatan diawasi PMO sampai tuntas untuk mencegah resistensi. Permenkes 52/2017 mengatur eliminasi penularan HIV, sifilis, dan hepatitis B dari ibu ke anak: ibu hamil diskrining ketiganya, bayi dari ibu HBsAg positif mendapat vaksin hepatitis B dan HBIG sesegera mungkin, dan ARV pada orang dengan HIV dimulai segera setelah diagnosis tanpa menunggu CD4 (test and treat).",
+        points: ["TCM pemeriksaan awal terduga TB.", "Regimen 2HRZE/4HR.", "Triple eliminasi: HIV, sifilis, hepatitis B."],
+        sync: "Soal tryout berbentuk kasus TB, HIV, dan skrining ibu hamil."
+      },
+      {
+        heading: "Praktik klinis FKTP dan kegawatdaruratan",
+        body: "Panduan Praktik Klinis bagi Dokter di FKTP (Kepmenkes 1936/2022) menjadi acuan diagnosis dan tatalaksana di layanan primer serta kriteria rujukan. Kuasai: dengue (trombosit turun, hematokrit naik, warning sign, terapi cairan), hipertensi (lini pertama CCB/ACE-I/ARB/tiazid), diabetes (metformin lini pertama, aturan 15-15 hipoglikemia), STEMI (aspirin kunyah, reperfusi), asma (salbutamol + steroid sistemik), PPOK (target SpO2 88\u201392%), diare anak (oralit + zinc, tanda dehidrasi), preeklamsia/eklamsia (MgSO4), perdarahan postpartum (atonia uteri, masase + oksitosin), anafilaksis (adrenalin IM), henti jantung (kompresi 100\u2013120x/menit sedalam 5\u20136 cm), dan antidotum keracunan (nalokson, atropin, N-asetilsistein).",
+        points: ["Dengue: cairan dan monitoring.", "Anafilaksis: adrenalin IM.", "Kompresi dada 5\u20136 cm, 100\u2013120x/menit."],
+        sync: "Soal tryout Kemampuan Khusus didominasi kasus klinis FKTP dan emergensi."
+      }
+    ]
+  },
+  {
+    id: "skb-dokter-gigi",
+    track: "skb",
+    title: "SKB Dokter Gigi Ahli Pertama",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024",
+    info: INFO2("Ada selisih angka antar sumber \u2014 lihat catatan di bawah"),
+    intro: "Materi pokok Dokter Gigi Ahli Pertama (B/5457/2024): Kemampuan Umum meliputi UU Kesehatan dan peraturan JKN, SDGs bidang kesehatan, Perpres 72/2012 tentang Sistem Kesehatan Nasional, UU 17/2023 serta hukum dan etika profesi, Permenkes tentang Puskesmas (Permenkes 43/2019 sudah dicabut dan diganti Permenkes 19/2024), standar profesi kedokteran gigi (PP 2/2018), GERMAS, peraturan pencegahan narkoba, serta SKN dan 7 subsistemnya. Kemampuan Khusus meliputi penyembuhan penyakit gigi dan mulut, pemulihan kesehatan akibat penyakit gigi dan mulut, peningkatan derajat kesehatan masyarakat dan pencegahan penyakit gigi dan mulut, UU 17/2023, dan pelayanan kesehatan lainnya. Metode SKB Kemenkes untuk tenaga medis: CAT BKN 65% + portofolio 25% + wawancara 10%. Catatan formasi: ada selisih antar sumber \u2014 rincian KartASN 4.349 (Kemenkes 4.178, Kemenimipas 118, Polri 31, Kejaksaan 19, Kemenkop 2, Kementan 1), fungsional.id 4.162 Kemenkes + 170 instansi lain = 4.332, sedangkan laporan formasi menyebut 4.161 di Kemenkes; jangan jadikan satu angka sebagai angka final. " + SUMBER2,
+    tips: [
+      "Ingat Permenkes 43/2019 tentang Puskesmas sudah dicabut dan diganti Permenkes 19/2024.",
+      "Kuasai SKN (Perpres 72/2012) dan 7 subsistemnya, JKN/BPJS Kesehatan, GERMAS, dan SDG 3.",
+      "Latih diagnosis pulpa: pulpitis reversibel vs ireversibel, abses periapikal, dan prinsip drainase sumber infeksi.",
+      "Hafalkan klasifikasi Black kelas I\u2013V dan indikasi radiograf periapikal, bitewing, panoramik."
+    ],
+    topics: [
+      "Umum: UU Kesehatan dan Peraturan JKN",
+      "Umum: SDGs Bidang Kesehatan",
+      "Umum: Perpres 72/2012 Sistem Kesehatan Nasional",
+      "Umum: UU 17/2023, Hukum dan Etika Profesi",
+      "Umum: Permenkes 19/2024 tentang Puskesmas (menggantikan 43/2019)",
+      "Umum: Standar Profesi Kedokteran Gigi (PP 2/2018)",
+      "Umum: GERMAS dan Pencegahan Narkoba",
+      "Khusus: Penyembuhan Penyakit Gigi dan Mulut",
+      "Khusus: Pemulihan Kesehatan Gigi dan Mulut",
+      "Khusus: Peningkatan Derajat Kesehatan dan Pencegahan Penyakit Gigi Mulut"
+    ],
+    videos: [],
+    links: LINKS2,
+    syncNote: "Tryout SKB Dokter Gigi Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Sistem kesehatan, JKN, dan regulasi profesi",
+        body: "UU 17/2023 adalah payung hukum kesehatan. Perpres 72/2012 mengatur Sistem Kesehatan Nasional dengan 7 subsistem: upaya kesehatan, pembiayaan kesehatan, sumber daya manusia kesehatan, sediaan farmasi/alkes/makanan, manajemen informasi dan regulasi, pemberdayaan masyarakat, serta penelitian dan pengembangan. JKN diselenggarakan BPJS Kesehatan dengan rujukan berjenjang dari FKTP. Puskesmas diatur Permenkes 19/2024 yang mencabut Permenkes 43/2019. GERMAS menekankan aktivitas fisik, konsumsi buah sayur, cek kesehatan berkala, dan tidak merokok. SDG bidang kesehatan adalah tujuan 3: kehidupan sehat dan sejahtera. Etika profesi dokter gigi mengutamakan kepentingan pasien, kerahasiaan, dan informed consent; STR bukti registrasi, SIP izin praktik.",
+        points: ["Permenkes 19/2024 menggantikan 43/2019.", "SKN 7 subsistem (Perpres 72/2012).", "SDG 3 kesehatan."],
+        sync: "Soal tryout menanyakan regulasi, SKN, JKN, dan etika profesi.",
+        examples: [{ question: "Permenkes tentang Puskesmas yang berlaku saat ini adalah \u2026", options: ["Permenkes 43/2019", "Permenkes 19/2024", "Permenkes 11/2017", "Permenkes 24/2022"], answerIndex: 1, explanation: "Permenkes 43/2019 dicabut dan diganti Permenkes 19/2024." }]
+      },
+      {
+        heading: "Pencegahan penyakit gigi dan mulut masyarakat",
+        body: "Karies disebabkan interaksi host gigi, mikroorganisme plak (terutama Streptococcus mutans), substrat karbohidrat, dan waktu. Fluoride memperkuat email dan membantu remineralisasi; pasta gigi berfluoride \xB11000 ppm dipakai sejak gigi pertama tumbuh (di bawah 3 tahun sebesar sebutir beras, 3\u20136 tahun sebesar kacang polong), sikat gigi 2x sehari pagi setelah sarapan dan malam sebelum tidur. Indeks DMF-T mengukur pengalaman karies gigi permanen, def-t untuk gigi sulung. UKGS (Usaha Kesehatan Gigi Sekolah) adalah upaya kesehatan gigi masyarakat di sekolah. Fissure sealant dan aplikasi fluoride topikal mencegah karies pada anak risiko tinggi. Faktor risiko kanker mulut: merokok, alkohol, mengunyah pinang; ulkus mulut tidak sembuh >2 minggu perlu evaluasi keganasan.",
+        points: ["DMF-T gigi permanen, def-t gigi sulung.", "Sikat gigi 2x sehari pasta berfluoride.", "UKGS di sekolah."],
+        sync: "Soal tryout menguji karies, fluoride, indeks DMF-T, dan UKGS."
+      },
+      {
+        heading: "Penyembuhan penyakit gigi dan mulut",
+        body: "Pulpitis reversibel: nyeri rangsang dingin hilang cepat. Pulpitis ireversibel: nyeri spontan berdenyut, bertambah saat berbaring/malam hari. Perawatan saluran akar membersihkan, membentuk, dan mengisi saluran akar dengan gutta-percha dan sealer. Abses periapikal akut: nyeri berdenyut, gigi terasa memanjang, nyeri perkusi; prinsip penanganan drainase dan menghilangkan sumber infeksi, antibiotik bila penyebaran sistemik. Tanda infeksi menyebar berbahaya: trismus, sulit menelan/bernapas, bengkak meluas (angina Ludwig mengancam jalan napas) \u2014 rujuk segera. Anestesi lokal umum lidokain dengan epinefrin; blok nervus alveolaris inferior untuk gigi rahang bawah satu sisi, infiltrasi efektif di rahang atas. Klasifikasi Black: I oklusal, II proksimal posterior, III proksimal anterior tanpa sudut insisal, IV mengenai sudut insisal, V servikal. Bahan tambal sewarna gigi: resin komposit; semen ionomer kaca melepaskan fluoride.",
+        points: ["Nyeri spontan malam = pulpitis ireversibel.", "Abses: drainase + hilangkan sumber.", "Black I oklusal, II proksimal posterior, V servikal."],
+        sync: "Soal tryout berbentuk kasus pulpa, abses, anestesi, dan restorasi."
+      },
+      {
+        heading: "Pemulihan, bedah mulut, dan radiologi gigi",
+        body: "Pemulihan kesehatan gigi meliputi rehabilitasi fungsi kunyah, bicara, dan estetik: gigi tiruan lengkap untuk edentulus total, bridge didukung gigi penyangga, dan implan yang memerlukan tulang cukup serta kesehatan umum terkontrol. Dry socket: nyeri hebat 2\u20134 hari pasca pencabutan, soket kosong tanpa bekuan. Perdarahan pasca pencabutan ditangani tekanan kasa steril 30 menit. Avulsi gigi permanen: replantasi segera atau simpan dalam susu, pegang mahkota bukan akar. Maloklusi kelas II Angle: molar bawah lebih distal; overjet jarak horizontal, overbite tumpang vertikal. Radiograf periapikal melihat gigi utuh dan periapeks, bitewing untuk karies proksimal, panoramik untuk survei rahang dan impaksi. Proteksi radiasi mengikuti justifikasi, optimisasi (ALARA), dan apron tiroid.",
+        points: ["Dry socket 2\u20134 hari pasca cabut.", "Avulsi: replantasi/simpan di susu.", "Bitewing karies proksimal."],
+        sync: "Soal tryout menguji prostetik, trauma gigi, ortodonti dasar, dan radiologi gigi."
+      }
+    ]
+  },
+  {
+    id: "skb-perawat-terampil",
+    track: "skb",
+    title: "SKB Perawat Terampil",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024",
+    info: INFO2("Perawat total 352 kursi rincian \u2014 ada selisih dengan headline sumber lain (lihat catatan)"),
+    intro: "Materi pokok Perawat Terampil (B/5457/2024): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya serta area praktik keperawatan profesional. Kemampuan Khusus meliputi pemberdayaan dan pengabdian kepada masyarakat serta asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Catatan formasi: angka perawat keseluruhan menurut rincian KartASN 352 kursi (Kemenimipas 173, Kemenkes 85, Polri 43, Kejaksaan 40, Kemenhut 5, Mahkamah Agung 5, BIN 1), sedangkan headline halaman yang sama menyebut 390 kursi \u2014 ada selisih antar sumber, pakai angka rincian dengan catatan ini. Metode SKB tenaga kesehatan Kemenkes: CAT BKN 100%; Kemenimipas CAT 70% + tes kesehatan 20% menggugurkan + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER2,
+    tips: [
+      "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
+      "Hafalkan tanda vital normal, prinsip 6 benar obat, dan lima momen kebersihan tangan.",
+      "Latih asuhan medikal bedah, maternitas, anak (MTBS), jiwa (halusinasi), dan komunitas (Perkesmas).",
+      "Ingat SBAR untuk serah terima dan dokumentasi yang akurat tepat waktu."
+    ],
+    topics: [
+      "Umum: Praktik Keperawatan Berdasarkan Etik",
+      "Umum: Praktik Keperawatan Berdasarkan Legal",
+      "Umum: Praktik Keperawatan Peka Budaya",
+      "Umum: Area Praktik Keperawatan Profesional",
+      "Khusus: Pemberdayaan dan Pengabdian kepada Masyarakat",
+      "Khusus: Asuhan Keperawatan Medikal Bedah",
+      "Khusus: Asuhan Keperawatan Maternitas",
+      "Khusus: Asuhan Keperawatan Anak",
+      "Khusus: Asuhan Keperawatan Jiwa",
+      "Khusus: Asuhan Keperawatan Komunitas"
+    ],
+    videos: [],
+    links: LINKS2,
+    syncNote: "Tryout SKB Perawat Terampil berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Etik, legal, peka budaya, dan praktik profesional",
+        body: "Praktik keperawatan berdasarkan etik menghormati martabat dan hak pasien, termasuk otonomi melalui informed consent dan kerahasiaan. Berdasarkan legal berarti bekerja sesuai kewenangan, standar profesi, dan peraturan; STR bukti registrasi, SIP izin praktik. Peka budaya menghargai nilai dan keyakinan pasien dalam asuhan. Proses keperawatan: pengkajian (data subjektif dari keluhan pasien, objektif terukur), diagnosis keperawatan (respons pasien terhadap masalah kesehatan), perencanaan, implementasi, dan evaluasi. Keselamatan pasien: identifikasi dua identitas, prinsip 6 benar obat (pasien, obat, dosis, rute, waktu, dokumentasi), double check obat high-alert, penilaian risiko jatuh, dan pelaporan insiden tanpa menyalahkan. Komunikasi SBAR untuk serah terima; dokumentasi akurat, tepat waktu, koreksi dengan coret satu garis dan paraf.",
+        points: ["ADPIE proses keperawatan.", "6 benar pemberian obat.", "SBAR serah terima."],
+        sync: "Soal tryout menanyakan etika, legalitas, tanda vital, dan keselamatan pasien.",
+        examples: [{ question: "Frekuensi nadi normal dewasa istirahat adalah \u2026", options: ["40\u201350x/menit", "60\u2013100x/menit", "100\u2013120x/menit", "120\u2013140x/menit"], answerIndex: 1, explanation: "Nadi normal dewasa 60\u2013100 kali/menit." }]
+      },
+      {
+        heading: "Asuhan medikal bedah dan maternitas",
+        body: "Pasca operasi pantau jalan napas, tanda vital, perdarahan, dan nyeri; latihan napas dalam/batuk efektif dan mobilisasi dini mencegah pneumonia, atelektasis, dan trombosis vena dalam. Posisi Fowler membantu pasien sesak; posisi miring mantap menjaga jalan napas pasien tidak sadar. Pencegahan dekubitus dengan alih baring berkala. Diabetes: perawatan kaki, tanda hipoglikemia (keringat dingin, gemetar) vs ketoasidosis (napas Kussmaul, bau aseton). Hipertensi: diet rendah garam. Stroke: kenali SEGERA (senyum tidak simetris, gerak separuh melemah, bicara pelo), waspada aspirasi pada disfagia. Maternitas: tanda bahaya kehamilan, pemantauan nifas (involusi, lokia, perdarahan, infeksi), ASI eksklusif 6 bulan dan perlekatan menyusu yang baik.",
+        points: ["Mobilisasi dini cegah DVT.", "ASI eksklusif 6 bulan.", "Fowler untuk sesak."],
+        sync: "Soal tryout berbentuk kasus pascaoperasi, diabetes, stroke, dan maternitas."
+      },
+      {
+        heading: "Asuhan anak dan jiwa",
+        body: "Anak: tanda bahaya umum MTBS (tidak bisa minum/menyusu, muntah semua, kejang, letargis/tidak sadar) perlu rujukan segera. Diare dehidrasi ringan-sedang diberi oralit dan zinc; demam ditangani kompres hangat, cairan cukup, antipiretik sesuai dosis. Imunisasi dasar melindungi dari penyakit yang dapat dicegah dengan imunisasi. Jiwa: pasien halusinasi didekati dengan bina hubungan saling percaya, diajarkan menghardik halusinasi dan aktivitas terjadwal; pasien risiko bunuh diri diawasi ketat dan dijauhkan dari benda berbahaya; pasien curiga didekati tenang, jujur, tidak berbisik di depannya.",
+        points: ["Tanda bahaya umum MTBS.", "Oralit + zinc diare anak.", "Halusinasi: hardik dan aktivitas terjadwal."],
+        sync: "Soal tryout menguji MTBS, imunisasi, dan strategi pelaksanaan keperawatan jiwa."
+      },
+      {
+        heading: "Komunitas, pemberdayaan, dan pengabdian masyarakat",
+        body: "Perawatan kesehatan masyarakat (Perkesmas) menyasar individu, keluarga, kelompok, dan masyarakat di wilayah kerja Puskesmas, dengan prioritas kelompok risiko tinggi: ibu hamil, balita, lansia, dan penderita penyakit kronis. Pemberdayaan bertujuan masyarakat mandiri menjaga kesehatannya; kader posyandu membantu pelayanan kesehatan dasar. Kunjungan rumah menilai kondisi keluarga dan lingkungan. Edukasi TB: minum OAT teratur sampai tuntas diawasi PMO dan etika batuk. Teknik inhaler asma yang benar dan berkumur setelah steroid inhalasi. Pertolongan pertama: luka bakar dialiri air bersih mengalir 10\u201320 menit, fraktur diimobilisasi, henti jantung RJP kompresi 100\u2013120x/menit. Pengabdian masyarakat contohnya penyuluhan dan bakti sosial pemeriksaan kesehatan.",
+        points: ["Perkesmas berbasis wilayah.", "PMO mengawasi OAT TB.", "Luka bakar: air mengalir 10\u201320 menit."],
+        sync: "Soal tryout menguji Perkesmas, pemberdayaan, dan pertolongan pertama."
+      }
+    ]
+  },
+  {
+    id: "skb-bidan",
+    track: "skb",
+    title: "SKB Bidan Terampil",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024",
+    info: INFO2("35 kursi rincian \u2014 ada selisih dengan headline sumber lain (lihat catatan)"),
+    intro: "Materi pokok Bidan Terampil (B/5457/2024): Kemampuan Umum meliputi etik, legal, dan keselamatan pasien serta asuhan dasar praktik klinik kebidanan. Kemampuan Khusus meliputi pelayanan kesehatan ibu, pelayanan kesehatan anak, pelayanan kesehatan reproduksi perempuan dan keluarga berencana, komunikasi informasi edukasi dan konseling (communicator), serta pengelolaan pelayanan kebidanan. Regulasi pendukung: Permenkes 21/2021 (ANC 6x, nifas 4x, bayi baru lahir 3x), UU 17/2023, PP 28/2024, Permenkes 27/2017 (PPI), Permenkes 11/2017 (keselamatan pasien), dan UU 4/2019 tentang Kebidanan. Catatan formasi: rincian KartASN 35 kursi (Kemenimipas 30, Kemenhut 2, Kemenkes 2, Polri 1), sedangkan headline halaman yang sama menyebut 38 kursi \u2014 ada selisih antar sumber, pakai angka rincian 35 dengan catatan ini. Metode SKB tenaga kesehatan Kemenkes: CAT BKN 100%. " + SUMBER2,
+    tips: [
+      "Hafalkan ANC minimal 6x, kunjungan nifas 4x, kunjungan neonatal 3x (Permenkes 21/2021).",
+      "Kuasai kala I\u2013IV persalinan, manajemen aktif kala III, partograf, dan IMD.",
+      "Latih kegawatdaruratan: preeklamsia/eklamsia, perdarahan postpartum 4T, prolaps tali pusat, distosia bahu.",
+      "Ingat MKJP: IUD, implan, tubektomi, vasektomi; dokumentasi SOAP."
+    ],
+    topics: [
+      "Umum: Etik, Legal, dan Keselamatan Pasien",
+      "Umum: Asuhan Dasar Praktik Klinik Kebidanan",
+      "Khusus: Pelayanan Kesehatan Ibu",
+      "Khusus: Pelayanan Kesehatan Anak",
+      "Khusus: Pelayanan Kesehatan Reproduksi Perempuan dan KB",
+      "Khusus: Komunikasi, Informasi, Edukasi, dan Konseling",
+      "Khusus: Pengelolaan Pelayanan Kebidanan"
+    ],
+    videos: [],
+    links: LINKS2,
+    syncNote: "Tryout SKB Bidan Terampil berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Etik, legal, keselamatan, dan asuhan dasar kebidanan",
+        body: "UU 4/2019 mengatur kebidanan; UU 17/2023 payung kesehatan dengan PP 28/2024 sebagai peraturan pelaksana. Etika bidan menghormati hak dan martabat perempuan serta kerahasiaan; STR bukti registrasi, SIPB izin praktik. Keselamatan pasien Permenkes 11/2017 dan pencegahan pengendalian infeksi Permenkes 27/2017. Permenkes 21/2021: ANC minimal 6 kali (2x trimester I, 1x trimester II, 3x trimester III, termasuk 2x oleh dokter dengan USG trimester I dan III), kunjungan nifas 4 kali, kunjungan neonatal 3 kali. Tablet tambah darah minimal 90 tablet, imunisasi TT mencegah tetanus neonatorum, skrining triple eliminasi HIV-sifilis-hepatitis B. Anemia kehamilan Hb <11 g/dL, KEK bila LILA <23,5 cm. DJJ normal 120\u2013160x/menit. Dokumentasi asuhan kebidanan dengan SOAP.",
+        points: ["ANC 6x, nifas 4x, neonatal 3x.", "TTD minimal 90 tablet.", "Dokumentasi SOAP."],
+        sync: "Soal tryout menanyakan regulasi, jadwal kunjungan, dan skrining kehamilan.",
+        examples: [{ question: "Kunjungan antenatal minimal selama kehamilan adalah \u2026", options: ["4 kali", "6 kali", "2 kali", "8 kali"], answerIndex: 1, explanation: "ANC minimal 6 kali menurut Permenkes 21/2021." }]
+      },
+      {
+        heading: "Pelayanan kesehatan ibu: hamil, bersalin, nifas",
+        body: "Tanda bahaya kehamilan: perdarahan, nyeri kepala hebat, pandangan kabur, bengkak wajah/tangan, gerakan janin berkurang. Preeklamsia: hipertensi setelah 20 minggu + proteinuria/disfungsi organ; eklamsia bila disertai kejang, antikejang pilihan magnesium sulfat (pantau refleks patela, napas, urin; antidotum toksisitas kalsium glukonas). Plasenta previa perdarahan tanpa nyeri trimester akhir; solusio plasenta nyeri hebat uterus tegang seperti papan. Kala I pembukaan sampai 10 cm, kala II pengeluaran bayi, kala III pengeluaran plasenta, kala IV pengawasan 2 jam postpartum. Manajemen aktif kala III: oksitosin 10 IU IM, penegangan tali pusat terkendali, masase fundus. Partograf memantau kemajuan persalinan; melewati garis waspada perlu evaluasi/rujukan. IMD segera setelah lahir minimal 1 jam. Perdarahan postpartum tersering atonia uteri (4T: tone, tissue, trauma, thrombin). Nifas 42 hari; lokia rubra merah hari pertama, involusi fundus turun \xB11 cm/hari.",
+        points: ["MAK III: oksitosin 10 IU IM.", "Eklamsia: MgSO4.", "PPH tersering atonia uteri."],
+        sync: "Soal tryout berbentuk kasus kehamilan, persalinan, dan nifas."
+      },
+      {
+        heading: "Pelayanan kesehatan anak dan reproduksi/KB",
+        body: "Bayi baru lahir normal 2500\u20134000 gram; BBLR <2500 gram dirawat dengan metode kanguru. APGAR dinilai menit 1 dan 5. Vitamin K1 mencegah perdarahan defisiensi vitamin K, salep mata mencegah oftalmia neonatorum, HB0 dalam 24 jam pertama. ASI eksklusif 6 bulan, MPASI mulai 6 bulan sambil ASI diteruskan; tanda cukup ASI BAK minimal 6x sehari dan berat badan naik. Deteksi dini tumbuh kembang dengan KPSP dan buku KIA (SDIDTK). Kesehatan reproduksi: skrining kanker serviks IVA/Pap smear/HPV DNA, SADARI untuk payudara, pencegahan IMS dengan seks aman dan kondom. MKJP meliputi IUD, implan, tubektomi, vasektomi. Suntik 3 bulan berisi progestin saja; pil kombinasi tidak dianjurkan pada menyusui <6 bulan dan perokok >35 tahun; implan dipasang bawah kulit lengan atas.",
+        points: ["HB0 <24 jam.", "ASI eksklusif 6 bulan, MPASI 6 bulan.", "MKJP: IUD, implan, tubektomi, vasektomi."],
+        sync: "Soal tryout menguji bayi baru lahir, tumbuh kembang, kespro, dan kontrasepsi."
+      },
+      {
+        heading: "KIE/konseling dan pengelolaan pelayanan kebidanan",
+        body: "Komunikasi, informasi, edukasi, dan konseling harus jelas, empatik, menghormati privasi, dan memastikan pemahaman klien; konseling KB membantu klien memilih metode sesuai kebutuhan (informed choice), konseling menyusui meliputi posisi, perlekatan, frekuensi, dan tanda cukup ASI. Pengelolaan pelayanan kebidanan meliputi perencanaan, pengorganisasian, pelaksanaan, pengawasan, dan evaluasi. Pencatatan kohort ibu dan bayi memantau pelayanan di wilayah kerja. Kemitraan bidan-dukun mengalihkan persalinan ke tenaga kesehatan dengan dukun sebagai pendamping. Desa siaga dan P4K (Perencanaan Persalinan dan Pencegahan Komplikasi) dengan stiker berisi nama ibu, taksiran persalinan, penolong, tempat, pendamping, transportasi, dan donor darah menyiapkan kesiapsiagaan kegawatdaruratan maternal.",
+        points: ["Konseling informed choice.", "Kohort ibu-bayi.", "P4K dan desa siaga."],
+        sync: "Soal tryout menguji KIE, manajemen pelayanan, dan P4K."
+      }
+    ]
+  },
+  {
+    id: "skb-radiografer",
+    track: "skb",
+    title: "SKB Radiografer Ahli Pertama",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024",
+    info: INFO2("Radiografer 1.329 formasi (sumber lain menyebut 1.331\u20131.333, selisih kecil)"),
+    intro: "Materi pokok Radiografer (B/5457/2024): Kemampuan Umum meliputi standar kompetensi dan kode etik radiografer, SKKNI/Kepmenaker 237/2020, Merrill/Bontrager, komunikasi efektif, manajemen logistik, manajemen radiologi, K3 radiologi, proteksi radiasi, manajemen mutu radiologi, serta QA dan QC radiologi. Kemampuan Khusus meliputi standar kompetensi dan kode etik radiografer, SKKNI 237/2020, Merrill/Bontrager, pemeriksaan radiografi, pemeriksaan CT scan, K3 radiologi, dan proteksi radiasi. Metode SKB tenaga kesehatan Kemenkes: CAT BKN 100%. " + SUMBER2,
+    tips: [
+      "Kuasai proteksi radiasi: justifikasi, optimisasi ALARA, limitasi; waktu-jarak-perisai.",
+      "Hafalkan faktor eksposi kV-mAs, SID/OID, kolimasi, dan grid antihambur.",
+      "Latih posisi pemeriksaan: toraks PA, abdomen erect, Waters, mortise ankle, dan kriteria gambar.",
+      "Ingat HU air 0, udara -1000; skrining alergi dan fungsi ginjal sebelum kontras iodin."
+    ],
+    topics: [
+      "Umum: Standar Kompetensi dan Kode Etik Radiografer",
+      "Umum: SKKNI/Kepmenaker 237/2020",
+      "Umum: Komunikasi Efektif, Manajemen Logistik dan Radiologi",
+      "Umum: K3 Radiologi dan Proteksi Radiasi",
+      "Umum: Manajemen Mutu, QA dan QC Radiologi",
+      "Khusus: Pemeriksaan Radiografi (Merrill/Bontrager)",
+      "Khusus: Pemeriksaan CT Scan",
+      "Khusus: K3 Radiologi dan Proteksi Radiasi Terapan"
+    ],
+    videos: [],
+    links: LINKS2,
+    syncNote: "Tryout SKB Radiografer Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Kompetensi, etika, dan proteksi radiasi",
+        body: "Standar kompetensi dan kode etik radiografer serta SKKNI/Kepmenaker 237/2020 menjadi acuan praktik. Prinsip proteksi radiasi: justifikasi (manfaat melebihi risiko), optimisasi ALARA (dosis serendah mungkin yang wajar dicapai), dan limitasi dosis. Mengurangi paparan dengan waktu singkat, jarak jauh (hukum kuadrat terbalik: intensitas berbanding terbalik kuadrat jarak), dan perisai seperti apron timbal. Dosimeter personal memantau dosis petugas. Efek deterministik berambang dan keparahannya naik dengan dosis; efek stokastik (kanker, genetik) tanpa ambang, probabilitasnya naik dengan dosis. Jaringan paling radiosensitif: sumsum tulang, gonad, limfoid. Izin pemanfaatan radiasi pengion dari BAPETEN; petugas proteksi radiasi mengawasi keselamatan radiasi instalasi. Pemeriksaan ibu hamil dan anak memerlukan justifikasi ketat.",
+        points: ["Justifikasi, ALARA, limitasi.", "Waktu, jarak, perisai.", "SKKNI Kepmenaker 237/2020."],
+        sync: "Soal tryout menanyakan proteksi radiasi, dosimetri, dan etika profesi.",
+        examples: [{ question: "Prinsip ALARA berarti dosis radiasi harus \u2026", options: ["Setinggi mungkin", "Serendah mungkin yang dapat dicapai secara wajar", "Tanpa batas", "Tanpa justifikasi"], answerIndex: 1, explanation: "As Low As Reasonably Achievable." }]
+      },
+      {
+        heading: "Manajemen, mutu, QA/QC radiologi",
+        body: "Manajemen radiologi meliputi perencanaan pelayanan, SDM, mutu, dan keselamatan radiasi; manajemen logistik mengatur perencanaan, pengadaan, penyimpanan, dan pengendalian film, kontras, dan bahan habis pakai. Manajemen mutu bertujuan gambar diagnostik optimal dengan dosis serendah mungkin. QA adalah program menyeluruh jaminan mutu pelayanan; QC adalah pengujian teknis berkala peralatan. Uji kesesuaian pesawat sinar-X oleh lembaga berwenang/BAPETEN. Pengulangan foto (repeat) diminimalkan karena menambah dosis dan biaya; repeat analysis bagian QA. Faktor eksposi: kV menentukan penetrasi dan kontras (kV naik, kontras turun), mAs menentukan kuantitas/densitas. Kolimasi membatasi lapangan dan mengurangi hamburan; grid menyerap radiasi hambur dan meningkatkan kontras. OID besar menyebabkan magnifikasi dan ketidaktajaman. CR memakai imaging plate, DR detektor flat panel; PACS menyimpan dan mendistribusikan gambar digital berstandar DICOM.",
+        points: ["QA program mutu, QC uji teknis alat.", "kV penetrasi/kontras, mAs kuantitas.", "PACS dan DICOM gambar digital."],
+        sync: "Soal tryout menguji manajemen mutu, faktor eksposi, dan radiografi digital."
+      },
+      {
+        heading: "Pemeriksaan radiografi",
+        body: "Toraks PA pasien berdiri menghadap reseptor mengurangi magnifikasi jantung; AP untuk pasien tidak mampu berdiri. Inspirasi cukup terlihat 9\u201310 iga posterior di atas diafragma. Abdomen polos supine menilai distribusi gas dan bayangan radiopak; erect menilai udara bebas bawah diafragma dan air-fluid level; lateral dekubitus bila pasien tidak mampu berdiri. Waters menilai sinus maksilaris, Caldwell sinus frontalis-etmoidalis, foto sinus tegak untuk air-fluid level. Ankle mortise: AP rotasi internal 15\u201320 derajat. Fraktur minimal dua proyeksi tegak lurus. Mammografi memeriksa payudara dosis rendah; kompresi mengurangi ketebalan, dosis, dan hamburan. Fluoroskopi pencitraan real-time; barium meal menilai esofagus-lambung-duodenum, barium enema usus besar, IVP saluran kemih, HSG rahim dan tuba, angiografi pembuluh darah. MRI tanpa radiasi pengion, USG gelombang suara frekuensi tinggi, DEXA mengukur kepadatan mineral tulang.",
+        points: ["Toraks PA kurangi magnifikasi jantung.", "Waters sinus maksilaris.", "Fraktur dua proyeksi tegak lurus."],
+        sync: "Soal tryout berbentuk posisi dan indikasi pemeriksaan radiografi."
+      },
+      {
+        heading: "Pemeriksaan CT scan dan kontras",
+        body: "CT menghasilkan irisan aksial dengan rekonstruksi komputer; satuan Hounsfield air 0 HU, udara -1000 HU. Window width/level mengatur kontras dan kecerahan tampilan. CT kepala tanpa kontras untuk trauma dan stroke akut menyingkirkan perdarahan. Kontras iodin intravena meningkatkan visualisasi organ dan pembuluh darah; sebelum pemberian tanyakan riwayat alergi kontras, fungsi ginjal, dan metformin sesuai kebijakan. Anafilaksis kontras ditangani adrenalin IM dan panggil tim emergensi. Pitch adalah perbandingan gerakan meja per rotasi terhadap lebar berkas. Rekonstruksi multiplanar menghasilkan tampilan koronal dan sagital dari data aksial. Artefak gerak dikurangi instruksi tahan napas dan scan cepat. Low-dose CT toraks untuk skrining kanker paru kelompok risiko tinggi.",
+        points: ["HU air 0, udara -1000.", "Skrining alergi/ginjal sebelum kontras.", "Anafilaksis: adrenalin IM."],
+        sync: "Soal tryout menguji prinsip CT, windowing, dan keamanan kontras."
+      }
+    ]
+  },
+  {
+    id: "skb-asisten-apoteker",
+    track: "skb",
+    title: "SKB Asisten Apoteker Terampil",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024 no. 40",
+    info: INFO2("72 kursi di 6 instansi \xB7 syarat D-III Farmasi + STR aktif"),
+    intro: "Materi pokok Asisten Apoteker Terampil (B/5457/2024 no. 40): Kemampuan Umum meliputi pekerjaan produksi sediaan farmasi (menimbang, mengemas, menyimpan mengacu CPOB dan CPKB), konsep/teknik/metode/tata cara penyusunan rencana praktik kefarmasian, dan konsep/teknik/metode/tata cara pelayanan farmasi klinik. Kemampuan Khusus meliputi kegiatan pelayanan farmasi klinik, penyampaian informasi sediaan farmasi dan alat kesehatan yang tepat akurat terkini relevan, konsep/teknik/metode/tata cara pelayanan farmasi klinik, serta kegiatan dan konsep pengelolaan sediaan farmasi, alat kesehatan, dan BMHP sesuai pedoman. Formasi 72 kursi di 6 instansi (Kemenimipas 42, Kejaksaan 22, Kemenhut 3, Kemenkes 2, Kemendikdasmen 2, Kemlu 1); syarat D-III Farmasi dan STR aktif. Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin 80/100. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER2,
+    tips: [
+      "Kuasai CPOB/CPKB: menimbang terkalibrasi, label bets, pengemasan, penyimpanan suhu terkendali.",
+      "Hafalkan FEFO vs FIFO, obat LASA, high-alert, dan golongan obat (bebas hijau, bebas terbatas biru, keras merah K).",
+      "Latih hitungan dosis anak mg/kgBB dan konversi kadar sirup mg/5 mL ke volume minum.",
+      "Ingat standar pelayanan: RS Permenkes 72/2016, apotek 73/2016, Puskesmas 74/2016 jo. 26/2020."
+    ],
+    topics: [
+      "Umum: Produksi Sediaan Farmasi \u2014 Menimbang, Mengemas, Menyimpan (CPOB & CPKB)",
+      "Umum: Penyusunan Rencana Praktik Kefarmasian",
+      "Umum: Konsep dan Tata Cara Pelayanan Farmasi Klinik",
+      "Khusus: Kegiatan Pelayanan Farmasi Klinik",
+      "Khusus: Penyampaian Informasi Sediaan Farmasi dan Alat Kesehatan",
+      "Khusus: Pengelolaan Sediaan Farmasi, Alkes, dan BMHP"
+    ],
+    videos: [],
+    links: LINKS2,
+    syncNote: "Tryout SKB Asisten Apoteker Terampil berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 40, plus paket gratis 24 soal. Jumlah soal dapat diubah admin 80/100.",
+    sections: [
+      {
+        heading: "Produksi sediaan farmasi: CPOB dan CPKB",
+        body: "CPOB (Cara Pembuatan Obat yang Baik) dan CPKB (Cara Pembuatan Kosmetika yang Baik) menjamin mutu produk konsisten melalui prosedur tertulis, personel terlatih, dan dokumentasi batch. Menimbang memakai timbangan terkalibrasi sesuai ketelitian; bahan yang ditimbang diberi label nama, jumlah, nomor bets, tanggal, dan petugas. Nomor bets berguna untuk penelusuran bila ada keluhan atau penarikan kembali. Pengemasan melindungi produk dan memberi informasi identitas serta cara pakai; tanggal kedaluwarsa batas produk memenuhi mutu bila disimpan sesuai ketentuan. Penyimpanan memperhatikan suhu, kelembapan, cahaya, dan keamanan: lemari es 2\u20138 \xB0C untuk produk rantai dingin, suhu ruang terkendali 15\u201325 \xB0C. Vaksin sensitif beku rusak bila membeku.",
+        points: ["CPOB obat, CPKB kosmetika.", "Timbangan terkalibrasi, label bets.", "Cold chain 2\u20138 \xB0C."],
+        sync: "Soal tryout menanyakan CPOB/CPKB, penimbangan, pengemasan, dan penyimpanan.",
+        examples: [{ question: "FEFO berarti obat yang dikeluarkan lebih dulu adalah yang \u2026", options: ["Datang lebih dulu", "Kedaluwarsa lebih dulu", "Lebih mahal", "Lebih besar kemasannya"], answerIndex: 1, explanation: "First Expired First Out." }]
+      },
+      {
+        heading: "Rencana praktik dan pengelolaan sediaan farmasi",
+        body: "UU 17/2023 payung kesehatan; PP 28/2024 peraturan pelaksana bidang kefarmasian dan mencabut PP 51/2009. Sediaan farmasi meliputi obat, bahan obat, obat bahan alam, dan kosmetika. Pengelolaan meliputi perencanaan (metode konsumsi, epidemiologi, kombinasi; lead time dan buffer stock), pengadaan, penerimaan (periksa nama, jumlah, bets, kedaluwarsa, kondisi kemasan terhadap faktur), penyimpanan (FEFO/FIFO, LASA tidak berdekatan dengan penandaan khusus, high-alert seperti insulin/heparin/KCl pekat, narkotika-psikotropika di lemari khusus terkunci), pendistribusian, pemusnahan obat rusak/kedaluwarsa dengan berita acara, pengendalian (kartu stok, stok opname), serta pencatatan dan pelaporan. BMHP adalah bahan medis habis pakai seperti kasa, kapas, sarung tangan, spuit sekali pakai.",
+        points: ["PP 28/2024 mencabut PP 51/2009.", "LASA tidak berdekatan, tanda khusus.", "Kartu stok dan stok opname."],
+        sync: "Soal tryout menguji siklus pengelolaan, FEFO/FIFO, dan pengendalian stok."
+      },
+      {
+        heading: "Pelayanan farmasi klinik",
+        body: "Pelayanan farmasi klinik meliputi pengkajian resep (administratif, farmasetik, klinis), dispensing (penyiapan dan penyerahan obat disertai informasi), Pelayanan Informasi Obat (PIO), konseling, Pemantauan Terapi Obat (PTO), Monitoring Efek Samping Obat (MESO), dan rekonsiliasi obat. Resep tidak jelas harus dikonfirmasi ke dokter/apoteker, jangan menebak. Etiket memuat nama pasien, nama obat, aturan pakai, tanggal, dan nama apotek; etiket putih obat dalam, biru obat luar. Penggunaan obat rasional: tepat indikasi, obat, dosis, pasien, dan waspada efek samping. Golongan obat: bebas lingkaran hijau, bebas terbatas biru, keras lingkaran merah huruf K (penyerahan berdasarkan resep dengan pengecualian tertentu menurut PP 28/2024), narkotika palang merah. Standar pelayanan kefarmasian: RS Permenkes 72/2016, apotek 73/2016, Puskesmas 74/2016 jo. 26/2020 (pelayanan terbatas oleh tenaga teknis kefarmasian di bawah pengawasan apoteker yang ditunjuk bila Puskesmas belum punya apoteker).",
+        points: ["Pengkajian resep 3 aspek.", "Etiket putih dalam, biru luar.", "72/2016 RS, 73/2016 apotek, 74/2016 Puskesmas."],
+        sync: "Soal tryout berbentuk kasus resep, dispensing, dan konseling."
+      },
+      {
+        heading: "Perhitungan farmasi dan informasi obat/alkes",
+        body: "Perhitungan dosis anak berdasarkan berat badan: dosis mg/kgBB/hari dikali berat badan, lalu dibagi jumlah pemberian. Konversi kadar sirup: volume sekali minum = dosis yang diminta dibagi kadar per volume; contoh sirup 125 mg/5 mL, dosis 250 mg berarti 10 mL. Konversi satuan: 1 gram = 1000 mg, 1 mg = 1000 mikrogram; larutan 1% berarti 1 gram dalam 100 mL; pengenceran memakai V1C1 = V2C2. Antibiotik diminum sampai habis sesuai resep. Informasi sediaan farmasi dan alat kesehatan disampaikan tepat, akurat, terkini, relevan, dan mudah dipahami, disesuaikan pasien (huruf besar/piktogram untuk lansia atau yang tidak bisa membaca). Swamedikasi hanya untuk keluhan ringan dengan obat bebas/bebas terbatas; tanda bahaya harus dirujuk.",
+        points: ["Dosis anak mg/kgBB.", "Sirup 125 mg/5 mL, dosis 250 mg = 10 mL.", "1 g = 1000 mg; 1% = 1 g/100 mL."],
+        sync: "Soal tryout memuat hitungan dosis, konversi, dan komunikasi informasi obat."
+      }
+    ]
+  },
+  {
+    id: "skb-pranata-lab",
+    track: "skb",
+    title: "SKB Pranata Laboratorium Kesehatan Ahli Pertama",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024 no. 407",
+    info: INFO2("Bagian dari 13.362 formasi tenaga kesehatan \u2014 rincian per jabatan lihat daftar formasi SSCASN"),
+    intro: "Materi pokok Pranata Laboratorium Kesehatan Ahli Pertama (B/5457/2024 no. 407): Kompetensi Generik meliputi pengambilan, penanganan, pengiriman, dan penyimpanan spesimen laboratorium kesehatan; audit mutu internal (IQC) dan verifikasi pengendalian mutu internal laboratorium; quality management laboratorium; serta sistem pelayanan laboratorium. Kompetensi Spesifik meliputi pemeriksaan darah lengkap dan hemostasis; urinalisis, pemeriksaan feses lengkap, pemeriksaan kimia darah, dan cairan tubuh; pemeriksaan imunologi dasar; pemeriksaan mikroskopik preparat, BTA, malaria, protozoa, helmintologi, dan mikologi; pemeriksaan sito-histoteknologi; serta diagnostik molekuler. Metode SKB tenaga kesehatan Kemenkes: CAT BKN 100%. " + SUMBER2,
+    tips: [
+      "Kuasai fase pra-analitik, analitik, pasca-analitik dan antikoagulan tiap tabung.",
+      "Hafalkan nilai normal Hb, leukosit, trombosit, pH darah, dan nilai kritis.",
+      "Latih IQC: bahan kontrol, grafik Levey-Jennings, aturan Westgard, dan PME/EQA.",
+      "Ingat pewarnaan Gram, Ziehl-Neelsen untuk BTA, dan Giemsa untuk malaria."
+    ],
+    topics: [
+      "Generik: Pengambilan, Penanganan, Pengiriman, Penyimpanan Spesimen",
+      "Generik: Audit Mutu Internal (IQC) dan Verifikasi Pengendalian Mutu",
+      "Generik: Quality Management Laboratorium",
+      "Generik: Sistem Pelayanan Laboratorium",
+      "Spesifik: Darah Lengkap dan Hemostasis",
+      "Spesifik: Urinalisis, Feses Lengkap, Kimia Darah, Cairan Tubuh",
+      "Spesifik: Imunologi Dasar",
+      "Spesifik: Mikroskopik BTA, Malaria, Protozoa, Helmintologi, Mikologi",
+      "Spesifik: Sito-Histoteknologi",
+      "Spesifik: Diagnostik Molekuler"
+    ],
+    videos: [],
+    links: LINKS2,
+    syncNote: "Tryout SKB Pranata Laboratorium Kesehatan berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 407, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Spesimen: pengambilan sampai penyimpanan",
+        body: "Fase pemeriksaan laboratorium: pra-analitik (persiapan pasien, pengambilan, penanganan, pengiriman, penyimpanan spesimen), analitik (pemeriksaan), dan pasca-analitik (validasi, pelaporan, arsip). Identifikasi pasien minimal dua identitas dicocokkan formulir; label spesimen memuat nama, nomor rekam medis, tanggal/jam, dan jenis spesimen. Antikoagulan: EDTA untuk darah lengkap, sitrat untuk koagulasi PT/APTT, natrium fluorida untuk glukosa (menghambat glikolisis), heparin untuk gas darah. Hemolisis menyebabkan kalium dan LDH meningkat palsu. Gula puasa perlu puasa 8\u201310 jam; tourniquet tidak lebih dari 1 menit. Urin urinalisis sebaiknya pancar tengah segar; dahak BTA yang baik kental purulen bukan air liur. Pengiriman spesimen infeksius memakai kemasan tiga lapis berlabel dengan suhu dan dokumen sesuai ketentuan.",
+        points: ["EDTA hematologi, sitrat koagulasi, fluorida glukosa.", "Hemolisis: kalium naik palsu.", "Label lengkap cegah tertukar."],
+        sync: "Soal tryout menanyakan fase pemeriksaan, tabung antikoagulan, dan kualitas spesimen.",
+        examples: [{ question: "Antikoagulan untuk pemeriksaan koagulasi PT/APTT adalah \u2026", options: ["EDTA", "Sitrat", "Heparin", "Fluorida"], answerIndex: 1, explanation: "Tabung sitrat untuk koagulasi." }]
+      },
+      {
+        heading: "Mutu laboratorium: IQC, verifikasi, dan quality management",
+        body: "Kontrol mutu internal (IQC) memantau ketepatan dan ketelitian pemeriksaan harian dengan bahan kontrol yang dijalankan setiap hari/shift; hasilnya dipantau grafik Levey-Jennings dan dinilai aturan Westgard. Bila kontrol out of control, pemeriksaan pasien ditunda sampai penyebab diperbaiki dan kontrol kembali baik. Verifikasi pengendalian mutu internal memastikan bahan, prosedur, dan hasil sesuai standar sebelum pelayanan. Pemantapan mutu eksternal (PME/EQA) membandingkan kinerja antar laboratorium. Kalibrasi memastikan hasil pengukuran akurat tertelusur standar. Quality management meliputi organisasi, dokumen (panduan mutu, SOP, instruksi kerja, formulir), proses, mutu, keselamatan, dan perbaikan berkelanjutan. Nilai kritis (misalnya kalium sangat tinggi) segera dilaporkan ke dokter/perawat dan didokumentasikan. Reagen kedaluwarsa tidak boleh dipakai pasien; penyimpanan reagen mengikuti kit insert.",
+        points: ["Levey-Jennings + Westgard untuk IQC.", "QC gagal: tunda hasil pasien.", "Nilai kritis segera dilaporkan."],
+        sync: "Soal tryout menguji IQC, PME, kalibrasi, dan keselamatan laboratorium."
+      },
+      {
+        heading: "Hematologi, hemostasis, kimia darah, dan cairan tubuh",
+        body: "Darah lengkap meliputi Hb, hematokrit, eritrosit, leukosit, trombosit, dan indeks eritrosit. Hb normal laki-laki 13\u201317 g/dL, perempuan 12\u201316 g/dL; leukosit 4.000\u201311.000/\xB5L; trombosit 150.000\u2013400.000/\xB5L. MCV rendah anemia mikrositik (defisiensi besi), MCV tinggi makrositik (defisiensi B12/folat). Neutrofilia mengarah infeksi bakterial, eosinofilia parasit/alergi. PT menilai jalur ekstrinsik, APTT intrinsik; INR memantau warfarin. Golongan darah ABO dari antigen A/B eritrosit, Rh positif memiliki antigen D; crossmatch memastikan kecocokan donor-resipien. Urinalisis fisik-kimia-mikroskopik: proteinuria gangguan ginjal/preeklamsia, nitrit positif infeksi saluran kemih. Kimia darah: ureum-kreatinin fungsi ginjal, SGOT/SGPT kerusakan hati, HbA1c rata-rata gula 2\u20133 bulan, kalium sangat tinggi berisiko aritmia fatal. Gas darah pH normal 7,35\u20137,45. LCS normal jernih; keruh neutrofil dominan meningitis bakterial.",
+        points: ["Hb L 13\u201317, P 12\u201316 g/dL.", "INR memantau warfarin.", "pH darah 7,35\u20137,45."],
+        sync: "Soal tryout berbentuk interpretasi hasil hematologi dan kimia darah."
+      },
+      {
+        heading: "Imunologi, mikroskopik, sito-histoteknologi, molekuler",
+        body: "Imunologi dasar: HBsAg positif infeksi hepatitis B, anti-HBs kekebalan; skrining HIV reaktif dikonfirmasi sesuai algoritma nasional; VDRL/TPHA untuk sifilis. Pewarnaan Gram membedakan bakteri Gram positif ungu dan Gram negatif merah; Ziehl-Neelsen untuk bakteri tahan asam penyebab TB; tes cepat molekuler TB mendeteksi DNA Mycobacterium tuberculosis dan resistensi rifampisin. Malaria diperiksa sediaan darah tebal-tipis pewarnaan Giemsa; Plasmodium falciparum dapat menyebabkan malaria berat. Telur cacing Ascaris pada feses, Entamoeba histolytica menyebabkan disentri ameba, KOH melihat hifa/spora jamur. Kultur darah diambil aseptik sebelum antibiotik bila memungkinkan; antibiogram menentukan kepekaan bakteri. Sito-histoteknologi membuat dan mewarnai sediaan sitologi serta jaringan histopatologi. PCR mengamplifikasi DNA/RNA target untuk dideteksi.",
+        points: ["Gram ungu positif, merah negatif.", "BTA Ziehl-Neelsen, malaria Giemsa.", "PCR amplifikasi DNA/RNA."],
+        sync: "Soal tryout menguji serologi, parasitologi, mikologi, dan molekuler."
+      }
+    ]
+  },
+  {
+    id: "skb-penata-anestesi",
+    track: "skb",
+    title: "SKB Penata Anestesi Ahli Pertama",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024 no. 201",
+    info: INFO2("Bagian dari 13.362 formasi tenaga kesehatan \u2014 rincian per jabatan lihat daftar formasi SSCASN"),
+    intro: "Materi pokok Penata Anestesi Ahli Pertama (B/5457/2024 no. 201): Kemampuan Umum meliputi peraturan tentang etik legal dan keselamatan pasien, pengembangan diri dan profesionalisme, komunikasi efektif, serta landasan ilmu biomedik, anestesiologi, dan instrumentasi. Kemampuan Khusus meliputi peraturan terkait asuhan kepenataan pra, intra, dan pasca anestesi; tatalaksana obat, gas, mesin, dan peralatan anestesi dalam asuhan kepenataan pra, intra, pasca anestesi; serta asuhan kepenataan anestesi pada kegawatdaruratan dan bencana. Metode SKB tenaga kesehatan Kemenkes: CAT BKN 100%. " + SUMBER2,
+    tips: [
+      "Kuasai surgical safety checklist: sign in, time out, sign out.",
+      "Hafalkan golongan obat anestesi dan antagonisnya: nalokson, flumazenil, neostigmin/sugammadeks.",
+      "Latih asuhan pra-intra-pasca anestesi, kriteria ekstubasi, dan skor Aldrete.",
+      "Ingat hipertermia maligna (dantrolen) dan anafilaksis (adrenalin)."
+    ],
+    topics: [
+      "Umum: Etik Legal dan Keselamatan Pasien",
+      "Umum: Pengembangan Diri dan Profesionalisme",
+      "Umum: Komunikasi Efektif",
+      "Umum: Landasan Ilmu Biomedik, Anestesiologi, dan Instrumentasi",
+      "Khusus: Asuhan Kepenataan Pra, Intra, Pasca Anestesi",
+      "Khusus: Tatalaksana Obat, Gas, Mesin, dan Peralatan Anestesi",
+      "Khusus: Asuhan Kepenataan Anestesi pada Kegawatdaruratan dan Bencana"
+    ],
+    videos: [],
+    links: LINKS2,
+    syncNote: "Tryout SKB Penata Anestesi Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 201, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Etik, keselamatan, komunikasi, dan biomedik anestesi",
+        body: "Penata anestesi bekerja sesuai kewenangan dan standar profesi di bawah tanggung jawab dokter anestesi. Keselamatan pasien kamar operasi: identifikasi pasien, surgical safety checklist WHO (sign in sebelum induksi, time out sebelum insisi verifikasi pasien-lokasi-prosedur, sign out sebelum pasien meninggalkan kamar operasi hitung kasa/alat dan spesimen), serta pemantauan tanda vital. Informed consent anestesi menjelaskan teknik, risiko, manfaat, dan alternatif. Komunikasi closed-loop: perintah diulang dan dikonfirmasi; SBAR untuk serah terima. Landasan biomedik: jalan napas atas hidung-mulut-faring-laring, diafragma otot napas utama, pertukaran gas di alveolus, SpO2 normal 95\u2013100%, EtCO2 normal 35\u201345 mmHg, tekanan darah dipengaruhi curah jantung dan resistensi vaskular. Klasifikasi ASA menilai status fisik pra-anestesi; ASA I sehat normal.",
+        points: ["Sign in, time out, sign out.", "EtCO2 35\u201345 mmHg.", "Closed-loop communication."],
+        sync: "Soal tryout menanyakan checklist, komunikasi, dan fisiologi anestesi.",
+        examples: [{ question: "Time out pada surgical safety checklist dilakukan \u2026", options: ["Sebelum induksi", "Sebelum insisi", "Setelah operasi", "Saat pasien pulang"], answerIndex: 1, explanation: "Time out sebelum insisi verifikasi pasien, lokasi, prosedur." }]
+      },
+      {
+        heading: "Obat, gas, mesin, dan peralatan anestesi",
+        body: "Obat inhalasi: sevofluran, isofluran; intravena: propofol, ketamin, etomidat; opioid fentanil/morfin (antagonis nalokson); pelumpuh otot rokuronium/atrakurium dan suksinilkolin depolarisasi singkat (reversal neostigmin atau sugammadeks); benzodiazepin antagonis flumazenil. Spinal menyuntikkan anestesi lokal ke ruang subaraknoid, epidural ke ruang epidural; komplikasi spinal hipotensi dan nyeri kepala pasca pungsi dura. Mesin anestesi mengalirkan gas medis dan uap inhalasi terkontrol; vaporizer mengubah cairan volatil menjadi uap terukur; soda lime menyerap CO2 dan jenuh ditandai perubahan warna serta EtCO2 inspirasi naik. N2O anestesi lemah analgesik; hipoksia difusi dicegah oksigen 100% beberapa menit setelah N2O dihentikan. Laringoskop visualisasi glotis, ETT ke trakea dikonfirmasi kapnografi, LMA di hipofaring di atas glotis. Spuit obat wajib label nama dan konsentrasi.",
+        points: ["Nalokson opioid, flumazenil benzodiazepin.", "Soda lime menyerap CO2.", "Konfirmasi ETT dengan kapnografi."],
+        sync: "Soal tryout menguji farmakologi, gas, mesin, dan alat jalan napas."
+      },
+      {
+        heading: "Asuhan pra, intra, dan pasca anestesi",
+        body: "Pra-anestesi: kunjungan, penilaian jalan napas (Mallampati, jarak tiromental, mobilitas leher; Mallampati IV hanya palatum durum terlihat), puasa padat 6\u20138 jam dan cairan jernih sampai 2 jam untuk mencegah aspirasi, persiapan mesin-oksigen-suction-alat jalan napas-monitor-obat emergensi (adrenalin, atropin, efedrin/fenilefrin). Preoksigenasi mengisi cadangan oksigen paru. Intra-anestesi: induksi, pemeliharaan kedalaman-analgesia-relaksasi-hemodinamik, emergence pemulihan sadar. Ekstubasi bila sadar, napas adekuat, refleks jalan napas kembali, hemodinamik stabil. Komplikasi: laringospasme, bronkospasme, aspirasi (RSI pada risiko tinggi), hipotensi, bradikardia, hipertermia maligna dipicu volatil/suksinilkolin diobati dantrolen, anafilaksis diobati adrenalin. Pasca-anestesi di PACU pantau jalan napas, napas, sirkulasi, kesadaran, nyeri, mual muntah; skor Aldrete menilai kesiapan keluar ruang pemulihan; analgesia multimodal mengurangi opioid; cegah hipotermia dan cedera posisi.",
+        points: ["Puasa padat 6\u20138 jam, cairan jernih 2 jam.", "Ekstubasi: sadar, napas adekuat, refleks kembali.", "Hipertermia maligna: dantrolen."],
+        sync: "Soal tryout berbentuk kasus pra-intra-pasca anestesi dan komplikasi."
+      },
+      {
+        heading: "Kegawatdaruratan dan bencana",
+        body: "Anestesi kegawatdaruratan memperhatikan ABC dan stabilisasi, lambung dianggap penuh (risiko aspirasi), akses intravena besar untuk resusitasi cairan dan transfusi cepat. Transfusi masif waspada hipotermia, hipokalsemia, hiperkalemia, dan koagulopati. Anestesi anak: dosis berdasarkan berat badan, jalan napas kecil, risiko hipotermia. Anestesi obstetri: risiko aspirasi, penekanan vena cava oleh uterus dikurangi posisi miring kiri (left uterine displacement), keselamatan janin; spinal untuk seksio sesarea membuat ibu sadar tanpa instrumentasi jalan napas. Blok perifer memberi anestesi/analgesia area tertentu; toksisitas anestesi lokal sistemik ditandai kesemutan mulut, tinitus, kejang, aritmia. Pada bencana, triase memprioritaskan korban: merah gawat darurat segera, kuning dapat menunggu, hijau luka ringan, hitam meninggal.",
+        points: ["Emergensi: ABC, lambung penuh.", "Triase merah segera, hijau ringan, hitam meninggal.", "Ibu hamil miring kiri cegah aortocaval compression."],
+        sync: "Soal tryout menguji anestesi emergensi, obstetri, anak, dan triase bencana."
+      }
+    ]
+  },
+  {
+    id: "skb-teknisi-elektromedis",
+    track: "skb",
+    title: "SKB Teknisi Elektromedis Ahli Pertama",
+    subtitle: "SKB \xB7 Kesehatan \xB7 B/5457/2024 no. 434",
+    info: INFO2("Bagian dari 13.362 formasi tenaga kesehatan \u2014 rincian per jabatan lihat daftar formasi SSCASN"),
+    intro: "Materi pokok Teknisi Elektromedis Ahli Pertama (B/5457/2024 no. 434): Kemampuan Umum meliputi identifikasi regulasi pengelolaan alat elektromedik, pengembangan karir elektromedis, jabatan fungsional elektromedis, kebijakan pelayanan elektromedik, tata cara menjadi pejabat fungsional elektromedis, pelayanan kegiatan kalibrasi alat kesehatan, dasar alur dan proses pelayanan elektromedis, dasar area kompetensi dan kode etik elektromedis, serta pelayanan kegiatan pemeliharaan alat kesehatan. Kemampuan Khusus meliputi pemeliharaan, perbaikan, pengujian/kalibrasi, pengkajian teknis, serta instalasi alat elektromedik dan alat ukur standar. Metode SKB tenaga kesehatan Kemenkes: CAT BKN 100%. " + SUMBER2,
+    tips: [
+      "Bedakan pemeliharaan preventif terjadwal dan korektif setelah kerusakan.",
+      "Kuasai keselamatan listrik: arus bocor, grounding, kelas proteksi, applied part tipe CF.",
+      "Latih pengujian/kalibrasi: defibrillator, infusion pump, ventilator, NIBP, keselamatan listrik.",
+      "Ingat ketertelusuran alat ukur standar dan kriteria alat laik/tidak laik pakai."
+    ],
+    topics: [
+      "Umum: Regulasi Pengelolaan Alat Elektromedik",
+      "Umum: Jabatan Fungsional dan Pengembangan Karir Elektromedis",
+      "Umum: Kebijakan dan Alur Pelayanan Elektromedik",
+      "Umum: Pelayanan Kalibrasi Alat Kesehatan",
+      "Umum: Area Kompetensi dan Kode Etik Elektromedis",
+      "Umum: Pelayanan Pemeliharaan Alat Kesehatan",
+      "Khusus: Pemeliharaan dan Perbaikan Alat Elektromedik",
+      "Khusus: Pengujian dan Kalibrasi",
+      "Khusus: Pengkajian Teknis",
+      "Khusus: Instalasi Alat Elektromedik dan Alat Ukur Standar"
+    ],
+    videos: [],
+    links: LINKS2,
+    syncNote: "Tryout SKB Teknisi Elektromedis Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 434, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Regulasi, jabatan fungsional, dan alur pelayanan elektromedis",
+        body: "Pengelolaan alat elektromedik menjamin keamanan, mutu, dan manfaat alat bagi pasien dan petugas; alat kesehatan yang beredar harus memiliki izin edar Kementerian Kesehatan, pesawat sinar-X memerlukan izin pemanfaatan BAPETEN dan uji kesesuaian. Teknisi elektromedis mengelola pelayanan elektromedis: pemeliharaan, perbaikan, pengujian/kalibrasi, pengkajian teknis, dan instalasi. Pengembangan karir melalui pendidikan, pelatihan, sertifikasi kompetensi, dan angka kredit jabatan fungsional. Kode etik mengutamakan keselamatan pasien dan kejujuran pengujian; memalsukan hasil kalibrasi dilarang. Alur pelayanan: permintaan/keluhan unit pengguna, identifikasi masalah, tindakan, pengujian, serah terima, dan dokumentasi pada kartu riwayat alat/logbook. Inventarisasi mengetahui jumlah, kondisi, lokasi, dan usia alat. Alat tidak laik diberi tanda, dipisahkan/ditarik dari pelayanan, diperbaiki atau dihapuskan sesuai prosedur aset.",
+        points: ["Izin edar Kemenkes; sinar-X izin BAPETEN.", "Alat tidak laik ditarik dari pelayanan.", "Dokumentasi riwayat alat."],
+        sync: "Soal tryout menanyakan regulasi, etika, dan alur pelayanan elektromedis.",
+        examples: [{ question: "Pemeliharaan preventif alat kesehatan dilakukan \u2026", options: ["Setelah rusak total", "Terjadwal berkala sebelum alat rusak", "Hanya bila ada keluhan", "Tanpa jadwal"], answerIndex: 1, explanation: "Preventif terjadwal sebelum kerusakan." }]
+      },
+      {
+        heading: "Pemeliharaan dan perbaikan alat",
+        body: "Pemeliharaan preventif terjadwal berkala sebelum rusak; korektif perbaikan setelah kerusakan/ketidaksesuaian. PM patient monitor meliputi pembersihan, pemeriksaan kabel/elektroda, uji alarm, dan uji fungsi parameter; alarm tidak boleh dimatikan permanen tanpa pemantauan pengganti. Perbaikan dimulai identifikasi gejala, pemeriksaan visual, pengukuran, dan analisis rangkaian sesuai service manual. Suku cadang pengganti sesuai spesifikasi dan diuji kembali keamanan serta kinerjanya; setelah perbaikan alat diuji fungsi dan keselamatan sebelum diserahkan ke pengguna. Baterai alat portabel diperiksa kapasitasnya. Firmware diperbarui sesuai rekomendasi pabrikan dengan dokumentasi dan uji ulang; alat terhubung jaringan perlu keamanan siber dan perlindungan data pasien. Downtime alat kritis diminimalkan; MTBF indikator keandalan alat.",
+        points: ["Preventif terjadwal, korektif setelah rusak.", "Uji fungsi/keselamatan pascaperbaikan.", "Alarm tidak dimatikan permanen."],
+        sync: "Soal tryout berbentuk kasus pemeliharaan, troubleshooting, dan perbaikan."
+      },
+      {
+        heading: "Pengujian dan kalibrasi",
+        body: "Kalibrasi memastikan hasil pengukuran/pengeluaran alat akurat sesuai standar; pengujian memastikan keamanan dan kinerja. Alat ukur standar harus tertelusur ke standar nasional/internasional melalui rantai kalibrasi terdokumentasi dan terkalibrasi berkala; ketidakpastian pengukuran menilai keandalan hasil. Hasil laik bila penyimpangan dalam batas toleransi; label kalibrasi memuat tanggal kalibrasi, berikutnya, dan hasil laik/tidak laik; sertifikat memuat identitas alat, hasil, ketidakpastian, tanggal, dan petugas/lembaga. Contoh uji: NIBP dengan manometer acuan, defibrillator energi keluaran dalam joule dan sinkronisasi, infusion pump keakuratan laju aliran/volume dan alarm oklusi, ventilator volume tidal-frekuensi-tekanan-FiO2-alarm dengan test lung, sensor oksigen dengan gas acuan. Keselamatan listrik diuji electrical safety analyzer: resistansi pembumian, arus bocor, isolasi. Simulator pasien menguji monitor/EKG; multimeter mengukur tegangan-arus-resistansi; luxmeter intensitas pencahayaan.",
+        points: ["Ketertelusuran alat ukur standar.", "Laik bila dalam toleransi.", "Uji energi defibrillator, aliran pompa infus, ventilator."],
+        sync: "Soal tryout menguji metode pengujian dan kalibrasi berbagai alat."
+      },
+      {
+        heading: "Pengkajian teknis, instalasi, dan keselamatan alat",
+        body: "Pengkajian teknis alat baru meliputi kebutuhan klinis, spesifikasi, keamanan, kompatibilitas, dan biaya siklus hidup; spesifikasi disusun berdasarkan kebutuhan pelayanan dan standar, bukan promosi vendor. Penerimaan alat disertai uji fungsi, pelatihan pengguna, manual, dan garansi. Instalasi memperhatikan daya listrik, pembumian, ventilasi, ruang gerak, dan keamanan pengguna. Keselamatan listrik: arus bocor berlebihan menyebabkan sengatan; grounding mengalirkan arus gangguan ke tanah; applied part tipe CF kontak langsung jantung dengan batas arus bocor paling ketat. UPS memberi daya cadangan sesaat, genset diuji berkala untuk beban kritis. Kenali alat: defibrillator kejut fibrilasi ventrikel, pulse oximeter saturasi oksigen, EKG aktivitas listrik jantung, ventilator membantu pernapasan, ESU memotong/mengkoagulasi jaringan (plate netral menempel sempurna mencegah luka bakar), inkubator menjaga suhu-kelembapan bayi, fototerapi menurunkan bilirubin, hemodialisis menyaring darah, autoklaf sterilisasi uap bertekanan, MRI medan magnet, USG gelombang suara, CT sinar-X berputar.",
+        points: ["Grounding cegah sengatan; tipe CF paling ketat.", "Acceptance test alat baru.", "Plate ESU menempel sempurna."],
+        sync: "Soal tryout menguji pengkajian teknis, instalasi, dan fungsi alat elektromedik."
+      }
+    ]
+  }
+];
+
+// src/belajar-skb.ts
+var SUMBER3 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
 var SKB_BELAJAR_PAGES = [
   {
     id: "skb-polhut",
@@ -11351,7 +13077,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
     ],
-    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER2,
+    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER3,
     tips: [
       "Kuasai peraturan inti: UU 41/1999 Kehutanan, UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan, UU 5/1990 Konservasi, PP 23/2021 Penyelenggaraan Kehutanan.",
       "Latih soal studi kasus: penindakan di tempat kejadian, dokumen angkutan hasil hutan (SKSHH), dan prosedur yustisi.",
@@ -11473,7 +13199,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Catatan angka formasi", value: "Angka rincian per instansi; sumber lain menyebut headline berbeda \u2014 pakai rincian ini dengan catatan selisih sumber" }
     ],
-    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER2,
+    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER3,
     tips: [
       "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
       "Hafalkan prinsip etik: otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan, veracity, fidelity.",
@@ -11606,7 +13332,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
       { label: "Catatan jumlah soal", value: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin bila sudah terkonfirmasi" }
     ],
-    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER2,
+    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER3,
     tips: [
       "Kuasai regulasi inti: UU 17/2023, PP 28/2024 (termasuk pengecualian obat keras tertentu Pasal 922), Permenkes 72/2016 dan 74/2016.",
       "Latih perhitungan farmasi: dosis mg/kgBB, konversi sirup mg/5 ml, pengenceran C1V1=C2V2, jumlah obat.",
@@ -11736,7 +13462,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Metode Kemendiktisaintek", value: "CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5)" },
       { label: "Metode Kemenag", value: "CAT 50% + Praktik & Sikap Kerja Berwawasan Moderasi Beragama 40% + Wawancara Moderasi Beragama 10%" }
     ],
-    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER2,
+    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER3,
     tips: [
       "Kuasai Tri Dharma dan etika akademik: plagiarisme, integritas, konflik kepentingan, penilaian objektif.",
       "Latih penalaran: silogisme, deret, persentase, korelasi vs kausalitas, berpikir kritis-kreatif-strategis.",
@@ -11850,6 +13576,7 @@ var SKB_BELAJAR_PAGES = [
   }
 ];
 SKB_BELAJAR_PAGES.push(...SKB_BATCH2_BELAJAR_PAGES);
+SKB_BELAJAR_PAGES.push(...SKB_BATCH3_BELAJAR_PAGES);
 
 // src/belajar.ts
 var BELAJAR_AI_VIDEOS = {
@@ -13772,6 +15499,204 @@ var DEFAULT_PACKAGES = [
     isFree: 0,
     active: 1,
     sort: 28
+  },
+  {
+    slug: "skb-dokter-gratis",
+    track: "skb",
+    title: "SKB Dokter Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 70 (SKDI, UU 17/2023, keselamatan pasien, praktik klinis FKTP) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 29
+  },
+  {
+    slug: "skb-dokter",
+    track: "skb",
+    title: "SKB Dokter Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 70 (SKDI, UU 17/2023, keselamatan pasien, praktik klinis FKTP), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 30
+  },
+  {
+    slug: "skb-dokter-gigi-gratis",
+    track: "skb",
+    title: "SKB Dokter Gigi Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 (JKN, SKN, Permenkes 19/2024, penyakit gigi dan mulut) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 31
+  },
+  {
+    slug: "skb-dokter-gigi",
+    track: "skb",
+    title: "SKB Dokter Gigi Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 (JKN, SKN, Permenkes 19/2024, penyakit gigi dan mulut), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 32
+  },
+  {
+    slug: "skb-perawat-terampil-gratis",
+    track: "skb",
+    title: "SKB Perawat Terampil Gratis",
+    description: "Contoh soal SKB Perawat Terampil: 24 soal orisinal materi pokok B/5457/2024: praktik keperawatan etik legal peka budaya, pemberdayaan masyarakat, asuhan medikal bedah, maternitas, anak, jiwa, komunitas dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 33
+  },
+  {
+    slug: "skb-perawat-terampil",
+    track: "skb",
+    title: "SKB Perawat Terampil",
+    description: "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024: praktik keperawatan etik legal peka budaya, pemberdayaan masyarakat, asuhan medikal bedah, maternitas, anak, jiwa, komunitas, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 34
+  },
+  {
+    slug: "skb-bidan-gratis",
+    track: "skb",
+    title: "SKB Bidan Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 (kesehatan ibu, anak, reproduksi dan KB, KIE, pengelolaan pelayanan) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 35
+  },
+  {
+    slug: "skb-bidan",
+    track: "skb",
+    title: "SKB Bidan Terampil",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 (kesehatan ibu, anak, reproduksi dan KB, KIE, pengelolaan pelayanan), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 36
+  },
+  {
+    slug: "skb-radiografer-gratis",
+    track: "skb",
+    title: "SKB Radiografer Gratis",
+    description: "Contoh soal SKB Radiografer Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024: standar kompetensi dan kode etik, SKKNI 237/2020, proteksi radiasi, QA QC, pemeriksaan radiografi dan CT scan dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 37
+  },
+  {
+    slug: "skb-radiografer",
+    track: "skb",
+    title: "SKB Radiografer Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024: standar kompetensi dan kode etik, SKKNI 237/2020, proteksi radiasi, QA QC, pemeriksaan radiografi dan CT scan, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 38
+  },
+  {
+    slug: "skb-asisten-apoteker-gratis",
+    track: "skb",
+    title: "SKB Asisten Apoteker Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 40 (CPOB/CPKB, farmasi klinik, pengelolaan sediaan farmasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 39
+  },
+  {
+    slug: "skb-asisten-apoteker",
+    track: "skb",
+    title: "SKB Asisten Apoteker Terampil",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 40 (CPOB/CPKB, farmasi klinik, pengelolaan sediaan farmasi), 90 menit, skor maks 500, pembahasan lengkap. Jumlah soal disesuaikan bila ketentuan resmi (80/100) terkonfirmasi. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 40
+  },
+  {
+    slug: "skb-pranata-lab-gratis",
+    track: "skb",
+    title: "SKB Pranata Laboratorium Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 407 (spesimen, IQC, hematologi, kimia darah, mikroskopik, molekuler) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 41
+  },
+  {
+    slug: "skb-pranata-lab",
+    track: "skb",
+    title: "SKB Pranata Laboratorium Kesehatan Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 407 (spesimen, IQC, hematologi, kimia darah, mikroskopik, molekuler), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 42
+  },
+  {
+    slug: "skb-penata-anestesi-gratis",
+    track: "skb",
+    title: "SKB Penata Anestesi Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 201 (asuhan pra-intra-pasca anestesi, obat gas mesin, emergensi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 43
+  },
+  {
+    slug: "skb-penata-anestesi",
+    track: "skb",
+    title: "SKB Penata Anestesi Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 201 (asuhan pra-intra-pasca anestesi, obat gas mesin, emergensi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 44
+  },
+  {
+    slug: "skb-teknisi-elektromedis-gratis",
+    track: "skb",
+    title: "SKB Teknisi Elektromedis Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 434 (pemeliharaan, perbaikan, pengujian kalibrasi, instalasi alat) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 45
+  },
+  {
+    slug: "skb-teknisi-elektromedis",
+    track: "skb",
+    title: "SKB Teknisi Elektromedis Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 434 (pemeliharaan, perbaikan, pengujian kalibrasi, instalasi alat), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 46
   }
 ];
 var DEFAULT_SETTINGS = {
@@ -13793,7 +15718,8 @@ var DEFAULT_SETTINGS = {
 `),
   wa_admin: "",
   announcement: "",
-  skb_apoteker_soal: "100"
+  skb_apoteker_soal: "100",
+  skb_asisten_apoteker_soal: "100"
 };
 async function ensureSeed(ctx) {
   const db = ctx.db();
@@ -13837,7 +15763,10 @@ async function verifyAdmin(ctx, password) {
     throw new Error("Kata sandi admin salah.");
   }
 }
-function examMeta(slug, apotekerSoal = 100) {
+function examMeta(slug, farmasiSoal = {
+  apoteker: 100,
+  asistenApoteker: 100
+}) {
   if (slug === "akses-semua" || slug === "bundle-premium") {
     return {
       questionCount: 230,
@@ -13849,13 +15778,16 @@ function examMeta(slug, apotekerSoal = 100) {
   if (!exam)
     return { questionCount: 0, durationMin: 0, subtests: [] };
   return {
-    questionCount: slug === "skb-apoteker" ? Math.min(apotekerSoal, exam.questions.length) : exam.questions.length,
+    questionCount: slug === "skb-apoteker" ? Math.min(farmasiSoal.apoteker, exam.questions.length) : slug === "skb-asisten-apoteker" ? Math.min(farmasiSoal.asistenApoteker, exam.questions.length) : exam.questions.length,
     durationMin: exam.durationMin,
     subtests: [...new Set(exam.questions.map((q) => q.subtest))]
   };
 }
-function packageView(row, apotekerSoal = 100) {
-  const meta = examMeta(row.slug, apotekerSoal);
+function packageView(row, farmasiSoal = {
+  apoteker: 100,
+  asistenApoteker: 100
+}) {
+  const meta = examMeta(row.slug, farmasiSoal);
   return {
     slug: row.slug,
     track: row.track,
@@ -13903,14 +15835,15 @@ function apotekerExam(exam, count) {
 }
 async function resolveExam(ctx, slug) {
   const exam = EXAMS[slug];
-  if (!exam || slug !== "skb-apoteker")
+  if (!exam || slug !== "skb-apoteker" && slug !== "skb-asisten-apoteker")
     return exam;
   const settings2 = await getSettings(ctx);
-  return apotekerExam(exam, settings2.skb_apoteker_soal === "80" ? 80 : 100);
+  const setting = slug === "skb-apoteker" ? settings2.skb_apoteker_soal : settings2.skb_asisten_apoteker_soal;
+  return apotekerExam(exam, setting === "80" ? 80 : 100);
 }
 function examForAttempt(slug, answerCount) {
   const exam = EXAMS[slug];
-  if (!exam || slug !== "skb-apoteker")
+  if (!exam || slug !== "skb-apoteker" && slug !== "skb-asisten-apoteker")
     return exam;
   if (answerCount === 80 || answerCount === 100)
     return apotekerExam(exam, answerCount);
@@ -14054,7 +15987,16 @@ function unlocksFor(packageSlug) {
       "skb-polhut-terampil",
       "skb-manggala-agni",
       "skb-peh",
-      "skb-penyuluh-kehutanan"
+      "skb-penyuluh-kehutanan",
+      "skb-dokter",
+      "skb-dokter-gigi",
+      "skb-perawat-terampil",
+      "skb-bidan",
+      "skb-radiografer",
+      "skb-asisten-apoteker",
+      "skb-pranata-lab",
+      "skb-penata-anestesi",
+      "skb-teknisi-elektromedis"
     ];
   return [packageSlug];
 }
@@ -14296,7 +16238,10 @@ var Actions = {
       const submitted = await db.select().from(attempts).where(eq(attempts.status, "submitted"));
       const participants2 = new Set(submitted.map((a) => a.name.trim().toLowerCase()));
       return {
-        packages: pkgs.filter((p) => p.active === 1).map((p) => packageView(p, settings2.skb_apoteker_soal === "80" ? 80 : 100)),
+        packages: pkgs.filter((p) => p.active === 1).map((p) => packageView(p, {
+          apoteker: settings2.skb_apoteker_soal === "80" ? 80 : 100,
+          asistenApoteker: settings2.skb_asisten_apoteker_soal === "80" ? 80 : 100
+        })),
         paymentInfo: settings2.payment_info ?? "",
         waAdmin: settings2.wa_admin ?? "",
         announcement: settings2.announcement ?? "",
@@ -14824,7 +16769,16 @@ var Actions = {
         "skb-penyuluh-kehutanan": [
           "skb-penyuluh-kehutanan-gratis",
           "skb-penyuluh-kehutanan"
-        ]
+        ],
+        "skb-dokter": ["skb-dokter-gratis", "skb-dokter"],
+        "skb-dokter-gigi": ["skb-dokter-gigi-gratis", "skb-dokter-gigi"],
+        "skb-perawat-terampil": ["skb-perawat-terampil-gratis", "skb-perawat-terampil"],
+        "skb-bidan": ["skb-bidan-gratis", "skb-bidan"],
+        "skb-radiografer": ["skb-radiografer-gratis", "skb-radiografer"],
+        "skb-asisten-apoteker": ["skb-asisten-apoteker-gratis", "skb-asisten-apoteker"],
+        "skb-pranata-lab": ["skb-pranata-lab-gratis", "skb-pranata-lab"],
+        "skb-penata-anestesi": ["skb-penata-anestesi-gratis", "skb-penata-anestesi"],
+        "skb-teknisi-elektromedis": ["skb-teknisi-elektromedis-gratis", "skb-teknisi-elektromedis"]
       };
       const relatedFor = (pageId, track) => {
         if (track === "skb") {
@@ -15056,7 +17010,8 @@ var Actions = {
         paymentInfo: string2(),
         waAdmin: string2(),
         announcement: string2(),
-        skbApotekerSoal: string2()
+        skbApotekerSoal: string2(),
+        skbAsistenApotekerSoal: string2()
       })
     }),
     async handler(ctx, args) {
@@ -15083,7 +17038,10 @@ var Actions = {
         });
       }
       return {
-        packages: pkgs.map((p) => packageView(p, settings2.skb_apoteker_soal === "80" ? 80 : 100)),
+        packages: pkgs.map((p) => packageView(p, {
+          apoteker: settings2.skb_apoteker_soal === "80" ? 80 : 100,
+          asistenApoteker: settings2.skb_asisten_apoteker_soal === "80" ? 80 : 100
+        })),
         orders: orders2.map((o) => ({
           id: o.id,
           code: o.code,
@@ -15116,7 +17074,8 @@ var Actions = {
           paymentInfo: settings2.payment_info ?? "",
           waAdmin: settings2.wa_admin ?? "",
           announcement: settings2.announcement ?? "",
-          skbApotekerSoal: settings2.skb_apoteker_soal === "80" ? "80" : "100"
+          skbApotekerSoal: settings2.skb_apoteker_soal === "80" ? "80" : "100",
+          skbAsistenApotekerSoal: settings2.skb_asisten_apoteker_soal === "80" ? "80" : "100"
         }
       };
     }
@@ -15155,7 +17114,8 @@ var Actions = {
       paymentInfo: string2().trim().max(1000),
       waAdmin: string2().trim().max(20),
       announcement: string2().trim().max(300),
-      skbApotekerSoal: _enum(["80", "100"]).default("100")
+      skbApotekerSoal: _enum(["80", "100"]).default("100"),
+      skbAsistenApotekerSoal: _enum(["80", "100"]).default("100")
     }),
     response: object({ ok: boolean2() }),
     async handler(ctx, args) {
@@ -15166,7 +17126,8 @@ var Actions = {
         ["payment_info", args.paymentInfo],
         ["wa_admin", args.waAdmin],
         ["announcement", args.announcement],
-        ["skb_apoteker_soal", args.skbApotekerSoal]
+        ["skb_apoteker_soal", args.skbApotekerSoal],
+        ["skb_asisten_apoteker_soal", args.skbAsistenApotekerSoal]
       ];
       for (const [key, value] of pairs) {
         await db.insert(settings).values({ key, value }).onConflictDoUpdate({ target: settings.key, set: { value } });

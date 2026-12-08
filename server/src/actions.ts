@@ -304,6 +304,223 @@ const DEFAULT_PACKAGES = [
     active: 1,
     sort: 28,
   },
+  // SKB Batch 3 — Kesehatan lanjutan (materi pokok B/5457/2024).
+  {
+    slug: "skb-dokter-gratis",
+    track: "skb" as const,
+    title: "SKB Dokter Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 70 (SKDI, UU 17/2023, keselamatan pasien, praktik klinis FKTP) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 29,
+  },
+  {
+    slug: "skb-dokter",
+    track: "skb" as const,
+    title: "SKB Dokter Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 70 (SKDI, UU 17/2023, keselamatan pasien, praktik klinis FKTP), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 30,
+  },
+  {
+    slug: "skb-dokter-gigi-gratis",
+    track: "skb" as const,
+    title: "SKB Dokter Gigi Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 (JKN, SKN, Permenkes 19/2024, penyakit gigi dan mulut) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 31,
+  },
+  {
+    slug: "skb-dokter-gigi",
+    track: "skb" as const,
+    title: "SKB Dokter Gigi Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 (JKN, SKN, Permenkes 19/2024, penyakit gigi dan mulut), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 32,
+  },
+  {
+    slug: "skb-perawat-terampil-gratis",
+    track: "skb" as const,
+    title: "SKB Perawat Terampil Gratis",
+    description:
+      "Contoh soal SKB Perawat Terampil: 24 soal orisinal materi pokok B/5457/2024: praktik keperawatan etik legal peka budaya, pemberdayaan masyarakat, asuhan medikal bedah, maternitas, anak, jiwa, komunitas dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 33,
+  },
+  {
+    slug: "skb-perawat-terampil",
+    track: "skb" as const,
+    title: "SKB Perawat Terampil",
+    description:
+      "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024: praktik keperawatan etik legal peka budaya, pemberdayaan masyarakat, asuhan medikal bedah, maternitas, anak, jiwa, komunitas, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 34,
+  },
+  {
+    slug: "skb-bidan-gratis",
+    track: "skb" as const,
+    title: "SKB Bidan Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 (kesehatan ibu, anak, reproduksi dan KB, KIE, pengelolaan pelayanan) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 35,
+  },
+  {
+    slug: "skb-bidan",
+    track: "skb" as const,
+    title: "SKB Bidan Terampil",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 (kesehatan ibu, anak, reproduksi dan KB, KIE, pengelolaan pelayanan), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 36,
+  },
+  {
+    slug: "skb-radiografer-gratis",
+    track: "skb" as const,
+    title: "SKB Radiografer Gratis",
+    description:
+      "Contoh soal SKB Radiografer Ahli Pertama: 24 soal orisinal materi pokok B/5457/2024: standar kompetensi dan kode etik, SKKNI 237/2020, proteksi radiasi, QA QC, pemeriksaan radiografi dan CT scan dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 37,
+  },
+  {
+    slug: "skb-radiografer",
+    track: "skb" as const,
+    title: "SKB Radiografer Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Kemampuan Umum + 50 Kemampuan Khusus) sesuai materi pokok B/5457/2024: standar kompetensi dan kode etik, SKKNI 237/2020, proteksi radiasi, QA QC, pemeriksaan radiografi dan CT scan, 90 menit, skor maks 500, pembahasan lengkap. Termasuk dalam Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 38,
+  },
+  {
+    slug: "skb-asisten-apoteker-gratis",
+    track: "skb" as const,
+    title: "SKB Asisten Apoteker Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 40 (CPOB/CPKB, farmasi klinik, pengelolaan sediaan farmasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 39,
+  },
+  {
+    slug: "skb-asisten-apoteker",
+    track: "skb" as const,
+    title: "SKB Asisten Apoteker Terampil",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 40 (CPOB/CPKB, farmasi klinik, pengelolaan sediaan farmasi), 90 menit, skor maks 500, pembahasan lengkap. Jumlah soal disesuaikan bila ketentuan resmi (80/100) terkonfirmasi. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 40,
+  },
+  {
+    slug: "skb-pranata-lab-gratis",
+    track: "skb" as const,
+    title: "SKB Pranata Laboratorium Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 407 (spesimen, IQC, hematologi, kimia darah, mikroskopik, molekuler) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 41,
+  },
+  {
+    slug: "skb-pranata-lab",
+    track: "skb" as const,
+    title: "SKB Pranata Laboratorium Kesehatan Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 407 (spesimen, IQC, hematologi, kimia darah, mikroskopik, molekuler), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 42,
+  },
+  {
+    slug: "skb-penata-anestesi-gratis",
+    track: "skb" as const,
+    title: "SKB Penata Anestesi Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 201 (asuhan pra-intra-pasca anestesi, obat gas mesin, emergensi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 43,
+  },
+  {
+    slug: "skb-penata-anestesi",
+    track: "skb" as const,
+    title: "SKB Penata Anestesi Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 201 (asuhan pra-intra-pasca anestesi, obat gas mesin, emergensi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 44,
+  },
+  {
+    slug: "skb-teknisi-elektromedis-gratis",
+    track: "skb" as const,
+    title: "SKB Teknisi Elektromedis Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 434 (pemeliharaan, perbaikan, pengujian kalibrasi, instalasi alat) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 45,
+  },
+  {
+    slug: "skb-teknisi-elektromedis",
+    track: "skb" as const,
+    title: "SKB Teknisi Elektromedis Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 434 (pemeliharaan, perbaikan, pengujian kalibrasi, instalasi alat), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 46,
+  },
 ];
 
 const DEFAULT_SETTINGS: Record<string, string> = {
@@ -331,6 +548,9 @@ const DEFAULT_SETTINGS: Record<string, string> = {
   // Jumlah soal SKB Apoteker (80/100) belum terverifikasi resmi; admin dapat
   // mengubahnya di panel admin bila ketentuan resmi sudah terkonfirmasi.
   skb_apoteker_soal: "100",
+  // Jumlah soal SKB Asisten Apoteker (80/100) juga belum terverifikasi
+  // resmi; admin dapat mengubahnya di panel admin.
+  skb_asisten_apoteker_soal: "100",
 };
 
 async function ensureSeed(ctx: Ctx) {
@@ -400,7 +620,13 @@ async function verifyAdmin(ctx: Ctx, password: string) {
 type PackageRow = typeof schema.packages.$inferSelect;
 type AttemptRow = typeof schema.attempts.$inferSelect;
 
-function examMeta(slug: string, apotekerSoal = 100) {
+function examMeta(
+  slug: string,
+  farmasiSoal: { apoteker: number; asistenApoteker: number } = {
+    apoteker: 100,
+    asistenApoteker: 100,
+  },
+) {
   if (slug === "akses-semua" || slug === "bundle-premium") {
     return {
       questionCount: 230,
@@ -413,15 +639,23 @@ function examMeta(slug: string, apotekerSoal = 100) {
   return {
     questionCount:
       slug === "skb-apoteker"
-        ? Math.min(apotekerSoal, exam.questions.length)
-        : exam.questions.length,
+        ? Math.min(farmasiSoal.apoteker, exam.questions.length)
+        : slug === "skb-asisten-apoteker"
+          ? Math.min(farmasiSoal.asistenApoteker, exam.questions.length)
+          : exam.questions.length,
     durationMin: exam.durationMin,
     subtests: [...new Set(exam.questions.map((q) => q.subtest))],
   };
 }
 
-function packageView(row: PackageRow, apotekerSoal = 100) {
-  const meta = examMeta(row.slug, apotekerSoal);
+function packageView(
+  row: PackageRow,
+  farmasiSoal: { apoteker: number; asistenApoteker: number } = {
+    apoteker: 100,
+    asistenApoteker: 100,
+  },
+) {
+  const meta = examMeta(row.slug, farmasiSoal);
   return {
     slug: row.slug,
     track: row.track,
@@ -464,7 +698,7 @@ const subscoreSchema = z.object({
 
 type Subscore = z.infer<typeof subscoreSchema>;
 
-/** Potong soal SKB Apoteker menjadi 80 (40 Umum + 40 Khusus) bila admin mengatur demikian. */
+/** Potong soal SKB farmasi (Apoteker/Asisten Apoteker) menjadi 80 (40 Umum + 40 Khusus) bila admin mengatur demikian. */
 function apotekerExam(exam: ExamDef, count: number): ExamDef {
   if (count >= exam.questions.length) return exam;
   const perSubtest = Math.floor(count / 2);
@@ -482,15 +716,21 @@ async function resolveExam(
   slug: string,
 ): Promise<ExamDef | undefined> {
   const exam = EXAMS[slug];
-  if (!exam || slug !== "skb-apoteker") return exam;
+  if (!exam || (slug !== "skb-apoteker" && slug !== "skb-asisten-apoteker"))
+    return exam;
   const settings = await getSettings(ctx);
-  return apotekerExam(exam, settings.skb_apoteker_soal === "80" ? 80 : 100);
+  const setting =
+    slug === "skb-apoteker"
+      ? settings.skb_apoteker_soal
+      : settings.skb_asisten_apoteker_soal;
+  return apotekerExam(exam, setting === "80" ? 80 : 100);
 }
 
 /** Soal untuk hasil attempt: jumlah mengikuti jawaban yang dikirim peserta. */
 function examForAttempt(slug: string, answerCount: number): ExamDef | undefined {
   const exam = EXAMS[slug];
-  if (!exam || slug !== "skb-apoteker") return exam;
+  if (!exam || (slug !== "skb-apoteker" && slug !== "skb-asisten-apoteker"))
+    return exam;
   if (answerCount === 80 || answerCount === 100)
     return apotekerExam(exam, answerCount);
   return exam;
@@ -645,6 +885,15 @@ function unlocksFor(packageSlug: string): string[] {
       "skb-manggala-agni",
       "skb-peh",
       "skb-penyuluh-kehutanan",
+      "skb-dokter",
+      "skb-dokter-gigi",
+      "skb-perawat-terampil",
+      "skb-bidan",
+      "skb-radiografer",
+      "skb-asisten-apoteker",
+      "skb-pranata-lab",
+      "skb-penata-anestesi",
+      "skb-teknisi-elektromedis",
     ];
   return [packageSlug];
 }
@@ -983,7 +1232,11 @@ export const Actions = {
         packages: pkgs
           .filter((p) => p.active === 1)
           .map((p) =>
-            packageView(p, settings.skb_apoteker_soal === "80" ? 80 : 100),
+            packageView(p, {
+              apoteker: settings.skb_apoteker_soal === "80" ? 80 : 100,
+              asistenApoteker:
+                settings.skb_asisten_apoteker_soal === "80" ? 80 : 100,
+            }),
           ),
         paymentInfo: settings.payment_info ?? "",
         waAdmin: settings.wa_admin ?? "",
@@ -1653,6 +1906,15 @@ export const Actions = {
           "skb-penyuluh-kehutanan-gratis",
           "skb-penyuluh-kehutanan",
         ],
+        "skb-dokter": ["skb-dokter-gratis", "skb-dokter"],
+        "skb-dokter-gigi": ["skb-dokter-gigi-gratis", "skb-dokter-gigi"],
+        "skb-perawat-terampil": ["skb-perawat-terampil-gratis", "skb-perawat-terampil"],
+        "skb-bidan": ["skb-bidan-gratis", "skb-bidan"],
+        "skb-radiografer": ["skb-radiografer-gratis", "skb-radiografer"],
+        "skb-asisten-apoteker": ["skb-asisten-apoteker-gratis", "skb-asisten-apoteker"],
+        "skb-pranata-lab": ["skb-pranata-lab-gratis", "skb-pranata-lab"],
+        "skb-penata-anestesi": ["skb-penata-anestesi-gratis", "skb-penata-anestesi"],
+        "skb-teknisi-elektromedis": ["skb-teknisi-elektromedis-gratis", "skb-teknisi-elektromedis"],
       };
       const relatedFor = (pageId: string, track: string) => {
         if (track === "skb") {
@@ -1946,6 +2208,7 @@ export const Actions = {
         waAdmin: z.string(),
         announcement: z.string(),
         skbApotekerSoal: z.string(),
+        skbAsistenApotekerSoal: z.string(),
       }),
     }),
     async handler(ctx, args) {
@@ -1993,7 +2256,11 @@ export const Actions = {
       }
       return {
         packages: pkgs.map((p) =>
-          packageView(p, settings.skb_apoteker_soal === "80" ? 80 : 100),
+          packageView(p, {
+              apoteker: settings.skb_apoteker_soal === "80" ? 80 : 100,
+              asistenApoteker:
+                settings.skb_asisten_apoteker_soal === "80" ? 80 : 100,
+            }),
         ),
         orders: orders.map((o) => ({
           id: o.id,
@@ -2033,6 +2300,8 @@ export const Actions = {
           waAdmin: settings.wa_admin ?? "",
           announcement: settings.announcement ?? "",
           skbApotekerSoal: settings.skb_apoteker_soal === "80" ? "80" : "100",
+          skbAsistenApotekerSoal:
+            settings.skb_asisten_apoteker_soal === "80" ? "80" : "100",
         },
       };
     },
@@ -2079,6 +2348,7 @@ export const Actions = {
       waAdmin: z.string().trim().max(20),
       announcement: z.string().trim().max(300),
       skbApotekerSoal: z.enum(["80", "100"]).default("100"),
+      skbAsistenApotekerSoal: z.enum(["80", "100"]).default("100"),
     }),
     response: z.object({ ok: z.boolean() }),
     async handler(ctx, args) {
@@ -2090,6 +2360,7 @@ export const Actions = {
         ["wa_admin", args.waAdmin],
         ["announcement", args.announcement],
         ["skb_apoteker_soal", args.skbApotekerSoal],
+        ["skb_asisten_apoteker_soal", args.skbAsistenApotekerSoal],
       ];
       for (const [key, value] of pairs) {
         await db
