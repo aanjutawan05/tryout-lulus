@@ -89,3 +89,19 @@ body {
 @media (prefers-color-scheme: dark) {
   .shadow-soft { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
 }
+
+/* Animasi halus saat tombol ditekan di seluruh website */
+button {
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+  button:active:not(:disabled) {
+    transform: none;
+  }
+}

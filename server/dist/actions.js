@@ -10877,7 +10877,7 @@ var SKB_BATCH6_EXAMS = {
   "skb-administrator-kesehatan": { track: "skb", durationMin: 90, questions: [...mk5(UMUM5, ADMINKES_UMUM), ...mk5(KHUSUS5, ADMINKES_KHUSUS)] }
 };
 
-// src/questions-skb.ts
+// src/questions-skb-batch7.ts
 function shuffled6(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
@@ -10904,6 +10904,828 @@ var mk6 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => 
 });
 var UMUM6 = "Kemampuan Umum";
 var KHUSUS6 = "Kemampuan Khusus";
+var PRAKOM_UMUM = [
+  ["Arsitektur enterprise (enterprise architecture) dalam instansi pemerintah berfungsi untuk \u2026", ["Menyelaraskan proses bisnis, data, aplikasi, dan teknologi agar mendukung tujuan organisasi", "Memilih merek komputer termurah", "Mengatur jadwal piket pegawai TI", "Mengganti seluruh aplikasi setiap tahun", "Menentukan warna tampilan situs web"], 0, "Arsitektur enterprise menyelaraskan bisnis dan TI."],
+  ["SPBE adalah singkatan dari \u2026", ["Sistem Pemerintahan Berbasis Elektronik", "Sistem Pengelolaan Barang Elektronik", "Standar Pelayanan Birokrasi Elektronik", "Sistem Perencanaan Belanja Elektronik", "Sistem Pengawasan Berbasis Evaluasi"], 0, "SPBE diatur Perpres 95/2018."],
+  ["Peraturan Presiden yang mengatur SPBE adalah \u2026", ["Perpres No. 95 Tahun 2018", "Perpres No. 39 Tahun 2019", "Perpres No. 18 Tahun 2020", "Perpres No. 82 Tahun 2023", "Perpres No. 132 Tahun 2022"], 0, "Perpres 95/2018 tentang SPBE."],
+  ["Tujuan utama SPBE adalah \u2026", ["Mewujudkan tata kelola pemerintahan yang bersih, efektif, transparan, dan akuntabel serta pelayanan publik berkualitas", "Menghapus seluruh layanan tatap muka", "Memusatkan semua data di satu perusahaan", "Mengurangi jumlah ASN", "Mengganti undang-undang dengan aplikasi"], 0, "Tujuan SPBE menurut Perpres 95/2018."],
+  ["COBIT adalah kerangka kerja untuk \u2026", ["Tata kelola dan manajemen teknologi informasi organisasi", "Bahasa pemrograman", "Desain grafis antarmuka", "Pengujian perangkat keras", "Penyusunan anggaran negara"], 0, "COBIT adalah framework tata kelola TI."],
+  ["ITIL berfokus pada \u2026", ["Manajemen layanan TI (IT service management)", "Perakitan komputer", "Pemrograman jaringan saraf", "Audit keuangan", "Pengadaan barang"], 0, "ITIL adalah praktik terbaik manajemen layanan TI."],
+  ["Dalam ITIL, incident management bertujuan \u2026", ["Memulihkan layanan secepat mungkin setelah gangguan", "Mencari akar penyebab masalah secara permanen", "Menyetujui perubahan sistem", "Menghitung biaya layanan", "Melatih pengguna baru"], 0, "Incident management memulihkan layanan; problem management mencari akar penyebab."],
+  ["Perbedaan incident dan problem dalam manajemen layanan TI adalah \u2026", ["Incident adalah gangguan layanan; problem adalah akar penyebab satu atau lebih incident", "Keduanya selalu sama", "Problem selalu lebih ringan dari incident", "Incident hanya terjadi pada perangkat keras", "Problem hanya ditangani pengguna"], 0, "Problem adalah penyebab mendasar incident."],
+  ["SLA (Service Level Agreement) adalah \u2026", ["Kesepakatan tingkat layanan antara penyedia dan pengguna layanan TI", "Lisensi perangkat lunak", "Standar kabel jaringan", "Jadwal pemeliharaan server", "Sertifikat keamanan data"], 0, "SLA menetapkan target tingkat layanan."],
+  ["Change management dalam layanan TI bertujuan \u2026", ["Mengendalikan perubahan sistem agar risiko gangguan layanan minimal", "Mengubah struktur organisasi", "Mengganti pengguna layanan", "Menambah anggaran TI", "Menghapus dokumentasi sistem"], 0, "Manajemen perubahan mengendalikan risiko perubahan."],
+  ["Service desk berfungsi sebagai \u2026", ["Titik kontak tunggal pengguna untuk melaporkan gangguan dan permintaan layanan TI", "Ruang server utama", "Tim pengembang aplikasi", "Gudang perangkat TI", "Pusat data cadangan"], 0, "Service desk adalah single point of contact."],
+  ["Katalog layanan TI (service catalog) berisi \u2026", ["Daftar layanan TI yang ditawarkan beserta deskripsi dan tingkat layanannya", "Daftar harga komputer", "Daftar pegawai TI", "Katalog buku perpustakaan", "Daftar vendor pengadaan"], 0, "Katalog layanan memuat layanan yang tersedia bagi pengguna."],
+  ["Basis data relasional menyimpan data dalam bentuk \u2026", ["Tabel yang saling berhubungan melalui kunci (key)", "Satu berkas teks bebas", "Gambar dan video saja", "Pohon direktori", "Antrean pesan"], 0, "Model relasional memakai tabel dan relasi."],
+  ["Primary key dalam tabel basis data berfungsi \u2026", ["Mengidentifikasi setiap baris secara unik", "Mengurutkan data secara alfabetis", "Mengenkripsi seluruh tabel", "Menghubungkan dua server", "Menentukan hak akses pengguna"], 0, "Primary key unik untuk tiap baris."],
+  ["Foreign key digunakan untuk \u2026", ["Menghubungkan tabel satu dengan tabel lain dan menjaga integritas referensial", "Membuka kunci enkripsi", "Mempercepat tampilan aplikasi", "Menghapus data ganda", "Membuat cadangan data"], 0, "Foreign key merujuk primary key tabel lain."],
+  ["Normalisasi basis data bertujuan \u2026", ["Mengurangi redundansi dan anomali data dengan mengorganisasikan tabel", "Memperbesar ukuran basis data", "Menghapus semua relasi antar tabel", "Mengenkripsi data", "Menambah duplikasi data"], 0, "Normalisasi mengurangi redundansi dan anomali."],
+  ["Perintah SQL untuk mengambil data dari tabel adalah \u2026", ["SELECT", "INSERT", "UPDATE", "DELETE", "DROP"], 0, "SELECT mengambil data."],
+  ["Klausa SQL untuk menyaring baris berdasarkan kondisi adalah \u2026", ["WHERE", "ORDER BY", "GROUP BY", "JOIN", "LIMIT"], 0, "WHERE menyaring baris."],
+  ["JOIN dalam SQL digunakan untuk \u2026", ["Menggabungkan baris dari dua tabel atau lebih berdasarkan kolom terkait", "Menghapus tabel", "Menambah kolom baru", "Mengurutkan hasil", "Menghitung jumlah baris"], 0, "JOIN menggabungkan tabel terkait."],
+  ["Transaksi basis data harus memenuhi sifat ACID, yang berarti \u2026", ["Atomicity, Consistency, Isolation, Durability", "Accuracy, Capacity, Integrity, Data", "Access, Control, Index, Delete", "Automatic, Central, Internal, Distributed", "Availability, Cost, Integration, Design"], 0, "ACID adalah sifat transaksi basis data."],
+  ["Indeks (index) pada kolom basis data berfungsi \u2026", ["Mempercepat pencarian data", "Mengamankan kata sandi", "Menambah kapasitas disk", "Menghapus data lama", "Menghubungkan jaringan"], 0, "Indeks mempercepat query pencarian."],
+  ["Satu Data Indonesia diatur dalam \u2026", ["Perpres No. 39 Tahun 2019", "Perpres No. 95 Tahun 2018", "UU No. 27 Tahun 2022", "UU No. 14 Tahun 2008", "PP No. 28 Tahun 2012"], 0, "Perpres 39/2019 tentang Satu Data Indonesia."],
+  ["Prinsip Satu Data Indonesia antara lain \u2026", ["Data memenuhi standar data, memiliki metadata, dan interoperabilitas", "Setiap instansi bebas membuat format sendiri", "Data tidak perlu dibagikan", "Metadata dilarang", "Data hanya untuk pimpinan"], 0, "Standar data, metadata, interoperabilitas, kode referensi."],
+  ["Metadata adalah \u2026", ["Data yang menjelaskan data, seperti definisi, sumber, dan waktu pengumpulan", "Data yang sangat besar", "Data rahasia negara", "Cadangan data", "Data yang sudah dihapus"], 0, "Metadata adalah data tentang data."],
+  ["Interoperabilitas sistem informasi berarti \u2026", ["Sistem yang berbeda dapat bertukar dan menggunakan data secara bersama", "Sistem hanya berjalan di satu komputer", "Data tidak dapat dibagikan", "Aplikasi dibuat oleh satu vendor", "Pengguna tidak perlu login"], 0, "Interoperabilitas memungkinkan pertukaran data antar sistem."],
+  ["ETL dalam pengelolaan data adalah proses \u2026", ["Extract, Transform, Load: mengambil, mengubah, dan memuat data ke gudang data", "Enkripsi, transmisi, dan login", "Evaluasi, pengujian, dan lisensi", "Ekspor, transfer, dan log", "Edit, simpan, dan hapus data"], 0, "ETL untuk integrasi data ke data warehouse."],
+  ["Data warehouse berbeda dari basis data operasional karena \u2026", ["Dirancang untuk analisis dan pelaporan data historis dalam jumlah besar", "Hanya menyimpan data hari ini", "Tidak memerlukan struktur", "Hanya untuk transaksi harian", "Tidak dapat di-query"], 0, "Data warehouse untuk analisis historis."],
+  ["Kualitas data yang baik ditandai oleh \u2026", ["Akurat, lengkap, konsisten, tepat waktu, dan relevan", "Jumlahnya paling banyak", "Formatnya paling rumit", "Hanya dimiliki satu orang", "Tidak pernah diperbarui"], 0, "Dimensi kualitas data: akurasi, kelengkapan, konsistensi, ketepatan waktu."],
+  ["Validasi data saat input bertujuan \u2026", ["Memastikan data yang masuk sesuai format dan aturan yang ditetapkan", "Mempercepat jaringan", "Menghapus data lama", "Menambah jumlah pengguna", "Mengenkripsi basis data"], 0, "Validasi menjaga kualitas data sejak input."],
+  ["Pencadangan (backup) data secara berkala penting untuk \u2026", ["Memulihkan data bila terjadi kerusakan, serangan, atau kesalahan", "Mempercepat komputer", "Menghemat listrik", "Menambah kapasitas memori", "Menghapus virus"], 0, "Backup untuk pemulihan data."],
+  ["Strategi backup 3-2-1 berarti \u2026", ["3 salinan data, di 2 media berbeda, 1 di lokasi terpisah", "3 server, 2 pengguna, 1 admin", "Backup 3 kali sehari selama 2 hari", "3 kata sandi untuk 1 akun", "2 salinan di 1 komputer"], 0, "Aturan 3-2-1 untuk ketahanan backup."],
+  ["Tata kelola TI (IT governance) memastikan \u2026", ["Investasi dan penggunaan TI selaras dengan tujuan organisasi dan risikonya terkendali", "Semua pegawai mendapat laptop baru", "Aplikasi dibuat tanpa perencanaan", "Vendor menentukan kebijakan instansi", "Data dibuka untuk umum"], 0, "IT governance menyelaraskan TI dengan tujuan organisasi."],
+  ["Manajemen portofolio aplikasi TI bertujuan \u2026", ["Menilai dan mengelola kumpulan aplikasi agar tidak tumpang tindih dan tetap bernilai", "Menambah aplikasi sebanyak mungkin", "Menghapus dokumentasi aplikasi", "Mengganti semua aplikasi dengan satu merek", "Menyembunyikan aplikasi dari pengguna"], 0, "Portofolio aplikasi dikelola agar efisien dan tidak duplikatif."],
+  ["Pusat data (data center) pemerintah yang terpadu dikenal dengan istilah \u2026", ["Pusat Data Nasional", "Ruang server kecamatan", "Gudang arsip digital", "Laboratorium komputer", "Perpustakaan digital"], 0, "Pusat Data Nasional untuk konsolidasi data center pemerintah."],
+  ["Komputasi awan (cloud computing) memberi keuntungan berupa \u2026", ["Sumber daya komputasi fleksibel yang dapat diskalakan sesuai kebutuhan", "Data tidak perlu diamankan", "Tidak memerlukan jaringan internet", "Perangkat keras tidak pernah rusak", "Aplikasi berjalan tanpa listrik"], 0, "Cloud elastis dan skalabel."],
+  ["Model layanan cloud SaaS berarti pengguna menggunakan \u2026", ["Aplikasi siap pakai melalui internet tanpa mengelola infrastruktur", "Server fisik sendiri", "Hanya jaringan virtual", "Sistem operasi mentah", "Basis data tanpa aplikasi"], 0, "SaaS = Software as a Service."],
+  ["IaaS menyediakan \u2026", ["Infrastruktur virtual seperti server, penyimpanan, dan jaringan", "Aplikasi perkantoran siap pakai", "Platform pengembangan aplikasi", "Layanan konsultasi TI", "Perangkat keras fisik di kantor pengguna"], 0, "IaaS = Infrastructure as a Service."],
+  ["PaaS menyediakan \u2026", ["Platform untuk mengembangkan dan menjalankan aplikasi tanpa mengelola infrastruktur dasar", "Aplikasi jadi untuk pengguna akhir", "Server fisik", "Kabel jaringan", "Layanan helpdesk"], 0, "PaaS = Platform as a Service."],
+  ["SDLC adalah \u2026", ["Siklus hidup pengembangan perangkat lunak dari perencanaan sampai pemeliharaan", "Standar kabel jaringan", "Sistem enkripsi data", "Metode pengadaan komputer", "Jadwal backup server"], 0, "Software Development Life Cycle."],
+  ["Model pengembangan perangkat lunak waterfall bersifat \u2026", ["Berurutan tahap demi tahap: kebutuhan, desain, implementasi, pengujian, pemeliharaan", "Iteratif dengan sprint pendek", "Tanpa dokumentasi", "Pengguna menentukan semua kode", "Pengujian dilakukan sebelum kebutuhan"], 0, "Waterfall berurutan dan linier."],
+  ["Metode Agile menekankan \u2026", ["Pengembangan iteratif, kolaborasi, dan adaptasi terhadap perubahan kebutuhan", "Dokumen lengkap sebelum coding", "Tidak ada pengujian", "Satu rilis besar di akhir", "Pengguna tidak dilibatkan"], 0, "Agile iteratif dan adaptif."],
+  ["UML digunakan untuk \u2026", ["Memodelkan dan mendokumentasikan desain sistem perangkat lunak", "Mengenkripsi data", "Mengatur jaringan", "Menghitung anggaran TI", "Menguji kecepatan server"], 0, "Unified Modeling Language untuk pemodelan sistem."],
+  ["Diagram use case menggambarkan \u2026", ["Interaksi aktor dengan fungsi-fungsi sistem", "Struktur tabel basis data", "Aliran listrik server", "Jadwal proyek", "Topologi jaringan"], 0, "Use case diagram menunjukkan aktor dan fungsi sistem."],
+  ["Pengujian perangkat lunak (software testing) bertujuan \u2026", ["Menemukan cacat dan memastikan perangkat lunak memenuhi kebutuhan", "Menambah fitur baru", "Mempercepat jaringan", "Menghapus dokumentasi", "Menentukan harga aplikasi"], 0, "Testing memverifikasi kualitas perangkat lunak."],
+  ["User Acceptance Testing (UAT) dilakukan oleh \u2026", ["Pengguna akhir untuk memastikan sistem sesuai kebutuhan bisnis", "Programmer saja", "Vendor perangkat keras", "Auditor keuangan", "Tim keamanan jaringan"], 0, "UAT oleh pengguna sebelum sistem diterima."],
+  ["Dokumentasi sistem informasi penting agar \u2026", ["Sistem dapat dipelihara, dikembangkan, dan diaudit oleh pihak lain", "Aplikasi terlihat rumit", "Pengguna tidak dapat memakai sistem", "Vendor terkunci selamanya", "Data menjadi rahasia"], 0, "Dokumentasi mendukung pemeliharaan dan audit."],
+  ["Pranata Komputer adalah jabatan fungsional yang pembinanya adalah \u2026", ["Badan Pusat Statistik (BPS)", "Kementerian Komunikasi dan Digital", "Badan Siber dan Sandi Negara", "Arsip Nasional RI", "Lembaga Administrasi Negara"], 0, "Pembina jabatan Pranata Komputer adalah BPS."],
+  ["Analisis kebutuhan sistem informasi dilakukan untuk \u2026", ["Memahami masalah dan kebutuhan pengguna sebelum sistem dirancang", "Menentukan merek server", "Menghitung gaji programmer", "Memilih warna antarmuka", "Menjadwalkan pelatihan"], 0, "Analisis kebutuhan adalah tahap awal pengembangan."],
+  ["Prototyping dalam pengembangan sistem berguna untuk \u2026", ["Menunjukkan model awal sistem agar pengguna dapat memberi umpan balik", "Mengganti pengujian", "Menghapus kebutuhan pengguna", "Mempercepat pengadaan", "Mengenkripsi data"], 0, "Prototipe memvalidasi kebutuhan sejak dini."],
+  ["Integrasi sistem antarinstansi melalui API bertujuan \u2026", ["Pertukaran data otomatis dan terstandar antar aplikasi", "Menghapus basis data", "Membatasi akses data publik", "Mengganti jaringan internet", "Menambah duplikasi data"], 0, "API memungkinkan integrasi antar sistem."]
+];
+var PRAKOM_KHUSUS = [
+  ["Manajemen risiko TI bertujuan \u2026", ["Mengidentifikasi, menilai, dan mengendalikan risiko yang dapat mengganggu layanan dan aset TI", "Menghilangkan seluruh teknologi", "Menambah risiko agar sistem teruji", "Mengganti semua perangkat setiap tahun", "Menyembunyikan insiden keamanan"], 0, "Manajemen risiko TI mengendalikan risiko aset dan layanan TI."],
+  ["Triad CIA dalam keamanan informasi adalah \u2026", ["Confidentiality, Integrity, Availability", "Control, Identity, Access", "Computer, Internet, Application", "Cost, Integration, Audit", "Central, Internal, Automatic"], 0, "Kerahasiaan, integritas, ketersediaan."],
+  ["Confidentiality berarti \u2026", ["Informasi hanya dapat diakses pihak yang berwenang", "Data selalu tersedia", "Data tidak berubah", "Sistem cepat diakses", "Semua data dibuka publik"], 0, "Kerahasiaan membatasi akses informasi."],
+  ["Integrity dalam keamanan informasi berarti \u2026", ["Data akurat dan tidak diubah tanpa izin", "Data selalu terenkripsi", "Sistem tidak pernah mati", "Pengguna dapat mengakses semua data", "Data dicadangkan setiap hari"], 0, "Integritas menjaga keutuhan dan keakuratan data."],
+  ["Availability berarti \u2026", ["Sistem dan data dapat diakses saat dibutuhkan pengguna berwenang", "Data bersifat rahasia", "Data tidak dapat diubah", "Server berada di kantor", "Aplikasi gratis digunakan"], 0, "Ketersediaan layanan bagi pengguna berwenang."],
+  ["Penilaian risiko (risk assessment) umumnya menilai \u2026", ["Kemungkinan terjadinya ancaman dan dampaknya terhadap organisasi", "Harga perangkat TI", "Jumlah pegawai TI", "Kecepatan internet", "Warna antarmuka aplikasi"], 0, "Risiko = kemungkinan \xD7 dampak."],
+  ["Mitigasi risiko TI contohnya \u2026", ["Penerapan firewall, enkripsi, backup, dan pembaruan keamanan", "Mengabaikan peringatan keamanan", "Membagikan kata sandi", "Menonaktifkan antivirus", "Membuka semua port jaringan"], 0, "Mitigasi mengurangi kemungkinan/dampak risiko."],
+  ["Rencana pemulihan bencana TI dikenal sebagai \u2026", ["Disaster Recovery Plan (DRP)", "Business as usual", "Service catalog", "Change request", "User manual"], 0, "DRP untuk pemulihan layanan TI pascabencana."],
+  ["Business Continuity Plan (BCP) berfokus pada \u2026", ["Kelangsungan proses bisnis kritis organisasi saat terjadi gangguan besar", "Pengembangan aplikasi baru", "Pengadaan perangkat", "Pelatihan pengguna", "Desain antarmuka"], 0, "BCP menjaga kelangsungan bisnis."],
+  ["RTO (Recovery Time Objective) adalah \u2026", ["Target waktu maksimum pemulihan layanan setelah gangguan", "Jumlah data yang boleh hilang", "Waktu pelatihan pengguna", "Jadwal backup harian", "Kecepatan jaringan minimum"], 0, "RTO adalah target waktu pemulihan."],
+  ["RPO (Recovery Point Objective) adalah \u2026", ["Batas maksimum kehilangan data yang dapat ditoleransi, diukur dari waktu kejadian", "Target waktu pemulihan layanan", "Jumlah server cadangan", "Waktu respons helpdesk", "Kapasitas penyimpanan minimum"], 0, "RPO mengukur toleransi kehilangan data."],
+  ["Firewall berfungsi \u2026", ["Menyaring lalu lintas jaringan berdasarkan aturan keamanan", "Mempercepat prosesor", "Menyimpan cadangan data", "Menghubungkan printer", "Mengenkripsi basis data"], 0, "Firewall menyaring trafik jaringan."],
+  ["Antivirus melindungi komputer dari \u2026", ["Perangkat lunak berbahaya seperti virus, worm, dan trojan", "Kehilangan listrik", "Kerusakan monitor", "Kata sandi lemah", "Jaringan lambat"], 0, "Antivirus mendeteksi dan menangani malware."],
+  ["Phishing adalah serangan berupa \u2026", ["Penipuan yang menyamar sebagai pihak tepercaya untuk mencuri data/kredensial", "Membanjiri server dengan trafik", "Mengenkripsi data korban untuk tebusan", "Menyadap kabel jaringan", "Merusak perangkat keras"], 0, "Phishing menipu korban agar menyerahkan data."],
+  ["Ransomware adalah malware yang \u2026", ["Mengenkripsi data korban dan meminta tebusan untuk memulihkannya", "Mempercepat komputer", "Menghapus iklan", "Mencadangkan data otomatis", "Memperbaiki jaringan"], 0, "Ransomware menyandera data dengan enkripsi."],
+  ["Autentikasi dua faktor (2FA) meningkatkan keamanan karena \u2026", ["Memerlukan dua bukti identitas, misalnya kata sandi dan kode sekali pakai", "Kata sandi menjadi lebih pendek", "Pengguna tidak perlu login", "Data tidak perlu dienkripsi", "Akun dapat dibagikan"], 0, "2FA menambah lapisan verifikasi identitas."],
+  ["Prinsip least privilege berarti \u2026", ["Pengguna hanya diberi hak akses minimum yang diperlukan untuk tugasnya", "Semua pengguna menjadi administrator", "Akses dibuka seluas-luasnya", "Kata sandi dibagikan ke tim", "Tidak ada pencatatan akses"], 0, "Hak akses minimum sesuai kebutuhan tugas."],
+  ["Enkripsi data berfungsi \u2026", ["Mengubah data menjadi bentuk tidak terbaca tanpa kunci yang benar", "Mempercepat akses data", "Menghapus data lama", "Menambah kapasitas disk", "Menghubungkan dua jaringan"], 0, "Enkripsi melindungi kerahasiaan data."],
+  ["VPN digunakan untuk \u2026", ["Membuat koneksi terenkripsi yang aman melalui jaringan publik", "Mempercepat unduhan", "Menghapus virus", "Menyimpan data di cloud", "Mengatur alamat IP publik"], 0, "Virtual Private Network mengamankan koneksi."],
+  ["Patch management adalah proses \u2026", ["Menerapkan pembaruan keamanan dan perbaikan perangkat lunak secara terkelola", "Menambal kabel jaringan", "Mengganti perangkat keras rusak", "Menambah pengguna baru", "Menghapus aplikasi lama"], 0, "Patch menutup celah keamanan perangkat lunak."],
+  ["Model OSI terdiri atas \u2026", ["7 lapisan, dari fisik sampai aplikasi", "4 lapisan", "3 lapisan", "10 lapisan", "2 lapisan"], 0, "OSI memiliki tujuh layer."],
+  ["Lapisan transport pada model OSI/TCP-IP bertugas \u2026", ["Mengirim data antar aplikasi secara andal, misalnya melalui TCP", "Menghubungkan kabel fisik", "Menentukan alamat MAC", "Menampilkan halaman web", "Mengenkripsi kata sandi"], 0, "Transport layer: TCP/UDP."],
+  ["Perbedaan TCP dan UDP adalah \u2026", ["TCP andal dan berorientasi koneksi; UDP cepat tanpa jaminan pengiriman", "UDP lebih andal dari TCP", "TCP hanya untuk video", "Keduanya sama persis", "UDP memerlukan handshake tiga arah"], 0, "TCP reliable, UDP best-effort."],
+  ["Alamat IP versi 4 terdiri atas \u2026", ["32 bit, ditulis dalam empat oktet desimal", "128 bit", "16 bit", "64 bit", "8 bit"], 0, "IPv4 32 bit; IPv6 128 bit."],
+  ["Subnet mask /24 berarti \u2026", ["24 bit pertama adalah bagian jaringan, 8 bit untuk host", "Ada 24 host dalam jaringan", "Jaringan memakai 24 server", "Alamat IP terdiri 24 angka", "Kecepatan jaringan 24 Mbps"], 0, "/24 = 255.255.255.0."],
+  ["Jumlah alamat host yang dapat dipakai pada subnet /24 adalah \u2026", ["254", "256", "255", "128", "512"], 0, "2^8 \u2212 2 = 254 host."],
+  ["DNS berfungsi \u2026", ["Menerjemahkan nama domain menjadi alamat IP", "Mengenkripsi lalu lintas web", "Memberi alamat IP otomatis", "Menyaring spam email", "Menyimpan halaman web"], 0, "Domain Name System memetakan nama ke IP."],
+  ["DHCP berfungsi \u2026", ["Memberikan konfigurasi alamat IP secara otomatis kepada perangkat", "Menerjemahkan nama domain", "Mengamankan jaringan nirkabel", "Menghubungkan dua LAN", "Menyimpan berkas bersama"], 0, "DHCP memberi IP otomatis."],
+  ["Router berfungsi \u2026", ["Mengarahkan paket data antar jaringan yang berbeda", "Memperkuat sinyal Wi-Fi saja", "Menyimpan data pengguna", "Menghubungkan perangkat dalam satu LAN berdasarkan MAC", "Mengenkripsi basis data"], 0, "Router menghubungkan antar jaringan."],
+  ["Switch jaringan bekerja dengan meneruskan frame berdasarkan \u2026", ["Alamat MAC perangkat tujuan", "Nama domain", "Alamat email", "Nomor port aplikasi saja", "Kata sandi Wi-Fi"], 0, "Switch memakai tabel MAC address."],
+  ["Topologi jaringan star memiliki ciri \u2026", ["Semua perangkat terhubung ke satu perangkat pusat seperti switch", "Perangkat terhubung melingkar", "Satu kabel utama untuk semua perangkat", "Setiap perangkat terhubung ke semua perangkat lain", "Tanpa perangkat pusat"], 0, "Star topology berpusat pada switch/hub."],
+  ["Bandwidth adalah \u2026", ["Kapasitas maksimum transfer data dalam jaringan per satuan waktu", "Jarak kabel maksimum", "Jumlah pengguna jaringan", "Kecepatan prosesor server", "Ukuran berkas terbesar"], 0, "Bandwidth diukur misalnya Mbps."],
+  ["Latensi (latency) adalah \u2026", ["Waktu tunda pengiriman data dari sumber ke tujuan", "Kapasitas jaringan", "Jumlah paket yang hilang", "Ukuran memori server", "Frekuensi sinyal Wi-Fi"], 0, "Latensi adalah delay jaringan."],
+  ["Virtualisasi server memungkinkan \u2026", ["Satu server fisik menjalankan banyak mesin virtual secara terpisah", "Server tanpa listrik", "Data tersimpan tanpa disk", "Jaringan tanpa kabel", "Aplikasi berjalan tanpa sistem operasi"], 0, "Virtualisasi membagi sumber daya server fisik."],
+  ["Load balancer berfungsi \u2026", ["Mendistribusikan beban trafik ke beberapa server agar layanan tetap responsif", "Menyeimbangkan tegangan listrik", "Menyimpan cadangan data", "Mengatur hak akses pengguna", "Mengenkripsi lalu lintas"], 0, "Load balancing membagi beban antar server."],
+  ["Sistem informasi manajemen (SIM) membantu pimpinan dalam \u2026", ["Mengambil keputusan berdasarkan informasi yang terolah dan tepat waktu", "Mengatur jadwal piket", "Memperbaiki perangkat keras", "Menghapus arsip", "Menentukan warna logo"], 0, "SIM mendukung pengambilan keputusan."],
+  ["Dashboard eksekutif menampilkan \u2026", ["Indikator kinerja utama secara ringkas dan visual untuk pemantauan pimpinan", "Seluruh data mentah tanpa olahan", "Kode program aplikasi", "Daftar kata sandi pengguna", "Jadwal pemeliharaan server"], 0, "Dashboard menyajikan KPI secara visual."],
+  ["GIS/SIG adalah sistem untuk \u2026", ["Mengelola dan menganalisis data yang memiliki referensi geografis/spasial", "Mengirim email massal", "Mengelola keuangan", "Mengedit video", "Mengatur kepegawaian"], 0, "Sistem Informasi Geografis untuk data spasial."],
+  ["Multimedia dalam sistem informasi berarti \u2026", ["Penggabungan teks, gambar, audio, video, dan animasi dalam penyajian informasi", "Hanya teks dan angka", "Jaringan komputer nirkabel", "Basis data relasional", "Perangkat keras server"], 0, "Multimedia memadukan berbagai media."],
+  ["Format berkas gambar yang mendukung transparansi adalah \u2026", ["PNG", "JPEG", "BMP", "TIFF mentah", "GIF tanpa kompresi"], 0, "PNG mendukung kanal alpha/transparansi."],
+  ["Kompresi data lossy berarti \u2026", ["Sebagian data dibuang permanen untuk memperkecil ukuran, misalnya pada JPEG/MP3", "Data dapat dipulihkan persis seperti aslinya", "Data dienkripsi", "Data digandakan", "Data dihapus seluruhnya"], 0, "Lossy mengorbankan sebagian kualitas demi ukuran."],
+  ["Resolusi video Full HD adalah \u2026", ["1920 \xD7 1080 piksel", "1280 \xD7 720 piksel", "3840 \xD7 2160 piksel", "640 \xD7 480 piksel", "720 \xD7 480 piksel"], 0, "Full HD 1080p."],
+  ["Aksesibilitas situs web pemerintah penting agar \u2026", ["Layanan digital dapat digunakan semua orang termasuk penyandang disabilitas", "Situs terlihat mewah", "Hanya pengguna tertentu yang dapat mengakses", "Data menjadi rahasia", "Server lebih cepat"], 0, "Aksesibilitas untuk inklusivitas layanan."],
+  ["Tanda tangan elektronik tersertifikasi di Indonesia diterbitkan oleh \u2026", ["Penyelenggara Sertifikasi Elektronik (PSrE) yang diakui pemerintah", "Setiap pengguna sendiri", "Penyedia email gratis", "Toko komputer", "Operator seluler"], 0, "PSrE menerbitkan sertifikat elektronik."],
+  ["UU ITE yang berlaku saat ini adalah \u2026", ["UU No. 1 Tahun 2024 tentang perubahan kedua UU ITE", "UU No. 11 Tahun 2008 tanpa perubahan", "UU No. 19 Tahun 2016 saja", "UU No. 27 Tahun 2022", "UU No. 14 Tahun 2008"], 0, "UU 1/2024 adalah perubahan kedua UU ITE."],
+  ["UU Pelindungan Data Pribadi adalah \u2026", ["UU No. 27 Tahun 2022", "UU No. 1 Tahun 2024", "UU No. 14 Tahun 2008", "UU No. 20 Tahun 2023", "UU No. 43 Tahun 2009"], 0, "UU PDP No. 27/2022."],
+  ["Data pribadi yang bersifat spesifik menurut UU PDP contohnya \u2026", ["Data kesehatan, data biometrik, dan data keuangan pribadi", "Nama lengkap saja", "Alamat email kantor", "Jabatan pegawai", "Nomor telepon kantor"], 0, "Data spesifik: kesehatan, biometrik, genetika, keuangan, dll."],
+  ["Audit TI bertujuan \u2026", ["Menilai efektivitas pengendalian, keamanan, dan tata kelola sistem informasi", "Menghitung keuntungan perusahaan", "Memilih vendor komputer", "Melatih pengguna", "Mendesain logo instansi"], 0, "Audit TI menilai kontrol dan tata kelola TI."],
+  ["Log aktivitas sistem (audit trail) berguna untuk \u2026", ["Menelusuri siapa mengakses atau mengubah data dan kapan", "Mempercepat aplikasi", "Menghemat penyimpanan", "Menghapus data lama", "Menambah pengguna"], 0, "Audit trail mencatat aktivitas untuk penelusuran."],
+  ["Capacity planning infrastruktur TI adalah \u2026", ["Perencanaan kapasitas sumber daya TI agar mampu memenuhi kebutuhan layanan ke depan", "Penghitungan jumlah pegawai", "Penjadwalan rapat TI", "Pemilihan warna ruang server", "Penghapusan data lama"], 0, "Capacity planning mengantisipasi kebutuhan sumber daya."]
+];
+var PRAKOM_FREE = [
+  ["SPBE diatur dalam \u2026", ["Perpres No. 95 Tahun 2018", "Perpres No. 39 Tahun 2019", "UU No. 27 Tahun 2022", "PP No. 28 Tahun 2012", "UU No. 20 Tahun 2023"], 0, "Perpres 95/2018 tentang SPBE."],
+  ["ITIL berfokus pada \u2026", ["Manajemen layanan TI", "Perakitan komputer", "Audit keuangan", "Desain grafis", "Pengadaan barang"], 0, "ITIL untuk IT service management."],
+  ["Primary key berfungsi \u2026", ["Mengidentifikasi baris tabel secara unik", "Mengenkripsi tabel", "Mengurutkan data", "Menghubungkan server", "Menentukan hak akses"], 0, "Primary key unik tiap baris."],
+  ["Perintah SQL mengambil data adalah \u2026", ["SELECT", "INSERT", "UPDATE", "DELETE", "DROP"], 0, "SELECT mengambil data."],
+  ["Satu Data Indonesia diatur \u2026", ["Perpres No. 39 Tahun 2019", "Perpres No. 95 Tahun 2018", "UU No. 1 Tahun 2024", "UU No. 14 Tahun 2008", "PP No. 94 Tahun 2021"], 0, "Perpres 39/2019."],
+  ["Metadata adalah \u2026", ["Data yang menjelaskan data", "Data rahasia", "Cadangan data", "Data terbesar", "Data terhapus"], 0, "Metadata = data tentang data."],
+  ["Backup data penting untuk \u2026", ["Memulihkan data saat kerusakan atau serangan", "Mempercepat komputer", "Menghemat listrik", "Menambah memori", "Menghapus virus"], 0, "Backup untuk pemulihan."],
+  ["Model waterfall bersifat \u2026", ["Berurutan tahap demi tahap", "Iteratif sprint pendek", "Tanpa dokumentasi", "Tanpa pengujian", "Pengguna menulis kode"], 0, "Waterfall linier berurutan."],
+  ["Triad CIA adalah \u2026", ["Confidentiality, Integrity, Availability", "Control, Identity, Access", "Computer, Internet, Application", "Cost, Integration, Audit", "Central, Internal, Automatic"], 0, "Kerahasiaan, integritas, ketersediaan."],
+  ["Phishing adalah \u2026", ["Penipuan menyamar pihak tepercaya untuk mencuri kredensial", "Membanjiri server", "Mengenkripsi data tebusan", "Menyadap kabel", "Merusak hardware"], 0, "Phishing menipu korban."],
+  ["Ransomware adalah malware yang \u2026", ["Mengenkripsi data dan meminta tebusan", "Mempercepat komputer", "Menghapus iklan", "Mencadangkan data", "Memperbaiki jaringan"], 0, "Ransomware menyandera data."],
+  ["Firewall berfungsi \u2026", ["Menyaring lalu lintas jaringan sesuai aturan keamanan", "Mempercepat prosesor", "Menyimpan backup", "Menghubungkan printer", "Mengenkripsi database"], 0, "Firewall menyaring trafik."],
+  ["DNS berfungsi \u2026", ["Menerjemahkan nama domain menjadi alamat IP", "Mengenkripsi web", "Memberi IP otomatis", "Menyaring spam", "Menyimpan halaman web"], 0, "DNS memetakan nama ke IP."],
+  ["DHCP berfungsi \u2026", ["Memberikan alamat IP otomatis", "Menerjemahkan domain", "Mengamankan Wi-Fi", "Menghubungkan LAN", "Menyimpan berkas"], 0, "DHCP memberi IP otomatis."],
+  ["Jumlah host usable subnet /24 adalah \u2026", ["254", "256", "128", "512", "255"], 0, "2^8 \u2212 2 = 254."],
+  ["TCP dibandingkan UDP bersifat \u2026", ["Andal dan berorientasi koneksi", "Lebih cepat tanpa jaminan", "Hanya untuk video", "Sama persis", "Tanpa handshake"], 0, "TCP reliable."],
+  ["Virtualisasi server memungkinkan \u2026", ["Satu server fisik menjalankan banyak mesin virtual", "Server tanpa listrik", "Data tanpa disk", "Jaringan tanpa kabel", "Aplikasi tanpa OS"], 0, "Virtualisasi membagi sumber daya."],
+  ["UU Pelindungan Data Pribadi adalah \u2026", ["UU No. 27 Tahun 2022", "UU No. 1 Tahun 2024", "UU No. 14 Tahun 2008", "UU No. 20 Tahun 2023", "UU No. 43 Tahun 2009"], 0, "UU PDP 27/2022."],
+  ["Prinsip least privilege berarti \u2026", ["Hak akses minimum sesuai tugas", "Semua jadi administrator", "Akses dibuka luas", "Kata sandi dibagikan", "Tanpa pencatatan"], 0, "Akses minimum yang diperlukan."],
+  ["Load balancer berfungsi \u2026", ["Mendistribusikan beban ke beberapa server", "Menyeimbangkan listrik", "Menyimpan backup", "Mengatur hak akses", "Mengenkripsi trafik"], 0, "Membagi beban antar server."],
+  ["GIS/SIG mengelola data \u2026", ["Bereferensi geografis/spasial", "Keuangan", "Kepegawaian", "Email massal", "Video"], 0, "SIG untuk data spasial."],
+  ["Resolusi Full HD adalah \u2026", ["1920 \xD7 1080 piksel", "1280 \xD7 720 piksel", "3840 \xD7 2160 piksel", "640 \xD7 480 piksel", "720 \xD7 480 piksel"], 0, "Full HD 1080p."],
+  ["Pembina jabatan Pranata Komputer adalah \u2026", ["BPS", "BSSN", "ANRI", "LAN", "Komdigi"], 0, "Pembina Prakom adalah BPS."],
+  ["API dalam integrasi sistem bertujuan \u2026", ["Pertukaran data otomatis terstandar antar aplikasi", "Menghapus basis data", "Membatasi data publik", "Mengganti internet", "Menambah duplikasi"], 0, "API untuk integrasi sistem."]
+];
+var SANDI_UMUM = [
+  ["Sandiman adalah jabatan fungsional di bidang \u2026", ["Keamanan informasi dan persandian", "Keuangan negara", "Kearsipan", "Kehutanan", "Kesehatan"], 0, "Sandiman menangani keamanan informasi/persandian."],
+  ["Lembaga yang membina jabatan fungsional Sandiman adalah \u2026", ["Badan Siber dan Sandi Negara (BSSN)", "BPS", "ANRI", "LAN", "BKN"], 0, "BSSN membina Sandiman."],
+  ["Kriptografi adalah ilmu tentang \u2026", ["Teknik mengamankan informasi melalui penyandian agar hanya pihak berwenang yang dapat membacanya", "Perakitan komputer", "Pengelolaan arsip", "Pemrograman web", "Analisis keuangan"], 0, "Kriptografi mengamankan informasi dengan sandi."],
+  ["Enkripsi adalah proses \u2026", ["Mengubah plaintext menjadi ciphertext menggunakan algoritma dan kunci", "Menghapus data secara permanen", "Mempercepat pengiriman data", "Menggandakan berkas", "Mengompresi gambar"], 0, "Enkripsi menghasilkan ciphertext."],
+  ["Dekripsi adalah proses \u2026", ["Mengembalikan ciphertext menjadi plaintext dengan kunci yang benar", "Menghapus ciphertext", "Mengirim pesan rahasia", "Membuat kata sandi baru", "Memeriksa virus"], 0, "Dekripsi membalik enkripsi."],
+  ["Plaintext adalah \u2026", ["Pesan asli yang masih dapat dibaca sebelum disandikan", "Pesan hasil penyandian", "Kunci rahasia", "Algoritma sandi", "Media penyimpanan"], 0, "Plaintext adalah pesan asli."],
+  ["Ciphertext adalah \u2026", ["Hasil penyandian pesan yang tidak dapat dibaca tanpa kunci", "Pesan asli", "Kata sandi pengguna", "Nama algoritma", "Berkas cadangan"], 0, "Ciphertext adalah pesan tersandi."],
+  ["Kriptografi simetris menggunakan \u2026", ["Satu kunci yang sama untuk enkripsi dan dekripsi", "Dua kunci berbeda", "Tanpa kunci", "Kunci publik saja", "Kata sandi sekali pakai saja"], 0, "Simetris: kunci sama untuk enkripsi-dekripsi."],
+  ["Kriptografi asimetris menggunakan \u2026", ["Pasangan kunci publik dan kunci privat", "Satu kunci bersama", "Tanpa kunci", "Kunci yang sama untuk semua orang", "Kode pos sebagai kunci"], 0, "Asimetris memakai public-private key pair."],
+  ["Contoh algoritma kriptografi simetris adalah \u2026", ["AES", "RSA", "ECC", "Diffie-Hellman", "DSA"], 0, "AES adalah cipher simetris."],
+  ["Contoh algoritma kriptografi asimetris adalah \u2026", ["RSA", "AES", "DES", "Blowfish", "ChaCha20"], 0, "RSA adalah algoritma asimetris."],
+  ["Fungsi hash kriptografi bersifat \u2026", ["Satu arah: menghasilkan sidik jari data yang tidak dapat dibalik menjadi data asal", "Dua arah seperti enkripsi", "Mengompresi data tanpa batas", "Menyimpan kata sandi apa adanya", "Menghubungkan dua jaringan"], 0, "Hash bersifat one-way."],
+  ["Contoh fungsi hash yang umum digunakan adalah \u2026", ["SHA-256", "AES-256", "RSA-2048", "MD5 untuk keamanan modern", "Base64"], 0, "SHA-256 adalah fungsi hash."],
+  ["Base64 adalah \u2026", ["Pengkodean data biner menjadi teks, bukan enkripsi", "Algoritma enkripsi kuat", "Fungsi hash", "Protokol jaringan", "Antivirus"], 0, "Base64 hanya encoding, bukan keamanan."],
+  ["Tanda tangan digital (digital signature) menjamin \u2026", ["Keaslian pengirim dan integritas dokumen elektronik", "Dokumen tidak dapat dicetak", "Dokumen menjadi rahasia mutlak", "Ukuran dokumen mengecil", "Dokumen terhapus otomatis"], 0, "Digital signature: autentikasi dan integritas."],
+  ["Sertifikat digital diterbitkan oleh \u2026", ["Certificate Authority (CA) atau PSrE", "Pengguna sendiri tanpa verifikasi", "Penyedia internet", "Toko komputer", "Operator seluler"], 0, "CA/PSrE menerbitkan sertifikat digital."],
+  ["PKI adalah singkatan dari \u2026", ["Public Key Infrastructure", "Private Key Internet", "Public Knowledge Information", "Protocol Key Integration", "Personal Key Identity"], 0, "PKI adalah infrastruktur kunci publik."],
+  ["Protokol HTTPS mengamankan komunikasi web melalui \u2026", ["Enkripsi TLS antara peramban dan server", "Kompresi halaman web", "Penyembunyian alamat IP", "Penghapusan cookie", "Percepatan unduhan"], 0, "HTTPS memakai TLS."],
+  ["TLS adalah protokol untuk \u2026", ["Mengamankan komunikasi jaringan dengan enkripsi dan autentikasi", "Memberi alamat IP", "Menerjemahkan nama domain", "Mengirim email tanpa server", "Mengatur antrean cetak"], 0, "Transport Layer Security."],
+  ["Manajemen kunci kriptografi yang baik mencakup \u2026", ["Pembuatan, distribusi, penyimpanan, rotasi, dan pemusnahan kunci secara aman", "Membagikan kunci privat ke semua pegawai", "Menyimpan kunci di berkas teks biasa", "Tidak pernah mengganti kunci", "Menulis kunci di papan pengumuman"], 0, "Key management menjaga keamanan kunci."],
+  ["Kunci privat harus \u2026", ["Dirahasiakan dan hanya dikuasai pemiliknya", "Diumumkan ke publik", "Dibagikan ke rekan kerja", "Disimpan di media sosial", "Ditulis di dokumen bersama"], 0, "Private key bersifat rahasia."],
+  ["Kunci publik dapat \u2026", ["Disebarluaskan untuk enkripsi pesan kepada pemilik dan verifikasi tanda tangan digitalnya", "Dipakai membuka semua data pemilik", "Menggantikan kata sandi", "Menghapus sertifikat", "Mengakses server tanpa izin"], 0, "Public key boleh disebarluaskan."],
+  ["Serangan brute force adalah \u2026", ["Mencoba semua kemungkinan kunci/kata sandi sampai ditemukan yang benar", "Membanjiri server dengan trafik", "Menipu korban lewat email palsu", "Menyadap kabel jaringan", "Merusak perangkat keras"], 0, "Brute force mencoba semua kombinasi."],
+  ["Kata sandi yang kuat ditandai oleh \u2026", ["Panjang, unik, dan memadukan huruf, angka, serta simbol", "Nama dan tanggal lahir", "Sama untuk semua akun", "Kata umum dalam kamus", "Urutan 123456"], 0, "Kata sandi kuat panjang dan unik."],
+  ["Salting pada penyimpanan kata sandi bertujuan \u2026", ["Menambah nilai acak agar hash kata sandi yang sama menghasilkan nilai berbeda", "Mempercepat login", "Menghapus kata sandi lama", "Membuat kata sandi terlihat", "Menghubungkan dua akun"], 0, "Salt mencegah rainbow table."],
+  ["Sistem komputer terdiri atas komponen utama \u2026", ["Perangkat keras, perangkat lunak, dan brainware (pengguna)", "Monitor dan printer saja", "Jaringan dan internet saja", "Data dan arsip saja", "Listrik dan ruangan"], 0, "Hardware, software, brainware."],
+  ["CPU berfungsi \u2026", ["Memproses instruksi dan data sebagai otak komputer", "Menyimpan data permanen", "Menampilkan gambar", "Menghubungkan jaringan", "Mencetak dokumen"], 0, "CPU adalah prosesor utama."],
+  ["RAM bersifat volatile, artinya \u2026", ["Isinya hilang saat daya listrik mati", "Menyimpan data selamanya", "Tidak dapat ditulis", "Berada di luar komputer", "Hanya untuk gambar"], 0, "RAM kehilangan isi tanpa daya."],
+  ["SSD dibandingkan HDD umumnya \u2026", ["Lebih cepat dan tanpa bagian bergerak mekanis", "Lebih lambat", "Hanya untuk cadangan", "Tidak dapat menyimpan data", "Memerlukan piringan magnetik"], 0, "SSD berbasis flash, lebih cepat dari HDD."],
+  ["Sistem operasi berfungsi \u2026", ["Mengelola sumber daya perangkat keras dan menyediakan layanan bagi aplikasi", "Mengedit dokumen", "Mengirim email", "Menggambar desain", "Menghitung anggaran"], 0, "OS mengelola hardware dan aplikasi."],
+  ["Contoh sistem operasi adalah \u2026", ["Linux, Windows, dan macOS", "Microsoft Word", "Google Chrome", "Adobe Photoshop", "MySQL"], 0, "Linux/Windows/macOS adalah OS."],
+  ["Malware adalah \u2026", ["Perangkat lunak berbahaya yang dirancang merugikan sistem atau pengguna", "Perangkat lunak antivirus", "Sistem operasi baru", "Aplikasi perkantoran", "Bahasa pemrograman"], 0, "Malware = malicious software."],
+  ["Trojan horse adalah malware yang \u2026", ["Menyamar sebagai program sah untuk mengelabui pengguna", "Menggandakan diri melalui jaringan", "Mengenkripsi data tebusan", "Mencatat ketikan papan ketik saja", "Membanjiri server"], 0, "Trojan menyamar sebagai program baik."],
+  ["Worm berbeda dari virus karena worm \u2026", ["Dapat menyebar sendiri melalui jaringan tanpa menempel pada berkas inang", "Selalu memerlukan campur tangan pengguna", "Tidak berbahaya", "Hanya menyerang printer", "Tidak dapat menyebar"], 0, "Worm menyebar mandiri lewat jaringan."],
+  ["Spyware berfungsi \u2026", ["Memata-matai aktivitas pengguna dan mengirim data tanpa sepengetahuan pengguna", "Mempercepat komputer", "Membersihkan virus", "Mencadangkan data", "Mengatur jaringan"], 0, "Spyware memata-matai pengguna."],
+  ["Keylogger adalah program yang \u2026", ["Merekam ketikan papan ketik untuk mencuri kata sandi dan data", "Mengatur tata letak keyboard", "Mempercepat pengetikan", "Mengenkripsi berkas", "Membersihkan layar"], 0, "Keylogger merekam keystroke."],
+  ["Jaringan komputer LAN mencakup area \u2026", ["Terbatas seperti gedung atau kampus", "Antarnegara", "Seluruh dunia", "Antarplanet", "Satu kota penuh selalu"], 0, "LAN = Local Area Network."],
+  ["WAN adalah jaringan yang mencakup \u2026", ["Wilayah luas antar kota/negara", "Satu ruangan", "Satu gedung", "Perangkat pribadi saja", "Meja kerja"], 0, "WAN = Wide Area Network."],
+  ["Protokol yang menjadi dasar komunikasi internet adalah \u2026", ["TCP/IP", "Bluetooth", "USB", "HDMI", "SATA"], 0, "Internet berbasis TCP/IP."],
+  ["Alamat MAC adalah \u2026", ["Identitas fisik unik kartu jaringan", "Alamat surat elektronik", "Nama domain situs", "Kata sandi Wi-Fi", "Nomor seri monitor"], 0, "MAC address identitas NIC."],
+  ["Wi-Fi dengan keamanan WPA3 lebih baik karena \u2026", ["Enkripsi dan perlindungan kata sandinya lebih kuat dari generasi sebelumnya", "Tidak memerlukan kata sandi", "Jangkauannya tanpa batas", "Tidak dapat disadap sama sekali", "Gratis untuk semua orang"], 0, "WPA3 memperkuat keamanan Wi-Fi."],
+  ["Sistem informasi adalah \u2026", ["Gabungan teknologi, manusia, dan prosedur untuk mengumpulkan, mengolah, dan menyajikan informasi", "Hanya perangkat keras komputer", "Hanya aplikasi perkantoran", "Jaringan internet saja", "Arsip kertas"], 0, "Sistem informasi memadukan TI, manusia, prosedur."],
+  ["Keamanan informasi bertujuan melindungi \u2026", ["Kerahasiaan, integritas, dan ketersediaan informasi", "Harga perangkat TI", "Jumlah pegawai", "Warna antarmuka", "Jadwal rapat"], 0, "CIA triad."],
+  ["Ancaman (threat) dalam keamanan informasi adalah \u2026", ["Potensi penyebab insiden yang dapat merugikan aset informasi", "Kelemahan sistem", "Dampak kerugian", "Kontrol keamanan", "Kebijakan organisasi"], 0, "Threat adalah potensi penyebab insiden."],
+  ["Kerentanan (vulnerability) adalah \u2026", ["Kelemahan yang dapat dieksploitasi ancaman", "Serangan yang sedang terjadi", "Kerugian finansial", "Perangkat keamanan", "Kata sandi kuat"], 0, "Vulnerability adalah kelemahan sistem."],
+  ["Risiko keamanan informasi timbul dari kombinasi \u2026", ["Ancaman, kerentanan, dan dampak terhadap aset", "Harga dan merek perangkat", "Jumlah pengguna dan ruangan", "Kecepatan dan kapasitas jaringan", "Warna dan desain aplikasi"], 0, "Risiko = ancaman \xD7 kerentanan \xD7 dampak."],
+  ["Social engineering adalah serangan yang \u2026", ["Memanipulasi psikologi manusia untuk memperoleh akses atau informasi", "Merusak perangkat keras", "Membanjiri jaringan", "Mengenkripsi data", "Menyadap sinyal radio"], 0, "Social engineering memanipulasi manusia."],
+  ["Serangan DDoS bertujuan \u2026", ["Membuat layanan tidak tersedia dengan membanjiri trafik dari banyak sumber", "Mencuri kata sandi", "Mengenkripsi data", "Mengubah isi situs secara permanen", "Mempercepat server"], 0, "DDoS menyerang ketersediaan layanan."],
+  ["Man-in-the-middle attack adalah \u2026", ["Penyadapan dan kemungkinan pengubahan komunikasi antara dua pihak tanpa sepengetahuan mereka", "Serangan fisik ke server", "Penipuan email massal", "Penghapusan basis data", "Pembajakan akun media sosial saja"], 0, "MitM menyadap di tengah komunikasi."],
+  ["SQL injection adalah serangan yang \u2026", ["Menyisipkan perintah SQL berbahaya melalui input aplikasi untuk mengakses basis data", "Mengirim email spam", "Membanjiri jaringan", "Mencuri perangkat fisik", "Mengubah tampilan situs"], 0, "SQL injection mengeksploitasi input aplikasi."]
+];
+var SANDI_KHUSUS = [
+  ["Kaminfo adalah singkatan dari \u2026", ["Keamanan Informasi", "Kampanye Informasi", "Kajian Media Informasi", "Komunikasi Informasi", "Kearsipan Informasi"], 0, "Kaminfo = Keamanan Informasi."],
+  ["Budaya keamanan informasi di instansi dibangun antara lain melalui \u2026", ["Sosialisasi, pelatihan kesadaran keamanan, dan keteladanan pimpinan", "Mengabaikan insiden kecil", "Membagikan kata sandi tim", "Menonaktifkan antivirus", "Membuka lampiran email tak dikenal"], 0, "Security awareness membangun budaya Kaminfo."],
+  ["Security awareness training bertujuan \u2026", ["Meningkatkan kesadaran pegawai mengenali dan menghindari ancaman keamanan informasi", "Melatih pemrograman", "Mengajarkan desain grafis", "Menambah jumlah pegawai", "Menghitung anggaran TI"], 0, "Pelatihan kesadaran keamanan bagi pegawai."],
+  ["Kebijakan keamanan informasi instansi berfungsi \u2026", ["Menetapkan aturan dan tanggung jawab perlindungan informasi bagi seluruh pegawai", "Mengatur warna seragam", "Menentukan jadwal libur", "Mengatur menu kantin", "Menetapkan harga perangkat"], 0, "Kebijakan Kaminfo mengikat seluruh pegawai."],
+  ["Klasifikasi informasi bertujuan \u2026", ["Mengelompokkan informasi menurut tingkat sensitivitas agar perlindungannya sesuai", "Mengurutkan berkas menurut abjad", "Menghapus informasi lama", "Membuka semua informasi ke publik", "Menambah jumlah dokumen"], 0, "Klasifikasi menentukan tingkat perlindungan."],
+  ["Informasi yang dikecualikan dari keterbukaan publik diatur dalam \u2026", ["UU No. 14 Tahun 2008 tentang Keterbukaan Informasi Publik", "UU No. 43 Tahun 2009", "UU No. 20 Tahun 2023", "PP No. 28 Tahun 2012", "Perpres No. 39 Tahun 2019"], 0, "UU KIP mengatur informasi dikecualikan."],
+  ["Rahasia jabatan wajib dijaga ASN berdasarkan \u2026", ["UU ASN dan kode etik ASN", "Peraturan kantor swasta", "Kebiasaan lisan", "Media sosial", "Tidak ada aturan"], 0, "ASN wajib menjaga rahasia jabatan."],
+  ["Insiden keamanan informasi adalah \u2026", ["Kejadian yang mengancam atau mengganggu kerahasiaan, integritas, atau ketersediaan informasi", "Rapat rutin keamanan", "Pembaruan perangkat lunak terjadwal", "Pelatihan pegawai baru", "Pengadaan perangkat TI"], 0, "Insiden mengganggu CIA informasi."],
+  ["Langkah pertama saat menemukan insiden keamanan informasi adalah \u2026", ["Melaporkan kepada tim keamanan/CSIRT sesuai prosedur dan tidak menghapus bukti", "Mematikan semua komputer instansi", "Mengumumkan ke media sosial", "Menghapus log aktivitas", "Mengabaikannya"], 0, "Laporkan dan jaga bukti insiden."],
+  ["CSIRT adalah \u2026", ["Computer Security Incident Response Team, tim penanggulangan insiden keamanan siber", "Tim pengadaan komputer", "Tim desain situs web", "Tim audit keuangan", "Tim pelatihan pegawai"], 0, "CSIRT menangani insiden siber."],
+  ["Tahapan penanggulangan insiden umumnya meliputi \u2026", ["Persiapan, deteksi-analisis, penahanan, pemberantasan, pemulihan, dan pembelajaran", "Pengadaan, pemasangan, pelatihan", "Perencanaan anggaran saja", "Publikasi dan promosi", "Rekrutmen dan mutasi"], 0, "Siklus incident response."],
+  ["Containment dalam penanggulangan insiden berarti \u2026", ["Membatasi penyebaran dampak insiden, misalnya mengisolasi sistem terinfeksi", "Menghapus seluruh data instansi", "Mengumumkan insiden ke publik", "Mengganti semua pegawai", "Menutup instansi"], 0, "Containment membatasi dampak insiden."],
+  ["Eradication dalam penanggulangan insiden berarti \u2026", ["Menghilangkan penyebab insiden seperti malware dan menutup celah keamanan", "Mengisolasi jaringan", "Memulihkan layanan", "Menulis laporan akhir", "Melatih pengguna"], 0, "Eradication memberantas akar insiden."],
+  ["Recovery dalam penanggulangan insiden berarti \u2026", ["Memulihkan sistem dan layanan ke kondisi normal yang aman", "Menghapus bukti insiden", "Membatasi jaringan", "Menganalisis log", "Menghubungi media"], 0, "Recovery memulihkan layanan."],
+  ["Lessons learned setelah insiden bertujuan \u2026", ["Mengevaluasi penanganan insiden agar kejadian serupa dapat dicegah/ditangani lebih baik", "Mencari kambing hitam", "Menghapus catatan insiden", "Menambah anggaran tanpa evaluasi", "Mengganti nama instansi"], 0, "Pembelajaran pascainsiden."],
+  ["Bukti digital dalam insiden harus dijaga agar \u2026", ["Integritasnya terjaga untuk analisis dan kemungkinan proses hukum", "Dapat diubah siapa saja", "Cepat dihapus", "Diumumkan ke publik", "Tidak perlu dicatat"], 0, "Chain of custody menjaga bukti digital."],
+  ["Chain of custody adalah \u2026", ["Pencatatan rantai penguasaan bukti dari pengumpulan sampai penyajian", "Rantai pasok perangkat TI", "Urutan jabatan struktural", "Jadwal piket keamanan", "Daftar kata sandi"], 0, "Chain of custody untuk bukti."],
+  ["ISO/IEC 27001 adalah standar tentang \u2026", ["Sistem Manajemen Keamanan Informasi (SMKI)", "Manajemen mutu umum", "Keselamatan kerja", "Manajemen lingkungan", "Akuntansi keuangan"], 0, "ISO 27001 = ISMS."],
+  ["SMKI adalah singkatan dari \u2026", ["Sistem Manajemen Keamanan Informasi", "Sistem Monitoring Kinerja Instansi", "Standar Mutu Keamanan Internet", "Sistem Manajemen Kepegawaian Indonesia", "Sertifikasi Manajemen Keamanan Informasi"], 0, "SMKI = ISMS."],
+  ["SNI ISO/IEC 27001 diterapkan untuk \u2026", ["Mengelola keamanan informasi secara sistematis berbasis risiko", "Menentukan gaji pegawai", "Mengatur arsip kertas", "Memilih vendor komputer", "Menyusun kurikulum pelatihan"], 0, "SMKI berbasis manajemen risiko."],
+  ["Kontrol keamanan informasi dapat bersifat \u2026", ["Teknis, administratif, dan fisik", "Hanya teknis", "Hanya fisik", "Hanya lisan", "Tidak perlu kontrol"], 0, "Kontrol: teknis, administratif, fisik."],
+  ["Contoh kontrol fisik keamanan informasi adalah \u2026", ["Penguncian ruang server dan pengawasan akses fisik", "Enkripsi data", "Kebijakan kata sandi", "Antivirus", "Firewall"], 0, "Kontrol fisik melindungi akses ruangan/perangkat."],
+  ["Contoh kontrol administratif adalah \u2026", ["Kebijakan, prosedur, dan pelatihan keamanan informasi", "Kunci pintu ruang server", "Firewall jaringan", "Enkripsi disk", "Kamera pengawas"], 0, "Kontrol administratif berupa kebijakan/prosedur."],
+  ["Manajemen akses pengguna yang baik mencakup \u2026", ["Pemberian, perubahan, dan pencabutan hak akses sesuai tugas dan mutasi pegawai", "Semua pegawai akses administrator", "Akun bersama untuk satu ruangan", "Kata sandi tidak pernah diganti", "Akses tidak pernah ditinjau"], 0, "User access management."],
+  ["Peninjauan hak akses berkala bertujuan \u2026", ["Memastikan hak akses masih sesuai tugas dan mencabut akses yang tidak diperlukan", "Menambah hak akses semua orang", "Menghapus akun pimpinan", "Mempercepat jaringan", "Menghemat lisensi"], 0, "Access review berkala."],
+  ["Prinsip need to know berarti \u2026", ["Informasi hanya diberikan kepada pihak yang benar-benar perlu mengetahuinya untuk tugas", "Semua pegawai berhak tahu semua informasi", "Informasi dibuka ke publik", "Pimpinan tidak perlu tahu", "Informasi dibagikan lewat media sosial"], 0, "Need-to-know membatasi distribusi informasi."],
+  ["Pemisahan tugas (segregation of duties) bertujuan \u2026", ["Mencegah satu orang menguasai seluruh proses kritis sehingga penyalahgunaan sulit terjadi", "Menambah birokrasi tanpa tujuan", "Mengurangi jumlah pegawai", "Mempercepat semua proses", "Menghapus pengawasan"], 0, "Segregation of duties mencegah fraud."],
+  ["Pengamanan perangkat bergerak (mobile device) instansi antara lain dengan \u2026", ["Kunci layar, enkripsi, dan kemampuan menghapus data jarak jauh", "Tanpa kata sandi", "Membagikan perangkat ke keluarga", "Menonaktifkan pembaruan", "Menginstal aplikasi tak dikenal"], 0, "Mobile device security."],
+  ["BYOD (Bring Your Own Device) berisiko karena \u2026", ["Perangkat pribadi sulit dikendalikan keamanannya oleh instansi", "Perangkat pribadi selalu lebih cepat", "Tidak ada risiko sama sekali", "Data instansi otomatis aman", "Pegawai tidak perlu pelatihan"], 0, "BYOD menambah risiko keamanan."],
+  ["Keamanan email instansi dapat ditingkatkan dengan \u2026", ["Memeriksa pengirim dan lampiran, serta tidak mengeklik tautan mencurigakan", "Membuka semua lampiran", "Membalas email penipuan", "Membagikan kata sandi lewat email", "Menonaktifkan filter spam"], 0, "Waspada phishing melalui email."],
+  ["Clean desk policy berarti \u2026", ["Meja kerja bersih dari dokumen sensitif saat ditinggalkan", "Meja harus selalu kosong dari komputer", "Dokumen dibuang setiap hari", "Tidak boleh bekerja di meja", "Semua dokumen dicetak"], 0, "Clean desk melindungi dokumen sensitif."],
+  ["Clear screen policy berarti \u2026", ["Layar komputer dikunci saat ditinggalkan agar tidak diakses orang lain", "Layar harus selalu menyala", "Monitor dibersihkan setiap jam", "Tidak memakai kata sandi layar", "Layar menghadap publik"], 0, "Clear screen mengunci layar."],
+  ["Penghapusan data sensitif pada media penyimpanan harus dilakukan dengan cara \u2026", ["Sanitasi/pemusnahan media sesuai prosedur agar data tidak dapat dipulihkan", "Menghapus berkas biasa saja", "Membuang media ke tempat sampah umum", "Memformat cepat satu kali", "Menjual media bekas apa adanya"], 0, "Media sanitization untuk data sensitif."],
+  ["UU ITE mengatur antara lain \u2026", ["Informasi dan transaksi elektronik termasuk tanda tangan elektronik dan perbuatan terlarang di ruang siber", "Kearsipan nasional", "Kepegawaian ASN", "Keuangan negara", "Kesehatan masyarakat"], 0, "UU ITE mengatur ruang siber."],
+  ["UU PDP mewajibkan pengendali data pribadi untuk \u2026", ["Melindungi data pribadi dan memberitahukan kegagalan pelindungan data sesuai ketentuan", "Membuka data pribadi ke publik", "Menjual data pribadi", "Menghapus semua data", "Tidak perlu persetujuan subjek data"], 0, "Kewajiban pengendali data menurut UU PDP."],
+  ["Persetujuan subjek data dalam UU PDP harus \u2026", ["Sah, jelas, dan diberikan untuk tujuan pemrosesan tertentu", "Dianggap selalu ada", "Cukup lisan tanpa catatan untuk semua hal", "Tidak dapat ditarik kembali", "Diberikan oleh pihak lain"], 0, "Consent harus sah dan spesifik."],
+  ["Perpres tentang SPBE juga mengatur keamanan SPBE yang mengacu pada \u2026", ["Standar keamanan informasi dan audit keamanan SPBE", "Standar akuntansi", "Standar kearsipan", "Standar kesehatan", "Standar pendidikan"], 0, "Keamanan SPBE dalam Perpres 95/2018."],
+  ["Audit keamanan informasi bertujuan \u2026", ["Menilai kesesuaian dan efektivitas pengendalian keamanan informasi", "Menghitung aset instansi", "Memilih perangkat baru", "Melatih pegawai", "Menyusun anggaran"], 0, "Audit keamanan menilai kontrol Kaminfo."],
+  ["Penetration testing adalah \u2026", ["Pengujian keamanan dengan mensimulasikan serangan untuk menemukan celah sistem", "Pengujian kecepatan internet", "Pelatihan pengguna", "Pemasangan firewall", "Pencadangan data"], 0, "Pentest mensimulasikan serangan."],
+  ["Vulnerability assessment berbeda dari penetration testing karena \u2026", ["Menilai dan memprioritaskan kerentanan tanpa selalu mengeksploitasinya secara mendalam", "Selalu merusak sistem", "Tidak memerlukan izin", "Hanya untuk situs web publik", "Tidak menghasilkan laporan"], 0, "VA memetakan kerentanan; pentest mengeksploitasi."],
+  ["Patch keamanan harus segera diterapkan karena \u2026", ["Celah yang belum ditambal dapat dieksploitasi penyerang", "Patch memperlambat komputer", "Patch menghapus data", "Patch hanya untuk tampilan", "Patch tidak berpengaruh"], 0, "Patch menutup celah keamanan."],
+  ["SIEM berfungsi \u2026", ["Mengumpulkan dan menganalisis log keamanan dari berbagai sistem untuk deteksi ancaman", "Mengirim email massal", "Mengelola arsip", "Mengatur kepegawaian", "Menyimpan cadangan data"], 0, "SIEM untuk monitoring keamanan."],
+  ["SOC (Security Operations Center) bertugas \u2026", ["Memantau, mendeteksi, dan merespons ancaman keamanan secara berkelanjutan", "Mengelola keuangan instansi", "Melayani pengaduan masyarakat umum", "Mengembangkan aplikasi", "Mengatur jaringan telepon"], 0, "SOC memantau keamanan 24/7."],
+  ["Indikator kompromi (IoC) adalah \u2026", ["Tanda-tanda teknis bahwa sistem mungkin telah disusupi, seperti alamat IP atau hash malware", "Indikator kinerja pegawai", "Tanda kerusakan perangkat keras", "Kode anggaran", "Nomor sertifikat"], 0, "IoC = Indicator of Compromise."],
+  ["Threat intelligence berguna untuk \u2026", ["Memahami ancaman siber terkini agar pertahanan dapat disiapkan lebih baik", "Menentukan gaji pegawai", "Memilih vendor", "Mengatur jadwal rapat", "Menyusun kurikulum"], 0, "Threat intel mendukung pertahanan proaktif."],
+  ["Penerapan Kaminfo pada layanan publik digital harus menyeimbangkan \u2026", ["Kemudahan akses layanan dan perlindungan data serta keamanan sistem", "Kecepatan dan warna tampilan", "Jumlah pegawai dan ruangan", "Anggaran dan promosi", "Promosi dan iklan"], 0, "Keseimbangan usability dan security."],
+  ["Autentikasi multifaktor pada akun penting instansi bertujuan \u2026", ["Mengurangi risiko pengambilalihan akun bila kata sandi bocor", "Mempercepat login", "Menghapus kebutuhan kata sandi", "Membagikan akun", "Mengurangi keamanan"], 0, "MFA mengurangi account takeover."],
+  ["Kebocoran data (data breach) harus ditangani dengan \u2026", ["Penahanan, analisis dampak, pemulihan, dan pemberitahuan sesuai ketentuan yang berlaku", "Disembunyikan selamanya", "Diumumkan tanpa analisis", "Menghapus semua bukti", "Mengabaikan korban"], 0, "Penanganan breach sesuai prosedur dan UU PDP."],
+  ["Peran Sandiman dalam instansi antara lain \u2026", ["Mengelola keamanan informasi, persandian, dan membantu penanggulangan insiden keamanan informasi", "Mengelola keuangan instansi", "Mengarsipkan dokumen kertas saja", "Mengatur transportasi pegawai", "Melayani perizinan usaha"], 0, "Sandiman mengelola Kaminfo dan persandian."],
+  ["Etika Sandiman menuntut \u2026", ["Menjaga kerahasiaan informasi dan tidak menyalahgunakan akses serta kewenangan persandian", "Membagikan informasi rahasia ke publik", "Menggunakan akses untuk kepentingan pribadi", "Mengabaikan prosedur keamanan", "Menjual data instansi"], 0, "Etika Sandiman menjaga kerahasiaan."]
+];
+var SANDI_FREE = [
+  ["Sandiman adalah jabatan fungsional bidang \u2026", ["Keamanan informasi dan persandian", "Keuangan", "Kearsipan", "Kehutanan", "Kesehatan"], 0, "Sandiman bidang Kaminfo."],
+  ["Pembina jabatan Sandiman adalah \u2026", ["BSSN", "BPS", "ANRI", "LAN", "BKN"], 0, "BSSN membina Sandiman."],
+  ["Enkripsi adalah proses \u2026", ["Mengubah plaintext menjadi ciphertext", "Menghapus data", "Mempercepat pengiriman", "Menggandakan berkas", "Mengompresi gambar"], 0, "Enkripsi menyandikan pesan."],
+  ["Kriptografi simetris menggunakan \u2026", ["Satu kunci sama untuk enkripsi dan dekripsi", "Dua kunci berbeda", "Tanpa kunci", "Kunci publik saja", "Kode pos"], 0, "Simetris satu kunci."],
+  ["Contoh algoritma simetris adalah \u2026", ["AES", "RSA", "ECC", "DSA", "Diffie-Hellman"], 0, "AES simetris."],
+  ["Fungsi hash bersifat \u2026", ["Satu arah, tidak dapat dibalik", "Dua arah", "Mengompresi tanpa batas", "Menyimpan kata sandi apa adanya", "Menghubungkan jaringan"], 0, "Hash one-way."],
+  ["Tanda tangan digital menjamin \u2026", ["Keaslian pengirim dan integritas dokumen", "Dokumen tak dapat dicetak", "Kerahasiaan mutlak", "Ukuran mengecil", "Dokumen terhapus"], 0, "Autentikasi dan integritas."],
+  ["HTTPS mengamankan web melalui \u2026", ["Enkripsi TLS", "Kompresi halaman", "Penyembunyian IP", "Penghapusan cookie", "Percepatan unduhan"], 0, "HTTPS memakai TLS."],
+  ["Kunci privat harus \u2026", ["Dirahasiakan pemiliknya", "Diumumkan publik", "Dibagikan rekan", "Disimpan di media sosial", "Ditulis di dokumen bersama"], 0, "Private key rahasia."],
+  ["Phishing adalah \u2026", ["Penipuan menyamar pihak tepercaya", "Membanjiri server", "Mengenkripsi tebusan", "Menyadap kabel", "Merusak hardware"], 0, "Phishing menipu korban."],
+  ["Malware adalah \u2026", ["Perangkat lunak berbahaya", "Antivirus", "Sistem operasi", "Aplikasi perkantoran", "Bahasa pemrograman"], 0, "Malicious software."],
+  ["LAN mencakup area \u2026", ["Terbatas seperti gedung/kampus", "Antarnegara", "Seluruh dunia", "Satu kota selalu", "Antarplanet"], 0, "Local Area Network."],
+  ["Kaminfo singkatan dari \u2026", ["Keamanan Informasi", "Kampanye Informasi", "Kajian Media", "Komunikasi Informasi", "Kearsipan Informasi"], 0, "Kaminfo."],
+  ["ISO/IEC 27001 adalah standar \u2026", ["Sistem Manajemen Keamanan Informasi", "Manajemen mutu", "Keselamatan kerja", "Lingkungan", "Akuntansi"], 0, "ISO 27001 SMKI."],
+  ["CSIRT adalah tim \u2026", ["Penanggulangan insiden keamanan siber", "Pengadaan komputer", "Desain situs web", "Audit keuangan", "Pelatihan pegawai"], 0, "Incident response team."],
+  ["Containment insiden berarti \u2026", ["Membatasi penyebaran dampak insiden", "Menghapus semua data", "Mengumumkan ke publik", "Mengganti pegawai", "Menutup instansi"], 0, "Membatasi dampak."],
+  ["Klasifikasi informasi bertujuan \u2026", ["Mengelompokkan menurut sensitivitas", "Mengurutkan abjad", "Menghapus informasi", "Membuka ke publik", "Menambah dokumen"], 0, "Sesuai tingkat sensitivitas."],
+  ["Clean desk policy berarti \u2026", ["Meja bersih dari dokumen sensitif saat ditinggalkan", "Meja tanpa komputer", "Dokumen dibuang harian", "Tidak bekerja di meja", "Semua dicetak"], 0, "Melindungi dokumen sensitif."],
+  ["UU PDP adalah \u2026", ["UU No. 27 Tahun 2022", "UU No. 1 Tahun 2024", "UU No. 14 Tahun 2008", "UU No. 20 Tahun 2023", "UU No. 43 Tahun 2009"], 0, "UU PDP 27/2022."],
+  ["Penetration testing adalah \u2026", ["Simulasi serangan untuk menemukan celah", "Uji kecepatan internet", "Pelatihan pengguna", "Pemasangan firewall", "Backup data"], 0, "Pentest mensimulasikan serangan."],
+  ["SIEM berfungsi \u2026", ["Menganalisis log keamanan untuk deteksi ancaman", "Email massal", "Mengelola arsip", "Kepegawaian", "Backup data"], 0, "Monitoring log keamanan."],
+  ["Prinsip need to know berarti \u2026", ["Informasi hanya bagi yang perlu untuk tugas", "Semua berhak tahu", "Dibuka publik", "Pimpinan tak perlu tahu", "Dibagikan media sosial"], 0, "Membatasi distribusi informasi."],
+  ["Autentikasi multifaktor bertujuan \u2026", ["Mengurangi risiko pengambilalihan akun", "Mempercepat login", "Menghapus kata sandi", "Membagikan akun", "Mengurangi keamanan"], 0, "MFA melindungi akun."],
+  ["Langkah pertama menemukan insiden adalah \u2026", ["Melaporkan ke tim keamanan/CSIRT dan menjaga bukti", "Mematikan semua komputer", "Mengumumkan media sosial", "Menghapus log", "Mengabaikan"], 0, "Laporkan dan jaga bukti."]
+];
+var FORENSIK_UMUM = [
+  ["Forensik digital adalah \u2026", ["Penerapan ilmu dan teknik untuk mengidentifikasi, mengumpulkan, menganalisis, dan menyajikan bukti digital bagi keperluan hukum", "Perbaikan komputer rusak", "Pemrograman aplikasi forensik", "Penghapusan data permanen", "Pengawasan media sosial pegawai"], 0, "Forensik digital menangani bukti digital untuk hukum."],
+  ["Bukti digital adalah \u2026", ["Informasi yang disimpan/ditransmisikan dalam bentuk digital dan bernilai pembuktian", "Foto cetak biasa", "Keterangan saksi saja", "Dokumen kertas tanpa salinan", "Rumor di media sosial"], 0, "Digital evidence bernilai pembuktian."],
+  ["Prinsip utama forensik digital adalah \u2026", ["Tidak mengubah bukti asli dan setiap tindakan harus dapat dipertanggungjawabkan/diulang", "Bekerja langsung pada bukti asli", "Menghapus log aktivitas", "Mengabaikan dokumentasi", "Mengutamakan kecepatan tanpa prosedur"], 0, "Jangan ubah bukti asli; dokumentasikan semua."],
+  ["Write blocker digunakan untuk \u2026", ["Mencegah penulisan/perubahan data pada media bukti saat diakses/diduplikasi", "Mempercepat penyalinan data", "Mengenkripsi bukti", "Menghapus virus", "Membuka kata sandi"], 0, "Write blocker melindungi media bukti."],
+  ["Imaging forensik adalah \u2026", ["Pembuatan salinan bit-per-bit media penyimpanan untuk dianalisis tanpa menyentuh aslinya", "Memotret layar komputer", "Mengompresi berkas bukti", "Mencetak dokumen digital", "Menghapus partisi disk"], 0, "Forensic image salinan bit-per-bit."],
+  ["Nilai hash digunakan dalam forensik digital untuk \u2026", ["Memverifikasi integritas salinan bukti sama dengan aslinya", "Mengenkripsi bukti", "Mempercepat analisis", "Menghapus data ganda", "Membuka berkas terkunci"], 0, "Hash memverifikasi integritas."],
+  ["Chain of custody dalam forensik digital mencatat \u2026", ["Siapa menguasai bukti, kapan, dan untuk keperluan apa sejak pengumpulan sampai penyajian", "Harga perangkat bukti", "Jadwal sidang", "Nama semua saksi", "Biaya laboratorium"], 0, "Rantai penguasaan bukti."],
+  ["Urutan volatilitas (order of volatility) berarti bukti paling mudah hilang dikumpulkan \u2026", ["Terlebih dahulu, misalnya isi RAM sebelum mematikan komputer", "Terakhir", "Tidak perlu dikumpulkan", "Setelah disk diformat", "Hanya bila diminta terdakwa"], 0, "Data volatil dikumpulkan lebih dulu."],
+  ["Data paling volatil dalam komputer yang menyala adalah \u2026", ["Isi memori RAM dan proses yang berjalan", "Berkas di hard disk", "Arsip di server cadangan", "Dokumen cetak", "Berkas di flashdisk yang dicabut"], 0, "RAM hilang saat daya mati."],
+  ["Saat menemukan komputer menyala di TKP digital, tindakan yang tepat adalah \u2026", ["Mendokumentasikan kondisi layar dan tidak sembarangan mematikan/mengoperasikan sebelum dinilai ahli", "Segera mematikan dengan mencabut kabel", "Membuka semua berkas untuk melihat isi", "Menghapus riwayat peramban", "Memformat disk"], 0, "Dokumentasikan dan jaga kondisi bukti."],
+  ["Pengumpulan bukti digital harus memperhatikan \u2026", ["Legalitas perolehan, integritas bukti, dan dokumentasi setiap langkah", "Kecepatan saja", "Kenyamanan pemeriksa", "Permintaan pihak yang diperiksa", "Popularitas kasus"], 0, "Legalitas, integritas, dokumentasi."],
+  ["Analisis data digital bertujuan \u2026", ["Menemukan artefak dan pola yang relevan dengan perkara dari bukti yang dikumpulkan", "Mengubah isi bukti", "Menghapus data tidak penting tanpa catatan", "Membuat data baru", "Menyembunyikan temuan"], 0, "Analisis menemukan artefak relevan."],
+  ["Artefak digital contohnya \u2026", ["Riwayat peramban, log sistem, metadata berkas, dan entri registry", "Meja komputer", "Kabel jaringan", "Monitor", "Kursi pemeriksa"], 0, "Artefak adalah jejak aktivitas digital."],
+  ["Metadata berkas dapat menunjukkan \u2026", ["Waktu pembuatan/perubahan berkas dan kadang perangkat/lokasi pengambilan", "Isi pikiran pembuat berkas", "Harga berkas", "Kata sandi berkas", "Nama semua pembaca berkas"], 0, "Metadata memuat konteks berkas."],
+  ["EXIF pada foto digital dapat memuat \u2026", ["Waktu, model kamera, dan koordinat GPS bila diaktifkan", "Nama fotografer secara otomatis selalu", "Harga kamera", "Kata sandi Wi-Fi", "Isi percakapan fotografer"], 0, "EXIF memuat data pengambilan foto."],
+  ["Log sistem berguna dalam forensik karena \u2026", ["Mencatat kejadian seperti login, akses berkas, dan kesalahan sistem beserta waktunya", "Mempercepat komputer", "Menghapus virus", "Menyimpan kata sandi", "Mengatur tampilan"], 0, "Log mencatat kejadian sistem."],
+  ["Timestamp dalam analisis forensik harus diperhatikan \u2026", ["Zona waktu dan ketepatan jam sistem agar urutan kejadian tidak keliru", "Warna tampilan jam", "Merek komputer", "Bahasa sistem operasi", "Ukuran layar"], 0, "Zona waktu memengaruhi kronologi."],
+  ["Enkripsi pada perangkat bukti menimbulkan tantangan karena \u2026", ["Data tidak dapat dibaca tanpa kunci/kata sandi yang sah", "Data otomatis terhapus", "Perangkat menjadi lebih cepat", "Bukti menjadi tidak sah", "Hash tidak dapat dihitung"], 0, "Enkripsi melindungi data dari akses tanpa kunci."],
+  ["Full disk encryption berarti \u2026", ["Seluruh isi disk dienkripsi sehingga memerlukan kunci saat perangkat dinyalakan", "Hanya satu berkas dienkripsi", "Disk tidak dapat dipakai", "Data dicadangkan otomatis", "Kata sandi tidak diperlukan"], 0, "FDE mengenkripsi seluruh disk."],
+  ["Alat forensik digital yang baik harus \u2026", ["Tervalidasi, terdokumentasi, dan hasilnya dapat diuji ulang", "Paling mahal", "Tidak diketahui cara kerjanya", "Mengubah bukti asli", "Hanya dipakai satu orang"], 0, "Tool forensik harus tervalidasi."],
+  ["Contoh perangkat lunak forensik digital adalah \u2026", ["EnCase, FTK, dan Autopsy", "Microsoft Word", "Adobe Photoshop", "Google Chrome", "WinRAR"], 0, "EnCase/FTK/Autopsy alat forensik."],
+  ["Autopsy adalah alat forensik yang bersifat \u2026", ["Open source untuk analisis citra disk dan artefak digital", "Antivirus komersial", "Aplikasi perkantoran", "Peramban web", "Sistem operasi server"], 0, "Autopsy open-source forensic platform."],
+  ["Etika pemeriksa forensik digital menuntut \u2026", ["Objektivitas, kerahasiaan, dan tidak memanipulasi temuan", "Memihak pihak yang membayar", "Mengumumkan bukti ke media", "Mengubah hasil analisis", "Mengakses data di luar perkara"], 0, "Etika: objektif dan menjaga kerahasiaan."],
+  ["Pemeriksa forensik digital tidak boleh \u2026", ["Mengakses atau menyebarluaskan data pribadi yang tidak relevan dengan perkara", "Mendokumentasikan pekerjaannya", "Menggunakan write blocker", "Menghitung nilai hash", "Menulis laporan pemeriksaan"], 0, "Batasi akses pada data relevan perkara."],
+  ["Informasi elektronik sebagai alat bukti hukum di Indonesia diatur dalam \u2026", ["UU ITE", "UU Kearsipan", "UU ASN", "UU Kesehatan", "UU Kehutanan"], 0, "UU ITE mengakui informasi elektronik sebagai alat bukti."],
+  ["Syarat informasi elektronik sah sebagai alat bukti menurut UU ITE antara lain \u2026", ["Dapat diakses, ditampilkan, dijamin keutuhannya, dan dapat dipertanggungjawabkan", "Dicetak di kertas bermeterai", "Diumumkan di media sosial", "Dibuat oleh pejabat", "Berukuran besar"], 0, "Syarat keabsahan bukti elektronik UU ITE."],
+  ["Keterangan ahli dalam persidangan berfungsi \u2026", ["Menjelaskan temuan teknis forensik agar dapat dipahami hakim", "Menentukan vonis", "Menggantikan hakim", "Membela salah satu pihak", "Menghapus bukti lain"], 0, "Ahli menjelaskan aspek teknis."],
+  ["Laporan hasil pemeriksaan forensik digital harus memuat \u2026", ["Metode, alat, bukti yang diperiksa, temuan, dan kesimpulan yang dapat diuji", "Opini tanpa data", "Nama semua pegawai laboratorium", "Harga alat forensik", "Jadwal libur pemeriksa"], 0, "Laporan memuat metode dan temuan."],
+  ["Pelestarian bukti digital dilakukan dengan \u2026", ["Menyimpan media asli secara aman dan bekerja pada salinan forensik", "Memakai bukti asli setiap hari", "Menyimpan di tempat lembap", "Membagikan salinan ke publik", "Menghapus salinan cadangan"], 0, "Simpan asli, analisis salinan."],
+  ["Suhu dan kelembapan penyimpanan media bukti perlu dikendalikan untuk \u2026", ["Mencegah kerusakan fisik media penyimpanan", "Mempercepat analisis", "Mengenkripsi data", "Menghapus virus", "Menambah kapasitas"], 0, "Lingkungan simpan mencegah kerusakan."],
+  ["Data yang terhapus dari disk pada umumnya \u2026", ["Masih dapat dipulihkan sebagian selama belum tertimpa data baru", "Langsung hilang selamanya", "Berubah menjadi virus", "Pindah ke RAM", "Menjadi terenkripsi otomatis"], 0, "Data terhapus dapat dipulihkan bila belum tertimpa."],
+  ["Slack space adalah \u2026", ["Sisa ruang dalam klaster berkas yang dapat memuat sisa data lama", "Ruang kosong di ruangan server", "Memori cadangan prosesor", "Jarak antar kabel", "Ruang tunggu laboratorium"], 0, "Slack space menyimpan sisa data."],
+  ["Unallocated space adalah \u2026", ["Ruang disk yang tidak dialokasikan berkas aktif dan dapat memuat data terhapus", "Ruang untuk sistem operasi saja", "Memori RAM kosong", "Partisi terenkripsi", "Ruang arsip kertas"], 0, "Unallocated space berisi sisa data terhapus."],
+  ["File carving adalah teknik \u2026", ["Memulihkan berkas dari data mentah berdasarkan tanda tangan/header berkas", "Memotong kabel jaringan", "Mengenkripsi berkas", "Mengompresi gambar", "Menghapus partisi"], 0, "Carving memulihkan berkas dari raw data."],
+  ["Header berkas (file signature) berguna untuk \u2026", ["Mengidentifikasi jenis berkas sebenarnya terlepas dari ekstensinya", "Menentukan ukuran berkas", "Menghapus berkas", "Mengenkripsi berkas", "Mempercepat pembukaan berkas"], 0, "Signature mengidentifikasi tipe berkas."],
+  ["Steganografi adalah teknik \u2026", ["Menyembunyikan pesan/data di dalam media lain seperti gambar atau audio", "Mengenkripsi disk", "Menghapus log", "Mempercepat jaringan", "Membuat cadangan data"], 0, "Steganografi menyembunyikan keberadaan pesan."],
+  ["Anti-forensik adalah upaya \u2026", ["Menghalangi pemeriksaan forensik, misalnya menghapus log dan menimpa data", "Membantu pemeriksa", "Mempercepat analisis", "Mendokumentasikan bukti", "Menghitung hash"], 0, "Anti-forensik menghambat pemeriksaan."],
+  ["Pengawasan digital yang sah harus berdasarkan \u2026", ["Kewenangan dan prosedur hukum yang berlaku", "Keinginan pribadi pemeriksa", "Permintaan media", "Popularitas kasus", "Tanpa izin siapa pun"], 0, "Pengawasan harus legal dan prosedural."],
+  ["UU PDP berkaitan dengan forensik digital karena \u2026", ["Pemeriksaan yang mengakses data pribadi harus menjaga pelindungan data pribadi", "Melarang semua pemeriksaan digital", "Mengatur harga alat forensik", "Mengatur jadwal sidang", "Menentukan vonis"], 0, "Akses data pribadi harus dilindungi."],
+  ["Laboratorium forensik digital yang baik menerapkan \u2026", ["Standar mutu, kalibrasi alat, dan kompetensi personel yang teruji", "Pemeriksaan tanpa prosedur", "Alat tanpa validasi", "Personel tanpa pelatihan", "Tanpa dokumentasi"], 0, "Mutu lab: standar, alat, kompetensi."],
+  ["ISO/IEC 17025 berkaitan dengan \u2026", ["Kompetensi laboratorium pengujian dan kalibrasi", "Manajemen keamanan informasi", "Manajemen mutu umum", "Keselamatan kerja", "Akuntansi"], 0, "ISO 17025 untuk laboratorium."],
+  ["Dokumentasi fotografis TKP digital bertujuan \u2026", ["Merekam kondisi perangkat dan koneksi sebelum bukti dipindahkan", "Untuk publikasi media", "Menggantikan analisis", "Menghapus kebutuhan chain of custody", "Menambah koleksi foto"], 0, "Foto TKP mendokumentasikan kondisi awal."],
+  ["Label bukti digital harus memuat antara lain \u2026", ["Nomor perkara, jenis perangkat, nomor seri, dan tanggal penyitaan/pengumpulan", "Nama pemeriksa saja", "Harga perangkat", "Warna perangkat", "Merek saja"], 0, "Label mengidentifikasi bukti."],
+  ["Faraday bag digunakan untuk \u2026", ["Mengisolasi perangkat dari sinyal nirkabel agar tidak diubah/dihapus jarak jauh", "Melindungi perangkat dari air saja", "Mempercepat pengisian daya", "Mengenkripsi data", "Menyimpan dokumen kertas"], 0, "Faraday bag memblokir sinyal RF."],
+  ["Remote wipe adalah risiko pada perangkat bukti berupa \u2026", ["Penghapusan data jarak jauh oleh pemilik/penyerang melalui jaringan", "Pembersihan layar jarak jauh", "Pembaruan aplikasi otomatis", "Pencadangan cloud", "Penguncian layar"], 0, "Remote wipe menghapus data dari jauh."],
+  ["Analisis garis waktu (timeline analysis) bertujuan \u2026", ["Menyusun urutan kejadian digital berdasarkan timestamp artefak", "Menghitung biaya pemeriksaan", "Menentukan jadwal sidang", "Mengurutkan berkas menurut ukuran", "Membuat kalender kerja"], 0, "Timeline menyusun kronologi kejadian."],
+  ["Korelasi artefak dari beberapa sumber berguna untuk \u2026", ["Memperkuat kesimpulan dengan mencocokkan temuan antar perangkat/sistem", "Menghapus bukti yang bertentangan", "Mempercepat pengetikan laporan", "Menambah jumlah bukti tanpa nilai", "Menyembunyikan inkonsistensi"], 0, "Korelasi memperkuat temuan."],
+  ["Bias konfirmasi dalam pemeriksaan forensik harus dihindari dengan \u2026", ["Menguji hipotesis alternatif dan mengikuti bukti, bukan dugaan awal", "Mencari bukti yang mendukung dugaan saja", "Mengabaikan bukti yang berbeda", "Memihak penyidik", "Mengubah temuan"], 0, "Hindari confirmation bias."],
+  ["Reproducibility dalam forensik berarti \u2026", ["Pemeriksa lain dengan metode sama dapat memperoleh hasil yang sama", "Hasil hanya dapat diperoleh satu orang", "Bukti dapat digandakan bebas", "Laporan dapat disalin", "Alat dapat dibeli siapa saja"], 0, "Hasil harus dapat diulang/diverifikasi."],
+  ["Pemeriksa Forensik Digital Ahli Pertama termasuk jabatan fungsional bidang \u2026", ["Teknis dan teknologi informasi", "Kesehatan", "Kehutanan", "Pendidikan", "Keuangan"], 0, "Forensik digital bidang teknis/IT."]
+];
+var FORENSIK_KHUSUS = [
+  ["Pemulihan data terhapus (data recovery) dalam forensik dilakukan pada \u2026", ["Salinan forensik, bukan langsung pada media asli", "Media asli tanpa dokumentasi", "Komputer pemeriksa pribadi", "Server publik", "Perangkat saksi"], 0, "Recovery pada salinan forensik."],
+  ["Forensik jaringan (network forensics) menganalisis \u2026", ["Lalu lintas jaringan dan log untuk menemukan aktivitas serta serangan", "Kabel jaringan rusak", "Harga bandwidth", "Tata letak ruangan server", "Jadwal pemeliharaan jaringan"], 0, "Network forensics menganalisis trafik dan log."],
+  ["Packet capture (pcap) adalah \u2026", ["Rekaman paket data yang melintasi jaringan untuk dianalisis", "Foto perangkat jaringan", "Daftar alamat IP pegawai", "Kata sandi Wi-Fi", "Peta topologi jaringan"], 0, "Pcap merekam paket jaringan."],
+  ["Wireshark adalah alat untuk \u2026", ["Menangkap dan menganalisis paket data jaringan", "Mengedit gambar", "Mengelola basis data", "Membuat presentasi", "Menghapus virus"], 0, "Wireshark menganalisis paket."],
+  ["Alamat IP dalam log dapat membantu mengidentifikasi \u2026", ["Sumber koneksi jaringan pada waktu tertentu, dengan catatan dapat berubah/dipalsukan", "Identitas pasti seseorang tanpa keraguan", "Alamat rumah pengguna secara langsung", "Kata sandi pengguna", "Isi percakapan pengguna"], 0, "IP menunjukkan sumber koneksi, bukan identitas mutlak."],
+  ["Forensik sistem operasi Windows dapat memeriksa artefak seperti \u2026", ["Registry, Event Log, Prefetch, dan Recycle Bin", "Hanya dokumen Word", "Wallpaper saja", "Daftar program terinstal saja", "Pengaturan suara"], 0, "Artefak Windows: registry, event log, prefetch."],
+  ["Windows Registry menyimpan \u2026", ["Konfigurasi sistem dan pengguna yang dapat menjadi artefak forensik", "Hanya kata sandi", "Berkas gambar", "Cadangan disk", "Daftar harga aplikasi"], 0, "Registry memuat konfigurasi dan jejak aktivitas."],
+  ["Prefetch pada Windows berguna untuk mengetahui \u2026", ["Program yang pernah dijalankan beserta waktu eksekusinya", "Kata sandi pengguna", "Isi dokumen", "Alamat email", "Riwayat cetak saja"], 0, "Prefetch mencatat eksekusi program."],
+  ["Forensik perangkat bergerak (mobile forensics) menghadapi tantangan berupa \u2026", ["Enkripsi perangkat, kunci layar, dan pembaruan sistem yang cepat", "Perangkat terlalu besar", "Tidak ada data di ponsel", "Baterai selalu penuh", "Semua ponsel sama"], 0, "Mobile forensics terkendala enkripsi dan kunci."],
+  ["Mode pesawat pada ponsel bukti diaktifkan untuk \u2026", ["Memutus koneksi jaringan agar data tidak berubah/dihapus jarak jauh", "Menghemat baterai saja", "Mempercepat analisis", "Menghapus data", "Membuka kunci layar"], 0, "Airplane mode mengisolasi perangkat."],
+  ["Data aplikasi pesan instan pada ponsel dapat meliputi \u2026", ["Basis data percakapan, media terkirim, dan metadata waktu", "Hanya nama kontak", "Kata sandi bank", "Isi pikiran pengguna", "Data semua pengguna lain"], 0, "Artefak chat: database, media, metadata."],
+  ["Forensik cloud menghadapi tantangan karena \u2026", ["Data tersebar di server penyedia dan aksesnya bergantung pada kewenangan serta kerja sama penyedia", "Data cloud tidak pernah ada", "Cloud tidak menyimpan log", "Semua data cloud terbuka publik", "Penyedia selalu memberi akses tanpa prosedur"], 0, "Cloud forensics bergantung akses legal ke penyedia."],
+  ["Analisis malware dalam forensik bertujuan \u2026", ["Memahami perilaku, kemampuan, dan dampak malware tanpa membahayakan sistem analisis", "Menyebarkan malware", "Menghapus semua berkas", "Mempercepat komputer korban", "Membuat antivirus komersial"], 0, "Analisis malware memahami perilaku ancaman."],
+  ["Sandbox dalam analisis malware adalah \u2026", ["Lingkungan terisolasi untuk menjalankan malware secara aman dan mengamati perilakunya", "Kotak pasir laboratorium", "Folder unduhan", "Mode aman Windows", "Jaringan publik"], 0, "Sandbox mengisolasi eksekusi malware."],
+  ["Analisis statis malware dilakukan dengan \u2026", ["Memeriksa kode/struktur berkas tanpa menjalankannya", "Menjalankan malware di komputer utama", "Menghapus berkas", "Mengirim malware ke korban", "Memformat disk"], 0, "Static analysis tanpa eksekusi."],
+  ["Analisis dinamis malware dilakukan dengan \u2026", ["Menjalankan malware di lingkungan terkendali dan mengamati perilakunya", "Membaca kode saja", "Menghitung hash saja", "Memotret layar", "Menghapus log"], 0, "Dynamic analysis mengamati perilaku saat berjalan."],
+  ["Forensik media sosial memeriksa antara lain \u2026", ["Akun, unggahan, metadata, dan jejak aktivitas yang relevan dengan perkara", "Seluruh kehidupan pribadi pengguna tanpa batas", "Kata sandi semua pengikut", "Data perusahaan media sosial", "Iklan yang tampil"], 0, "Social media forensics fokus artefak relevan."],
+  ["Tangkapan layar (screenshot) sebagai bukti perlu diperkuat dengan \u2026", ["Metadata, URL, waktu pengambilan, dan bila mungkin data asli dari platform/perangkat", "Filter gambar", "Pemotongan gambar", "Penambahan teks", "Pengunggahan ulang"], 0, "Screenshot perlu verifikasi pendukung."],
+  ["Kriptografi dalam forensik digital berperan untuk \u2026", ["Verifikasi integritas bukti dengan hash dan memahami perlindungan data terenkripsi", "Menghapus bukti", "Mempercepat jaringan", "Membuat kata sandi lemah", "Menyembunyikan laporan"], 0, "Hash dan enkripsi dalam forensik."],
+  ["Forensik email memeriksa antara lain \u2026", ["Header email, alamat pengirim, jalur server, dan lampiran", "Hanya isi email", "Warna tema email", "Jumlah email masuk", "Tanda tangan pengirim saja"], 0, "Email forensics memeriksa header dan lampiran."],
+  ["Header email dapat menunjukkan \u2026", ["Jalur pengiriman email antar server dan alamat IP pengirim awal", "Isi pikiran pengirim", "Kata sandi pengirim", "Lokasi pasti pengirim selalu", "Nama semua penerima salinan tersembunyi"], 0, "Header memuat rute pengiriman email."],
+  ["Email spoofing adalah \u2026", ["Pemalsuan alamat pengirim email agar tampak berasal dari pihak lain", "Pengiriman email massal sah", "Enkripsi email", "Penghapusan email", "Pencadangan email"], 0, "Spoofing memalsukan pengirim."],
+  ["SPF, DKIM, dan DMARC adalah mekanisme untuk \u2026", ["Memverifikasi keaslian pengirim email dan mencegah pemalsuan domain", "Mempercepat pengiriman email", "Mengompresi lampiran", "Menghapus spam secara manual", "Mengatur tampilan email"], 0, "SPF/DKIM/DMARC autentikasi email."],
+  ["Forensik gambar dan video digital dapat memeriksa \u2026", ["Metadata, tanda manipulasi/editing, dan konsistensi isi media", "Harga kamera", "Selera fotografer", "Jumlah penonton", "Warna pakaian saja"], 0, "Analisis keaslian media digital."],
+  ["Deepfake adalah \u2026", ["Media sintetis hasil AI yang meniru wajah/suara seseorang secara realistis", "Foto bawah air", "Video beresolusi tinggi", "Rekaman CCTV", "Animasi kartun"], 0, "Deepfake media sintetis AI."],
+  ["Deteksi manipulasi gambar dapat dilakukan melalui \u2026", ["Analisis metadata, noise, pencahayaan, dan artefak kompresi", "Melihat sekilas saja", "Menanyakan ke media sosial", "Menghitung ukuran berkas saja", "Mempercayai pengunggah"], 0, "Analisis teknis mendeteksi manipulasi."],
+  ["Forensik web dan log analisis memeriksa antara lain \u2026", ["Riwayat peramban, cache, cookie, dan log server web", "Desain situs web", "Harga domain", "Jumlah pengunjung saja", "Warna tautan"], 0, "Web forensics: history, cache, log."],
+  ["Cookie peramban dapat menjadi artefak karena \u2026", ["Menyimpan jejak kunjungan dan sesi pengguna pada situs tertentu", "Menghapus riwayat", "Mengenkripsi disk", "Mempercepat internet", "Menyimpan kata sandi secara aman selalu"], 0, "Cookie menyimpan jejak sesi."],
+  ["Forensik perangkat IoT memeriksa data dari \u2026", ["Perangkat terhubung seperti kamera CCTV, smartwatch, dan sensor rumah pintar", "Hanya komputer server", "Dokumen kertas", "Telepon kabel lama", "Radio analog"], 0, "IoT forensics dari perangkat terhubung."],
+  ["CCTV sebagai bukti digital perlu diperhatikan \u2026", ["Ketepatan waktu rekaman, integritas berkas, dan rantai penguasaan rekaman", "Merek kamera saja", "Warna ruangan", "Jumlah kamera", "Harga DVR"], 0, "Waktu dan integritas rekaman CCTV."],
+  ["Analisis trafik internet dapat menunjukkan \u2026", ["Pola koneksi, tujuan server, dan volume data yang dipertukarkan", "Isi pikiran pengguna", "Kata sandi terenkripsi secara langsung", "Nama semua pengguna jaringan", "Isi dokumen kertas"], 0, "Traffic analysis melihat pola koneksi."],
+  ["Forensik blockchain memanfaatkan sifat blockchain yang \u2026", ["Tercatat permanen dan transparan sehingga transaksi dapat ditelusuri antar alamat dompet", "Rahasia mutlak tanpa jejak", "Dapat diubah bebas", "Tidak menyimpan data", "Hanya untuk mata uang kertas"], 0, "Blockchain transparan dan permanen."],
+  ["Alamat dompet kripto (wallet address) adalah \u2026", ["Identitas pseudonim untuk menerima/mengirim aset kripto di jaringan blockchain", "Alamat rumah pemilik", "Nomor rekening bank", "Kata sandi dompet", "Nama lengkap pemilik"], 0, "Wallet address bersifat pseudonim."],
+  ["Kunci privat dompet kripto bila hilang berarti \u2026", ["Aset di dompet tersebut umumnya tidak dapat diakses lagi", "Bank dapat memulihkannya", "Aset otomatis kembali", "Dompet terbuka untuk umum", "Tidak ada akibat"], 0, "Private key hilang, akses aset hilang."],
+  ["Penggunaan AI dalam forensik digital dapat membantu \u2026", ["Menyaring data besar, mengenali pola, dan mendeteksi anomali untuk ditelaah pemeriksa", "Menggantikan tanggung jawab pemeriksa sepenuhnya", "Menentukan vonis", "Menghapus bukti", "Membuat bukti baru"], 0, "AI membantu analisis, pemeriksa tetap bertanggung jawab."],
+  ["Hasil analisis AI dalam forensik harus \u2026", ["Divalidasi pemeriksa karena dapat keliru dan bias", "Diterima tanpa pemeriksaan", "Disembunyikan dari laporan", "Menjadi satu-satunya bukti", "Tidak perlu dokumentasi"], 0, "Validasi hasil AI oleh pemeriksa."],
+  ["Ancaman internal (insider threat) adalah risiko dari \u2026", ["Orang dalam organisasi yang menyalahgunakan aksesnya", "Hacker asing saja", "Kerusakan perangkat", "Bencana alam", "Kegagalan listrik"], 0, "Insider threat dari orang dalam."],
+  ["Investigasi ancaman internal harus memperhatikan \u2026", ["Kewenangan, proporsionalitas, dan pelindungan hak serta data pribadi pegawai", "Pengawasan tanpa batas", "Publikasi dugaan ke media", "Penghapusan log", "Tuduhan tanpa bukti"], 0, "Investigasi internal harus sah dan proporsional."],
+  ["Simulasi dalam forensik digital berguna untuk \u2026", ["Menguji skenario kejadian dan memvalidasi metode pemeriksaan", "Membuat bukti palsu", "Menggantikan bukti asli", "Menghibur pemeriksa", "Menghapus kebutuhan analisis"], 0, "Simulasi menguji skenario dan metode."],
+  ["Pengenalan pola dan analisis big data dalam forensik membantu \u2026", ["Menemukan keterkaitan dan anomali dalam volume data yang sangat besar", "Menghapus data besar", "Mempercepat pengetikan", "Mengatur jadwal sidang", "Menentukan vonis"], 0, "Analisis big data menemukan pola/anomali."],
+  ["Kepatuhan regulasi dalam forensik digital berarti pemeriksaan \u2026", ["Mengikuti hukum, standar, dan prosedur yang berlaku agar hasil dapat diterima", "Mengabaikan prosedur demi kecepatan", "Mengikuti keinginan pihak yang diperiksa", "Tanpa dokumentasi", "Mengakses data tanpa kewenangan"], 0, "Kepatuhan menjaga admissibility bukti."],
+  ["Bukti yang diperoleh secara melawan hukum berisiko \u2026", ["Tidak dapat diterima/dikesampingkan dalam proses peradilan", "Selalu diterima hakim", "Menjadi bukti terkuat", "Menghapus perkara", "Tidak berpengaruh apa pun"], 0, "Bukti ilegal berisiko dikesampingkan."],
+  ["Forensik perangkat bergerak dapat memperoleh data dari \u2026", ["Penyimpanan internal, kartu SIM, kartu memori, dan cadangan cloud yang sah diakses", "Pikiran pengguna", "Ponsel orang lain tanpa izin", "Server operator tanpa prosedur", "Media sosial tanpa akun"], 0, "Sumber data mobile forensics."],
+  ["Kartu SIM dapat menyimpan antara lain \u2026", ["Identitas pelanggan (IMSI) dan sebagian kontak/pesan lama", "Seluruh foto pengguna", "Aplikasi perbankan", "Kata sandi Wi-Fi", "Riwayat lokasi lengkap"], 0, "SIM menyimpan IMSI dan data terbatas."],
+  ["IMEI adalah \u2026", ["Nomor identitas unik perangkat seluler", "Nomor pelanggan", "Kata sandi ponsel", "Alamat IP ponsel", "Nomor kartu SIM"], 0, "IMEI identitas perangkat."],
+  ["IMSI adalah \u2026", ["Identitas pelanggan seluler yang tersimpan pada kartu SIM", "Identitas perangkat", "Nama operator", "Kode area telepon", "Nomor seri baterai"], 0, "IMSI identitas pelanggan."],
+  ["Data lokasi dari perangkat seluler harus ditafsirkan hati-hati karena \u2026", ["Ketepatannya bervariasi menurut sumber dan kondisi sinyal", "Selalu tepat sampai meter", "Tidak pernah berguna", "Menunjukkan isi percakapan", "Mengidentifikasi pelaku secara pasti"], 0, "Akurasi lokasi bervariasi."],
+  ["Forensik memori (memory forensics) menganalisis \u2026", ["Isi RAM untuk menemukan proses, koneksi jaringan, dan malware yang berjalan", "Arsip kertas", "Cadangan cloud", "Dokumen cetak", "Kabel jaringan"], 0, "Memory forensics menganalisis RAM."],
+  ["Malware fileless berbahaya karena \u2026", ["Berjalan di memori tanpa berkas di disk sehingga sulit dideteksi cara konvensional", "Selalu terdeteksi antivirus", "Tidak dapat menyebar", "Hanya menyerang printer", "Berukuran sangat besar"], 0, "Fileless malware hidup di memori."],
+  ["Laporan forensik yang baik membedakan antara \u2026", ["Fakta temuan, analisis, dan opini/kesimpulan pemeriksa", "Dugaan dan kepastian tanpa tanda", "Bukti dan rumor", "Temuan dan keinginan penyidik", "Data dan fiksi"], 0, "Pisahkan fakta, analisis, opini."]
+];
+var FORENSIK_FREE = [
+  ["Forensik digital adalah \u2026", ["Teknik mengidentifikasi dan menganalisis bukti digital untuk hukum", "Perbaikan komputer", "Penghapusan data", "Pemrograman web", "Pengawasan pegawai"], 0, "Menangani bukti digital."],
+  ["Write blocker berfungsi \u2026", ["Mencegah perubahan data media bukti", "Mempercepat salinan", "Mengenkripsi bukti", "Menghapus virus", "Membuka kata sandi"], 0, "Melindungi media bukti."],
+  ["Imaging forensik adalah \u2026", ["Salinan bit-per-bit media penyimpanan", "Foto layar", "Kompresi berkas", "Cetak dokumen", "Hapus partisi"], 0, "Salinan bit-per-bit."],
+  ["Nilai hash digunakan untuk \u2026", ["Memverifikasi integritas bukti", "Mengenkripsi bukti", "Mempercepat analisis", "Menghapus duplikat", "Membuka berkas"], 0, "Verifikasi integritas."],
+  ["Data paling volatil adalah \u2026", ["Isi RAM", "Berkas hard disk", "Arsip cadangan", "Dokumen cetak", "Flashdisk tercabut"], 0, "RAM hilang tanpa daya."],
+  ["Chain of custody mencatat \u2026", ["Rantai penguasaan bukti", "Harga perangkat", "Jadwal sidang", "Nama saksi", "Biaya lab"], 0, "Penguasaan bukti."],
+  ["Metadata berkas menunjukkan \u2026", ["Waktu pembuatan/perubahan berkas", "Isi pikiran pembuat", "Harga berkas", "Kata sandi", "Semua pembaca"], 0, "Konteks berkas."],
+  ["Alat forensik contohnya \u2026", ["EnCase, FTK, Autopsy", "Word", "Photoshop", "Chrome", "WinRAR"], 0, "Tool forensik digital."],
+  ["Bukti elektronik diatur dalam \u2026", ["UU ITE", "UU Kearsipan", "UU ASN", "UU Kesehatan", "UU Kehutanan"], 0, "UU ITE."],
+  ["Data terhapus pada disk \u2026", ["Dapat dipulihkan bila belum tertimpa", "Hilang selamanya", "Menjadi virus", "Pindah ke RAM", "Terenkripsi otomatis"], 0, "Recovery data terhapus."],
+  ["File carving adalah \u2026", ["Pemulihan berkas dari data mentah via header", "Memotong kabel", "Enkripsi berkas", "Kompresi gambar", "Hapus partisi"], 0, "Carving dari raw data."],
+  ["Steganografi adalah \u2026", ["Menyembunyikan data dalam media lain", "Enkripsi disk", "Hapus log", "Percepat jaringan", "Backup data"], 0, "Menyembunyikan pesan."],
+  ["Wireshark digunakan untuk \u2026", ["Analisis paket jaringan", "Edit gambar", "Basis data", "Presentasi", "Hapus virus"], 0, "Analisis paket."],
+  ["Prefetch Windows menunjukkan \u2026", ["Program pernah dijalankan dan waktunya", "Kata sandi", "Isi dokumen", "Alamat email", "Riwayat cetak"], 0, "Jejak eksekusi program."],
+  ["Mode pesawat ponsel bukti untuk \u2026", ["Memutus jaringan agar data tak berubah", "Hemat baterai saja", "Percepat analisis", "Hapus data", "Buka kunci"], 0, "Isolasi perangkat."],
+  ["Sandbox analisis malware adalah \u2026", ["Lingkungan terisolasi menjalankan malware aman", "Kotak pasir", "Folder unduhan", "Mode aman", "Jaringan publik"], 0, "Isolasi eksekusi malware."],
+  ["Header email menunjukkan \u2026", ["Jalur pengiriman antar server", "Isi pikiran pengirim", "Kata sandi", "Lokasi pasti selalu", "Semua penerima BCC"], 0, "Rute pengiriman email."],
+  ["Deepfake adalah \u2026", ["Media sintetis AI meniru wajah/suara", "Foto bawah air", "Video HD", "Rekaman CCTV", "Kartun"], 0, "Media sintetis AI."],
+  ["Faraday bag digunakan untuk \u2026", ["Mengisolasi perangkat dari sinyal nirkabel", "Anti air saja", "Isi daya cepat", "Enkripsi data", "Simpan kertas"], 0, "Blokir sinyal RF."],
+  ["IMEI adalah \u2026", ["Identitas unik perangkat seluler", "Nomor pelanggan", "Kata sandi ponsel", "Alamat IP", "Nomor SIM"], 0, "Identitas perangkat."],
+  ["Blockchain forensik memanfaatkan \u2026", ["Catatan permanen transparan yang dapat ditelusuri", "Kerahasiaan mutlak", "Data dapat diubah bebas", "Tanpa data", "Uang kertas"], 0, "Transparan dan permanen."],
+  ["Etika pemeriksa forensik menuntut \u2026", ["Objektivitas dan kerahasiaan", "Memihak pembayar", "Umumkan bukti", "Ubah hasil", "Akses data luar perkara"], 0, "Objektif dan rahasia."],
+  ["Timeline analysis bertujuan \u2026", ["Menyusun urutan kejadian digital", "Hitung biaya", "Jadwal sidang", "Urut ukuran berkas", "Kalender kerja"], 0, "Kronologi kejadian."],
+  ["Hasil AI dalam forensik harus \u2026", ["Divalidasi pemeriksa", "Diterima tanpa cek", "Disembunyikan", "Jadi bukti tunggal", "Tanpa dokumentasi"], 0, "Validasi oleh pemeriksa."]
+];
+var MANGGALA_UMUM2 = [
+  ["Manggala Informatika adalah jabatan fungsional di bidang \u2026", ["Keamanan informasi", "Kehutanan", "Kesehatan", "Keuangan", "Pendidikan"], 0, "Manggala Informatika bidang Kaminfo."],
+  ["TIK adalah singkatan dari \u2026", ["Teknologi Informasi dan Komunikasi", "Teknik Industri dan Kimia", "Tata Informasi Kepegawaian", "Teknologi Infrastruktur Kota", "Tim Informasi dan Komunikasi"], 0, "TIK = Teknologi Informasi dan Komunikasi."],
+  ["Komponen sistem komputer yang berfungsi menyimpan data jangka panjang adalah \u2026", ["Media penyimpanan seperti SSD/HDD", "RAM", "CPU", "Monitor", "Keyboard"], 0, "Penyimpanan sekunder jangka panjang."],
+  ["Perangkat lunak sistem contohnya \u2026", ["Sistem operasi dan utilitas", "Aplikasi pengolah kata", "Permainan komputer", "Aplikasi desain", "Peramban web"], 0, "System software mengelola komputer."],
+  ["Perangkat lunak aplikasi contohnya \u2026", ["Pengolah kata, spreadsheet, dan peramban web", "Sistem operasi", "Driver perangkat", "Firmware", "BIOS"], 0, "Application software untuk tugas pengguna."],
+  ["BIOS/UEFI berfungsi \u2026", ["Menginisialisasi perangkat keras saat komputer dinyalakan dan memuat sistem operasi", "Mengedit dokumen", "Mengirim email", "Mengatur jaringan internet", "Mencetak dokumen"], 0, "Firmware awal booting komputer."],
+  ["Proses booting adalah \u2026", ["Proses menyalakan komputer sampai sistem operasi siap digunakan", "Menghapus data disk", "Memasang aplikasi baru", "Menghubungkan Wi-Fi", "Mencadangkan data"], 0, "Booting memuat OS."],
+  ["Virtualisasi memungkinkan \u2026", ["Beberapa sistem operasi berjalan di atas satu perangkat keras melalui hypervisor", "Komputer tanpa listrik", "Data tanpa penyimpanan", "Jaringan tanpa kabel", "Aplikasi tanpa pengguna"], 0, "Hypervisor menjalankan mesin virtual."],
+  ["Hypervisor adalah \u2026", ["Perangkat lunak yang membuat dan menjalankan mesin virtual", "Antivirus", "Peramban web", "Basis data", "Firewall"], 0, "Hypervisor mengelola VM."],
+  ["Komputasi awan model SaaS contohnya \u2026", ["Aplikasi perkantoran berbasis web yang diakses melalui internet", "Server fisik milik sendiri", "Kabel jaringan", "Printer bersama", "Flashdisk"], 0, "SaaS aplikasi siap pakai via internet."],
+  ["Jaringan komputer memungkinkan \u2026", ["Berbagi data, aplikasi, dan perangkat antar komputer", "Komputer bekerja tanpa listrik", "Data hilang otomatis", "Pengguna tidak perlu kata sandi", "Perangkat keras tidak rusak"], 0, "Jaringan untuk berbagi sumber daya."],
+  ["Protokol HTTP digunakan untuk \u2026", ["Transfer dokumen/halaman web antara klien dan server", "Mengirim email", "Memberi alamat IP", "Menerjemahkan domain", "Mengatur berkas bersama"], 0, "HTTP untuk web."],
+  ["Port standar HTTPS adalah \u2026", ["443", "80", "21", "25", "53"], 0, "HTTPS port 443."],
+  ["Port standar HTTP adalah \u2026", ["80", "443", "22", "110", "3389"], 0, "HTTP port 80."],
+  ["SSH digunakan untuk \u2026", ["Akses jarak jauh yang aman dan terenkripsi ke server", "Mengirim email", "Menjelajah web", "Berbagi printer", "Mengatur DNS"], 0, "Secure Shell untuk remote access aman."],
+  ["FTP digunakan untuk \u2026", ["Transfer berkas antar komputer melalui jaringan", "Menjelajah web", "Mengirim pesan instan", "Mengatur alamat IP", "Mengenkripsi disk"], 0, "File Transfer Protocol."],
+  ["SMTP adalah protokol untuk \u2026", ["Mengirim email antar server", "Mengambil email", "Menjelajah web", "Transfer berkas", "Akses jarak jauh"], 0, "SMTP untuk pengiriman email."],
+  ["Alamat IPv6 terdiri atas \u2026", ["128 bit", "32 bit", "64 bit", "16 bit", "256 bit"], 0, "IPv6 128 bit."],
+  ["NAT berfungsi \u2026", ["Menerjemahkan alamat IP privat menjadi IP publik agar dapat mengakses internet", "Mengenkripsi data", "Memberi nama domain", "Menyaring spam", "Menyimpan berkas"], 0, "Network Address Translation."],
+  ["Alamat IP privat contohnya \u2026", ["192.168.1.10", "8.8.8.8", "1.1.1.1", "203.0.113.5", "198.51.100.7"], 0, "192.168.x.x adalah IP privat."],
+  ["Topologi mesh memiliki ciri \u2026", ["Perangkat terhubung dengan banyak jalur sehingga redundan dan andal", "Satu kabel utama", "Berpusat pada satu switch", "Melingkar satu arah", "Tanpa koneksi antar perangkat"], 0, "Mesh redundan dan andal."],
+  ["Kabel UTP kategori Cat6 umumnya mendukung kecepatan \u2026", ["Hingga 1 Gbps dan lebih pada jarak terbatas", "10 Mbps saja", "Hanya untuk telepon", "Tidak untuk jaringan", "100 Gbps jarak jauh"], 0, "Cat6 mendukung gigabit ethernet."],
+  ["Serat optik unggul karena \u2026", ["Kecepatan tinggi, jarak jauh, dan tahan interferensi elektromagnetik", "Paling murah dipasang", "Tidak memerlukan perangkat khusus", "Dapat ditekuk sembarangan", "Hanya untuk jarak 1 meter"], 0, "Fiber optik cepat dan tahan interferensi."],
+  ["Sistem informasi manajemen menghasilkan informasi untuk \u2026", ["Perencanaan, pengendalian, dan pengambilan keputusan organisasi", "Hiburan pegawai", "Penghapusan arsip", "Penjualan produk saja", "Pengaturan ruangan"], 0, "SIM mendukung keputusan manajemen."],
+  ["Basis data adalah \u2026", ["Kumpulan data terstruktur yang disimpan dan dikelola secara elektronik", "Satu berkas dokumen", "Daftar kata sandi", "Folder gambar", "Arsip kertas"], 0, "Database data terstruktur."],
+  ["DBMS adalah \u2026", ["Perangkat lunak untuk membuat dan mengelola basis data", "Bahasa pemrograman web", "Antivirus", "Sistem operasi", "Peramban web"], 0, "Database Management System."],
+  ["Contoh DBMS adalah \u2026", ["MySQL, PostgreSQL, dan Oracle", "Microsoft Word", "Google Chrome", "Adobe Illustrator", "VLC"], 0, "MySQL/PostgreSQL/Oracle adalah DBMS."],
+  ["Big data ditandai oleh \u2026", ["Volume besar, kecepatan tinggi, dan ragam data yang beragam (3V)", "Data sedikit dan sederhana", "Hanya data teks", "Data tanpa struktur sama sekali selalu", "Data yang tidak berguna"], 0, "Volume, velocity, variety."],
+  ["Kecerdasan buatan (AI) adalah \u2026", ["Teknologi yang memungkinkan komputer meniru kemampuan kognitif manusia seperti belajar dan mengenali pola", "Robot berwujud manusia saja", "Program pengolah kata", "Jaringan komputer cepat", "Basis data besar"], 0, "AI meniru kemampuan kognitif."],
+  ["Machine learning adalah cabang AI yang \u2026", ["Membuat sistem belajar dari data untuk mengenali pola dan membuat prediksi", "Menghafal semua data tanpa pola", "Mengganti perangkat keras", "Menghapus data lama", "Mengatur jaringan"], 0, "ML belajar dari data."],
+  ["Internet of Things (IoT) adalah \u2026", ["Jaringan perangkat fisik yang terhubung internet dan bertukar data", "Situs web belanja", "Aplikasi pesan instan", "Komputer server besar", "Jaringan telepon kabel"], 0, "IoT perangkat fisik terhubung internet."],
+  ["Kriptografi simetris yang umum digunakan saat ini adalah \u2026", ["AES", "RSA", "ECC", "DSA", "Diffie-Hellman"], 0, "AES cipher simetris modern."],
+  ["Panjang kunci AES yang tersedia adalah \u2026", ["128, 192, dan 256 bit", "64 bit saja", "512 bit saja", "32 bit", "1024 bit"], 0, "AES-128/192/256."],
+  ["DES dianggap tidak aman lagi karena \u2026", ["Panjang kuncinya pendek (56 bit) sehingga mudah diserang brute force", "Terlalu cepat", "Tidak dapat diimplementasikan", "Kuncinya terlalu panjang", "Hanya untuk gambar"], 0, "DES 56-bit rentan brute force."],
+  ["Mode operasi cipher blok CBC memerlukan \u2026", ["Initialization Vector (IV) agar blok pertama terenkripsi unik", "Kunci publik", "Sertifikat digital", "Alamat IP", "Nama domain"], 0, "CBC memakai IV."],
+  ["Hash SHA-256 menghasilkan keluaran sepanjang \u2026", ["256 bit", "128 bit", "512 bit", "64 bit", "1024 bit"], 0, "SHA-256 output 256 bit."],
+  ["Kolisi hash (hash collision) adalah \u2026", ["Dua data berbeda menghasilkan nilai hash yang sama", "Hash tidak dapat dihitung", "Data berubah saat di-hash", "Kunci hash hilang", "Hash terlalu panjang"], 0, "Collision dua input satu hash."],
+  ["MD5 tidak disarankan untuk keamanan karena \u2026", ["Rentan terhadap serangan kolisi", "Terlalu lambat", "Keluaran terlalu panjang", "Tidak dapat dihitung komputer", "Hanya untuk gambar"], 0, "MD5 rentan collision."],
+  ["HMAC digunakan untuk \u2026", ["Memastikan integritas dan keaslian pesan menggunakan kunci rahasia dan fungsi hash", "Mengenkripsi disk", "Mengompresi data", "Mengatur jaringan", "Membuat kata sandi"], 0, "HMAC untuk autentikasi pesan."],
+  ["Pertukaran kunci Diffie-Hellman memungkinkan \u2026", ["Dua pihak menyepakati kunci rahasia bersama melalui saluran tidak aman", "Mengenkripsi data langsung", "Membuat tanda tangan digital", "Menghapus kunci lama", "Mengatur alamat IP"], 0, "DH key exchange."],
+  ["Sertifikat TLS pada situs web membuktikan \u2026", ["Identitas server dan memungkinkan koneksi terenkripsi", "Situs pasti jujur menjual barang", "Situs tidak mengandung malware selamanya", "Harga produk termurah", "Situs milik pemerintah selalu"], 0, "TLS membuktikan identitas server, bukan kejujuran isi."],
+  ["Otoritas sertifikat (CA) bertugas \u2026", ["Memverifikasi identitas dan menerbitkan sertifikat digital", "Menjual domain", "Mengatur internet global", "Membuat situs web", "Mengawasi media sosial"], 0, "CA menerbitkan sertifikat."],
+  ["Enkripsi ujung-ke-ujung (end-to-end encryption) berarti \u2026", ["Hanya pengirim dan penerima yang dapat membaca isi pesan", "Server dapat membaca semua pesan", "Pesan tidak terenkripsi", "Semua pengguna dapat membaca", "Pesan tersimpan sebagai teks biasa"], 0, "E2EE hanya ujung komunikasi yang membaca."],
+  ["Manajemen identitas dan akses (IAM) bertujuan \u2026", ["Memastikan orang yang tepat mengakses sumber daya yang tepat pada waktu yang tepat", "Memberi semua akses ke semua orang", "Menghapus akun pengguna", "Mengatur gaji pegawai", "Memilih perangkat keras"], 0, "IAM mengelola identitas dan akses."],
+  ["Single Sign-On (SSO) memungkinkan \u2026", ["Pengguna masuk sekali untuk mengakses beberapa aplikasi", "Satu kata sandi untuk semua orang", "Tanpa autentikasi sama sekali", "Akun dibagikan satu ruangan", "Login tanpa jaringan"], 0, "SSO satu login banyak aplikasi."],
+  ["Autentikasi adalah proses \u2026", ["Memverifikasi identitas pengguna yang mengaku sebagai dirinya", "Menentukan hak akses", "Mengenkripsi data", "Mencatat aktivitas", "Membuat akun baru"], 0, "Authentication verifikasi identitas."],
+  ["Otorisasi adalah proses \u2026", ["Menentukan hak akses pengguna yang telah terautentikasi", "Memverifikasi kata sandi", "Membuat sertifikat", "Menghapus akun", "Mengenkripsi berkas"], 0, "Authorization menentukan izin akses."],
+  ["Perbedaan autentikasi dan otorisasi adalah \u2026", ["Autentikasi membuktikan siapa pengguna; otorisasi menentukan apa yang boleh dilakukan", "Keduanya sama", "Otorisasi dilakukan sebelum autentikasi selalu", "Autentikasi menentukan hak akses", "Otorisasi memverifikasi kata sandi"], 0, "Siapa vs boleh apa."],
+  ["Zero trust security berprinsip \u2026", ["Tidak mempercayai secara otomatis; setiap akses harus diverifikasi", "Mempercayai semua pengguna internal", "Tanpa kata sandi", "Jaringan dibuka untuk umum", "Keamanan hanya di firewall"], 0, "Never trust, always verify."],
+  ["Segmentasi jaringan bertujuan \u2026", ["Membagi jaringan menjadi bagian-bagian untuk membatasi penyebaran serangan", "Mempercepat semua trafik", "Menghapus firewall", "Menyatukan semua server", "Membuka akses publik"], 0, "Segmentasi membatasi lateral movement."]
+];
+var MANGGALA_KHUSUS2 = [
+  ["Budaya keamanan informasi yang baik ditandai pegawai yang \u2026", ["Waspada terhadap phishing, menjaga kata sandi, dan melaporkan insiden", "Membagikan akun ke rekan", "Mengabaikan pembaruan keamanan", "Membuka lampiran tak dikenal", "Menulis kata sandi di catatan tempel"], 0, "Perilaku aman pegawai."],
+  ["Pimpinan instansi berperan dalam budaya Kaminfo dengan \u2026", ["Memberi keteladanan dan dukungan kebijakan serta sumber daya keamanan informasi", "Mengabaikan keamanan demi kecepatan", "Meminta kata sandi bawahan", "Menonaktifkan kontrol keamanan", "Menyembunyikan insiden"], 0, "Tone at the top keamanan informasi."],
+  ["Pelatihan kesadaran keamanan sebaiknya dilakukan \u2026", ["Berkala dan disesuaikan dengan peran serta ancaman terkini", "Sekali seumur karier", "Hanya untuk pegawai TI", "Tanpa materi phishing", "Hanya saat insiden besar"], 0, "Security awareness berkala."],
+  ["Simulasi phishing internal bertujuan \u2026", ["Mengukur dan meningkatkan kewaspadaan pegawai terhadap email penipuan", "Menipu pegawai untuk dihukum", "Mencuri kata sandi pegawai", "Menguji server email saja", "Menghapus akun pegawai"], 0, "Phishing simulation untuk edukasi."],
+  ["Manajemen risiko keamanan informasi dimulai dengan \u2026", ["Identifikasi aset informasi dan nilai pentingnya bagi organisasi", "Pembelian perangkat keamanan termahal", "Penghapusan semua data", "Penutupan layanan digital", "Penggantian seluruh pegawai"], 0, "Identifikasi aset langkah awal."],
+  ["Aset informasi contohnya \u2026", ["Basis data, aplikasi, dokumen, perangkat, dan sumber daya manusia", "Hanya komputer server", "Gedung kantor saja", "Kendaraan dinas", "Perabot kantor"], 0, "Aset informasi beragam bentuk."],
+  ["Penilaian dampak bisnis (BIA) bertujuan \u2026", ["Menentukan proses dan sistem kritis serta dampak bila terganggu", "Menghitung keuntungan", "Memilih vendor", "Menentukan gaji", "Menyusun struktur organisasi"], 0, "Business Impact Analysis."],
+  ["Strategi penanganan risiko meliputi \u2026", ["Menghindari, mengurangi, memindahkan, atau menerima risiko", "Mengabaikan semua risiko", "Menambah risiko", "Menyembunyikan risiko", "Menghapus aset"], 0, "Risk treatment options."],
+  ["Memindahkan risiko (risk transfer) contohnya \u2026", ["Asuransi atau mengalihkan layanan ke penyedia dengan perjanjian keamanan", "Mengabaikan risiko", "Menambah kontrol teknis", "Menghentikan layanan", "Menerima kerugian"], 0, "Transfer risiko via asuransi/outsourcing."],
+  ["Menerima risiko (risk acceptance) dilakukan bila \u2026", ["Risiko sisa dinilai dapat ditoleransi dan disetujui pihak berwenang", "Risiko sangat besar", "Tidak ada yang bertanggung jawab", "Tanpa analisis", "Untuk menghindari pekerjaan"], 0, "Acceptance dengan persetujuan dan toleransi."],
+  ["Risiko sisa (residual risk) adalah \u2026", ["Risiko yang tersisa setelah kontrol keamanan diterapkan", "Risiko sebelum kontrol", "Risiko yang sudah hilang total", "Risiko pihak lain", "Risiko tanpa dampak"], 0, "Residual risk setelah kontrol."],
+  ["Register risiko (risk register) memuat \u2026", ["Daftar risiko, penilaian, pemilik risiko, dan rencana penanganannya", "Daftar pegawai", "Daftar aset fisik saja", "Jadwal rapat", "Anggaran tahunan"], 0, "Risk register mendokumentasikan risiko."],
+  ["Pemilik risiko (risk owner) bertanggung jawab \u2026", ["Mengelola risiko tertentu dan memastikan penanganannya berjalan", "Menanggung semua kerugian pribadi", "Menghapus risiko dari daftar", "Menyembunyikan insiden", "Menentukan vonis"], 0, "Risk owner mengelola risikonya."],
+  ["Indikator risiko utama (KRI) berfungsi \u2026", ["Memberi sinyal dini meningkatnya risiko keamanan informasi", "Mengukur gaji pegawai", "Menentukan harga perangkat", "Menghitung jumlah rapat", "Menilai warna antarmuka"], 0, "Key Risk Indicator."],
+  ["Standar ISO/IEC 27002 berisi \u2026", ["Panduan praktik kontrol keamanan informasi", "Syarat sertifikasi SMKI", "Standar akuntansi", "Standar mutu produk", "Standar keselamatan kerja"], 0, "27002 panduan kontrol Kaminfo."],
+  ["ISO/IEC 27001 mensyaratkan organisasi untuk \u2026", ["Menetapkan, menerapkan, memelihara, dan terus memperbaiki SMKI", "Membeli perangkat tertentu", "Menghapus data lama", "Menambah pegawai TI", "Membuka data ke publik"], 0, "SMKI diterapkan dan diperbaiki berkelanjutan."],
+  ["Siklus PDCA dalam SMKI adalah \u2026", ["Plan, Do, Check, Act", "Prepare, Delete, Copy, Archive", "Program, Data, Computer, Access", "Policy, Document, Control, Audit", "Plan, Develop, Code, Apply"], 0, "PDCA perbaikan berkelanjutan."],
+  ["Audit internal SMKI bertujuan \u2026", ["Memastikan SMKI sesuai standar dan berjalan efektif", "Menghitung keuangan", "Memilih vendor", "Melatih pegawai", "Menghapus temuan"], 0, "Audit internal menilai kesesuaian SMKI."],
+  ["Tinjauan manajemen SMKI dilakukan untuk \u2026", ["Menilai kinerja SMKI dan memutuskan perbaikan oleh pimpinan", "Mengatur jadwal libur", "Menentukan menu kantin", "Memilih warna logo", "Menghitung aset fisik"], 0, "Management review SMKI."],
+  ["Kerangka kerja NIST Cybersecurity Framework terdiri atas fungsi \u2026", ["Identify, Protect, Detect, Respond, Recover", "Plan, Build, Run, Monitor", "Input, Process, Output", "Create, Read, Update, Delete", "Assess, Buy, Install, Use"], 0, "NIST CSF lima fungsi."],
+  ["Fungsi Protect dalam NIST CSF mencakup \u2026", ["Kontrol akses, pelatihan, dan perlindungan data", "Deteksi anomali", "Pemulihan layanan", "Analisis insiden", "Identifikasi aset"], 0, "Protect melindungi layanan."],
+  ["Fungsi Detect dalam NIST CSF mencakup \u2026", ["Pemantauan berkelanjutan dan deteksi kejadian keamanan", "Pelatihan pegawai", "Backup data", "Kebijakan akses", "Pemulihan sistem"], 0, "Detect menemukan kejadian keamanan."],
+  ["Regulasi pelindungan data pribadi di Indonesia adalah \u2026", ["UU No. 27 Tahun 2022", "UU No. 14 Tahun 2008", "UU No. 43 Tahun 2009", "UU No. 20 Tahun 2023", "UU No. 17 Tahun 2023"], 0, "UU PDP 27/2022."],
+  ["Lembaga yang berwenang di bidang keamanan siber dan sandi adalah \u2026", ["BSSN", "BPS", "ANRI", "LAN", "BPOM"], 0, "BSSN bidang siber dan sandi."],
+  ["Peraturan BSSN tentang manajemen keamanan informasi SPBE antara lain mengatur \u2026", ["Penerapan SMKI dan audit keamanan pada penyelenggara SPBE", "Harga perangkat TI", "Jadwal kerja pegawai", "Kurikulum pendidikan", "Tarif layanan publik"], 0, "Keamanan SPBE diatur BSSN."],
+  ["Klasifikasi data pemerintah bertujuan \u2026", ["Menentukan tingkat perlindungan dan akses data sesuai sensitivitasnya", "Menghapus data lama", "Membuka semua data", "Menambah duplikasi", "Mengatur arsip kertas saja"], 0, "Klasifikasi data sesuai sensitivitas."],
+  ["Data terbuka (open data) pemerintah adalah data yang \u2026", ["Dapat diakses dan digunakan publik secara bebas sesuai ketentuan", "Rahasia negara", "Data pribadi pegawai", "Data terenkripsi", "Data yang dihapus"], 0, "Open data untuk publik."],
+  ["Keamanan rantai pasok TI (supply chain security) memperhatikan \u2026", ["Risiko dari vendor, perangkat lunak, dan komponen pihak ketiga", "Harga termurah saja", "Kecepatan pengiriman saja", "Merek terkenal saja", "Tanpa pemeriksaan"], 0, "Risiko pihak ketiga dalam TI."],
+  ["Penilaian keamanan vendor dilakukan untuk \u2026", ["Memastikan penyedia layanan memenuhi syarat keamanan sebelum mengakses data/sistem instansi", "Menentukan harga termurah", "Memilih vendor terdekat", "Mengurangi jumlah vendor", "Menghapus kontrak"], 0, "Vendor security assessment."],
+  ["Perjanjian kerahasiaan (NDA) berfungsi \u2026", ["Mengikat pihak penerima informasi agar tidak menyebarluaskan informasi rahasia", "Menghapus kewajiban hukum", "Membuka informasi ke publik", "Menentukan harga layanan", "Mengganti kontrak kerja"], 0, "NDA menjaga kerahasiaan."],
+  ["Pengelolaan kerentanan (vulnerability management) meliputi \u2026", ["Pemindaian, prioritisasi, penambalan, dan verifikasi kerentanan secara berkala", "Mengabaikan celah keamanan", "Menambah fitur aplikasi", "Menghapus log", "Menonaktifkan antivirus"], 0, "Vulnerability management berkala."],
+  ["Pemindaian kerentanan (vulnerability scanning) bertujuan \u2026", ["Menemukan celah keamanan yang diketahui pada sistem", "Merusak sistem", "Mencuri data", "Mempercepat jaringan", "Menghapus akun"], 0, "Scanning menemukan kerentanan."],
+  ["CVSS adalah sistem untuk \u2026", ["Menilai tingkat keparahan kerentanan keamanan", "Menghitung gaji", "Menilai kinerja pegawai", "Mengukur kecepatan jaringan", "Menentukan harga perangkat"], 0, "Common Vulnerability Scoring System."],
+  ["Zero-day vulnerability adalah \u2026", ["Celah keamanan yang belum diketahui/ditambal vendor dan dapat dieksploitasi", "Celah yang sudah ditambal", "Hari tanpa insiden", "Kata sandi kosong", "Server yang mati"], 0, "Zero-day belum ada patch."],
+  ["Keamanan endpoint melindungi \u2026", ["Perangkat pengguna seperti laptop dan ponsel dari ancaman siber", "Hanya server pusat", "Gedung kantor", "Arsip kertas", "Kendaraan dinas"], 0, "Endpoint security."],
+  ["EDR (Endpoint Detection and Response) berfungsi \u2026", ["Memantau perilaku endpoint dan merespons ancaman secara cepat", "Mengedit dokumen", "Mengatur email", "Mencadangkan data saja", "Mempercepat Wi-Fi"], 0, "EDR deteksi dan respons endpoint."],
+  ["Keamanan jaringan nirkabel instansi sebaiknya menggunakan \u2026", ["WPA3/WPA2-Enterprise dengan autentikasi pengguna", "Jaringan terbuka tanpa kata sandi", "WEP", "Kata sandi yang ditempel di dinding", "SSID disembunyikan saja"], 0, "Wi-Fi enterprise aman."],
+  ["Jaringan tamu (guest network) dipisahkan dari jaringan internal untuk \u2026", ["Mencegah tamu mengakses sistem internal instansi", "Mempercepat internet tamu", "Menghemat bandwidth", "Menghapus kata sandi", "Menambah jumlah pengguna"], 0, "Segmentasi jaringan tamu."],
+  ["Pencatatan log keamanan harus dilindungi dari \u2026", ["Pengubahan dan penghapusan oleh pihak tidak berwenang", "Pembacaan oleh tim keamanan", "Analisis insiden", "Penyimpanan terpusat", "Retensi sesuai kebijakan"], 0, "Log harus utuh dan terlindungi."],
+  ["Retensi log keamanan ditentukan berdasarkan \u2026", ["Kebutuhan investigasi, regulasi, dan kebijakan instansi", "Kapasitas disk saja", "Keinginan pegawai", "Tanpa aturan", "Satu hari saja selalu"], 0, "Retensi log sesuai kebijakan/regulasi."],
+  ["Manajemen insiden yang matang memiliki \u2026", ["Prosedur, tim, dan sarana komunikasi yang disiapkan sebelum insiden terjadi", "Reaksi spontan tanpa prosedur", "Penyembunyian insiden", "Tanpa dokumentasi", "Satu orang menangani semua"], 0, "Kesiapan incident management."],
+  ["Latihan tabletop exercise keamanan siber bertujuan \u2026", ["Menguji kesiapan dan koordinasi penanganan insiden melalui simulasi diskusi", "Melatih fisik pegawai", "Menguji kecepatan komputer", "Memilih perangkat baru", "Menghapus data lama"], 0, "Tabletop exercise simulasi insiden."],
+  ["Komunikasi insiden kepada publik harus \u2026", ["Akurat, tepat waktu, dan melalui saluran resmi tanpa membuka detail yang membahayakan", "Disembunyikan selamanya", "Diumumkan pegawai pribadi di media sosial", "Berisi spekulasi", "Mengumumkan kata sandi"], 0, "Komunikasi insiden resmi dan akurat."],
+  ["Penerapan kontrol keamanan harus proporsional dengan \u2026", ["Risiko dan nilai aset yang dilindungi", "Harga perangkat termahal", "Jumlah pegawai", "Ukuran gedung", "Popularitas teknologi"], 0, "Kontrol proporsional terhadap risiko."],
+  ["Keamanan informasi adalah tanggung jawab \u2026", ["Seluruh pegawai, bukan hanya unit TI", "Unit TI saja", "Pimpinan saja", "Vendor saja", "Pengguna layanan saja"], 0, "Kaminfo tanggung jawab bersama."],
+  ["Penggunaan perangkat lunak bajakan berisiko karena \u2026", ["Tidak mendapat pembaruan keamanan dan dapat mengandung malware serta melanggar hukum", "Selalu lebih aman", "Gratis dan legal", "Didukung vendor resmi", "Tidak berpengaruh"], 0, "Software bajakan berisiko dan ilegal."],
+  ["Pembaruan sistem operasi secara berkala penting untuk \u2026", ["Menutup celah keamanan dan memperbaiki bug", "Menghapus data pengguna", "Memperlambat komputer", "Menambah iklan", "Mengubah kata sandi"], 0, "Update menutup celah keamanan."],
+  ["Cadangan data yang baik harus \u2026", ["Diuji pemulihannya secara berkala agar benar-benar dapat digunakan", "Tidak pernah diuji", "Disimpan di tempat yang sama saja", "Tanpa enkripsi untuk data sensitif", "Dibagikan ke publik"], 0, "Backup harus diuji restore."],
+  ["Prinsip pertahanan berlapis (defense in depth) berarti \u2026", ["Menggunakan beberapa lapisan kontrol keamanan yang saling melengkapi", "Satu kontrol saja cukup", "Keamanan hanya di firewall", "Tanpa pelatihan pengguna", "Mengandalkan kata sandi saja"], 0, "Defense in depth berlapis."],
+  ["Peran Manggala Informatika antara lain \u2026", ["Mengelola dan mengawasi penerapan keamanan informasi di instansi", "Mengelola keuangan", "Mengatur transportasi", "Melayani perizinan", "Mengarsipkan kertas saja"], 0, "Mengelola penerapan Kaminfo."]
+];
+var MANGGALA_FREE2 = [
+  ["Manggala Informatika bidang \u2026", ["Keamanan informasi", "Kehutanan", "Kesehatan", "Keuangan", "Pendidikan"], 0, "Bidang Kaminfo."],
+  ["TIK singkatan dari \u2026", ["Teknologi Informasi dan Komunikasi", "Teknik Industri Kimia", "Tata Informasi Kepegawaian", "Teknologi Infrastruktur Kota", "Tim Informasi Komunikasi"], 0, "TIK."],
+  ["RAM bersifat volatile artinya \u2026", ["Isi hilang saat daya mati", "Simpan selamanya", "Tidak dapat ditulis", "Di luar komputer", "Hanya gambar"], 0, "RAM volatile."],
+  ["Port HTTPS adalah \u2026", ["443", "80", "21", "25", "53"], 0, "HTTPS 443."],
+  ["SSH digunakan untuk \u2026", ["Akses jarak jauh aman terenkripsi", "Kirim email", "Jelajah web", "Berbagi printer", "Atur DNS"], 0, "Secure Shell."],
+  ["IPv6 terdiri atas \u2026", ["128 bit", "32 bit", "64 bit", "16 bit", "256 bit"], 0, "IPv6 128 bit."],
+  ["Contoh DBMS adalah \u2026", ["MySQL dan PostgreSQL", "Word", "Chrome", "Illustrator", "VLC"], 0, "DBMS."],
+  ["Big data ditandai \u2026", ["Volume, kecepatan, ragam besar", "Data sedikit", "Hanya teks", "Tanpa struktur selalu", "Tidak berguna"], 0, "3V big data."],
+  ["AES adalah kriptografi \u2026", ["Simetris", "Asimetris", "Hash", "Encoding", "Steganografi"], 0, "AES simetris."],
+  ["SHA-256 menghasilkan \u2026", ["256 bit", "128 bit", "512 bit", "64 bit", "1024 bit"], 0, "Output 256 bit."],
+  ["MD5 tidak disarankan karena \u2026", ["Rentan kolisi", "Terlalu lambat", "Keluaran panjang", "Tidak terhitung", "Hanya gambar"], 0, "MD5 rentan collision."],
+  ["Autentikasi adalah \u2026", ["Verifikasi identitas pengguna", "Tentukan hak akses", "Enkripsi data", "Catat aktivitas", "Buat akun"], 0, "Verifikasi identitas."],
+  ["Otorisasi adalah \u2026", ["Menentukan hak akses pengguna terautentikasi", "Verifikasi kata sandi", "Buat sertifikat", "Hapus akun", "Enkripsi berkas"], 0, "Izin akses."],
+  ["Zero trust berprinsip \u2026", ["Setiap akses diverifikasi", "Percaya pengguna internal", "Tanpa kata sandi", "Jaringan terbuka", "Hanya firewall"], 0, "Never trust always verify."],
+  ["Budaya Kaminfo baik ditandai pegawai \u2026", ["Waspada phishing dan lapor insiden", "Bagikan akun", "Abaikan update", "Buka lampiran asing", "Tulis kata sandi di catatan"], 0, "Perilaku aman."],
+  ["Manajemen risiko dimulai dengan \u2026", ["Identifikasi aset informasi", "Beli perangkat termahal", "Hapus semua data", "Tutup layanan", "Ganti pegawai"], 0, "Identifikasi aset."],
+  ["Risiko sisa adalah \u2026", ["Risiko tersisa setelah kontrol diterapkan", "Risiko sebelum kontrol", "Risiko hilang total", "Risiko pihak lain", "Tanpa dampak"], 0, "Residual risk."],
+  ["ISO/IEC 27001 tentang \u2026", ["Sistem Manajemen Keamanan Informasi", "Mutu umum", "Keselamatan kerja", "Lingkungan", "Akuntansi"], 0, "SMKI."],
+  ["NIST CSF fungsi meliputi \u2026", ["Identify Protect Detect Respond Recover", "Plan Build Run Monitor", "Input Process Output", "Create Read Update Delete", "Assess Buy Install Use"], 0, "Lima fungsi NIST."],
+  ["UU PDP adalah \u2026", ["UU No. 27 Tahun 2022", "UU No. 14 Tahun 2008", "UU No. 43 Tahun 2009", "UU No. 20 Tahun 2023", "UU No. 17 Tahun 2023"], 0, "UU PDP."],
+  ["Lembaga keamanan siber dan sandi adalah \u2026", ["BSSN", "BPS", "ANRI", "LAN", "BPOM"], 0, "BSSN."],
+  ["CVSS menilai \u2026", ["Keparahan kerentanan", "Gaji", "Kinerja pegawai", "Kecepatan jaringan", "Harga perangkat"], 0, "Skor kerentanan."],
+  ["Defense in depth berarti \u2026", ["Kontrol keamanan berlapis", "Satu kontrol cukup", "Hanya firewall", "Tanpa pelatihan", "Hanya kata sandi"], 0, "Pertahanan berlapis."],
+  ["Backup yang baik harus \u2026", ["Diuji pemulihannya berkala", "Tidak pernah diuji", "Satu tempat saja", "Tanpa enkripsi data sensitif", "Dibagikan publik"], 0, "Uji restore backup."]
+];
+var DIPLOMAT_UMUM = [
+  ["Politik luar negeri Indonesia bersifat \u2026", ["Bebas dan aktif", "Netral pasif", "Berpihak pada blok tertentu", "Isolasionis", "Ekspansionis"], 0, "Politik luar negeri bebas aktif."],
+  ["Prinsip bebas aktif berarti Indonesia \u2026", ["Bebas menentukan sikap dan aktif berperan dalam perdamaian dunia", "Bebas dari semua perjanjian", "Aktif mencampuri urusan negara lain", "Tidak berhubungan dengan negara mana pun", "Mengikuti kebijakan negara besar"], 0, "Bebas menentukan sikap, aktif untuk perdamaian."],
+  ["Landasan konstitusional politik luar negeri Indonesia terdapat dalam \u2026", ["Pembukaan UUD 1945 alinea keempat", "Pasal 33 UUD 1945", "Pasal 1 UUD 1945", "Pembukaan UUD 1945 alinea pertama", "Pasal 27 UUD 1945"], 0, "Ikut melaksanakan ketertiban dunia."],
+  ["Kementerian yang menyelenggarakan urusan pemerintahan di bidang politik luar negeri adalah \u2026", ["Kementerian Luar Negeri", "Kementerian Dalam Negeri", "Kementerian Pertahanan", "Kementerian Koordinator Politik dan Keamanan", "Sekretariat Negara"], 0, "Kemlu menyelenggarakan politik luar negeri."],
+  ["Hubungan luar negeri Indonesia diatur dalam \u2026", ["UU No. 37 Tahun 1999", "UU No. 24 Tahun 2000", "UU No. 17 Tahun 2023", "UU No. 20 Tahun 2023", "UU No. 14 Tahun 2008"], 0, "UU 37/1999 tentang Hubungan Luar Negeri."],
+  ["Perjanjian internasional diatur dalam \u2026", ["UU No. 24 Tahun 2000", "UU No. 37 Tahun 1999", "UU No. 1 Tahun 2024", "UU No. 27 Tahun 2022", "UU No. 43 Tahun 2009"], 0, "UU 24/2000 tentang Perjanjian Internasional."],
+  ["Presiden dalam hubungan luar negeri berwenang antara lain \u2026", ["Mengangkat duta dan konsul serta menerima penempatan duta negara lain dengan memperhatikan pertimbangan DPR", "Menetapkan APBN sendiri", "Membubarkan DPR", "Mengangkat kepala daerah", "Menetapkan putusan pengadilan"], 0, "Pasal 13 UUD 1945."],
+  ["Perwakilan RI di luar negeri terdiri atas \u2026", ["Perwakilan Diplomatik dan Perwakilan Konsuler", "Kedutaan dan kantor pos", "Konsulat dan bank", "Perwakilan dagang saja", "Kantor imigrasi saja"], 0, "Perwakilan diplomatik dan konsuler."],
+  ["Perwakilan Diplomatik dipimpin oleh \u2026", ["Duta Besar Luar Biasa dan Berkuasa Penuh", "Konsul Jenderal", "Atase pertahanan", "Kepala protokol", "Direktur jenderal"], 0, "Dubes memimpin kedutaan besar."],
+  ["Perwakilan Konsuler dipimpin oleh \u2026", ["Konsul Jenderal atau Konsul", "Duta Besar", "Menteri Luar Negeri", "Atase pendidikan", "Kepala perwakilan tetap PBB"], 0, "Konjen/Konsul memimpin perwakilan konsuler."],
+  ["Konvensi Wina 1961 mengatur tentang \u2026", ["Hubungan diplomatik", "Hubungan konsuler", "Hukum laut", "Perdagangan internasional", "Hak asasi manusia"], 0, "Vienna Convention on Diplomatic Relations 1961."],
+  ["Konvensi Wina 1963 mengatur tentang \u2026", ["Hubungan konsuler", "Hubungan diplomatik", "Perjanjian internasional", "Hukum humaniter", "Lingkungan hidup"], 0, "Vienna Convention on Consular Relations 1963."],
+  ["Konvensi Wina 1969 mengatur tentang \u2026", ["Hukum perjanjian internasional", "Hubungan diplomatik", "Hubungan konsuler", "Hukum laut", "Diplomasi publik"], 0, "Vienna Convention on the Law of Treaties 1969."],
+  ["Kekebalan diplomatik (diplomatic immunity) bertujuan \u2026", ["Memastikan diplomat dapat menjalankan tugas tanpa tekanan negara penerima", "Membebaskan diplomat dari semua hukum selamanya", "Memberi hak istimewa pribadi tanpa batas", "Menghindari pajak di negara asal", "Melindungi keluarga diplomat dari semua aturan"], 0, "Kekebalan untuk kelancaran fungsi diplomatik."],
+  ["Persona non grata adalah \u2026", ["Penolakan negara penerima terhadap diplomat asing yang diminta meninggalkan negara tersebut", "Duta besar baru", "Tamunya negara", "Pejabat protokol", "Konsul kehormatan"], 0, "Persona non grata ditolak negara penerima."],
+  ["Agr\xE9ment adalah \u2026", ["Persetujuan negara penerima atas calon duta besar yang akan ditempatkan", "Perjanjian dagang", "Surat kepercayaan", "Nota diplomatik", "Protokol kunjungan"], 0, "Agr\xE9ment persetujuan calon Dubes."],
+  ["Surat kepercayaan (letter of credence) diserahkan duta besar kepada \u2026", ["Kepala negara penerima", "Menteri luar negeri pengirim", "Parlemen negara penerima", "Kepala protokol", "Duta besar negara lain"], 0, "Letter of credence kepada kepala negara penerima."],
+  ["Nota diplomatik adalah \u2026", ["Komunikasi resmi tertulis antar pemerintah/perwakilan diplomatik", "Catatan pribadi diplomat", "Berita media", "Dokumen rahasia militer", "Surat undangan resepsi"], 0, "Nota diplomatik komunikasi resmi."],
+  ["Diplomasi adalah \u2026", ["Seni dan praktik mengelola hubungan antarnegara melalui perundingan dan perwakilan", "Perang terbuka", "Propaganda semata", "Perdagangan bebas", "Bantuan kemanusiaan saja"], 0, "Diplomasi mengelola hubungan antarnegara."],
+  ["Negosiasi dalam diplomasi bertujuan \u2026", ["Mencapai kesepakatan yang dapat diterima pihak-pihak yang berunding", "Mengalahkan lawan sepenuhnya", "Menunda semua keputusan", "Menghindari komunikasi", "Memaksakan kehendak sepihak"], 0, "Negosiasi mencari kesepakatan bersama."],
+  ["BATNA dalam negosiasi adalah \u2026", ["Alternatif terbaik bila kesepakatan tidak tercapai", "Tawaran pertama", "Batas waktu negosiasi", "Dokumen perjanjian", "Juru bicara delegasi"], 0, "Best Alternative to a Negotiated Agreement."],
+  ["Negosiasi win-win berorientasi pada \u2026", ["Kepentingan bersama sehingga kedua pihak memperoleh manfaat", "Kemenangan satu pihak", "Kekalahan kedua pihak", "Penundaan kesepakatan", "Penggunaan tekanan militer"], 0, "Win-win solution berbasis kepentingan."],
+  ["Persiapan negosiasi yang baik mencakup \u2026", ["Memahami kepentingan sendiri dan lawan, data pendukung, serta batas mandat", "Berangkat tanpa bahan", "Menghafal pidato saja", "Menentukan hasil sepihak", "Mengabaikan budaya lawan"], 0, "Persiapan negosiasi berbasis kepentingan dan mandat."],
+  ["Mandat negosiasi adalah \u2026", ["Batas kewenangan delegasi dalam berunding yang ditetapkan pemerintah", "Hasil akhir negosiasi", "Jadwal pertemuan", "Daftar peserta", "Dokumen rahasia lawan"], 0, "Mandat membatasi kewenangan delegasi."],
+  ["Advokasi kebijakan luar negeri bertujuan \u2026", ["Memengaruhi dan meyakinkan pihak lain agar mendukung posisi/kepentingan Indonesia", "Menyerang negara lain", "Menyembunyikan posisi Indonesia", "Menghindari forum internasional", "Menghapus perjanjian"], 0, "Advokasi memperjuangkan posisi Indonesia."],
+  ["Diplomasi publik adalah \u2026", ["Upaya memengaruhi publik asing untuk memahami dan mendukung kebijakan negara", "Pidato di dalam negeri saja", "Kampanye pemilihan umum", "Iklan produk komersial", "Propaganda perang"], 0, "Public diplomacy menyasar publik asing."],
+  ["Soft power adalah kemampuan negara untuk \u2026", ["Memengaruhi pihak lain melalui daya tarik budaya, nilai, dan kebijakan", "Memaksa dengan kekuatan militer", "Membeli dukungan dengan uang saja", "Mengancam sanksi ekonomi", "Menutup perbatasan"], 0, "Soft power daya tarik, bukan paksaan."],
+  ["Hard power merujuk pada penggunaan \u2026", ["Kekuatan militer dan tekanan ekonomi untuk memengaruhi negara lain", "Budaya dan pendidikan", "Diplomasi publik", "Bantuan kemanusiaan", "Pertukaran pelajar"], 0, "Hard power bersifat memaksa."],
+  ["Perumusan kebijakan luar negeri harus mempertimbangkan \u2026", ["Kepentingan nasional, konstitusi, dan perkembangan lingkungan strategis", "Keinginan satu kelompok saja", "Tren media sosial semata", "Kepentingan negara lain di atas segalanya", "Tanpa data dan analisis"], 0, "Kebijakan luar negeri berbasis kepentingan nasional."],
+  ["Kepentingan nasional Indonesia antara lain \u2026", ["Kedaulatan, keamanan, kesejahteraan rakyat, dan peran aktif perdamaian dunia", "Menguasai negara tetangga", "Menutup diri dari dunia", "Mengabaikan WNI di luar negeri", "Menghentikan perdagangan"], 0, "Kepentingan nasional: kedaulatan, keamanan, kesejahteraan."],
+  ["ASEAN didirikan pada tahun \u2026", ["1967 di Bangkok", "1945 di San Francisco", "1955 di Bandung", "1999 di Jakarta", "2008 di Singapura"], 0, "ASEAN berdiri 8 Agustus 1967."],
+  ["Deklarasi Bangkok 1967 adalah dokumen pendirian \u2026", ["ASEAN", "PBB", "APEC", "G20", "OKI"], 0, "Deklarasi Bangkok mendirikan ASEAN."],
+  ["Piagam ASEAN (ASEAN Charter) mulai berlaku pada \u2026", ["2008", "1967", "1976", "1992", "2015"], 0, "Piagam ASEAN berlaku 15 Desember 2008."],
+  ["Prinsip utama ASEAN antara lain \u2026", ["Non-intervensi, konsensus, dan penghormatan kedaulatan", "Intervensi militer bersama", "Keputusan mayoritas mutlak", "Satu mata uang sejak awal", "Pemerintahan bersama"], 0, "ASEAN Way: konsensus dan non-intervensi."],
+  ["Konferensi Asia-Afrika 1955 di Bandung menghasilkan \u2026", ["Dasasila Bandung", "Piagam ASEAN", "Deklarasi Bangkok", "Protokol Kyoto", "Perjanjian Paris"], 0, "Dasasila Bandung 1955."],
+  ["Gerakan Non-Blok didirikan untuk \u2026", ["Menghimpun negara yang tidak berpihak pada blok kekuatan besar Perang Dingin", "Membentuk aliansi militer", "Mengatur perdagangan dunia", "Mengelola bantuan kemanusiaan", "Menjadi pengadilan internasional"], 0, "GNB tidak berpihak pada blok."],
+  ["PBB didirikan pada tahun \u2026", ["1945", "1919", "1967", "1955", "2000"], 0, "PBB berdiri 1945."],
+  ["Dewan Keamanan PBB memiliki anggota tetap sebanyak \u2026", ["5 negara", "10 negara", "15 negara", "3 negara", "7 negara"], 0, "P5 anggota tetap DK PBB."],
+  ["Hak veto di Dewan Keamanan PBB dimiliki oleh \u2026", ["Lima anggota tetap", "Semua anggota PBB", "Sekretaris Jenderal", "Majelis Umum", "Mahkamah Internasional"], 0, "Veto milik P5."],
+  ["Majelis Umum PBB adalah organ yang \u2026", ["Beranggotakan seluruh negara anggota PBB", "Hanya anggota tetap DK", "Mengadili perkara negara", "Mengatur keuangan dunia", "Memimpin operasi militer"], 0, "Majelis Umum semua anggota PBB."],
+  ["Mahkamah Internasional (ICJ) berkedudukan di \u2026", ["Den Haag, Belanda", "New York, AS", "Jenewa, Swiss", "Wina, Austria", "Paris, Prancis"], 0, "ICJ di Den Haag."],
+  ["Multilateralisme berarti \u2026", ["Kerja sama banyak negara melalui forum dan aturan bersama", "Hubungan dua negara saja", "Tindakan sepihak satu negara", "Penolakan kerja sama", "Aliansi militer tertutup"], 0, "Multilateral banyak pihak."],
+  ["Bilateralisme berarti hubungan \u2026", ["Antara dua negara", "Banyak negara sekaligus", "Negara dengan perusahaan", "Antar daerah dalam negeri", "Tanpa negara"], 0, "Bilateral dua negara."],
+  ["Diplomasi ekonomi bertujuan \u2026", ["Memperjuangkan kepentingan ekonomi Indonesia seperti perdagangan, investasi, dan pariwisata", "Menghentikan ekspor", "Menutup pasar dalam negeri", "Mengabaikan pelaku usaha", "Mengatur harga domestik saja"], 0, "Diplomasi ekonomi untuk perdagangan dan investasi."],
+  ["Diplomasi perlindungan WNI bertujuan \u2026", ["Melindungi warga negara Indonesia di luar negeri yang menghadapi masalah", "Melarang WNI bepergian", "Mengawasi semua WNI", "Menarik semua WNI pulang", "Mengatur paspor negara lain"], 0, "Perlindungan WNI di luar negeri."],
+  ["Pekerja migran Indonesia di luar negeri dilindungi melalui \u2026", ["Pelayanan dan perlindungan Perwakilan RI serta kerja sama dengan negara penempatan", "Pembiaran", "Penarikan paksa semua pekerja", "Larangan bekerja di luar negeri", "Tanpa pendataan"], 0, "Perlindungan PMI oleh Perwakilan RI."],
+  ["Isu perbatasan negara diselesaikan melalui \u2026", ["Perundingan diplomatik dan hukum internasional", "Kekerasan sepihak", "Pengabaian", "Propaganda media", "Penutupan hubungan selamanya"], 0, "Sengketa perbatasan via diplomasi dan hukum."],
+  ["UNCLOS 1982 mengatur tentang \u2026", ["Hukum laut internasional", "Hubungan diplomatik", "Perdagangan jasa", "Hak asasi manusia", "Lingkungan udara"], 0, "UNCLOS hukum laut."],
+  ["Zona Ekonomi Eksklusif (ZEE) membentang sejauh \u2026", ["200 mil laut dari garis pangkal", "12 mil laut", "24 mil laut", "350 mil laut", "100 mil laut"], 0, "ZEE 200 mil laut."],
+  ["Laut teritorial suatu negara membentang sejauh \u2026", ["12 mil laut dari garis pangkal", "200 mil laut", "24 mil laut", "50 mil laut", "6 mil laut"], 0, "Laut teritorial 12 mil laut."]
+];
+var DIPLOMAT_KHUSUS = [
+  ["Manajemen kinerja Kementerian Luar Negeri dan Perwakilan RI bertujuan \u2026", ["Memastikan program dan kegiatan mencapai sasaran strategis yang terukur", "Menambah jumlah pegawai", "Mengatur jadwal libur", "Memilih gedung kantor", "Menentukan warna seragam"], 0, "Kinerja berbasis sasaran strategis."],
+  ["Indikator kinerja utama (IKU) digunakan untuk \u2026", ["Mengukur keberhasilan pencapaian sasaran organisasi", "Menghitung gaji", "Menentukan mutasi", "Mengatur anggaran belanja pegawai saja", "Menilai penampilan pegawai"], 0, "IKU mengukur keberhasilan sasaran."],
+  ["Penanganan kerja sama multilateral mencakup forum seperti \u2026", ["PBB dan organisasi internasional lainnya", "Hubungan dua negara saja", "Pemerintah daerah", "Perusahaan swasta", "Organisasi kemasyarakatan lokal"], 0, "Multilateral melalui PBB dan OI."],
+  ["Indonesia menjadi anggota tidak tetap Dewan Keamanan PBB periode \u2026", ["2019\u20132020", "2010\u20132011", "2000\u20132001", "2024\u20132025", "1990\u20131991"], 0, "Indonesia DK PBB 2019-2020."],
+  ["Kerja sama regional ASEAN mencakup tiga pilar Komunitas ASEAN, yaitu \u2026", ["Politik-Keamanan, Ekonomi, dan Sosial-Budaya", "Militer, Moneter, dan Pendidikan", "Perdagangan, Pariwisata, dan Olahraga", "Hukum, Kesehatan, dan Transportasi", "Energi, Pangan, dan Air"], 0, "Tiga pilar Komunitas ASEAN."],
+  ["Masyarakat Ekonomi ASEAN (MEA) bertujuan \u2026", ["Mengintegrasikan ekonomi ASEAN menjadi pasar dan basis produksi tunggal", "Membentuk mata uang tunggal segera", "Menghapus kedaulatan negara anggota", "Menyatukan pemerintahan ASEAN", "Menutup perdagangan luar ASEAN"], 0, "MEA integrasi ekonomi ASEAN."],
+  ["Sekretariat ASEAN berkedudukan di \u2026", ["Jakarta, Indonesia", "Bangkok, Thailand", "Kuala Lumpur, Malaysia", "Singapura", "Manila, Filipina"], 0, "Sekretariat ASEAN di Jakarta."],
+  ["Diseminasi informasi kebijakan politik luar negeri bertujuan \u2026", ["Menyebarluaskan pemahaman kebijakan luar negeri kepada publik dan pemangku kepentingan", "Menyembunyikan kebijakan", "Mengumumkan rahasia negara", "Mengganti kebijakan", "Menutup akses informasi publik"], 0, "Diseminasi menyebarluaskan informasi kebijakan."],
+  ["Perlindungan WNI dan badan hukum Indonesia di luar negeri adalah tugas \u2026", ["Perwakilan RI sesuai peraturan perundang-undangan", "Perusahaan swasta", "Media massa", "Organisasi kemasyarakatan", "Pemerintah negara setempat saja"], 0, "Tugas Perwakilan RI melindungi WNI."],
+  ["WNI yang menghadapi masalah hukum di luar negeri berhak memperoleh \u2026", ["Pendampingan dan bantuan kekonsuleran dari Perwakilan RI", "Kekebalan diplomatik", "Paspor negara setempat", "Pembebasan otomatis dari hukum setempat", "Kewarganegaraan ganda"], 0, "Bantuan kekonsuleran bagi WNI bermasalah."],
+  ["Pelayanan kekonsuleran meliputi antara lain \u2026", ["Penerbitan paspor, visa, legalisasi dokumen, dan bantuan WNI", "Penetapan kebijakan moneter", "Pengadilan perkara pidana", "Pengaturan lalu lintas", "Pemungutan pajak negara setempat"], 0, "Layanan konsuler: paspor, visa, legalisasi."],
+  ["Visa adalah \u2026", ["Izin masuk yang diberikan negara tujuan kepada warga negara asing", "Paspor internasional", "KTP luar negeri", "Tiket pesawat", "Asuransi perjalanan"], 0, "Visa izin masuk negara tujuan."],
+  ["Paspor Republik Indonesia diterbitkan oleh \u2026", ["Kementerian Imigrasi dan Pemasyarakatan melalui kantor imigrasi dan Perwakilan RI", "Kementerian Luar Negeri di dalam negeri", "Kepolisian", "Pemerintah daerah", "Bank Indonesia"], 0, "Paspor diterbitkan imigrasi/Perwakilan RI."],
+  ["Legalisasi dokumen di Perwakilan RI bertujuan \u2026", ["Mengesahkan tanda tangan/stempel dokumen agar diakui untuk penggunaan tertentu", "Mengubah isi dokumen", "Menerjemahkan dokumen", "Menghapus dokumen", "Menentukan putusan pengadilan"], 0, "Legalisasi mengesahkan dokumen."],
+  ["Apostille adalah \u2026", ["Pengesahan dokumen publik untuk digunakan di negara peserta Konvensi Apostille tanpa legalisasi berantai", "Visa khusus diplomat", "Paspor dinas", "Surat kepercayaan", "Nota diplomatik"], 0, "Apostille menyederhanakan legalisasi dokumen."],
+  ["Pelayanan keprotokolan mengatur \u2026", ["Tata cara resmi penerimaan tamu negara, upacara, dan precedence pejabat", "Menu jamuan makan", "Jadwal penerbangan", "Pengaturan ruangan kantor", "Seragam pegawai"], 0, "Protokol mengatur tata cara resmi kenegaraan."],
+  ["Precedence dalam keprotokolan adalah \u2026", ["Urutan kehormatan/tata tempat pejabat dalam acara resmi", "Jadwal acara", "Daftar tamu undangan", "Susunan menu", "Urutan pidato media"], 0, "Precedence urutan kehormatan."],
+  ["Kunjungan kenegaraan (state visit) adalah kunjungan \u2026", ["Kepala negara ke negara lain dengan upacara resmi tertinggi", "Wisatawan asing", "Pejabat daerah", "Delegasi perusahaan", "Mahasiswa pertukaran"], 0, "State visit kunjungan kepala negara."],
+  ["Pengelolaan media dalam diplomasi bertujuan \u2026", ["Menyampaikan posisi Indonesia secara akurat dan membangun citra positif", "Mengendalikan media asing", "Menyembunyikan semua informasi", "Menyerang wartawan", "Menghapus berita negatif"], 0, "Media handling menyampaikan posisi resmi."],
+  ["Juru bicara Kementerian Luar Negeri bertugas \u2026", ["Menyampaikan pernyataan resmi Kemlu kepada publik dan media", "Menentukan kebijakan sendiri", "Mengatur anggaran", "Memimpin perwakilan", "Mengadili perkara"], 0, "Jubir menyampaikan pernyataan resmi."],
+  ["Penguasaan substansi kawasan/negara akreditasi penting agar diplomat \u2026", ["Memahami politik, ekonomi, dan budaya negara setempat untuk memperjuangkan kepentingan Indonesia", "Menghafal nama jalan", "Menguasai bahasa daerah saja", "Mengetahui harga barang", "Mengenal semua pejabat setempat secara pribadi"], 0, "Penguasaan substansi negara akreditasi."],
+  ["Laporan diplomatik dari Perwakilan RI berguna untuk \u2026", ["Bahan perumusan kebijakan luar negeri di pusat", "Hiburan pimpinan", "Arsip tanpa tindak lanjut", "Publikasi media sosial", "Pengganti kebijakan"], 0, "Laporan perwakilan bahan kebijakan."],
+  ["Fasilitas diplomatik dalam Konvensi Wina meliputi antara lain \u2026", ["Kekebalan dan keistimewaan untuk kelancaran tugas perwakilan", "Hak menguasai wilayah negara penerima", "Kebebasan melanggar hukum setempat", "Hak memungut pajak", "Kewarganegaraan negara penerima"], 0, "Fasilitas diplomatik menurut Konvensi Wina."],
+  ["Gedung perwakilan diplomatik bersifat \u2026", ["Tidak dapat diganggu gugat (inviolable) oleh aparat negara penerima tanpa izin kepala perwakilan", "Wilayah negara pengirim sepenuhnya secara hukum", "Terbuka untuk umum setiap saat", "Dapat digeledah bebas", "Milik pribadi duta besar"], 0, "Premises inviolable menurut Konvensi Wina."],
+  ["Pembuatan perjanjian internasional oleh Indonesia melalui tahapan \u2026", ["Perundingan, penandatanganan, dan pengesahan sesuai ketentuan", "Pengumuman media saja", "Keputusan satu pejabat tanpa proses", "Pemungutan suara rakyat selalu", "Tanpa naskah tertulis"], 0, "Tahapan perjanjian internasional."],
+  ["Pengesahan perjanjian internasional tertentu dilakukan dengan \u2026", ["Undang-undang atau Peraturan Presiden sesuai materi muatannya", "Keputusan kepala daerah", "Peraturan menteri selalu", "Surat edaran", "Tanpa instrumen hukum"], 0, "Ratifikasi via UU/Perpres."],
+  ["Ratifikasi adalah \u2026", ["Pengesahan perjanjian internasional oleh negara untuk mengikatkan diri", "Penandatanganan awal", "Perundingan teknis", "Pembatalan perjanjian", "Penerjemahan perjanjian"], 0, "Ratifikasi mengikat negara pada perjanjian."],
+  ["Reservasi dalam perjanjian internasional adalah \u2026", ["Pernyataan sepihak negara untuk mengecualikan/mengubah akibat hukum ketentuan tertentu baginya", "Pemesanan tempat konferensi", "Penundaan penandatanganan", "Penolakan seluruh perjanjian", "Catatan kaki naskah"], 0, "Reservasi mengecualikan ketentuan tertentu."],
+  ["Diplomasi publik Indonesia antara lain dilakukan melalui \u2026", ["Promosi budaya, pendidikan, dan citra positif Indonesia di luar negeri", "Penutupan informasi", "Propaganda perang", "Pembatasan wisatawan", "Penghapusan bahasa Indonesia"], 0, "Promosi budaya dan citra Indonesia."],
+  ["Beasiswa Darmasiswa adalah program \u2026", ["Beasiswa belajar bahasa dan budaya Indonesia bagi warga negara asing", "Beasiswa militer", "Bantuan bencana", "Pertukaran diplomat", "Pelatihan bahasa asing bagi ASN"], 0, "Darmasiswa untuk WNA belajar di Indonesia."],
+  ["Kerja sama dan bantuan luar negeri Indonesia antara lain melalui \u2026", ["Lembaga Dana Kerja Sama Pembangunan Internasional (LDKPI/Indonesian AID)", "Bank swasta", "Perusahaan tambang", "Organisasi olahraga", "Media massa"], 0, "Indonesian AID menyalurkan bantuan luar negeri."],
+  ["Bantuan kemanusiaan Indonesia ke negara lain mencerminkan \u2026", ["Peran aktif Indonesia dalam kemanusiaan dan perdamaian dunia", "Campur tangan militer", "Kewajiban membayar utang", "Promosi produk", "Tekanan politik"], 0, "Bantuan kemanusiaan peran aktif Indonesia."],
+  ["Layanan keamanan diplomatik bertujuan \u2026", ["Melindungi perwakilan, personel, dan aset Indonesia di luar negeri", "Mengawasi warga negara asing", "Menjaga perbatasan darat", "Mengatur lalu lintas", "Melindungi perusahaan swasta saja"], 0, "Keamanan perwakilan dan personel."],
+  ["Manajemen kelembagaan diplomasi mencakup \u2026", ["Pengorganisasian, SDM, dan tata kelola Kemlu serta Perwakilan RI", "Pengaturan partai politik", "Pengelolaan BUMN", "Kurikulum sekolah", "Perizinan usaha"], 0, "Kelembagaan Kemlu dan Perwakilan."],
+  ["Diplomat adalah jabatan fungsional yang dibina oleh \u2026", ["Kementerian Luar Negeri", "BKN", "LAN", "BSSN", "ANRI"], 0, "Pembina Diplomat adalah Kemlu."],
+  ["Jenjang jabatan fungsional Diplomat meliputi \u2026", ["Ahli Pertama, Ahli Muda, Ahli Madya, dan Ahli Utama", "Pemula dan Terampil saja", "Pelaksana dan Penyelia", "Pratama dan Utama saja", "Asisten dan Ahli"], 0, "Jenjang keahlian Diplomat."],
+  ["Penempatan diplomat di Perwakilan RI dilakukan secara \u2026", ["Bergilir (rotasi) antara pusat dan perwakilan sesuai kebutuhan organisasi", "Permanen seumur karier di satu negara", "Atas keinginan pribadi saja", "Tanpa penilaian kinerja", "Hanya ke negara tetangga"], 0, "Rotasi pusat-perwakilan."],
+  ["Penguasaan bahasa asing bagi diplomat penting untuk \u2026", ["Komunikasi, negosiasi, dan memahami negara akreditasi", "Gaya hidup", "Menghindari bahasa Indonesia", "Syarat media sosial", "Tidak penting sama sekali"], 0, "Bahasa asing modal diplomat."],
+  ["Etika diplomat menuntut \u2026", ["Menjaga kehormatan negara, kerahasiaan, dan tidak mencampuri urusan dalam negeri negara penerima", "Memihak partai di negara penerima", "Membocorkan rahasia negara", "Menggunakan fasilitas untuk pribadi", "Mengabaikan hukum setempat"], 0, "Etika diplomat menjaga kehormatan negara."],
+  ["Prinsip non-intervensi berarti \u2026", ["Tidak mencampuri urusan dalam negeri negara lain", "Tidak berhubungan dengan negara lain", "Menolak bantuan kemanusiaan", "Menutup perwakilan", "Mengabaikan hukum internasional"], 0, "Non-intervensi urusan dalam negeri."],
+  ["Sengketa internasional sebaiknya diselesaikan secara \u2026", ["Damai melalui perundingan, mediasi, arbitrase, atau pengadilan internasional", "Kekerasan bersenjata", "Ancaman sepihak", "Pengabaian selamanya", "Propaganda"], 0, "Penyelesaian sengketa secara damai."],
+  ["Mediasi adalah penyelesaian sengketa dengan bantuan \u2026", ["Pihak ketiga netral yang memfasilitasi kesepakatan", "Hakim yang memutus", "Tentara penjaga perdamaian", "Media massa", "Parlemen"], 0, "Mediasi difasilitasi pihak ketiga."],
+  ["Arbitrase internasional adalah \u2026", ["Penyelesaian sengketa oleh majelis arbitrase yang putusannya mengikat para pihak", "Perundingan tanpa pihak ketiga", "Keputusan sepihak", "Pemungutan suara PBB", "Bantuan kemanusiaan"], 0, "Arbitrase putusannya mengikat."],
+  ["Pasukan penjaga perdamaian PBB dari Indonesia dikenal sebagai \u2026", ["Kontingen Garuda", "Pasukan Merah Putih", "Batalyon Nusantara", "Satgas Diplomasi", "Kontingen Pancasila"], 0, "Kontingen Garuda misi perdamaian PBB."],
+  ["Diplomasi maritim Indonesia memperjuangkan antara lain \u2026", ["Kedaulatan dan hak berdaulat di laut sesuai UNCLOS serta keamanan maritim", "Penguasaan laut negara lain", "Penutupan jalur pelayaran internasional", "Larangan nelayan melaut", "Penghapusan ZEE"], 0, "Diplomasi maritim sesuai UNCLOS."],
+  ["Poros Maritim Dunia adalah gagasan untuk menjadikan Indonesia \u2026", ["Negara maritim yang kuat dan berdaulat dengan memanfaatkan potensi kelautan", "Negara tertutup dari laut", "Pusat industri darat saja", "Negara tanpa angkatan laut", "Pelabuhan bebas tanpa aturan"], 0, "Poros Maritim Dunia."],
+  ["Diplomasi digital memanfaatkan \u2026", ["Teknologi digital dan media sosial untuk komunikasi dan advokasi kebijakan luar negeri", "Penghapusan perwakilan fisik", "Propaganda tanpa etika", "Penutupan situs resmi", "Pembatasan informasi publik"], 0, "Digital diplomacy."],
+  ["Citra Indonesia di luar negeri dibangun antara lain melalui \u2026", ["Diplomasi publik, promosi budaya, dan kinerja nyata di forum internasional", "Klaim tanpa bukti", "Menutup diri", "Mengabaikan diaspora", "Menolak wisatawan"], 0, "Nation branding Indonesia."],
+  ["Diaspora Indonesia di luar negeri dapat berperan sebagai \u2026", ["Mitra promosi budaya, ekonomi, dan citra Indonesia", "Pengganti perwakilan resmi", "Pihak yang dilarang berhubungan", "Beban negara semata", "Warga negara asing sepenuhnya"], 0, "Diaspora mitra diplomasi."],
+  ["Evaluasi kinerja Perwakilan RI dilakukan untuk \u2026", ["Menilai capaian sasaran dan memperbaiki pelaksanaan tugas perwakilan", "Menghukum semua pegawai", "Menutup perwakilan", "Mengurangi layanan WNI", "Tanpa tindak lanjut"], 0, "Evaluasi kinerja perwakilan."]
+];
+var DIPLOMAT_FREE = [
+  ["Politik luar negeri Indonesia bersifat \u2026", ["Bebas dan aktif", "Netral pasif", "Berpihak blok", "Isolasionis", "Ekspansionis"], 0, "Bebas aktif."],
+  ["UU Hubungan Luar Negeri adalah \u2026", ["UU No. 37 Tahun 1999", "UU No. 24 Tahun 2000", "UU No. 20 Tahun 2023", "UU No. 14 Tahun 2008", "UU No. 17 Tahun 2023"], 0, "UU 37/1999."],
+  ["Konvensi Wina 1961 mengatur \u2026", ["Hubungan diplomatik", "Hubungan konsuler", "Hukum laut", "Perdagangan", "HAM"], 0, "Hubungan diplomatik."],
+  ["Persona non grata adalah \u2026", ["Diplomat yang ditolak negara penerima", "Dubes baru", "Tamu negara", "Pejabat protokol", "Konsul kehormatan"], 0, "Ditolak negara penerima."],
+  ["ASEAN didirikan tahun \u2026", ["1967", "1945", "1955", "1999", "2008"], 0, "ASEAN 1967."],
+  ["Sekretariat ASEAN di \u2026", ["Jakarta", "Bangkok", "Kuala Lumpur", "Singapura", "Manila"], 0, "Jakarta."],
+  ["PBB didirikan tahun \u2026", ["1945", "1919", "1967", "1955", "2000"], 0, "PBB 1945."],
+  ["Hak veto DK PBB dimiliki \u2026", ["Lima anggota tetap", "Semua anggota", "Sekjen", "Majelis Umum", "ICJ"], 0, "P5."],
+  ["Dasasila Bandung dihasilkan \u2026", ["Konferensi Asia-Afrika 1955", "Deklarasi Bangkok", "Piagam ASEAN", "Protokol Kyoto", "Perjanjian Paris"], 0, "KAA 1955."],
+  ["ZEE membentang \u2026", ["200 mil laut", "12 mil laut", "24 mil laut", "350 mil laut", "100 mil laut"], 0, "ZEE 200 mil laut."],
+  ["Laut teritorial membentang \u2026", ["12 mil laut", "200 mil laut", "24 mil laut", "50 mil laut", "6 mil laut"], 0, "12 mil laut."],
+  ["Negosiasi win-win berorientasi \u2026", ["Manfaat bersama kedua pihak", "Kemenangan sepihak", "Kekalahan bersama", "Penundaan", "Tekanan militer"], 0, "Win-win solution."],
+  ["Soft power adalah pengaruh melalui \u2026", ["Daya tarik budaya dan nilai", "Kekuatan militer", "Sanksi ekonomi", "Penutupan perbatasan", "Ancaman perang"], 0, "Daya tarik soft power."],
+  ["Perwakilan Konsuler dipimpin \u2026", ["Konsul Jenderal/Konsul", "Duta Besar", "Menlu", "Atase", "Kepala perwakilan PBB"], 0, "Konjen memimpin konsuler."],
+  ["Pelayanan kekonsuleran meliputi \u2026", ["Paspor, visa, legalisasi, bantuan WNI", "Kebijakan moneter", "Pengadilan pidana", "Lalu lintas", "Pajak setempat"], 0, "Layanan konsuler."],
+  ["Apostille adalah \u2026", ["Pengesahan dokumen publik antarnegara peserta konvensi", "Visa diplomat", "Paspor dinas", "Surat kepercayaan", "Nota diplomatik"], 0, "Apostille legalisasi dokumen."],
+  ["Ratifikasi adalah \u2026", ["Pengesahan perjanjian internasional", "Penandatanganan awal", "Perundingan teknis", "Pembatalan perjanjian", "Penerjemahan"], 0, "Ratifikasi mengikat negara."],
+  ["Diplomasi publik menyasar \u2026", ["Publik asing", "Pegawai Kemlu saja", "Pemilih dalam negeri", "Perusahaan", "Media lokal saja"], 0, "Public diplomacy."],
+  ["Kontingen Garuda adalah \u2026", ["Pasukan penjaga perdamaian PBB Indonesia", "Tim olahraga", "Delegasi dagang", "Satgas bencana dalam negeri", "Pasukan protokol"], 0, "Misi perdamaian PBB."],
+  ["Pembina jabatan Diplomat adalah \u2026", ["Kementerian Luar Negeri", "BKN", "LAN", "BSSN", "ANRI"], 0, "Kemlu pembina Diplomat."],
+  ["Prinsip non-intervensi berarti \u2026", ["Tidak mencampuri urusan dalam negeri negara lain", "Tidak berhubungan", "Menolak bantuan", "Menutup perwakilan", "Abaikan hukum internasional"], 0, "Non-intervensi."],
+  ["Mediasi dibantu \u2026", ["Pihak ketiga netral", "Hakim pemutus", "Tentara", "Media", "Parlemen"], 0, "Fasilitator netral."],
+  ["UNCLOS 1982 mengatur \u2026", ["Hukum laut", "Hubungan diplomatik", "Perdagangan jasa", "HAM", "Lingkungan udara"], 0, "Hukum laut."],
+  ["Agr\xE9ment adalah \u2026", ["Persetujuan negara penerima atas calon Dubes", "Perjanjian dagang", "Surat kepercayaan", "Nota diplomatik", "Protokol kunjungan"], 0, "Persetujuan calon Dubes."]
+];
+var PID_UMUM = [
+  ["Pranata Informasi Diplomatik adalah jabatan fungsional di lingkungan \u2026", ["Kementerian Luar Negeri bidang teknologi dan keamanan informasi", "Kementerian Keuangan", "Badan Pusat Statistik", "Arsip Nasional", "Kementerian Kesehatan"], 0, "PID di Kemlu bidang TI dan Kaminfo."],
+  ["Komunikasi data adalah \u2026", ["Pertukaran data digital antar perangkat melalui media transmisi", "Percakapan tatap muka", "Pengiriman surat kertas", "Penyiaran radio analog", "Pencetakan dokumen"], 0, "Komunikasi data antar perangkat."],
+  ["Media transmisi kabel contohnya \u2026", ["Kabel UTP dan serat optik", "Gelombang radio", "Inframerah", "Bluetooth", "Wi-Fi"], 0, "Media terpandu: UTP dan fiber."],
+  ["Media transmisi nirkabel contohnya \u2026", ["Wi-Fi, Bluetooth, dan gelombang radio", "Kabel UTP", "Serat optik", "Kabel koaksial", "Kabel telepon"], 0, "Media tidak terpandu nirkabel."],
+  ["Protokol komunikasi berfungsi \u2026", ["Mengatur format, urutan, dan aturan pertukaran data antar perangkat", "Menentukan harga perangkat", "Mengatur ruangan server", "Memilih vendor", "Menentukan jadwal kerja"], 0, "Protokol mengatur komunikasi data."],
+  ["Model TCP/IP terdiri atas lapisan \u2026", ["Aplikasi, Transport, Internet, dan Akses Jaringan", "Fisik dan aplikasi saja", "Tujuh lapisan OSI", "Dua lapisan", "Sepuluh lapisan"], 0, "TCP/IP empat lapisan."],
+  ["Alamat IP berfungsi \u2026", ["Mengidentifikasi perangkat dalam jaringan untuk pengiriman paket data", "Menentukan nama pengguna", "Mengenkripsi data", "Mengatur kata sandi", "Menentukan lokasi fisik pasti"], 0, "IP address identitas jaringan."],
+  ["Subnetting dilakukan untuk \u2026", ["Membagi jaringan menjadi subjaringan yang lebih kecil dan terkelola", "Menambah kecepatan internet", "Menghapus alamat IP", "Menghubungkan printer", "Mengenkripsi jaringan"], 0, "Subnetting membagi jaringan."],
+  ["VPN antar kantor perwakilan RI berguna untuk \u2026", ["Komunikasi data terenkripsi dan aman antara pusat dan perwakilan", "Mempercepat unduhan publik", "Menghapus kebutuhan keamanan", "Membuka akses publik", "Mengganti internet"], 0, "VPN mengamankan komunikasi pusat-perwakilan."],
+  ["Pusat data (data center) adalah fasilitas untuk \u2026", ["Menempatkan server, penyimpanan, dan perangkat jaringan secara terpusat dan andal", "Menyimpan arsip kertas", "Ruang rapat besar", "Perpustakaan", "Gudang barang"], 0, "Data center fasilitas TI terpusat."],
+  ["Tier pada pusat data menunjukkan \u2026", ["Tingkat keandalan dan redundansi infrastruktur pusat data", "Jumlah lantai gedung", "Harga sewa ruangan", "Jumlah pegawai", "Kecepatan internet"], 0, "Tier menunjukkan redundansi data center."],
+  ["Redundansi pada pusat data bertujuan \u2026", ["Layanan tetap berjalan bila satu komponen mengalami kegagalan", "Menambah biaya tanpa manfaat", "Menghapus cadangan", "Memperlambat layanan", "Mengurangi keamanan"], 0, "Redundansi menjaga ketersediaan."],
+  ["UPS pada pusat data berfungsi \u2026", ["Menyediakan daya cadangan sementara saat listrik utama padam", "Mendinginkan ruangan", "Mengamankan jaringan", "Menyimpan data", "Mengatur akses pintu"], 0, "Uninterruptible Power Supply."],
+  ["Sistem pendingin pusat data penting karena \u2026", ["Server menghasilkan panas yang dapat merusak perangkat dan menurunkan kinerja", "Pegawai memerlukan ruangan dingin", "Data menjadi lebih cepat", "Listrik menjadi gratis", "Kabel tidak panas"], 0, "Pendinginan menjaga perangkat server."],
+  ["Disaster recovery site adalah \u2026", ["Lokasi cadangan untuk memulihkan layanan TI bila pusat data utama terganggu", "Kantor cabang biasa", "Ruang arsip", "Pusat pelatihan", "Gudang perangkat rusak"], 0, "DR site untuk pemulihan layanan."],
+  ["Rekayasa perangkat lunak adalah \u2026", ["Pendekatan sistematis untuk mengembangkan perangkat lunak yang berkualitas", "Perakitan komputer", "Penjualan aplikasi", "Desain logo", "Pengelolaan jaringan"], 0, "Software engineering sistematis."],
+  ["Tahapan SDLC umumnya meliputi \u2026", ["Analisis kebutuhan, desain, implementasi, pengujian, penyebaran, pemeliharaan", "Pengadaan dan penjualan", "Pelatihan dan promosi", "Backup dan restore saja", "Desain logo dan warna"], 0, "Tahapan pengembangan perangkat lunak."],
+  ["Analisis kebutuhan perangkat lunak bertujuan \u2026", ["Memahami kebutuhan pengguna dan sistem sebelum pengembangan", "Menentukan harga jual", "Memilih bahasa pemrograman termahal", "Menghapus dokumentasi", "Menjadwalkan libur tim"], 0, "Requirements analysis."],
+  ["Kebutuhan fungsional adalah \u2026", ["Fungsi/layanan yang harus disediakan sistem", "Kecepatan dan keamanan sistem", "Warna antarmuka", "Harga perangkat keras", "Jumlah pegawai"], 0, "Functional requirements."],
+  ["Kebutuhan nonfungsional contohnya \u2026", ["Kinerja, keamanan, keandalan, dan kemudahan penggunaan sistem", "Fitur login", "Fitur pencarian", "Fitur laporan", "Fitur unggah berkas"], 0, "Nonfunctional: kinerja, keamanan, dll."],
+  ["Pengujian unit (unit testing) menguji \u2026", ["Komponen terkecil perangkat lunak secara terpisah", "Seluruh sistem oleh pengguna", "Kecepatan jaringan", "Perangkat keras server", "Dokumentasi pengguna"], 0, "Unit test komponen terkecil."],
+  ["Pengujian integrasi menguji \u2026", ["Interaksi antar modul/komponen sistem", "Satu fungsi saja", "Tampilan warna", "Harga lisensi", "Jadwal proyek"], 0, "Integration testing antar modul."],
+  ["Version control seperti Git berguna untuk \u2026", ["Mengelola perubahan kode sumber dan kolaborasi tim pengembang", "Mengenkripsi basis data", "Mengatur jaringan", "Membuat presentasi", "Menghapus kode lama tanpa jejak"], 0, "Git mengelola versi kode."],
+  ["Repository kode adalah \u2026", ["Tempat penyimpanan kode sumber beserta riwayat perubahannya", "Basis data pengguna", "Ruang server", "Folder unduhan", "Arsip kertas"], 0, "Repository menyimpan kode dan riwayat."],
+  ["Algoritma adalah \u2026", ["Urutan langkah logis dan terbatas untuk menyelesaikan masalah", "Bahasa pemrograman", "Perangkat keras komputer", "Basis data", "Jaringan komputer"], 0, "Algoritma langkah penyelesaian masalah."],
+  ["Flowchart digunakan untuk \u2026", ["Menggambarkan alur algoritma/proses secara visual dengan simbol standar", "Menghitung anggaran", "Mendesain logo", "Mengatur jaringan", "Menyimpan data"], 0, "Flowchart visualisasi alur proses."],
+  ["Pseudocode adalah \u2026", ["Penulisan algoritma dengan bahasa menyerupai kode tetapi mudah dibaca manusia", "Kode mesin", "Bahasa rahasia diplomatik", "Enkripsi pesan", "Format berkas gambar"], 0, "Pseudocode rancangan algoritma."],
+  ["Struktur data array adalah \u2026", ["Kumpulan elemen sejenis yang tersimpan berurutan dan diakses dengan indeks", "Pohon keputusan", "Antrean pesan", "Tabel basis data", "Jaringan komputer"], 0, "Array elemen berindeks."],
+  ["Struktur data stack bekerja dengan prinsip \u2026", ["LIFO: terakhir masuk, pertama keluar", "FIFO: pertama masuk, pertama keluar", "Acak", "Terurut selalu", "Tanpa urutan"], 0, "Stack LIFO."],
+  ["Struktur data queue bekerja dengan prinsip \u2026", ["FIFO: pertama masuk, pertama keluar", "LIFO", "Acak", "Terbalik selalu", "Tanpa antrean"], 0, "Queue FIFO."],
+  ["Pencarian biner (binary search) mensyaratkan data \u2026", ["Sudah terurut", "Acak", "Berupa teks saja", "Berukuran kecil", "Terenkripsi"], 0, "Binary search pada data terurut."],
+  ["Kompleksitas waktu algoritma dinyatakan dengan notasi \u2026", ["Big O", "Big Data", "SQL", "HTTP", "UML"], 0, "Notasi Big O kompleksitas."],
+  ["Arsitektur data adalah \u2026", ["Rancangan struktur, aliran, dan pengelolaan data organisasi", "Desain gedung kantor", "Tata letak ruangan server", "Struktur organisasi", "Jadwal backup"], 0, "Data architecture."],
+  ["Model data relasional mengorganisasikan data dalam \u2026", ["Tabel dengan baris dan kolom yang saling berelasi", "Dokumen bebas", "Pohon folder", "Graf saja", "Antrean"], 0, "Model relasional berbasis tabel."],
+  ["Basis data NoSQL cocok untuk \u2026", ["Data besar dan beragam dengan skema fleksibel", "Transaksi keuangan ketat saja", "Data kecil terstruktur", "Arsip kertas", "Dokumen cetak"], 0, "NoSQL skema fleksibel skala besar."],
+  ["Data lake adalah \u2026", ["Penyimpanan data mentah dalam jumlah besar dari berbagai sumber", "Danau buatan", "Basis data kecil", "Arsip kertas", "Folder bersama"], 0, "Data lake menyimpan data mentah."],
+  ["Master data adalah \u2026", ["Data inti organisasi seperti data pegawai, unit kerja, dan negara akreditasi yang menjadi rujukan bersama", "Data sementara", "Data terhapus", "Data publik saja", "Data pribadi pimpinan"], 0, "Master data rujukan bersama."],
+  ["Teknologi keamanan informasi contohnya \u2026", ["Firewall, antivirus, enkripsi, dan sistem deteksi intrusi", "Printer dan scanner", "Proyektor", "Telepon meja", "Mesin fotokopi"], 0, "Teknologi Kaminfo."],
+  ["IDS (Intrusion Detection System) berfungsi \u2026", ["Mendeteksi aktivitas mencurigakan/serangan pada jaringan atau sistem", "Menghapus virus", "Mengatur kata sandi", "Mencadangkan data", "Mempercepat jaringan"], 0, "IDS mendeteksi intrusi."],
+  ["IPS (Intrusion Prevention System) berfungsi \u2026", ["Mendeteksi sekaligus mencegah/memblokir serangan yang terdeteksi", "Hanya mencatat log", "Mengedit dokumen", "Mengatur email", "Menyimpan berkas"], 0, "IPS mencegah serangan."],
+  ["Konsep dasar keamanan informasi meliputi \u2026", ["Kerahasiaan, integritas, dan ketersediaan", "Kecepatan, harga, dan warna", "Jumlah, ukuran, dan berat", "Promosi, iklan, dan penjualan", "Rekrutmen, mutasi, dan promosi"], 0, "CIA triad."],
+  ["Autentikasi multifaktor menggabungkan faktor seperti \u2026", ["Sesuatu yang diketahui, dimiliki, dan melekat pada pengguna", "Nama dan alamat", "Jabatan dan ruangan", "Email dan nomor telepon kantor", "Usia dan pendidikan"], 0, "Faktor autentikasi: know, have, are."],
+  ["Biometrik sebagai faktor autentikasi contohnya \u2026", ["Sidik jari dan pengenalan wajah", "Kata sandi", "Kartu akses", "Kode OTP", "PIN"], 0, "Biometrik ciri tubuh."],
+  ["Kebijakan kata sandi yang baik mewajibkan \u2026", ["Kata sandi panjang unik dan diganti bila terindikasi bocor", "Kata sandi sama untuk semua", "Kata sandi ditulis di meja", "Tanpa kata sandi", "Kata sandi tanggal lahir"], 0, "Kebijakan kata sandi kuat."],
+  ["Enkripsi data saat transit (in transit) melindungi data \u2026", ["Selama dikirim melalui jaringan", "Saat disimpan di disk", "Saat dicetak", "Saat dihapus", "Saat diarsipkan kertas"], 0, "Encryption in transit."],
+  ["Enkripsi data saat disimpan (at rest) melindungi data \u2026", ["Yang tersimpan di media penyimpanan", "Yang sedang dikirim", "Yang dicetak", "Yang diucapkan", "Yang dihapus"], 0, "Encryption at rest."],
+  ["Sertifikat digital pada situs resmi pemerintah memastikan \u2026", ["Koneksi terenkripsi dan identitas server terverifikasi", "Isi situs selalu benar", "Situs tidak dapat diretas selamanya", "Harga layanan termurah", "Situs milik swasta"], 0, "TLS memverifikasi server dan enkripsi."],
+  ["Pembaruan keamanan perangkat lunak harus dilakukan karena \u2026", ["Menutup celah kerentanan yang dapat dieksploitasi penyerang", "Mengubah tampilan saja", "Menambah iklan", "Menghapus data", "Memperlambat sistem"], 0, "Patch menutup kerentanan."],
+  ["Cadangan data (backup) yang aman sebaiknya \u2026", ["Terenkripsi, terpisah lokasi, dan diuji pemulihannya", "Disimpan di komputer yang sama saja", "Dibagikan ke publik", "Tanpa kata sandi", "Tidak pernah diuji"], 0, "Backup aman dan teruji."],
+  ["Hak akses pengguna sistem informasi diplomatik harus diberikan berdasarkan \u2026", ["Kebutuhan tugas dan tingkat kewenangan (least privilege)", "Kedekatan pribadi", "Permintaan semua pegawai", "Tanpa persetujuan", "Selamanya tanpa tinjauan"], 0, "Least privilege."]
+];
+var PID_KHUSUS = [
+  ["Kerawanan keamanan informasi adalah \u2026", ["Kelemahan sistem/proses yang dapat dieksploitasi ancaman", "Serangan yang berhasil", "Kerugian finansial", "Kontrol keamanan", "Kebijakan organisasi"], 0, "Vulnerability kelemahan sistem."],
+  ["Ancaman keamanan informasi contohnya \u2026", ["Malware, phishing, dan akses tidak sah", "Pembaruan keamanan", "Pelatihan pegawai", "Backup data", "Audit keamanan"], 0, "Threat contoh malware/phishing."],
+  ["Phishing yang menyasar pejabat tertentu secara khusus disebut \u2026", ["Spear phishing", "Spam biasa", "DDoS", "Ransomware", "Spyware"], 0, "Spear phishing target spesifik."],
+  ["Ancaman orang dalam (insider threat) dapat berupa \u2026", ["Pegawai menyalahgunakan akses untuk membocorkan data", "Hacker asing saja", "Kerusakan listrik", "Bencana alam", "Kegagalan perangkat"], 0, "Insider menyalahgunakan akses."],
+  ["Rekayasa sosial (social engineering) memanfaatkan \u2026", ["Kelemahan psikologi manusia untuk memperoleh akses/informasi", "Celah perangkat lunak saja", "Kabel jaringan", "Kata sandi kuat", "Enkripsi"], 0, "Manipulasi manusia."],
+  ["Tata kelola TI (IT governance) memastikan \u2026", ["TI mendukung tujuan organisasi dengan risiko dan biaya terkendali", "Semua aplikasi dibeli termahal", "Pengguna tidak dilibatkan", "Data dibuka publik", "Vendor menentukan kebijakan"], 0, "IT governance selaras tujuan organisasi."],
+  ["COBIT adalah kerangka \u2026", ["Tata kelola dan manajemen TI", "Bahasa pemrograman", "Desain grafis", "Audit keuangan", "Pengadaan barang"], 0, "COBIT tata kelola TI."],
+  ["ITIL berfokus pada \u2026", ["Manajemen layanan TI", "Perakitan komputer", "Pemrograman", "Keuangan", "Kearsipan"], 0, "ITIL service management."],
+  ["Manajemen layanan TI yang baik ditandai \u2026", ["Layanan terdefinisi, terukur, dan berorientasi kebutuhan pengguna", "Tanpa standar layanan", "Pengguna tidak dapat melapor gangguan", "Tidak ada dokumentasi", "Perubahan tanpa pengendalian"], 0, "Layanan TI terukur dan berorientasi pengguna."],
+  ["Knowledge management adalah \u2026", ["Pengelolaan pengetahuan organisasi agar dapat disimpan, dibagikan, dan dimanfaatkan kembali", "Pengelolaan arsip kertas saja", "Pelatihan bahasa asing", "Pengadaan buku", "Penghapusan dokumen lama"], 0, "Manajemen pengetahuan organisasi."],
+  ["Pengetahuan eksplisit adalah pengetahuan yang \u2026", ["Terdokumentasi dalam dokumen, basis data, atau prosedur", "Hanya ada di pikiran seseorang", "Tidak dapat dibagikan", "Berupa pengalaman pribadi saja", "Rahasia mutlak"], 0, "Explicit knowledge terdokumentasi."],
+  ["Pengetahuan tacit adalah pengetahuan yang \u2026", ["Melekat pada pengalaman dan keahlian individu dan sulit didokumentasikan", "Tertulis dalam SOP", "Ada di basis data", "Diumumkan publik", "Berupa peraturan"], 0, "Tacit knowledge pengalaman individu."],
+  ["Basis pengetahuan (knowledge base) berguna untuk \u2026", ["Menyimpan solusi dan informasi agar dapat dicari dan digunakan kembali", "Menghapus dokumen", "Menyimpan kata sandi", "Mengatur jaringan", "Mencetak laporan"], 0, "Knowledge base untuk penggunaan kembali."],
+  ["Information retrieval adalah \u2026", ["Proses menemukan informasi relevan dari kumpulan data/dokumen berdasarkan kebutuhan pengguna", "Menghapus informasi lama", "Mengenkripsi dokumen", "Mencetak dokumen", "Mengirim email"], 0, "IR menemukan informasi relevan."],
+  ["Mesin pencari (search engine) bekerja dengan tahapan \u2026", ["Crawling, indexing, dan ranking hasil pencarian", "Mengetik dan mencetak", "Menghapus dan menyimpan", "Mengenkripsi dan mendekripsi", "Mengirim dan menerima email"], 0, "Crawling-indexing-ranking."],
+  ["Indeks dalam sistem temu kembali informasi berfungsi \u2026", ["Mempercepat pencarian dokumen yang mengandung kata kunci", "Mengurutkan pegawai", "Menghapus dokumen", "Mengenkripsi data", "Menentukan harga"], 0, "Index mempercepat pencarian."],
+  ["Relevansi hasil pencarian dinilai dari \u2026", ["Kesesuaian dokumen dengan kebutuhan informasi pengguna", "Jumlah halaman dokumen", "Warna tampilan", "Ukuran berkas terbesar", "Tanggal tertua"], 0, "Relevansi kesesuaian kebutuhan."],
+  ["Metadata dokumen diplomatik membantu \u2026", ["Pencarian, pengelompokan, dan pengelolaan dokumen secara sistematis", "Menghapus dokumen", "Mengubah isi dokumen", "Menyembunyikan dokumen dari pemilik", "Menambah ukuran berkas"], 0, "Metadata mendukung pengelolaan dokumen."],
+  ["Big data dalam diplomasi dapat dimanfaatkan untuk \u2026", ["Analisis tren isu global, media, dan opini publik untuk bahan kebijakan", "Menghapus data lama", "Mengganti diplomat", "Menentukan vonis", "Mengatur jadwal libur"], 0, "Big data untuk analisis isu."],
+  ["Machine learning dapat membantu pengelolaan informasi diplomatik melalui \u2026", ["Klasifikasi dokumen dan deteksi pola/isu secara otomatis", "Penghapusan arsip", "Pembuatan kebijakan tanpa manusia", "Penggantian negosiator", "Penentuan anggaran"], 0, "ML klasifikasi dan deteksi pola."],
+  ["Kecerdasan buatan generatif berisiko menghasilkan \u2026", ["Informasi yang tampak meyakinkan tetapi keliru (halusinasi) sehingga harus diverifikasi", "Selalu fakta akurat", "Dokumen resmi otomatis", "Keputusan hukum", "Data rahasia negara"], 0, "AI generatif dapat berhalusinasi."],
+  ["Penggunaan AI pada data diplomatik sensitif harus memperhatikan \u2026", ["Kerahasiaan data, keamanan, dan verifikasi hasil oleh manusia", "Kecepatan saja", "Publikasi hasil tanpa cek", "Pengunggahan data rahasia ke layanan publik", "Tanpa aturan"], 0, "AI dan data sensitif harus aman terverifikasi."],
+  ["Analisis sentimen media sosial berguna untuk \u2026", ["Memahami kecenderungan opini publik terhadap isu/kebijakan", "Menentukan kebijakan secara otomatis", "Menghapus akun pengguna", "Mengawasi semua warga", "Menentukan harga produk"], 0, "Sentiment analysis opini publik."],
+  ["Komunikasi digital resmi Kemlu harus memperhatikan \u2026", ["Keakuratan, kecepatan, keamanan, dan konsistensi pesan resmi", "Kecepatan tanpa verifikasi", "Gaya bahasa santai selalu", "Penggunaan akun pribadi pejabat", "Tanpa persetujuan"], 0, "Komunikasi digital resmi akurat aman."],
+  ["Media sosial resmi instansi dikelola untuk \u2026", ["Diseminasi informasi kebijakan dan interaksi publik secara resmi", "Kampanye pribadi pejabat", "Penjualan produk", "Penyebaran rumor", "Pengganti layanan konsuler"], 0, "Media sosial resmi diseminasi kebijakan."],
+  ["Pengelolaan media digital mencakup \u2026", ["Perencanaan konten, publikasi, pemantauan, dan evaluasi kinerja media", "Penghapusan semua konten lama", "Pembelian pengikut", "Penyebaran hoaks", "Tanpa kalender konten"], 0, "Manajemen media digital."],
+  ["Hoaks terkait kebijakan luar negeri ditangani dengan \u2026", ["Klarifikasi faktual melalui saluran resmi dan literasi digital publik", "Pengabaian selalu", "Penyebaran balasan hoaks", "Penutupan internet", "Mengancam publik"], 0, "Klarifikasi resmi menangani hoaks."],
+  ["Disinformasi adalah \u2026", ["Informasi salah yang disebarkan dengan sengaja untuk menyesatkan", "Kesalahan informasi tanpa sengaja", "Berita resmi pemerintah", "Opini pribadi", "Data statistik"], 0, "Disinformasi sengaja menyesatkan."],
+  ["Misinformasi adalah \u2026", ["Informasi salah yang disebarkan tanpa niat menyesatkan", "Propaganda terencana", "Berita resmi", "Dokumen rahasia", "Iklan komersial"], 0, "Misinformasi tanpa niat jahat."],
+  ["Verifikasi informasi digital dapat dilakukan dengan \u2026", ["Memeriksa sumber, tanggal, konteks, dan membandingkan sumber tepercaya lain", "Mempercayai judul saja", "Melihat jumlah suka", "Meneruskan ke grup", "Mengabaikan sumber"], 0, "Verifikasi sumber dan konteks."],
+  ["Situs web resmi Perwakilan RI berfungsi \u2026", ["Sumber informasi resmi layanan, kebijakan, dan pengumuman bagi publik dan WNI", "Toko daring", "Media hiburan", "Pengganti paspor", "Forum diskusi bebas"], 0, "Situs resmi perwakilan."],
+  ["Aksesibilitas konten digital pemerintah penting agar \u2026", ["Dapat diakses penyandang disabilitas dan berbagai perangkat", "Terlihat mewah", "Hanya untuk pegawai", "Sulit dibuka", "Berukuran besar"], 0, "Aksesibilitas inklusif."],
+  ["Keamanan akun media sosial resmi instansi dijaga dengan \u2026", ["Kata sandi kuat, autentikasi multifaktor, dan pembatasan pengelola", "Kata sandi bersama semua pegawai", "Tanpa verifikasi dua langkah", "Akun pribadi pengelola", "Tidak pernah diganti"], 0, "Keamanan akun resmi."],
+  ["Arsip digital komunikasi diplomatik harus dikelola sesuai \u2026", ["Kaidah kearsipan dan klasifikasi keamanan informasi", "Keinginan pengelola", "Dihapus berkala tanpa aturan", "Dibuka publik semua", "Disimpan di akun pribadi"], 0, "Arsip digital sesuai kearsipan dan klasifikasi."],
+  ["Klasifikasi keamanan informasi diplomatik bertujuan \u2026", ["Melindungi informasi sensitif negara dari akses pihak tidak berwenang", "Mengurutkan dokumen abjad", "Membuka semua dokumen", "Menghapus dokumen lama", "Menambah jumlah dokumen"], 0, "Klasifikasi melindungi informasi sensitif."],
+  ["Dokumen dengan klasifikasi rahasia hanya boleh diakses \u2026", ["Pihak berwenang yang memiliki kebutuhan dan izin akses", "Semua pegawai", "Publik", "Media", "Keluarga pegawai"], 0, "Akses dokumen rahasia terbatas."],
+  ["Pengiriman dokumen sensitif melalui email harus \u2026", ["Menggunakan saluran terenkripsi dan penerima terverifikasi sesuai prosedur", "Email pribadi bebas", "Tanpa enkripsi ke alamat umum", "Media sosial", "Tanpa persetujuan"], 0, "Dokumen sensitif via saluran aman."],
+  ["Manajemen risiko TI di Kemlu mencakup risiko \u2026", ["Kebocoran data diplomatik, gangguan layanan konsuler, dan serangan siber", "Harga tiket pesawat", "Cuaca negara akreditasi", "Jadwal libur pegawai", "Menu jamuan"], 0, "Risiko TI diplomatik."],
+  ["Rencana kelangsungan layanan TI (IT continuity) disiapkan agar \u2026", ["Layanan penting tetap berjalan saat terjadi gangguan/bencana", "Layanan berhenti total", "Data dihapus", "Pegawai libur", "Anggaran dihemat"], 0, "IT continuity menjaga layanan."],
+  ["Audit TI berkala bertujuan \u2026", ["Menilai pengendalian, keamanan, dan kepatuhan pengelolaan TI", "Menghitung aset fisik", "Memilih vendor", "Melatih pengguna", "Menghapus temuan"], 0, "Audit TI menilai pengendalian."],
+  ["Kepatuhan terhadap UU PDP dalam pengelolaan data WNI berarti \u2026", ["Data pribadi WNI dilindungi dan diproses sesuai dasar hukum serta tujuan layanan", "Data WNI dibuka publik", "Data dijual ke pihak ketiga", "Tanpa persetujuan untuk semua hal", "Data dihapus setiap hari"], 0, "Pelindungan data pribadi WNI."],
+  ["Data pribadi WNI pada layanan konsuler harus \u2026", ["Dijaga kerahasiaan dan keamanannya dari akses tidak sah", "Diumumkan di situs web", "Dibagikan ke media", "Disimpan tanpa pengamanan", "Dijual untuk promosi"], 0, "Kerahasiaan data WNI."],
+  ["Integrasi sistem informasi antar unit Kemlu dan Perwakilan bertujuan \u2026", ["Data dan layanan terhubung, tidak duplikatif, dan lebih cepat", "Menambah aplikasi tumpang tindih", "Menghapus basis data", "Membatasi layanan WNI", "Menyembunyikan data antar unit"], 0, "Integrasi sistem Kemlu-Perwakilan."],
+  ["Interoperabilitas data antarinstansi pemerintah didukung oleh \u2026", ["Standar data, metadata, dan API yang disepakati", "Format bebas masing-masing", "Tanpa dokumentasi", "Data kertas saja", "Aplikasi tertutup tanpa antarmuka"], 0, "Interoperabilitas via standar dan API."],
+  ["Satu Data Indonesia mendorong data pemerintah yang \u2026", ["Akurat, mutakhir, terpadu, dan dapat dipertanggungjawabkan", "Tersebar tanpa standar", "Rahasia semua", "Tidak dibagikan antarinstansi", "Tanpa metadata"], 0, "Satu Data Indonesia."],
+  ["SPBE di lingkungan Kemlu bertujuan \u2026", ["Tata kelola dan layanan pemerintahan berbasis elektronik yang efektif dan aman", "Menghapus layanan tatap muka WNI sepenuhnya", "Membuka data rahasia", "Mengganti diplomat dengan aplikasi", "Menutup perwakilan"], 0, "SPBE Kemlu efektif dan aman."],
+  ["Evaluasi kinerja media digital instansi dapat dilihat dari \u2026", ["Jangkauan, keterlibatan, dan dampak pemahaman publik terhadap pesan", "Jumlah pengikut saja", "Warna konten", "Frekuensi unggahan tanpa kualitas", "Harga iklan"], 0, "Evaluasi media digital."],
+  ["Etika pengelolaan informasi diplomatik menuntut \u2026", ["Kerahasiaan, integritas, dan penggunaan informasi hanya untuk tugas resmi", "Membocorkan informasi ke media", "Menggunakan data untuk pribadi", "Mengubah dokumen resmi", "Mengakses data tanpa kewenangan"], 0, "Etika informasi diplomatik."],
+  ["Peningkatan kompetensi Pranata Informasi Diplomatik dilakukan melalui \u2026", ["Pelatihan TI, keamanan informasi, dan pemahaman substansi diplomasi", "Tanpa pelatihan", "Hanya pengalaman pribadi", "Mengabaikan perkembangan teknologi", "Fokus administrasi saja"], 0, "Pengembangan kompetensi PID."],
+  ["Kolaborasi PID dengan diplomat substansi penting agar \u2026", ["Teknologi dan informasi mendukung advokasi serta pelayanan diplomatik secara efektif", "TI berjalan sendiri tanpa kebutuhan substansi", "Diplomat tidak memakai teknologi", "Data tidak dibagikan", "Layanan konsuler berhenti"], 0, "Sinergi TI dan substansi diplomasi."]
+];
+var PID_FREE = [
+  ["Pranata Informasi Diplomatik berada di lingkungan \u2026", ["Kementerian Luar Negeri", "Kementerian Keuangan", "BPS", "ANRI", "Kemenkes"], 0, "Kemlu."],
+  ["Komunikasi data adalah \u2026", ["Pertukaran data digital antar perangkat", "Percakapan tatap muka", "Surat kertas", "Radio analog", "Cetak dokumen"], 0, "Pertukaran data digital."],
+  ["VPN berguna untuk \u2026", ["Komunikasi terenkripsi aman", "Unduhan publik cepat", "Hapus keamanan", "Akses publik", "Ganti internet"], 0, "VPN aman terenkripsi."],
+  ["Pusat data adalah fasilitas \u2026", ["Server dan penyimpanan terpusat andal", "Arsip kertas", "Ruang rapat", "Perpustakaan", "Gudang barang"], 0, "Data center."],
+  ["UPS berfungsi \u2026", ["Daya cadangan sementara saat listrik padam", "Pendingin ruangan", "Keamanan jaringan", "Simpan data", "Akses pintu"], 0, "Daya cadangan."],
+  ["SDLC meliputi \u2026", ["Analisis desain implementasi pengujian pemeliharaan", "Pengadaan penjualan", "Pelatihan promosi", "Backup saja", "Desain logo"], 0, "Siklus pengembangan."],
+  ["Git berguna untuk \u2026", ["Mengelola perubahan kode sumber", "Enkripsi basis data", "Atur jaringan", "Presentasi", "Hapus kode tanpa jejak"], 0, "Version control."],
+  ["Algoritma adalah \u2026", ["Langkah logis terbatas menyelesaikan masalah", "Bahasa pemrograman", "Perangkat keras", "Basis data", "Jaringan"], 0, "Langkah penyelesaian."],
+  ["Stack bekerja prinsip \u2026", ["LIFO", "FIFO", "Acak", "Terurut", "Tanpa urutan"], 0, "Stack LIFO."],
+  ["Queue bekerja prinsip \u2026", ["FIFO", "LIFO", "Acak", "Terbalik", "Tanpa antrean"], 0, "Queue FIFO."],
+  ["Binary search mensyaratkan data \u2026", ["Terurut", "Acak", "Teks saja", "Kecil", "Terenkripsi"], 0, "Data terurut."],
+  ["IDS berfungsi \u2026", ["Mendeteksi aktivitas mencurigakan", "Hapus virus", "Atur kata sandi", "Backup data", "Percepat jaringan"], 0, "Deteksi intrusi."],
+  ["CIA triad adalah \u2026", ["Kerahasiaan integritas ketersediaan", "Kecepatan harga warna", "Jumlah ukuran berat", "Promosi iklan penjualan", "Rekrutmen mutasi promosi"], 0, "CIA."],
+  ["Enkripsi at rest melindungi data \u2026", ["Tersimpan di media penyimpanan", "Sedang dikirim", "Dicetak", "Diucapkan", "Dihapus"], 0, "Data tersimpan."],
+  ["Kerawanan adalah \u2026", ["Kelemahan yang dapat dieksploitasi", "Serangan berhasil", "Kerugian finansial", "Kontrol keamanan", "Kebijakan"], 0, "Vulnerability."],
+  ["Spear phishing menyasar \u2026", ["Pejabat tertentu secara khusus", "Semua orang acak", "Server saja", "Printer", "Jaringan kabel"], 0, "Target spesifik."],
+  ["Knowledge management adalah \u2026", ["Pengelolaan pengetahuan organisasi", "Arsip kertas saja", "Pelatihan bahasa", "Pengadaan buku", "Hapus dokumen"], 0, "Manajemen pengetahuan."],
+  ["Information retrieval adalah \u2026", ["Menemukan informasi relevan dari kumpulan dokumen", "Hapus informasi", "Enkripsi dokumen", "Cetak dokumen", "Kirim email"], 0, "Temu kembali informasi."],
+  ["AI generatif berisiko \u2026", ["Menghasilkan informasi keliru meyakinkan", "Selalu akurat", "Dokumen resmi otomatis", "Keputusan hukum", "Data rahasia"], 0, "Halusinasi AI."],
+  ["Disinformasi adalah \u2026", ["Informasi salah sengaja menyesatkan", "Kesalahan tanpa sengaja", "Berita resmi", "Opini pribadi", "Statistik"], 0, "Sengaja menyesatkan."],
+  ["Hoaks ditangani dengan \u2026", ["Klarifikasi faktual saluran resmi", "Pengabaian selalu", "Balasan hoaks", "Tutup internet", "Ancaman publik"], 0, "Klarifikasi resmi."],
+  ["Akun media sosial resmi dijaga dengan \u2026", ["Kata sandi kuat dan autentikasi multifaktor", "Kata sandi bersama", "Tanpa verifikasi", "Akun pribadi", "Tidak diganti"], 0, "Keamanan akun resmi."],
+  ["Dokumen rahasia hanya diakses \u2026", ["Pihak berwenang berizin", "Semua pegawai", "Publik", "Media", "Keluarga pegawai"], 0, "Akses terbatas."],
+  ["Satu Data Indonesia mendorong data \u2026", ["Akurat mutakhir terpadu", "Tanpa standar", "Rahasia semua", "Tidak dibagikan", "Tanpa metadata"], 0, "Data terpadu akurat."]
+];
+var SKB_BATCH7_EXAMS = {
+  "skb-pranata-komputer-gratis": { track: "skb", durationMin: 25, questions: mk6(UMUM6, PRAKOM_FREE) },
+  "skb-pranata-komputer": { track: "skb", durationMin: 90, questions: [...mk6(UMUM6, PRAKOM_UMUM), ...mk6(KHUSUS6, PRAKOM_KHUSUS)] },
+  "skb-sandiman-gratis": { track: "skb", durationMin: 25, questions: mk6(UMUM6, SANDI_FREE) },
+  "skb-sandiman": { track: "skb", durationMin: 90, questions: [...mk6(UMUM6, SANDI_UMUM), ...mk6(KHUSUS6, SANDI_KHUSUS)] },
+  "skb-forensik-digital-gratis": { track: "skb", durationMin: 25, questions: mk6(UMUM6, FORENSIK_FREE) },
+  "skb-forensik-digital": { track: "skb", durationMin: 90, questions: [...mk6(UMUM6, FORENSIK_UMUM), ...mk6(KHUSUS6, FORENSIK_KHUSUS)] },
+  "skb-manggala-informatika-gratis": { track: "skb", durationMin: 25, questions: mk6(UMUM6, MANGGALA_FREE2) },
+  "skb-manggala-informatika": { track: "skb", durationMin: 90, questions: [...mk6(UMUM6, MANGGALA_UMUM2), ...mk6(KHUSUS6, MANGGALA_KHUSUS2)] },
+  "skb-diplomat-gratis": { track: "skb", durationMin: 25, questions: mk6(UMUM6, DIPLOMAT_FREE) },
+  "skb-diplomat": { track: "skb", durationMin: 90, questions: [...mk6(UMUM6, DIPLOMAT_UMUM), ...mk6(KHUSUS6, DIPLOMAT_KHUSUS)] },
+  "skb-pranata-informasi-diplomatik-gratis": { track: "skb", durationMin: 25, questions: mk6(UMUM6, PID_FREE) },
+  "skb-pranata-informasi-diplomatik": { track: "skb", durationMin: 90, questions: [...mk6(UMUM6, PID_UMUM), ...mk6(KHUSUS6, PID_KHUSUS)] }
+};
+
+// src/questions-skb.ts
+function shuffled7(stem, items, answer) {
+  let seed = 0;
+  for (let i = 0;i < stem.length; i++)
+    seed = seed * 31 + stem.charCodeAt(i) >>> 0;
+  const order = items.map((_, i) => i);
+  for (let i = order.length - 1;i > 0; i--) {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    seed = seed >>> 0;
+    const j = (seed >>> 8) % (i + 1);
+    const tmp = order[i];
+    order[i] = order[j];
+    order[j] = tmp;
+  }
+  return {
+    items: order.map((i) => items[i]),
+    answer: order.indexOf(answer)
+  };
+}
+var mk7 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled7(stem, options, answer);
+  return { subtest, stem, options: s.items, answer: s.answer, explanation };
+});
+var UMUM7 = "Kemampuan Umum";
+var KHUSUS7 = "Kemampuan Khusus";
 var POLHUT_UMUM = [
   ["Tiga unsur yang harus ada agar api dapat menyala (segitiga api) adalah \u2026", ["Bahan bakar, oksigen, dan sumber panas", "Air, angin, dan bahan bakar", "Oksigen, karbon dioksida, dan panas", "Bahan bakar, air, dan tanah", "Panas, asap, dan bara"], 0, "Segitiga api terdiri atas bahan bakar, oksigen, dan sumber panas; memutus salah satu unsur akan memadamkan api."],
   ["Kebakaran yang membakar lapisan bahan organik di bawah permukaan tanah gambut disebut kebakaran \u2026", ["Tajuk", "Permukaan", "Bawah tanah", "Serasah", "Pohon berdiri"], 2, "Kebakaran bawah tanah membakar gambut/bahan organik di bawah permukaan dan sulit dipadamkan karena membara lama."],
@@ -11428,52 +12250,53 @@ var SKB_EXAMS = {
   "skb-polhut-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk6(UMUM6, POLHUT_FREE)
+    questions: mk7(UMUM7, POLHUT_FREE)
   },
   "skb-polhut": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk6(UMUM6, POLHUT_UMUM), ...mk6(KHUSUS6, POLHUT_KHUSUS)]
+    questions: [...mk7(UMUM7, POLHUT_UMUM), ...mk7(KHUSUS7, POLHUT_KHUSUS)]
   },
   "skb-perawat-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk6(UMUM6, PERAWAT_FREE)
+    questions: mk7(UMUM7, PERAWAT_FREE)
   },
   "skb-perawat": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk6(UMUM6, PERAWAT_UMUM), ...mk6(KHUSUS6, PERAWAT_KHUSUS)]
+    questions: [...mk7(UMUM7, PERAWAT_UMUM), ...mk7(KHUSUS7, PERAWAT_KHUSUS)]
   },
   "skb-apoteker-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk6(UMUM6, APOTEKER_FREE)
+    questions: mk7(UMUM7, APOTEKER_FREE)
   },
   "skb-apoteker": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk6(UMUM6, APOTEKER_UMUM), ...mk6(KHUSUS6, APOTEKER_KHUSUS)]
+    questions: [...mk7(UMUM7, APOTEKER_UMUM), ...mk7(KHUSUS7, APOTEKER_KHUSUS)]
   },
   "skb-dosen-gratis": {
     track: "skb",
     durationMin: 25,
-    questions: mk6(KHUSUS6, DOSEN_FREE)
+    questions: mk7(KHUSUS7, DOSEN_FREE)
   },
   "skb-dosen": {
     track: "skb",
     durationMin: 90,
-    questions: [...mk6(KHUSUS6, DOSEN_KHUSUS), ...mk6(UMUM6, DOSEN_UMUM)]
+    questions: [...mk7(KHUSUS7, DOSEN_KHUSUS), ...mk7(UMUM7, DOSEN_UMUM)]
   },
   ...SKB_BATCH2_EXAMS,
   ...SKB_BATCH3_EXAMS,
   ...SKB_BATCH4_EXAMS,
   ...SKB_BATCH5_EXAMS,
-  ...SKB_BATCH6_EXAMS
+  ...SKB_BATCH6_EXAMS,
+  ...SKB_BATCH7_EXAMS
 };
 
 // src/questions.ts
-function shuffled7(stem, items, answer) {
+function shuffled8(stem, items, answer) {
   let seed = 0;
   for (let i = 0;i < stem.length; i++)
     seed = seed * 31 + stem.charCodeAt(i) >>> 0;
@@ -11494,12 +12317,12 @@ function shuffled7(stem, items, answer) {
     order
   };
 }
-var mk7 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled7(stem, options, answer);
+var mk8 = (subtest, raws) => raws.map(([stem, options, answer, explanation]) => {
+  const s = shuffled8(stem, options, answer);
   return { subtest, stem, options: s.items, answer: s.answer, explanation };
 });
 var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanation]) => {
-  const s = shuffled7(stem, options, answer);
+  const s = shuffled8(stem, options, answer);
   return {
     subtest,
     passage,
@@ -11512,7 +12335,7 @@ var grp = (subtest, passage, raws) => raws.map(([stem, options, answer, explanat
 var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
   const weights = opts.map((o) => o[1]);
   const best = weights.indexOf(Math.max(...weights));
-  const s = shuffled7(stem, opts, best);
+  const s = shuffled8(stem, opts, best);
   return {
     subtest: "TKP",
     stem,
@@ -11522,7 +12345,7 @@ var tkp = (raws) => raws.map(([stem, opts, explanation]) => {
     explanation
   };
 });
-var TWK = mk7("TWK", [
+var TWK = mk8("TWK", [
   [
     "Bunyi sila ketiga Pancasila adalah \u2026",
     ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan", "Keadilan sosial bagi seluruh rakyat Indonesia", "Ketuhanan Yang Maha Esa"],
@@ -11662,7 +12485,7 @@ var TWK = mk7("TWK", [
     "Indonesia Raya diperdengarkan secara instrumental pada Kongres Pemuda II, 28 Oktober 1928."
   ]
 ]);
-var TIU = mk7("TIU", [
+var TIU = mk8("TIU", [
   [
     "Sinonim kata \u201Cabsah\u201D adalah \u2026",
     ["Batal", "Sah", "Ragu", "Palsu", "Lama"],
@@ -12057,7 +12880,7 @@ var TKP = tkp([
     "Anti-radikalisme dan intoleransi: jangan menyebar hasutan, ingatkan, dan laporkan melalui jalur yang ada."
   ]
 ]);
-var PU = mk7("Penalaran Umum", [
+var PU = mk8("Penalaran Umum", [
   [
     "Pola bilangan: 4, 9, 16, 25, 36, \u2026 Bilangan berikutnya adalah \u2026",
     ["42", "45", "48", "49", "64"],
@@ -12197,7 +13020,7 @@ var PU = mk7("Penalaran Umum", [
     "Pola Fibonacci: tiap bilangan jumlah dua sebelumnya. 13 + 21 = 34."
   ]
 ]);
-var KUANTITATIF = mk7("Kuantitatif", [
+var KUANTITATIF = mk8("Kuantitatif", [
   [
     "Jika 3x + 7 = 25, nilai x adalah \u2026",
     ["4", "5", "6", "7", "8"],
@@ -12491,7 +13314,7 @@ var LITERASI = [
     ]
   ])
 ];
-var TWK_EXTRA = mk7("TWK", [
+var TWK_EXTRA = mk8("TWK", [
   [
     "Piagam Jakarta dirumuskan pada tanggal \u2026",
     ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "28 Oktober 1928"],
@@ -12583,7 +13406,7 @@ var TWK_EXTRA = mk7("TWK", [
     "Pasal 36A mengatur lambang negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
   ]
 ]);
-var TIU_EXTRA = mk7("TIU", [
+var TIU_EXTRA = mk8("TIU", [
   [
     "Sinonim kata \u201Ceksklusif\u201D adalah \u2026",
     ["Umum", "Khusus", "Terbuka", "Biasa", "Murah"],
@@ -13037,7 +13860,7 @@ var TKP_EXTRA = tkp([
     "Anti-radikalisme: cegah penyebaran paham kekerasan melalui jalur resmi."
   ]
 ]);
-var PU_EXTRA = mk7("Penalaran Umum", [
+var PU_EXTRA = mk8("Penalaran Umum", [
   [
     "Pola: 3, 7, 15, 31, 63, \u2026 Berikutnya adalah \u2026",
     ["95", "111", "127", "128", "135"],
@@ -13189,7 +14012,7 @@ var PU_EXTRA = mk7("Penalaran Umum", [
     "Dadu 6 kemungkinan \xD7 koin 2 kemungkinan = 12 hasil."
   ]
 ]);
-var KUANTITATIF_EXTRA = mk7("Kuantitatif", [
+var KUANTITATIF_EXTRA = mk8("Kuantitatif", [
   [
     "Jika 2x \u2212 5 = 11, nilai x adalah \u2026",
     ["6", "7", "8", "9", "16"],
@@ -13534,7 +14357,7 @@ var EXAMS = {
       {
         track: "cpns",
         durationMin: 100,
-        questions: [...mk7("TWK", extra.twk), ...mk7("TIU", extra.tiu), ...tkp(extra.tkp)],
+        questions: [...mk8("TWK", extra.twk), ...mk8("TIU", extra.tiu), ...tkp(extra.tkp)],
         targets: { TWK: 65 / 150, TIU: 80 / 175, TKP: 166 / 225 }
       }
     ];
@@ -16235,8 +17058,363 @@ var SKB_BATCH6_BELAJAR_PAGES = [
   }
 ];
 
-// src/belajar-skb.ts
+// src/belajar-skb-batch7.ts
 var SUMBER6 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
+var LINKS6 = [
+  { label: "SSCASN \u2014 portal resmi pendaftaran CPNS", url: "https://sscasn.bkn.go.id/" },
+  { label: "Daftar formasi SSCASN", url: "https://sscasn.bkn.go.id/daftar-formasi" }
+];
+var INFO6 = (formasi) => [
+  { label: "Formasi 2026", value: formasi },
+  { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
+  { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
+  { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
+];
+var FORMASI_LINTAS2 = "Tersebar lintas instansi \u2014 rincian per instansi lihat daftar formasi SSCASN";
+var SKB_BATCH7_BELAJAR_PAGES = [
+  {
+    id: "skb-pranata-komputer",
+    track: "skb",
+    title: "SKB Pranata Komputer Ahli Pertama",
+    subtitle: "SKB \xB7 Teknis & IT \xB7 B/5457/2024 no. 404",
+    info: INFO6(FORMASI_LINTAS2),
+    intro: "Materi pokok Pranata Komputer Ahli Pertama (B/5457/2024 no. 404) meliputi enam bidang: IT Enterprise, Manajemen Layanan TI, Pengelolaan Data, Manajemen Risiko TI, Infrastruktur TI, serta Sistem Informasi dan Multimedia. Standar pendukung yang relevan antara lain Perpres 95/2018 tentang SPBE, COBIT, ITIL, ISO/IEC 20000, SQL dan normalisasi, Satu Data Indonesia, CIA dan kriptografi, OSI/TCP-IP, subnetting, serta SDLC/UML. Pembina jabatan Pranata Komputer adalah BPS. " + SUMBER6,
+    tips: [
+      "Kuasai SPBE (Perpres 95/2018), Satu Data Indonesia (Perpres 39/2019), COBIT untuk tata kelola TI, dan ITIL untuk manajemen layanan TI.",
+      "Latih SQL dasar (SELECT, WHERE, JOIN), primary/foreign key, normalisasi, dan sifat ACID transaksi.",
+      "Pahami triad CIA, manajemen risiko TI, DRP/BCP, RTO dan RPO.",
+      "Hafalkan model OSI/TCP-IP, perbedaan TCP-UDP, subnetting /24 (254 host), DNS, DHCP, router dan switch."
+    ],
+    topics: [
+      "IT Enterprise dan Arsitektur Enterprise",
+      "SPBE (Perpres 95/2018) dan Tata Kelola TI (COBIT)",
+      "Manajemen Layanan TI (ITIL, SLA, Service Desk)",
+      "Pengelolaan Data: Basis Data Relasional dan SQL",
+      "Satu Data Indonesia, Metadata, dan Interoperabilitas",
+      "Manajemen Risiko TI dan Keamanan Informasi (CIA)",
+      "Infrastruktur TI: Jaringan, Server, dan Cloud",
+      "Sistem Informasi dan Multimedia",
+      "SDLC, UML, dan Pengujian Perangkat Lunak",
+      "UU ITE dan UU Pelindungan Data Pribadi"
+    ],
+    videos: [],
+    links: LINKS6,
+    syncNote: "Tryout SKB Pranata Komputer Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 404, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "IT enterprise, SPBE, dan manajemen layanan TI",
+        body: "Arsitektur enterprise menyelaraskan proses bisnis, data, aplikasi, dan teknologi dengan tujuan organisasi. SPBE (Perpres 95/2018) mewujudkan tata kelola pemerintahan yang bersih, efektif, transparan, dan akuntabel serta pelayanan publik berkualitas. COBIT adalah kerangka tata kelola dan manajemen TI, sedangkan ITIL berfokus pada manajemen layanan TI: incident management memulihkan layanan secepat mungkin, problem management mencari akar penyebab, change management mengendalikan perubahan, service desk menjadi titik kontak tunggal pengguna, dan SLA menetapkan kesepakatan tingkat layanan.",
+        points: ["SPBE diatur Perpres 95/2018; Satu Data Perpres 39/2019.", "Incident memulihkan layanan; problem mencari akar penyebab.", "Pembina jabatan Pranata Komputer adalah BPS."],
+        sync: "Soal tryout menguji SPBE, COBIT, ITIL, SLA, dan katalog layanan.",
+        examples: [{ question: "Dalam ITIL, yang bertugas memulihkan layanan secepat mungkin setelah gangguan adalah \u2026", options: ["Incident management", "Problem management", "Change management", "Capacity management"], answerIndex: 0, explanation: "Incident management memulihkan layanan; problem management mencari akar penyebab." }]
+      },
+      {
+        heading: "Pengelolaan data dan basis data",
+        body: "Basis data relasional menyimpan data dalam tabel yang saling berhubungan melalui primary key (identitas unik baris) dan foreign key (penghubung antar tabel). Normalisasi mengurangi redundansi dan anomali data. SQL dipakai mengambil data (SELECT), menyaring baris (WHERE), dan menggabungkan tabel (JOIN); transaksi memenuhi sifat ACID dan indeks mempercepat pencarian. Satu Data Indonesia (Perpres 39/2019) mensyaratkan standar data, metadata, interoperabilitas, dan kode referensi; ETL memindahkan data ke data warehouse untuk analisis historis, dan backup mengikuti strategi 3-2-1.",
+        points: ["Primary key unik; foreign key menjaga integritas referensial.", "ACID: Atomicity, Consistency, Isolation, Durability.", "Backup 3-2-1: 3 salinan, 2 media, 1 lokasi terpisah."],
+        sync: "Soal tryout berbentuk kasus SQL, normalisasi, kualitas data, dan backup."
+      },
+      {
+        heading: "Manajemen risiko TI dan keamanan informasi",
+        body: "Keamanan informasi melindungi kerahasiaan, integritas, dan ketersediaan (triad CIA). Manajemen risiko TI mengidentifikasi, menilai (kemungkinan \xD7 dampak), dan mengendalikan risiko aset dan layanan TI. Disaster Recovery Plan memulihkan layanan TI pascabencana, Business Continuity Plan menjaga kelangsungan proses bisnis kritis, RTO adalah target waktu pemulihan, dan RPO batas toleransi kehilangan data. Kontrol meliputi firewall, antivirus, enkripsi, VPN, patch management, autentikasi dua faktor, dan prinsip least privilege; ancaman umum antara lain phishing dan ransomware.",
+        points: ["RTO target waktu pulih; RPO toleransi kehilangan data.", "Least privilege: hak akses minimum sesuai tugas.", "UU PDP No. 27/2022; UU ITE terakhir UU No. 1/2024."],
+        sync: "Soal tryout menguji CIA, DRP/BCP, ancaman siber, dan kontrol keamanan."
+      },
+      {
+        heading: "Infrastruktur TI, jaringan, dan sistem informasi",
+        body: "Model OSI terdiri atas 7 lapisan; TCP andal dan berorientasi koneksi sedangkan UDP cepat tanpa jaminan pengiriman. IPv4 32 bit dan IPv6 128 bit; subnet /24 menyediakan 254 host yang dapat dipakai. DNS menerjemahkan nama domain menjadi alamat IP, DHCP memberi konfigurasi IP otomatis, router mengarahkan paket antar jaringan, dan switch meneruskan frame berdasarkan alamat MAC. Virtualisasi menjalankan banyak mesin virtual pada satu server fisik, load balancer membagi beban antar server, dan cloud menyediakan layanan SaaS, IaaS, dan PaaS. Pengembangan sistem mengikuti SDLC dengan model waterfall atau Agile, dimodelkan dengan UML, dan diuji termasuk UAT oleh pengguna.",
+        points: ["Subnet /24 = 254 host usable.", "SaaS aplikasi siap pakai; IaaS infrastruktur virtual; PaaS platform pengembangan.", "Full HD 1920\xD71080; PNG mendukung transparansi."],
+        sync: "Soal tryout menguji jaringan, cloud, SDLC, dan multimedia."
+      }
+    ]
+  },
+  {
+    id: "skb-sandiman",
+    track: "skb",
+    title: "SKB Sandiman Ahli Pertama",
+    subtitle: "SKB \xB7 Teknis & IT \xB7 B/5457/2024 no. 423",
+    info: INFO6("260 formasi di Kejaksaan"),
+    intro: "Materi pokok Sandiman Ahli Pertama (B/5457/2024 no. 423): Kemampuan Umum meliputi konsep dasar TIK, sistem komputer, jaringan komputer, sistem informasi, dan kriptografi. Kemampuan Khusus meliputi budaya Kaminfo (keamanan informasi), penanggulangan dan pemulihan insiden, penerapan Kaminfo, serta standar dan regulasi Kaminfo. Sandiman adalah jabatan fungsional keamanan informasi dan persandian yang dibina BSSN. " + SUMBER6,
+    tips: [
+      "Bedakan kriptografi simetris (AES, satu kunci) dan asimetris (RSA, pasangan kunci publik-privat), fungsi hash satu arah (SHA-256), dan tanda tangan digital.",
+      "Kuasai tahapan penanggulangan insiden: persiapan, deteksi-analisis, containment, eradication, recovery, lessons learned.",
+      "Pahami ISO/IEC 27001 (SMKI), kontrol teknis-administratif-fisik, klasifikasi informasi, dan UU PDP.",
+      "Hafalkan ancaman umum: phishing, ransomware, DDoS, man-in-the-middle, SQL injection, dan social engineering."
+    ],
+    topics: [
+      "Umum: Konsep Dasar TIK dan Sistem Komputer",
+      "Umum: Jaringan Komputer",
+      "Umum: Sistem Informasi",
+      "Umum: Kriptografi Simetris dan Asimetris",
+      "Umum: Fungsi Hash, Tanda Tangan Digital, dan PKI",
+      "Khusus: Budaya Keamanan Informasi (Kaminfo)",
+      "Khusus: Penanggulangan dan Pemulihan Insiden",
+      "Khusus: Penerapan Kaminfo dan Kontrol Keamanan",
+      "Khusus: Standar Kaminfo (ISO/IEC 27001)",
+      "Khusus: Regulasi Kaminfo (UU ITE, UU PDP, UU KIP)"
+    ],
+    videos: [],
+    links: LINKS6,
+    syncNote: "Tryout SKB Sandiman Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 423, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Kriptografi dan persandian",
+        body: "Kriptografi mengamankan informasi melalui penyandian: enkripsi mengubah plaintext menjadi ciphertext dengan algoritma dan kunci, dekripsi mengembalikannya. Kriptografi simetris memakai satu kunci yang sama (contoh AES), asimetris memakai pasangan kunci publik dan privat (contoh RSA); kunci privat wajib dirahasiakan, kunci publik boleh disebarluaskan. Fungsi hash bersifat satu arah (SHA-256) untuk sidik jari data, tanda tangan digital menjamin keaslian pengirim dan integritas dokumen, sertifikat digital diterbitkan CA/PSrE dalam infrastruktur PKI, dan HTTPS mengamankan web melalui enkripsi TLS. Base64 hanyalah pengkodean, bukan enkripsi.",
+        points: ["Simetris satu kunci; asimetris pasangan kunci publik-privat.", "Hash bersifat satu arah; Base64 bukan enkripsi.", "Pembina Sandiman adalah BSSN."],
+        sync: "Soal tryout menguji enkripsi, hash, PKI, dan manajemen kunci.",
+        examples: [{ question: "Contoh algoritma kriptografi asimetris adalah \u2026", options: ["RSA", "AES", "DES", "Blowfish"], answerIndex: 0, explanation: "RSA memakai pasangan kunci publik dan privat." }]
+      },
+      {
+        heading: "Sistem komputer, jaringan, dan ancaman",
+        body: "Sistem komputer terdiri atas perangkat keras, perangkat lunak, dan brainware; RAM bersifat volatile dan SSD lebih cepat tanpa bagian bergerak. Malware meliputi virus, worm yang menyebar mandiri melalui jaringan, trojan yang menyamar sebagai program sah, spyware, dan keylogger. Jaringan LAN mencakup area terbatas, WAN wilayah luas, dan internet berbasis TCP/IP. Ancaman keamanan informasi antara lain phishing, ransomware, DDoS yang menyerang ketersediaan, man-in-the-middle, SQL injection, dan social engineering yang memanipulasi psikologi manusia. Risiko timbul dari kombinasi ancaman, kerentanan, dan dampak terhadap aset.",
+        points: ["Worm menyebar mandiri; trojan menyamar program sah.", "DDoS menyerang ketersediaan layanan.", "Risiko = ancaman \xD7 kerentanan \xD7 dampak."],
+        sync: "Soal tryout berbentuk kasus malware, jaringan, dan ancaman siber."
+      },
+      {
+        heading: "Budaya dan penerapan Kaminfo",
+        body: "Budaya keamanan informasi dibangun melalui sosialisasi, pelatihan kesadaran keamanan (security awareness), dan keteladanan pimpinan, didukung kebijakan keamanan informasi yang mengikat seluruh pegawai. Klasifikasi informasi mengelompokkan informasi menurut sensitivitas agar perlindungannya sesuai; informasi yang dikecualikan dari keterbukaan diatur UU 14/2008 dan ASN wajib menjaga rahasia jabatan. Kontrol keamanan bersifat teknis, administratif, dan fisik; manajemen akses menerapkan least privilege, need to know, pemisahan tugas, peninjauan hak akses berkala, clean desk dan clear screen policy, serta sanitasi media untuk data sensitif.",
+        points: ["Kontrol: teknis, administratif, fisik.", "Need to know membatasi distribusi informasi.", "Clean desk dan clear screen melindungi informasi sensitif."],
+        sync: "Soal tryout menguji budaya Kaminfo, klasifikasi, dan kontrol keamanan."
+      },
+      {
+        heading: "Penanggulangan insiden dan standar regulasi",
+        body: "Insiden keamanan informasi adalah kejadian yang mengancam kerahasiaan, integritas, atau ketersediaan informasi; langkah pertama adalah melaporkan kepada tim keamanan/CSIRT dan menjaga bukti. Tahapan penanggulangan meliputi persiapan, deteksi-analisis, containment untuk membatasi dampak, eradication untuk menghilangkan penyebab, recovery untuk memulihkan layanan, dan lessons learned. ISO/IEC 27001 adalah standar Sistem Manajemen Keamanan Informasi berbasis risiko. Regulasi terkait meliputi UU ITE, UU PDP No. 27/2022 termasuk kewajiban pemberitahuan kegagalan pelindungan data, serta keamanan SPBE. SIEM menganalisis log keamanan dan SOC memantau ancaman berkelanjutan.",
+        points: ["Containment membatasi; eradication memberantas; recovery memulihkan.", "ISO/IEC 27001 = SMKI berbasis risiko.", "Chain of custody menjaga bukti insiden."],
+        sync: "Soal tryout menguji incident response, SMKI, dan regulasi Kaminfo."
+      }
+    ]
+  },
+  {
+    id: "skb-forensik-digital",
+    track: "skb",
+    title: "SKB Pemeriksa Forensik Digital Ahli Pertama",
+    subtitle: "SKB \xB7 Teknis & IT \xB7 B/5457/2024 no. 196",
+    info: INFO6(FORMASI_LINTAS2),
+    intro: "Materi pokok Pemeriksa Forensik Digital Ahli Pertama (B/5457/2024 no. 196): Kemampuan Umum meliputi prinsip dasar forensik digital, pengumpulan bukti digital, analisis data digital, penanganan dan pelestarian bukti digital, enkripsi dan forensik, penggunaan alat forensik digital, etika forensik digital, serta hukum dan regulasi forensik digital. Kemampuan Khusus (20) meliputi pemulihan data terhapus, keamanan jaringan dan forensik, forensik sistem operasi, perangkat bergerak, cloud, analisis malware, media sosial, kriptografi, email, pengawasan digital, kepatuhan regulasi, gambar dan video, pengenalan pola dan big data, web dan log, IoT, trafik internet, blockchain dan cryptocurrency, AI dan machine learning, ancaman internal, serta simulasi dan modelling. " + SUMBER6,
+    tips: [
+      "Pegang prinsip utama: jangan mengubah bukti asli, gunakan write blocker dan salinan forensik (imaging bit-per-bit), verifikasi dengan nilai hash, jaga chain of custody.",
+      "Ingat urutan volatilitas: isi RAM dikumpulkan sebelum mematikan komputer; isolasi perangkat dari jaringan (mode pesawat/Faraday bag) mencegah remote wipe.",
+      "Kuasai artefak: registry, Event Log, Prefetch Windows, metadata/EXIF, header email, riwayat peramban, dan log sistem.",
+      "Pahami UU ITE tentang bukti elektronik, etika objektivitas dan kerahasiaan, serta validasi hasil AI oleh pemeriksa."
+    ],
+    topics: [
+      "Umum: Prinsip Dasar Forensik Digital",
+      "Umum: Pengumpulan Bukti Digital dan Chain of Custody",
+      "Umum: Analisis Data Digital dan Artefak",
+      "Umum: Penanganan dan Pelestarian Bukti Digital",
+      "Umum: Enkripsi dan Forensik",
+      "Umum: Alat Forensik Digital",
+      "Umum: Etika, Hukum, dan Regulasi Forensik Digital",
+      "Khusus: Pemulihan Data, Sistem Operasi, dan Perangkat Bergerak",
+      "Khusus: Forensik Jaringan, Cloud, Malware, dan Email",
+      "Khusus: Media Sosial, Gambar-Video, Web-Log, dan IoT",
+      "Khusus: Blockchain, AI, Big Data, dan Ancaman Internal"
+    ],
+    videos: [],
+    links: LINKS6,
+    syncNote: "Tryout SKB Pemeriksa Forensik Digital Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 196, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Prinsip, pengumpulan, dan pelestarian bukti",
+        body: "Forensik digital menerapkan ilmu dan teknik untuk mengidentifikasi, mengumpulkan, menganalisis, dan menyajikan bukti digital bagi keperluan hukum. Prinsip utamanya adalah tidak mengubah bukti asli dan setiap tindakan dapat dipertanggungjawabkan serta diulang. Write blocker mencegah penulisan pada media bukti, imaging membuat salinan bit-per-bit untuk dianalisis, nilai hash memverifikasi integritas salinan, dan chain of custody mencatat rantai penguasaan bukti. Urutan volatilitas mengharuskan data paling mudah hilang seperti isi RAM dikumpulkan terlebih dahulu; perangkat diisolasi dari jaringan dengan mode pesawat atau Faraday bag untuk mencegah remote wipe.",
+        points: ["Simpan asli, analisis salinan forensik.", "Hash memverifikasi integritas bukti.", "Data volatil (RAM) dikumpulkan lebih dulu."],
+        sync: "Soal tryout menguji write blocker, imaging, hash, dan volatilitas.",
+        examples: [{ question: "Alat yang mencegah perubahan data pada media bukti saat diakses adalah \u2026", options: ["Write blocker", "Antivirus", "Firewall", "VPN"], answerIndex: 0, explanation: "Write blocker melindungi media bukti dari penulisan." }]
+      },
+      {
+        heading: "Analisis artefak dan pemulihan data",
+        body: "Analisis data digital menemukan artefak dan pola relevan seperti riwayat peramban, log sistem, metadata berkas, dan entri registry; metadata dan EXIF menunjukkan waktu serta kadang perangkat dan lokasi. Timestamp harus ditafsirkan dengan memperhatikan zona waktu. Data terhapus umumnya masih dapat dipulihkan selama belum tertimpa, termasuk dari unallocated space dan slack space, melalui file carving berdasarkan header berkas. Timeline analysis menyusun urutan kejadian, korelasi artefak antar sumber memperkuat kesimpulan, dan bias konfirmasi dihindari dengan menguji hipotesis alternatif. Alat forensik seperti EnCase, FTK, dan Autopsy harus tervalidasi.",
+        points: ["Data terhapus dapat dipulihkan bila belum tertimpa.", "File carving berdasarkan header/signature berkas.", "Hasil harus reproducible oleh pemeriksa lain."],
+        sync: "Soal tryout berbentuk kasus artefak, metadata, dan pemulihan data."
+      },
+      {
+        heading: "Forensik jaringan, mobile, cloud, malware, dan email",
+        body: "Forensik jaringan menganalisis lalu lintas dan log, termasuk packet capture dengan Wireshark; alamat IP menunjukkan sumber koneksi, bukan identitas mutlak. Forensik sistem operasi Windows memeriksa registry, Event Log, Prefetch, dan Recycle Bin. Forensik perangkat bergerak terkendala enkripsi dan kunci layar; IMEI adalah identitas perangkat dan IMSI identitas pelanggan pada kartu SIM. Forensik cloud bergantung pada akses legal ke penyedia. Analisis malware dilakukan statis tanpa eksekusi dan dinamis di sandbox terisolasi. Forensik email memeriksa header, jalur server, dan lampiran; SPF, DKIM, dan DMARC memverifikasi keaslian pengirim.",
+        points: ["IP bukan identitas mutlak seseorang.", "Sandbox mengisolasi eksekusi malware.", "Header email memuat rute pengiriman."],
+        sync: "Soal tryout menguji network, mobile, cloud, malware, dan email forensics."
+      },
+      {
+        heading: "Media, IoT, blockchain, AI, hukum, dan etika",
+        body: "Forensik media sosial, gambar, dan video memeriksa metadata serta tanda manipulasi, termasuk deepfake hasil AI; tangkapan layar perlu diperkuat metadata dan data asli. Forensik web memeriksa riwayat, cache, cookie, dan log server; forensik IoT mengambil data kamera CCTV, smartwatch, dan sensor dengan perhatian pada ketepatan waktu rekaman. Blockchain bersifat permanen dan transparan sehingga transaksi antar alamat dompet dapat ditelusuri, dan kunci privat yang hilang berarti aset tidak dapat diakses. AI membantu menyaring data besar dan mendeteksi anomali tetapi hasilnya wajib divalidasi pemeriksa. Informasi elektronik sebagai alat bukti diatur UU ITE dengan syarat dapat diakses, ditampilkan, dijamin keutuhannya, dan dapat dipertanggungjawabkan; pemeriksa wajib objektif, menjaga kerahasiaan, dan membatasi akses pada data relevan perkara.",
+        points: ["Screenshot perlu verifikasi pendukung.", "Hasil AI wajib divalidasi pemeriksa.", "Bukti elektronik sah menurut UU ITE bila utuh dan dapat dipertanggungjawabkan."],
+        sync: "Soal tryout menguji deepfake, IoT, blockchain, AI, dan etika forensik."
+      }
+    ]
+  },
+  {
+    id: "skb-manggala-informatika",
+    track: "skb",
+    title: "SKB Manggala Informatika Ahli Pertama",
+    subtitle: "SKB \xB7 Teknis & IT \xB7 B/5457/2024 no. 145",
+    info: INFO6(FORMASI_LINTAS2),
+    intro: "Materi pokok Manggala Informatika Ahli Pertama (B/5457/2024 no. 145): Kemampuan Umum meliputi konsep dasar TIK, sistem komputer, jaringan komputer, sistem informasi, dan kriptografi. Kemampuan Khusus meliputi budaya Kaminfo, manajemen risiko, serta standar dan regulasi Kaminfo. Manggala Informatika adalah jabatan fungsional keamanan informasi yang mengelola dan mengawasi penerapan keamanan informasi di instansi. " + SUMBER6,
+    tips: [
+      "Kuasai konsep TIK: sistem operasi, virtualisasi/hypervisor, cloud SaaS, protokol HTTP/HTTPS/SSH/SMTP dan port standarnya.",
+      "Bedakan autentikasi (siapa pengguna) dan otorisasi (apa yang boleh dilakukan), SSO, IAM, dan prinsip zero trust.",
+      "Pahami manajemen risiko Kaminfo: identifikasi aset, BIA, strategi penanganan risiko, risiko sisa, register risiko, dan KRI.",
+      "Hafalkan ISO/IEC 27001/27002, siklus PDCA, NIST Cybersecurity Framework, dan UU PDP."
+    ],
+    topics: [
+      "Umum: Konsep Dasar TIK dan Sistem Komputer",
+      "Umum: Jaringan Komputer dan Protokol",
+      "Umum: Sistem Informasi dan Basis Data",
+      "Umum: Kriptografi dan Keamanan Komunikasi",
+      "Umum: Identitas, Autentikasi, dan Otorisasi",
+      "Khusus: Budaya Keamanan Informasi",
+      "Khusus: Manajemen Risiko Keamanan Informasi",
+      "Khusus: Standar Kaminfo (ISO 27001/27002, NIST CSF)",
+      "Khusus: Regulasi Kaminfo dan Pelindungan Data Pribadi",
+      "Khusus: Pengelolaan Kerentanan dan Pertahanan Berlapis"
+    ],
+    videos: [],
+    links: LINKS6,
+    syncNote: "Tryout SKB Manggala Informatika Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 145, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Konsep TIK, sistem komputer, dan jaringan",
+        body: "Sistem komputer terdiri atas perangkat keras, perangkat lunak, dan pengguna; BIOS/UEFI menginisialisasi perangkat keras dan memuat sistem operasi saat booting. Virtualisasi menjalankan beberapa sistem operasi di atas satu perangkat keras melalui hypervisor, dan komputasi awan menyediakan layanan seperti SaaS. Jaringan komputer memungkinkan berbagi data dan perangkat; HTTP untuk web (port 80), HTTPS port 443, SSH untuk akses jarak jauh terenkripsi, SMTP untuk mengirim email, NAT menerjemahkan IP privat menjadi publik, dan segmentasi jaringan membatasi penyebaran serangan.",
+        points: ["HTTPS port 443; HTTP port 80.", "IPv6 128 bit; IP privat contoh 192.168.x.x.", "Segmentasi membatasi lateral movement serangan."],
+        sync: "Soal tryout menguji sistem komputer, protokol, dan jaringan.",
+        examples: [{ question: "Port standar HTTPS adalah \u2026", options: ["443", "80", "21", "25"], answerIndex: 0, explanation: "HTTPS menggunakan port 443." }]
+      },
+      {
+        heading: "Sistem informasi, kriptografi, dan identitas",
+        body: "Sistem informasi manajemen menghasilkan informasi untuk perencanaan, pengendalian, dan pengambilan keputusan; basis data dikelola DBMS seperti MySQL dan PostgreSQL. Big data ditandai volume, kecepatan, dan ragam yang besar; AI dan machine learning mengenali pola dari data. Kriptografi simetris modern adalah AES (kunci 128/192/256 bit), DES tidak aman karena kunci 56 bit, hash SHA-256 menghasilkan 256 bit, dan MD5 rentan kolisi. Autentikasi memverifikasi identitas pengguna, otorisasi menentukan hak aksesnya; IAM dan SSO mengelola identitas dan akses, sedangkan zero trust berprinsip tidak mempercayai secara otomatis dan setiap akses diverifikasi.",
+        points: ["Autentikasi siapa; otorisasi boleh apa.", "MD5 rentan kolisi; SHA-256 output 256 bit.", "Zero trust: never trust, always verify."],
+        sync: "Soal tryout berbentuk kasus basis data, kriptografi, dan IAM."
+      },
+      {
+        heading: "Budaya Kaminfo dan manajemen risiko",
+        body: "Budaya keamanan informasi yang baik ditandai pegawai yang waspada phishing, menjaga kata sandi, dan melaporkan insiden, didukung keteladanan pimpinan, pelatihan berkala, dan simulasi phishing untuk edukasi. Manajemen risiko dimulai dengan identifikasi aset informasi, dilanjutkan penilaian dampak bisnis (BIA) untuk menentukan proses kritis. Strategi penanganan risiko meliputi menghindari, mengurangi, memindahkan (misalnya asuransi), atau menerima risiko yang dapat ditoleransi dengan persetujuan pihak berwenang; risiko sisa adalah risiko setelah kontrol diterapkan, didokumentasikan dalam register risiko dengan pemilik risiko dan indikator risiko utama (KRI).",
+        points: ["Penanganan risiko: avoid, reduce, transfer, accept.", "Risiko sisa setelah kontrol diterapkan.", "KRI memberi sinyal dini peningkatan risiko."],
+        sync: "Soal tryout menguji budaya Kaminfo dan manajemen risiko."
+      },
+      {
+        heading: "Standar dan regulasi Kaminfo",
+        body: "ISO/IEC 27001 mensyaratkan organisasi menetapkan, menerapkan, memelihara, dan terus memperbaiki Sistem Manajemen Keamanan Informasi melalui siklus PDCA, audit internal, dan tinjauan manajemen; ISO/IEC 27002 berisi panduan praktik kontrol keamanan informasi. NIST Cybersecurity Framework terdiri atas fungsi Identify, Protect, Detect, Respond, dan Recover. Regulasi pelindungan data pribadi adalah UU No. 27/2022 dan lembaga keamanan siber dan sandi adalah BSSN. Pengelolaan kerentanan meliputi pemindaian, prioritisasi dengan CVSS, penambalan, dan verifikasi; pertahanan berlapis (defense in depth) memakai beberapa kontrol yang saling melengkapi, dan backup yang baik diuji pemulihannya secara berkala.",
+        points: ["NIST CSF: Identify, Protect, Detect, Respond, Recover.", "CVSS menilai keparahan kerentanan.", "Defense in depth adalah kontrol berlapis."],
+        sync: "Soal tryout menguji ISO 27001/27002, NIST CSF, dan pengelolaan kerentanan."
+      }
+    ]
+  },
+  {
+    id: "skb-diplomat",
+    track: "skb",
+    title: "SKB Diplomat Ahli Pertama",
+    subtitle: "SKB \xB7 Diplomasi \xB7 B/5457/2024 no. 68",
+    info: INFO6("120 formasi di Kementerian Luar Negeri (dari total Kemlu 285)"),
+    intro: "Materi pokok Diplomat Ahli Pertama (B/5457/2024 no. 68, 18 butir): Kemampuan Umum meliputi perumusan kebijakan penyelenggaraan hubungan luar negeri dan politik luar negeri, advokasi kebijakan, dan negosiasi. Kemampuan Khusus (15) meliputi manajemen kinerja Kemenlu dan Perwakilan RI; penanganan dan kerja sama multilateral; penanganan dan kerja sama regional dan ASEAN; diseminasi informasi kebijakan politik luar negeri; perlindungan WNI dan badan hukum Indonesia di luar negeri; pelayanan kekonsuleran; pelayanan keprotokolan; penanganan dan pengelolaan media; penguasaan substansi dan kawasan/negara; pelayanan fasilitas diplomatik; pembuatan perjanjian internasional; diplomasi publik; kerja sama dan bantuan luar negeri; layanan keamanan diplomatik; serta manajemen kelembagaan diplomasi. " + SUMBER6,
+    tips: [
+      "Kuasai politik luar negeri bebas aktif, UU 37/1999 Hubungan Luar Negeri, UU 24/2000 Perjanjian Internasional, dan Konvensi Wina 1961/1963/1969.",
+      "Pahami ASEAN (1967, Piagam 2008, tiga pilar komunitas, Sekretariat di Jakarta), PBB dan Dewan Keamanan, serta Dasasila Bandung 1955.",
+      "Latih konsep negosiasi: BATNA, win-win, mandat delegasi, dan advokasi kebijakan serta soft power.",
+      "Hafalkan UNCLOS: laut teritorial 12 mil laut dan ZEE 200 mil laut, perlindungan WNI, kekonsuleran, keprotokolan, dan ratifikasi perjanjian."
+    ],
+    topics: [
+      "Umum: Perumusan Kebijakan Hubungan dan Politik Luar Negeri",
+      "Umum: Advokasi Kebijakan Luar Negeri",
+      "Umum: Negosiasi Diplomatik",
+      "Khusus: Manajemen Kinerja Kemenlu dan Perwakilan RI",
+      "Khusus: Kerja Sama Multilateral dan Regional ASEAN",
+      "Khusus: Diseminasi Informasi dan Diplomasi Publik",
+      "Khusus: Perlindungan WNI dan Pelayanan Kekonsuleran",
+      "Khusus: Keprotokolan dan Fasilitas Diplomatik",
+      "Khusus: Pengelolaan Media dan Substansi Kawasan",
+      "Khusus: Perjanjian Internasional",
+      "Khusus: Kerja Sama, Bantuan Luar Negeri, Keamanan, dan Kelembagaan"
+    ],
+    videos: [],
+    links: LINKS6,
+    syncNote: "Tryout SKB Diplomat Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024 no. 68, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Politik luar negeri, advokasi, dan negosiasi",
+        body: "Politik luar negeri Indonesia bersifat bebas dan aktif berdasarkan Pembukaan UUD 1945: bebas menentukan sikap dan aktif berperan dalam perdamaian dunia. Hubungan luar negeri diatur UU 37/1999 dan perjanjian internasional UU 24/2000; Presiden mengangkat duta dan konsul serta menerima duta negara lain dengan memperhatikan pertimbangan DPR. Konvensi Wina 1961 mengatur hubungan diplomatik, 1963 hubungan konsuler, dan 1969 hukum perjanjian internasional. Negosiasi bertujuan mencapai kesepakatan yang dapat diterima para pihak dengan memahami kepentingan, BATNA, dan batas mandat; advokasi kebijakan memperjuangkan posisi Indonesia, didukung soft power berupa daya tarik budaya dan nilai.",
+        points: ["Bebas aktif landasan politik luar negeri Indonesia.", "BATNA alternatif terbaik bila tanpa kesepakatan.", "Persona non grata ditolak negara penerima."],
+        sync: "Soal tryout menguji bebas aktif, Konvensi Wina, dan negosiasi.",
+        examples: [{ question: "Politik luar negeri Indonesia bersifat \u2026", options: ["Bebas dan aktif", "Netral pasif", "Berpihak pada blok", "Isolasionis"], answerIndex: 0, explanation: "Bebas menentukan sikap, aktif untuk perdamaian dunia." }]
+      },
+      {
+        heading: "Multilateral, ASEAN, dan isu global",
+        body: "Kerja sama multilateral dilakukan melalui PBB dan organisasi internasional; Dewan Keamanan PBB memiliki lima anggota tetap pemegang hak veto dan Majelis Umum beranggotakan seluruh negara anggota. ASEAN didirikan melalui Deklarasi Bangkok 1967, Piagam ASEAN berlaku 2008, Sekretariatnya di Jakarta, dan Komunitas ASEAN bertumpu pada pilar Politik-Keamanan, Ekonomi, dan Sosial-Budaya dengan prinsip non-intervensi dan konsensus. Konferensi Asia-Afrika 1955 menghasilkan Dasasila Bandung. UNCLOS 1982 mengatur hukum laut: laut teritorial 12 mil laut dan Zona Ekonomi Eksklusif 200 mil laut dari garis pangkal.",
+        points: ["ASEAN 1967; Piagam ASEAN berlaku 2008.", "Veto milik lima anggota tetap DK PBB.", "Laut teritorial 12 mil laut; ZEE 200 mil laut."],
+        sync: "Soal tryout berbentuk kasus ASEAN, PBB, dan hukum laut."
+      },
+      {
+        heading: "Perlindungan WNI, kekonsuleran, dan keprotokolan",
+        body: "Perwakilan RI melindungi WNI dan badan hukum Indonesia di luar negeri, termasuk pendampingan kekonsuleran bagi WNI yang menghadapi masalah hukum tanpa membebaskannya dari hukum setempat. Pelayanan kekonsuleran meliputi penerbitan paspor dan visa, legalisasi dokumen, dan bantuan WNI; apostille menyederhanakan pengesahan dokumen publik antarnegara peserta konvensi. Pelayanan keprotokolan mengatur tata cara resmi penerimaan tamu negara dan precedence atau urutan kehormatan pejabat. Gedung perwakilan diplomatik bersifat tidak dapat diganggu gugat menurut Konvensi Wina, dan fasilitas diplomatik diberikan untuk kelancaran tugas, bukan untuk melanggar hukum setempat.",
+        points: ["Bantuan kekonsuleran bagi WNI bermasalah hukum.", "Precedence adalah urutan kehormatan pejabat.", "Premises perwakilan bersifat inviolable."],
+        sync: "Soal tryout menguji perlindungan WNI, konsuler, dan protokol."
+      },
+      {
+        heading: "Perjanjian internasional, diplomasi publik, dan kelembagaan",
+        body: "Pembuatan perjanjian internasional melalui perundingan, penandatanganan, dan pengesahan dengan undang-undang atau Peraturan Presiden sesuai materi muatannya; ratifikasi mengikat negara pada perjanjian dan reservasi mengecualikan ketentuan tertentu. Diplomasi publik memengaruhi publik asing melalui promosi budaya, pendidikan seperti beasiswa Darmasiswa, dan citra positif Indonesia; diseminasi informasi menyebarluaskan kebijakan politik luar negeri. Kerja sama dan bantuan luar negeri antara lain melalui Indonesian AID, layanan keamanan diplomatik melindungi perwakilan dan personel, dan manajemen kelembagaan mengelola organisasi serta SDM Kemlu dan Perwakilan RI. Diplomat dibina Kementerian Luar Negeri dengan jenjang Ahli Pertama sampai Ahli Utama dan rotasi pusat-perwakilan.",
+        points: ["Ratifikasi mengikat negara pada perjanjian.", "Darmasiswa beasiswa bahasa-budaya Indonesia bagi WNA.", "Kontingen Garuda pasukan perdamaian PBB Indonesia."],
+        sync: "Soal tryout menguji perjanjian internasional, diplomasi publik, dan kelembagaan."
+      }
+    ]
+  },
+  {
+    id: "skb-pranata-informasi-diplomatik",
+    track: "skb",
+    title: "SKB Pranata Informasi Diplomatik Ahli Pertama",
+    subtitle: "SKB \xB7 Diplomasi \xB7 B/5457/2024",
+    info: INFO6("40 formasi di Kementerian Luar Negeri"),
+    intro: "Materi pokok Pranata Informasi Diplomatik Ahli Pertama (B/5457/2024) meliputi komunikasi data dan jaringan; teknologi pusat data; rekayasa perangkat lunak; algoritma pemrograman; arsitektur data; teknologi keamanan informasi; konsep dasar keamanan informasi; kerawanan dan ancaman keamanan informasi; tata kelola TI; knowledge management; information retrieval; big data, machine learning dan AI; komunikasi digital; serta pengelolaan media digital. Jabatan ini mendukung teknologi dan keamanan informasi di lingkungan Kementerian Luar Negeri. " + SUMBER6,
+    tips: [
+      "Kuasai komunikasi data dan jaringan, teknologi pusat data (tier, redundansi, UPS, disaster recovery), dan VPN pusat-perwakilan.",
+      "Pahami rekayasa perangkat lunak (SDLC, kebutuhan fungsional-nonfungsional, pengujian, Git) dan algoritma (stack LIFO, queue FIFO, binary search, Big O).",
+      "Bedakan kerawanan dan ancaman, spear phishing, social engineering, serta tata kelola TI (COBIT, ITIL).",
+      "Latih knowledge management, information retrieval, big data/AI yang terverifikasi, komunikasi digital resmi, dan penanganan hoaks/disinformasi."
+    ],
+    topics: [
+      "Komunikasi Data dan Jaringan",
+      "Teknologi Pusat Data",
+      "Rekayasa Perangkat Lunak",
+      "Algoritma Pemrograman dan Struktur Data",
+      "Arsitektur Data",
+      "Teknologi dan Konsep Dasar Keamanan Informasi",
+      "Kerawanan dan Ancaman Keamanan Informasi",
+      "Tata Kelola TI",
+      "Knowledge Management dan Information Retrieval",
+      "Big Data, Machine Learning, dan AI",
+      "Komunikasi Digital dan Pengelolaan Media Digital"
+    ],
+    videos: [],
+    links: LINKS6,
+    syncNote: "Tryout SKB Pranata Informasi Diplomatik Ahli Pertama berisi 100 soal orisinal (50 Kemampuan Umum + 50 Kemampuan Khusus) mengikuti materi pokok B/5457/2024, plus paket gratis 24 soal.",
+    sections: [
+      {
+        heading: "Komunikasi data, jaringan, dan pusat data",
+        body: "Komunikasi data adalah pertukaran data digital antar perangkat melalui media transmisi kabel seperti UTP dan serat optik maupun nirkabel seperti Wi-Fi. Protokol mengatur format dan aturan pertukaran data; model TCP/IP terdiri atas lapisan aplikasi, transport, internet, dan akses jaringan. VPN mengamankan komunikasi terenkripsi antara pusat dan Perwakilan RI. Pusat data menempatkan server dan penyimpanan secara terpusat dan andal dengan tier sebagai tingkat redundansi, UPS sebagai daya cadangan sementara, pendinginan untuk menjaga perangkat, dan disaster recovery site untuk memulihkan layanan bila pusat data utama terganggu.",
+        points: ["VPN mengamankan komunikasi pusat-perwakilan.", "Tier menunjukkan redundansi pusat data.", "UPS daya cadangan sementara."],
+        sync: "Soal tryout menguji jaringan, VPN, dan teknologi pusat data.",
+        examples: [{ question: "Fasilitas cadangan untuk memulihkan layanan TI bila pusat data utama terganggu disebut \u2026", options: ["Disaster recovery site", "Ruang arsip", "Pusat pelatihan", "Gudang perangkat"], answerIndex: 0, explanation: "DR site untuk pemulihan layanan." }]
+      },
+      {
+        heading: "Rekayasa perangkat lunak, algoritma, dan arsitektur data",
+        body: "Rekayasa perangkat lunak mengembangkan perangkat lunak secara sistematis melalui analisis kebutuhan, desain, implementasi, pengujian, penyebaran, dan pemeliharaan; kebutuhan fungsional adalah layanan yang harus disediakan sistem, kebutuhan nonfungsional meliputi kinerja, keamanan, dan keandalan. Pengujian unit menguji komponen terkecil, pengujian integrasi menguji interaksi antar modul, dan Git mengelola perubahan kode sumber. Algoritma adalah langkah logis terbatas menyelesaikan masalah; stack bekerja LIFO, queue FIFO, binary search mensyaratkan data terurut, dan kompleksitas dinyatakan notasi Big O. Arsitektur data merancang struktur dan aliran data organisasi, termasuk model relasional, NoSQL, data lake, dan master data sebagai rujukan bersama.",
+        points: ["Stack LIFO; queue FIFO.", "Binary search pada data terurut.", "Master data rujukan bersama organisasi."],
+        sync: "Soal tryout berbentuk kasus SDLC, struktur data, dan arsitektur data."
+      },
+      {
+        heading: "Keamanan informasi, kerawanan, dan tata kelola TI",
+        body: "Konsep dasar keamanan informasi adalah kerahasiaan, integritas, dan ketersediaan; teknologi pendukungnya antara lain firewall, antivirus, enkripsi, IDS yang mendeteksi intrusi, dan IPS yang sekaligus mencegah serangan. Kerawanan adalah kelemahan yang dapat dieksploitasi ancaman seperti malware, phishing, spear phishing yang menyasar pejabat tertentu, ancaman orang dalam, dan rekayasa sosial. Hak akses diberikan berdasarkan least privilege, enkripsi melindungi data saat transit dan saat disimpan, dan backup yang aman terenkripsi, terpisah lokasi, serta diuji pemulihannya. Tata kelola TI memastikan TI mendukung tujuan organisasi dengan risiko terkendali, berkerangka COBIT dan ITIL.",
+        points: ["IDS mendeteksi; IPS mendeteksi dan mencegah.", "Spear phishing menyasar target spesifik.", "COBIT tata kelola TI; ITIL manajemen layanan TI."],
+        sync: "Soal tryout menguji Kaminfo, ancaman, dan tata kelola TI."
+      },
+      {
+        heading: "Knowledge management, big data, dan media digital",
+        body: "Knowledge management mengelola pengetahuan organisasi agar disimpan, dibagikan, dan dimanfaatkan kembali; pengetahuan eksplisit terdokumentasi, pengetahuan tacit melekat pada pengalaman individu. Information retrieval menemukan informasi relevan dari kumpulan dokumen melalui crawling, indexing, dan ranking dengan penilaian relevansi terhadap kebutuhan pengguna. Big data, machine learning, dan AI membantu analisis tren isu global, klasifikasi dokumen, dan analisis sentimen, tetapi AI generatif dapat menghasilkan informasi keliru yang meyakinkan sehingga wajib diverifikasi dan data sensitif diplomatik harus dilindungi. Komunikasi digital resmi Kemlu memperhatikan keakuratan, kecepatan, keamanan, dan konsistensi; hoaks ditangani dengan klarifikasi faktual melalui saluran resmi, dibedakan disinformasi yang sengaja menyesatkan dan misinformasi tanpa niat menyesatkan.",
+        points: ["Eksplisit terdokumentasi; tacit pengalaman individu.", "Hasil AI wajib diverifikasi manusia.", "Disinformasi sengaja; misinformasi tanpa niat menyesatkan."],
+        sync: "Soal tryout menguji knowledge management, IR, AI, dan media digital."
+      }
+    ]
+  }
+];
+
+// src/belajar-skb.ts
+var SUMBER7 = "Materi pokok: Surat MenPANRB B/5457/M.SM.01.00/2024. Surat materi pokok SKB 2026 belum terbit per 8 Desember 2026 \u2014 akan dicocokkan ulang bila sudah terbit.";
 var SKB_BELAJAR_PAGES = [
   {
     id: "skb-polhut",
@@ -16249,7 +17427,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Jadwal SKB CAT", value: "30 Maret\u20136 April 2027" }
     ],
-    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER6,
+    intro: "Materi pokok Polisi Kehutanan Ahli Pertama (B/5457/2024 no. 393) terdiri atas Kemampuan Umum (pengendalian kebakaran hutan, sosialisasi, tindak pidana kehutanan, wawasan peraturan, yustisi, pelaksanaan perlindungan) dan Kemampuan Khusus (pelaksanaan, perencanaan, dan wawasan umum perlindungan dan pengamanan hutan, kawasan hutan, dan hasil hutan). " + SUMBER7,
     tips: [
       "Kuasai peraturan inti: UU 41/1999 Kehutanan, UU 18/2013 Pencegahan dan Pemberantasan Perusakan Hutan, UU 5/1990 Konservasi, PP 23/2021 Penyelenggaraan Kehutanan.",
       "Latih soal studi kasus: penindakan di tempat kejadian, dokumen angkutan hasil hutan (SKSHH), dan prosedur yustisi.",
@@ -16371,7 +17549,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Bobot nilai akhir", value: "SKD 40% + SKB 60%" },
       { label: "Catatan angka formasi", value: "Angka rincian per instansi; sumber lain menyebut headline berbeda \u2014 pakai rincian ini dengan catatan selisih sumber" }
     ],
-    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER6,
+    intro: "Materi pokok Perawat Ahli Pertama (B/5457/2024 no. 375): Kemampuan Umum meliputi praktik keperawatan berdasarkan etik, legal, dan peka budaya, area praktik keperawatan profesional, kepemimpinan dan manajemen, pendidikan dan penelitian, serta pengembangan kualitas personal dan profesional. Kemampuan Khusus meliputi asuhan keperawatan medikal bedah, maternitas, anak, jiwa, dan komunitas. Metode SKB berbeda per instansi: Kemenkes CAT 100% untuk tenaga kesehatan; Kemenimipas CAT 70% + tes kesehatan 20% (menggugurkan) + wawancara 10%; Kejaksaan CAT 50% + praktik kerja 40% + wawancara 10%. " + SUMBER7,
     tips: [
       "Kuasai proses keperawatan: pengkajian, diagnosis, perencanaan, implementasi, evaluasi.",
       "Hafalkan prinsip etik: otonomi, beneficence, nonmaleficence, keadilan, kerahasiaan, veracity, fidelity.",
@@ -16504,7 +17682,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Format SKB CAT", value: "100 soal \xB7 90 menit \xB7 benar 5 \xB7 maks 500" },
       { label: "Catatan jumlah soal", value: "Jumlah soal SKB farmasi (80 atau 100) belum terverifikasi resmi \u2014 paket ini dibangun 100 soal dan jumlahnya dapat diubah admin bila sudah terkonfirmasi" }
     ],
-    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER6,
+    intro: "Materi pokok Apoteker Ahli Pertama: Kemampuan Umum meliputi UU 17/2023 tentang Kesehatan, Kepmenkes 13/2023 tentang Standar Profesi Apoteker, Permenkes 72/2016 (standar pelayanan kefarmasian di rumah sakit), Permenkes 74/2016 (di Puskesmas), dan Kode Etik Apoteker. Kemampuan Khusus meliputi penyusunan rencana praktik kefarmasian, pengelolaan sediaan farmasi/alkes/BMHP, pelayanan farmasi klinik, pelayanan farmasi khusus, dan penerapan farmakoekonomi. PP 51/2009 tentang Pekerjaan Kefarmasian sudah dicabut PP 28/2024 dan tidak dipakai sebagai rujukan berlaku. " + SUMBER7,
     tips: [
       "Kuasai regulasi inti: UU 17/2023, PP 28/2024 (termasuk pengecualian obat keras tertentu Pasal 922), Permenkes 72/2016 dan 74/2016.",
       "Latih perhitungan farmasi: dosis mg/kgBB, konversi sirup mg/5 ml, pengenceran C1V1=C2V2, jumlah obat.",
@@ -16634,7 +17812,7 @@ var SKB_BELAJAR_PAGES = [
       { label: "Metode Kemendiktisaintek", value: "CAT 80% + wawancara daring 10% + microteaching 10% (menggugurkan, passing grade 12,5)" },
       { label: "Metode Kemenag", value: "CAT 50% + Praktik & Sikap Kerja Berwawasan Moderasi Beragama 40% + Wawancara Moderasi Beragama 10%" }
     ],
-    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER6,
+    intro: "Materi pokok Dosen Asisten Ahli (B/5457/2024 no. 76): Kemampuan Khusus adalah Etika & Tri Dharma Perguruan Tinggi (etika, pendidikan-pengajaran, penelitian, pengabdian masyarakat). Kemampuan Umum meliputi Penalaran & Pemecahan Masalah (analytical, creative, critical, strategic thinking), Dimensi Psikologi (integritas akademik, keterampilan interpersonal, motivasi berprestasi, belajar berkelanjutan, kemampuan sosial, perilaku kolaboratif), dan Bahasa Inggris (teks artikel ilmiah, argumentatif, pengumuman, berita). " + SUMBER7,
     tips: [
       "Kuasai Tri Dharma dan etika akademik: plagiarisme, integritas, konflik kepentingan, penilaian objektif.",
       "Latih penalaran: silogisme, deret, persentase, korelasi vs kausalitas, berpikir kritis-kreatif-strategis.",
@@ -16752,6 +17930,7 @@ SKB_BELAJAR_PAGES.push(...SKB_BATCH3_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH4_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH5_BELAJAR_PAGES);
 SKB_BELAJAR_PAGES.push(...SKB_BATCH6_BELAJAR_PAGES);
+SKB_BELAJAR_PAGES.push(...SKB_BATCH7_BELAJAR_PAGES);
 
 // src/belajar.ts
 var BELAJAR_AI_VIDEOS = {
@@ -19224,6 +20403,138 @@ var DEFAULT_PACKAGES = [
     isFree: 0,
     active: 1,
     sort: 78
+  },
+  {
+    slug: "skb-pranata-komputer-gratis",
+    track: "skb",
+    title: "SKB Pranata Komputer Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 404 (IT enterprise, layanan TI, data, infrastruktur) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 79
+  },
+  {
+    slug: "skb-pranata-komputer",
+    track: "skb",
+    title: "SKB Pranata Komputer Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 404 (manajemen risiko TI, jaringan, sistem informasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 80
+  },
+  {
+    slug: "skb-sandiman-gratis",
+    track: "skb",
+    title: "SKB Sandiman Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 423 (TIK, kriptografi, budaya Kaminfo) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 81
+  },
+  {
+    slug: "skb-sandiman",
+    track: "skb",
+    title: "SKB Sandiman Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 423 (penanggulangan insiden, standar dan regulasi Kaminfo), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 82
+  },
+  {
+    slug: "skb-forensik-digital-gratis",
+    track: "skb",
+    title: "SKB Pemeriksa Forensik Digital Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 196 (prinsip forensik, bukti digital, etika) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 83
+  },
+  {
+    slug: "skb-forensik-digital",
+    track: "skb",
+    title: "SKB Pemeriksa Forensik Digital Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 196 (mobile, cloud, malware, email, blockchain, AI), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 84
+  },
+  {
+    slug: "skb-manggala-informatika-gratis",
+    track: "skb",
+    title: "SKB Manggala Informatika Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 145 (TIK, kriptografi, budaya Kaminfo) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 85
+  },
+  {
+    slug: "skb-manggala-informatika",
+    track: "skb",
+    title: "SKB Manggala Informatika Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 145 (manajemen risiko, standar dan regulasi Kaminfo), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 86
+  },
+  {
+    slug: "skb-diplomat-gratis",
+    track: "skb",
+    title: "SKB Diplomat Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 68 (politik luar negeri, advokasi, negosiasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 87
+  },
+  {
+    slug: "skb-diplomat",
+    track: "skb",
+    title: "SKB Diplomat Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 68 (multilateral, ASEAN, konsuler, perjanjian internasional), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 88
+  },
+  {
+    slug: "skb-pranata-informasi-diplomatik-gratis",
+    track: "skb",
+    title: "SKB Pranata Informasi Diplomatik Gratis",
+    description: "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 (jaringan, pusat data, perangkat lunak, keamanan informasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 89
+  },
+  {
+    slug: "skb-pranata-informasi-diplomatik",
+    track: "skb",
+    title: "SKB Pranata Informasi Diplomatik Ahli Pertama",
+    description: "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 (tata kelola TI, knowledge management, big data/AI, media digital), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 90
   }
 ];
 var DEFAULT_SETTINGS = {
@@ -19539,7 +20850,13 @@ function unlocksFor(packageSlug) {
       "skb-analis-kebijakan",
       "skb-arsiparis",
       "skb-pranata-humas",
-      "skb-administrator-kesehatan"
+      "skb-administrator-kesehatan",
+      "skb-pranata-komputer",
+      "skb-sandiman",
+      "skb-forensik-digital",
+      "skb-manggala-informatika",
+      "skb-diplomat",
+      "skb-pranata-informasi-diplomatik"
     ];
   return [packageSlug];
 }
@@ -20343,7 +21660,13 @@ var Actions = {
         "skb-administrator-kesehatan": [
           "skb-administrator-kesehatan-gratis",
           "skb-administrator-kesehatan"
-        ]
+        ],
+        "skb-pranata-komputer": ["skb-pranata-komputer-gratis", "skb-pranata-komputer"],
+        "skb-sandiman": ["skb-sandiman-gratis", "skb-sandiman"],
+        "skb-forensik-digital": ["skb-forensik-digital-gratis", "skb-forensik-digital"],
+        "skb-manggala-informatika": ["skb-manggala-informatika-gratis", "skb-manggala-informatika"],
+        "skb-diplomat": ["skb-diplomat-gratis", "skb-diplomat"],
+        "skb-pranata-informasi-diplomatik": ["skb-pranata-informasi-diplomatik-gratis", "skb-pranata-informasi-diplomatik"]
       };
       const relatedFor = (pageId, track) => {
         if (track === "skb") {

@@ -22,6 +22,7 @@ Briefcase,
 Calculator,
 Check,
 CheckCircle2,
+ChevronDown,
 ChevronLeft,
 ChevronRight,
 Circle,
@@ -4237,6 +4238,64 @@ const SKB_JOBS: {
     freeSlug: "skb-administrator-kesehatan-gratis",
     fullSlug: "skb-administrator-kesehatan",
   },
+  {
+    pageId: "skb-pranata-komputer",
+    bidang: "Teknis & IT",
+    jabatan: "Pranata Komputer Ahli Pertama",
+    formasi: "Tersebar lintas instansi — rincian per instansi lihat daftar formasi SSCASN",
+    metode: "Metode SKB Kejaksaan menurut sumber sekunder: CAT 50% + praktik kerja 40% (simulasi penanganan permasalahan komputer, jaringan & pengolahan data) + wawancara 10%; tes kesehatan menggugurkan. Materi pokok B/5457/2024 no. 404: IT enterprise, manajemen layanan TI, pengelolaan data, manajemen risiko TI, infrastruktur TI, sistem informasi dan multimedia.",
+    freeSlug: "skb-pranata-komputer-gratis",
+    fullSlug: "skb-pranata-komputer",
+    note: "Metode SKB Kejaksaan bersumber sekunder — cek pengumuman resmi instansi tujuan untuk kepastiannya.",
+  },
+  {
+    pageId: "skb-sandiman",
+    bidang: "Teknis & IT",
+    jabatan: "Sandiman Ahli Pertama",
+    formasi: "260 formasi di Kejaksaan",
+    metode: "Metode SKB Kejaksaan menurut sumber sekunder yang mengutip pengumuman Kejaksaan: CAT 50% + praktik kerja 40% (simulasi penanganan insiden keamanan informasi) + wawancara 10%. Materi pokok B/5457/2024 no. 423: konsep dasar TIK, sistem komputer, jaringan komputer, sistem informasi, kriptografi, budaya Kaminfo, penanggulangan dan pemulihan insiden, penerapan serta standar dan regulasi Kaminfo.",
+    freeSlug: "skb-sandiman-gratis",
+    fullSlug: "skb-sandiman",
+    note: "Metode SKB Kejaksaan bersumber sekunder — cek pengumuman resmi Kejaksaan untuk kepastiannya.",
+  },
+  {
+    pageId: "skb-forensik-digital",
+    bidang: "Teknis & IT",
+    jabatan: "Pemeriksa Forensik Digital Ahli Pertama",
+    formasi: "Tersebar lintas instansi — rincian per instansi lihat daftar formasi SSCASN",
+    metode: "Materi pokok B/5457/2024 no. 196: prinsip dasar forensik digital, pengumpulan dan pelestarian bukti digital, analisis data, enkripsi, alat forensik, etika, hukum dan regulasi; khusus: pemulihan data, forensik jaringan, sistem operasi, perangkat bergerak, cloud, malware, media sosial, email, IoT, blockchain, dan AI.",
+    freeSlug: "skb-forensik-digital-gratis",
+    fullSlug: "skb-forensik-digital",
+  },
+  {
+    pageId: "skb-manggala-informatika",
+    bidang: "Teknis & IT",
+    jabatan: "Manggala Informatika Ahli Pertama",
+    formasi: "Tersebar lintas instansi — rincian per instansi lihat daftar formasi SSCASN",
+    metode: "Materi pokok B/5457/2024 no. 145: konsep dasar TIK, sistem komputer, jaringan komputer, sistem informasi, kriptografi, budaya Kaminfo, manajemen risiko, serta standar dan regulasi Kaminfo.",
+    freeSlug: "skb-manggala-informatika-gratis",
+    fullSlug: "skb-manggala-informatika",
+  },
+  {
+    pageId: "skb-diplomat",
+    bidang: "Diplomasi",
+    jabatan: "Diplomat Ahli Pertama",
+    formasi: "120 formasi di Kementerian Luar Negeri (dari total Kemlu 285)",
+    metode: "Metode SKB Kemlu menurut sumber sekunder yang mengutip pengumuman Kemlu: CAT substansi jabatan 50% + tes kemampuan bahasa asing 40% + tes esai & wawancara substansi 10%. Materi pokok B/5457/2024 no. 68: perumusan kebijakan hubungan luar negeri, advokasi, negosiasi, kerja sama multilateral dan ASEAN, perlindungan WNI, kekonsuleran, keprotokolan, perjanjian internasional, diplomasi publik.",
+    freeSlug: "skb-diplomat-gratis",
+    fullSlug: "skb-diplomat",
+    note: "Metode SKB Kemlu dan syarat bahasa Inggris (TOEFL PBT/ITP 550, iBT 80, CBT 214, TOEIC 690, atau IELTS 6.5) bersumber sekunder — cek pengumuman resmi Kemlu untuk kepastiannya.",
+  },
+  {
+    pageId: "skb-pranata-informasi-diplomatik",
+    bidang: "Diplomasi",
+    jabatan: "Pranata Informasi Diplomatik Ahli Pertama",
+    formasi: "40 formasi di Kementerian Luar Negeri",
+    metode: "Metode SKB Kemlu menurut sumber sekunder yang mengutip pengumuman Kemlu: CAT substansi jabatan 50% + tes kemampuan bahasa asing 40% + tes esai & wawancara substansi 10%. Materi pokok B/5457/2024: komunikasi data dan jaringan, teknologi pusat data, rekayasa perangkat lunak, algoritma pemrograman, arsitektur data, keamanan informasi, tata kelola TI, knowledge management, information retrieval, big data dan AI, komunikasi dan media digital.",
+    freeSlug: "skb-pranata-informasi-diplomatik-gratis",
+    fullSlug: "skb-pranata-informasi-diplomatik",
+    note: "Metode SKB Kemlu bersumber sekunder — cek pengumuman resmi Kemlu untuk kepastiannya.",
+  },
 ];
 
 function SkbView(props: {
@@ -4252,6 +4311,8 @@ function SkbView(props: {
   onSeeRanking: (slug: string) => void;
 }) {
   const [pageId, setPageId] = useState<string | null>(props.initialPageId);
+  const [query, setQuery] = useState("");
+  const [openBidang, setOpenBidang] = useState<Set<string>>(new Set());
   useEffect(() => {
     setPageId(props.initialPageId);
   }, [props.initialPageId]);
@@ -4264,6 +4325,27 @@ function SkbView(props: {
   const accessPrice = accessPkg?.price ?? 50000;
   const skbPages = (belajar.data?.pages ?? []).filter((pg) => pg.track === "skb");
   const page = skbPages.find((pg) => pg.id === pageId) ?? null;
+
+  const q = query.trim().toLowerCase();
+  const groups: { bidang: string; jobs: typeof SKB_JOBS }[] = [];
+  for (const job of SKB_JOBS) {
+    if (
+      q &&
+      !job.jabatan.toLowerCase().includes(q) &&
+      !job.bidang.toLowerCase().includes(q)
+    )
+      continue;
+    const g = groups.find((x) => x.bidang === job.bidang);
+    if (g) g.jobs.push(job);
+    else groups.push({ bidang: job.bidang, jobs: [job] });
+  }
+  const toggleBidang = (bidang: string) =>
+    setOpenBidang((prev) => {
+      const next = new Set(prev);
+      if (next.has(bidang)) next.delete(bidang);
+      else next.add(bidang);
+      return next;
+    });
 
   if (page && belajar.data) {
     return (
@@ -4293,8 +4375,9 @@ function SkbView(props: {
       </h1>
       <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
         Tryout dan materi Seleksi Kompetensi Bidang sesuai jabatan yang kamu
-        lamar. Paket lengkap termasuk dalam Akses Semua sekali bayar; paket
-        gratis 24 soal terbuka untuk semua.
+        lamar. Pilih bidangnya untuk melihat jabatan-jabatannya, atau cari
+        langsung nama jabatannya. Paket lengkap termasuk dalam Akses Semua
+        sekali bayar; paket gratis 24 soal terbuka untuk semua.
       </p>
 
       <section className="mt-4 rounded-3xl bg-[#1d6ff2] p-5 text-white">
@@ -4310,7 +4393,7 @@ function SkbView(props: {
         <button
           type="button"
           onClick={props.onGoFormasi}
-          className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-extrabold text-[#1d6ff2]"
+          className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-extrabold text-[#1d6ff2] transition active:scale-95"
         >
           <Briefcase size={15} /> Lihat Formasi CPNS 2026
         </button>
@@ -4322,6 +4405,31 @@ function SkbView(props: {
         ulang bila sudah terbit.
       </p>
 
+      <div className="relative mt-4">
+        <Search
+          size={18}
+          className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--dim)]"
+        />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Cari jabatan SKB, misalnya Dokter atau Jaksa…"
+          aria-label="Cari jabatan SKB"
+          className="min-h-12 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] py-3 pl-11 pr-11 text-sm font-semibold outline-none transition focus:border-[var(--accent)]"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Hapus pencarian jabatan SKB"
+            className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--surface-2)] transition active:scale-90"
+          >
+            <X size={16} />
+          </button>
+        )}
+      </div>
+
       {belajar.isPending ? (
         <p className="py-10 text-center text-[var(--dim)]">Memuat materi SKB…</p>
       ) : belajar.error || !belajar.data ? (
@@ -4330,7 +4438,7 @@ function SkbView(props: {
           <button
             type="button"
             onClick={() => belajar.refetch()}
-            className="mt-4 rounded-full bg-[var(--accent)] px-5 py-2 font-bold text-[var(--on-accent)]"
+            className="mt-4 rounded-full bg-[var(--accent)] px-5 py-2 font-bold text-[var(--on-accent)] transition active:scale-95"
           >
             Coba Lagi
           </button>
@@ -4344,73 +4452,153 @@ function SkbView(props: {
               onAddCode={props.onAddCode}
             />
           )}
-          {SKB_JOBS.map((job) => {
-            const freePkg = props.packages.find((p) => p.slug === job.freeSlug);
-            const fullPkg = props.packages.find((p) => p.slug === job.fullSlug);
-            const materi = skbPages.find((pg) => pg.id === job.pageId);
-            return (
-              <section key={job.pageId} className="mt-7">
-                <p className="text-xs font-extrabold uppercase tracking-wide text-[var(--dim)]">
-                  {job.bidang}
-                </p>
-                <h2 className="mt-0.5 text-xl font-extrabold leading-snug">{job.jabatan}</h2>
-                <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
-                  <b className="text-[var(--text)]">Formasi:</b> {job.formasi}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{job.metode}</p>
-                {job.note && (
-                  <p className="mt-2 rounded-2xl bg-[var(--amber-soft)] px-3.5 py-2.5 text-xs font-semibold leading-relaxed">
-                    {job.note}
-                  </p>
-                )}
-                <div className="mt-3 flex flex-wrap gap-2">
+          {groups.length === 0 ? (
+            <div className="mt-6 rounded-3xl bg-[var(--surface)] p-6 text-center shadow-soft">
+              <Search size={28} className="mx-auto text-[var(--dim)]" />
+              <p className="mt-2 font-extrabold">
+                Tidak ditemukan — coba kata lain
+              </p>
+              <p className="mt-1 text-sm text-[var(--dim)]">
+                Tidak ada jabatan SKB yang cocok dengan “{query.trim()}”.
+                Coba kata yang lebih pendek, misalnya “Dokter”, “Jaksa”, atau
+                “Diplomat”.
+              </p>
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                className="mt-4 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-extrabold text-[var(--on-accent)] transition active:scale-95"
+              >
+                Tampilkan Semua Bidang
+              </button>
+            </div>
+          ) : (
+            groups.map((group) => {
+              const open = q !== "" || openBidang.has(group.bidang);
+              return (
+                <section
+                  key={group.bidang}
+                  className="mt-4 overflow-hidden rounded-3xl bg-[var(--surface)] shadow-soft"
+                >
                   <button
                     type="button"
-                    onClick={() => {
-                      setPageId(job.pageId);
-                      window.scrollTo({ top: 0 });
-                    }}
-                    aria-label={`Buka materi SKB ${job.jabatan}`}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--amber-soft)] px-4 text-sm font-extrabold"
+                    onClick={() => toggleBidang(group.bidang)}
+                    aria-expanded={open}
+                    aria-label={`${open ? "Tutup" : "Buka"} bidang ${group.bidang}`}
+                    className="flex min-h-14 w-full items-center gap-3 px-5 py-4 text-left transition active:bg-[var(--surface-2)]"
                   >
-                    <BookOpen size={15} /> Materi SKB
-                    {materi ? ` · ${materi.topics.length} topik` : ""}
-                    {!belajar.data.member && <Lock size={14} />}
-                  </button>
-                  {fullPkg && (
-                    <button
-                      type="button"
-                      onClick={() => props.onSeeRanking(job.fullSlug)}
-                      aria-label={`Lihat ranking ${job.jabatan}`}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--surface-2)] px-4 text-sm font-extrabold"
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-lg font-extrabold leading-snug">
+                        {group.bidang}
+                      </span>
+                      <span className="block text-xs font-semibold text-[var(--dim)]">
+                        {group.jobs.length} jabatan · paket gratis + lengkap
+                      </span>
+                    </span>
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--amber-soft)] transition-transform duration-300 ${open ? "rotate-180" : ""}`}
                     >
-                      <Trophy size={15} /> Ranking
-                    </button>
-                  )}
-                </div>
-                <div className="mt-3 space-y-3">
-                  {freePkg && (
-                    <PackageCard
-                      pkg={freePkg}
-                      accessPrice={accessPrice}
-                      unlocked
-                      onStart={() => props.onStart(freePkg)}
-                      onOrder={() => accessPkg && props.onOrder(accessPkg)}
-                    />
-                  )}
-                  {fullPkg && (
-                    <PackageCard
-                      pkg={fullPkg}
-                      accessPrice={accessPrice}
-                      unlocked={props.unlocked.has(fullPkg.slug)}
-                      onStart={() => props.onStart(fullPkg)}
-                      onOrder={() => accessPkg && props.onOrder(accessPkg)}
-                    />
-                  )}
-                </div>
-              </section>
-            );
-          })}
+                      <ChevronDown size={18} />
+                    </span>
+                  </button>
+                  <div
+                    className="grid transition-all duration-300 ease-in-out"
+                    style={{
+                      gridTemplateRows: open ? "1fr" : "0fr",
+                      opacity: open ? 1 : 0,
+                    }}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
+                        {group.jobs.map((job) => {
+                          const freePkg = props.packages.find(
+                            (p) => p.slug === job.freeSlug,
+                          );
+                          const fullPkg = props.packages.find(
+                            (p) => p.slug === job.fullSlug,
+                          );
+                          const materi = skbPages.find(
+                            (pg) => pg.id === job.pageId,
+                          );
+                          return (
+                            <article key={job.pageId} className="px-5 py-5">
+                              <h2 className="text-xl font-extrabold leading-snug">
+                                {job.jabatan}
+                              </h2>
+                              <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+                                <b className="text-[var(--text)]">Formasi:</b>{" "}
+                                {job.formasi}
+                              </p>
+                              <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+                                {job.metode}
+                              </p>
+                              {job.note && (
+                                <p className="mt-2 rounded-2xl bg-[var(--amber-soft)] px-3.5 py-2.5 text-xs font-semibold leading-relaxed">
+                                  {job.note}
+                                </p>
+                              )}
+                              <div className="mt-3 flex flex-wrap gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setPageId(job.pageId);
+                                    window.scrollTo({ top: 0 });
+                                  }}
+                                  aria-label={`Buka materi SKB ${job.jabatan}`}
+                                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--amber-soft)] px-4 text-sm font-extrabold transition active:scale-95"
+                                >
+                                  <BookOpen size={15} /> Materi SKB
+                                  {materi
+                                    ? ` · ${materi.topics.length} topik`
+                                    : ""}
+                                  {!belajar.data.member && <Lock size={14} />}
+                                </button>
+                                {fullPkg && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      props.onSeeRanking(job.fullSlug)
+                                    }
+                                    aria-label={`Lihat ranking ${job.jabatan}`}
+                                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[var(--surface-2)] px-4 text-sm font-extrabold transition active:scale-95"
+                                  >
+                                    <Trophy size={15} /> Ranking
+                                  </button>
+                                )}
+                              </div>
+                              <div className="mt-3 space-y-3">
+                                {freePkg && (
+                                  <PackageCard
+                                    pkg={freePkg}
+                                    accessPrice={accessPrice}
+                                    unlocked
+                                    onStart={() => props.onStart(freePkg)}
+                                    onOrder={() =>
+                                      accessPkg && props.onOrder(accessPkg)
+                                    }
+                                  />
+                                )}
+                                {fullPkg && (
+                                  <PackageCard
+                                    pkg={fullPkg}
+                                    accessPrice={accessPrice}
+                                    unlocked={props.unlocked.has(fullPkg.slug)}
+                                    onStart={() => props.onStart(fullPkg)}
+                                    onOrder={() =>
+                                      accessPkg && props.onOrder(accessPkg)
+                                    }
+                                  />
+                                )}
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              );
+            })
+          )}
           <p className="mt-7 text-xs leading-relaxed text-[var(--dim)]">
             Soal tryout SKB di Tryout Lulus adalah soal orisinal yang mengikuti
             materi pokok resmi, bukan salinan soal resmi. Bidang dan jabatan
@@ -4631,7 +4819,7 @@ function ParticipantView(props: {
           {[
             "5 paket Tryout CPNS Lengkap — total 550 soal (110 soal per paket)",
             "Menu Belajar CPNS: materi + video TWK, TIU, TKP",
-            "SKB per jabatan: paket lengkap + materi untuk 34 jabatan (Kehutanan, Kesehatan, Pendidikan, Hukum, Keuangan, Statistik, Administrasi)",
+            "SKB per jabatan: paket lengkap + materi untuk 40 jabatan (Kehutanan, Kesehatan, Pendidikan, Hukum, Keuangan, Statistik, Administrasi, Teknis & IT, Diplomasi)",
             "Pembahasan lengkap, skor, dan ranking",
             "SNBT di tab terpisah dengan akses yang sama",
           ].map((item) => (

@@ -13,6 +13,7 @@ import { SKB_BATCH3_EXAMS } from "./questions-skb-batch3";
 import { SKB_BATCH4_EXAMS } from "./questions-skb-batch4";
 import { SKB_BATCH5_EXAMS } from "./questions-skb-batch5";
 import { SKB_BATCH6_EXAMS } from "./questions-skb-batch6";
+import { SKB_BATCH7_EXAMS } from "./questions-skb-batch7";
 
 type Raw = [string, string[], number, string];
 
@@ -678,4 +679,6 @@ export const SKB_EXAMS: Record<string, ExamDef> = {
   ...SKB_BATCH5_EXAMS,
   // Batch 6 — Administrasi (questions-skb-batch6.ts)
   ...SKB_BATCH6_EXAMS,
+  // Batch 7 — Teknis & IT + Diplomasi (questions-skb-batch7.ts)
+  ...SKB_BATCH7_EXAMS,
 };

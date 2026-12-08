@@ -908,6 +908,151 @@ const DEFAULT_PACKAGES = [
     active: 1,
     sort: 78,
   },
+  // SKB Batch 7 — Teknis & IT + Diplomasi (materi pokok B/5457/2024).
+  {
+    slug: "skb-pranata-komputer-gratis",
+    track: "skb" as const,
+    title: "SKB Pranata Komputer Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 404 (IT enterprise, layanan TI, data, infrastruktur) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 79,
+  },
+  {
+    slug: "skb-pranata-komputer",
+    track: "skb" as const,
+    title: "SKB Pranata Komputer Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 404 (manajemen risiko TI, jaringan, sistem informasi), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 80,
+  },
+  {
+    slug: "skb-sandiman-gratis",
+    track: "skb" as const,
+    title: "SKB Sandiman Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 423 (TIK, kriptografi, budaya Kaminfo) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 81,
+  },
+  {
+    slug: "skb-sandiman",
+    track: "skb" as const,
+    title: "SKB Sandiman Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 423 (penanggulangan insiden, standar dan regulasi Kaminfo), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 82,
+  },
+  {
+    slug: "skb-forensik-digital-gratis",
+    track: "skb" as const,
+    title: "SKB Pemeriksa Forensik Digital Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 196 (prinsip forensik, bukti digital, etika) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 83,
+  },
+  {
+    slug: "skb-forensik-digital",
+    track: "skb" as const,
+    title: "SKB Pemeriksa Forensik Digital Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 196 (mobile, cloud, malware, email, blockchain, AI), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 84,
+  },
+  {
+    slug: "skb-manggala-informatika-gratis",
+    track: "skb" as const,
+    title: "SKB Manggala Informatika Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 145 (TIK, kriptografi, budaya Kaminfo) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 85,
+  },
+  {
+    slug: "skb-manggala-informatika",
+    track: "skb" as const,
+    title: "SKB Manggala Informatika Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 145 (manajemen risiko, standar dan regulasi Kaminfo), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 86,
+  },
+  {
+    slug: "skb-diplomat-gratis",
+    track: "skb" as const,
+    title: "SKB Diplomat Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 no. 68 (politik luar negeri, advokasi, negosiasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 87,
+  },
+  {
+    slug: "skb-diplomat",
+    track: "skb" as const,
+    title: "SKB Diplomat Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 no. 68 (multilateral, ASEAN, konsuler, perjanjian internasional), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 88,
+  },
+  {
+    slug: "skb-pranata-informasi-diplomatik-gratis",
+    track: "skb" as const,
+    title: "SKB Pranata Informasi Diplomatik Gratis",
+    description:
+      "Contoh soal SKB: 24 soal orisinal materi pokok B/5457/2024 (jaringan, pusat data, perangkat lunak, keamanan informasi) dengan pembahasan. Gratis untuk merasakan formatnya.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 1,
+    active: 1,
+    sort: 89,
+  },
+  {
+    slug: "skb-pranata-informasi-diplomatik",
+    track: "skb" as const,
+    title: "SKB Pranata Informasi Diplomatik Ahli Pertama",
+    description:
+      "100 soal orisinal SKB CAT (50 Umum + 50 Khusus) sesuai materi pokok B/5457/2024 (tata kelola TI, knowledge management, big data/AI, media digital), 90 menit, skor maks 500, pembahasan lengkap. Termasuk Akses Semua.",
+    price: 0,
+    comparePrice: 0,
+    isFree: 0,
+    active: 1,
+    sort: 90,
+  },
 ];
 
 const DEFAULT_SETTINGS: Record<string, string> = {
@@ -1297,6 +1442,12 @@ function unlocksFor(packageSlug: string): string[] {
       "skb-arsiparis",
       "skb-pranata-humas",
       "skb-administrator-kesehatan",
+      "skb-pranata-komputer",
+      "skb-sandiman",
+      "skb-forensik-digital",
+      "skb-manggala-informatika",
+      "skb-diplomat",
+      "skb-pranata-informasi-diplomatik",
     ];
   return [packageSlug];
 }
@@ -2340,6 +2491,12 @@ export const Actions = {
           "skb-administrator-kesehatan-gratis",
           "skb-administrator-kesehatan",
         ],
+        "skb-pranata-komputer": ["skb-pranata-komputer-gratis", "skb-pranata-komputer"],
+        "skb-sandiman": ["skb-sandiman-gratis", "skb-sandiman"],
+        "skb-forensik-digital": ["skb-forensik-digital-gratis", "skb-forensik-digital"],
+        "skb-manggala-informatika": ["skb-manggala-informatika-gratis", "skb-manggala-informatika"],
+        "skb-diplomat": ["skb-diplomat-gratis", "skb-diplomat"],
+        "skb-pranata-informasi-diplomatik": ["skb-pranata-informasi-diplomatik-gratis", "skb-pranata-informasi-diplomatik"],
       };
       const relatedFor = (pageId: string, track: string) => {
         if (track === "skb") {
