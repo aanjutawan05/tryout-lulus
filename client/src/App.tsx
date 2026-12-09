@@ -4955,7 +4955,7 @@ function ParticipantView(props: {
           {[
             "5 paket Tryout CPNS Lengkap — total 550 soal (110 soal per paket)",
             "Menu Belajar CPNS: materi + video TWK, TIU, TKP",
-            "SKB per jabatan: paket lengkap + materi untuk 40 jabatan (Kehutanan, Kesehatan, Pendidikan, Hukum, Keuangan, Statistik, Administrasi, Teknis & IT, Diplomasi)",
+            "SKB per jabatan: paket lengkap + materi untuk 49 jabatan (Kehutanan, Kesehatan, Pendidikan, Hukum, Keuangan, Statistik, Administrasi, Teknis & IT, Diplomasi)",
             "Pembahasan lengkap, skor, dan ranking",
             "SNBT di tab terpisah dengan akses yang sama",
           ].map((item) => (
